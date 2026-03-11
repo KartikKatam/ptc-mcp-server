@@ -1,0 +1,2 @@
+# PTC Sandbox MCP Server dependencies
+mcp[cli]>=1.0.0

@@ -1,0 +1,5 @@
+FROM ptc-sandbox:latest
+USER root
+RUN pip install --no-cache-dir \
+    pyinstrument pympler radon coverage bandit unidiff tiktoken
+USER ptcuser

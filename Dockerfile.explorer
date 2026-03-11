@@ -1,0 +1,6 @@
+FROM ptc-sandbox:latest
+USER root
+RUN pip install --no-cache-dir \
+    tree-sitter tree-sitter-python tree-sitter-javascript \
+    networkx radon vulture pandas gitpython pydriller tiktoken jedi
+USER ptcuser
