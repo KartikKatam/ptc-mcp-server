@@ -4,80 +4,99 @@ An [MCP server](https://modelcontextprotocol.io/) that gives [Claude Code](https
 
 ## Why PTC?
 
-Claude Code agents use tools like `Read`, `Grep`, and `Bash` — but every tool result flows into the conversation context. On complex tasks this means context bloat, no persistent state between calls, and no way to run computation-heavy work without consuming tokens.
+Claude Code agents interact with codebases through tools like `Read`, `Grep`, and `Bash`. Every tool result goes into the conversation context. This works well for small tasks, but on larger tasks two constraints emerge:
 
-PTC solves this by giving each agent a **persistent Python environment** inside a Docker container:
+1. **No persistent state** — each tool call is independent. There's no way to accumulate results in a variable, build a data structure over multiple calls, or reuse intermediate work.
+2. **Context cost** — reading files pulls their full contents into context. Scanning 20 files to extract a few fields from each means the agent pays for all 20 files worth of tokens, even though it only needs a fraction of that data.
 
-- **Persistent REPL per agent** — variables, imports, and data structures survive across calls. An agent can load a dataset in call 1, transform it in call 2, and query it in call 3 — without re-reading anything.
-- **Filter-before-return** — agents process data *inside the container* and `print()` only the results. A 50-file scan returns 50 tokens of summary instead of 50,000 tokens of raw file contents.
-- **Role-specific environments** — each role (explorer, coder, tester, researcher, auditor, strategist) gets a container with pre-installed packages tailored to its task. Explorers get `tree-sitter` and `networkx` for AST analysis; testers get `hypothesis` and `coverage`; researchers get `trafilatura` and `pypdf` for document parsing. You can add custom roles with any packages you need.
-- **Multi-agent container management** — in agent teams, each teammate gets its own REPL. Sub-agents share their parent's container (no duplicate setup). Containers are reused across calls, cleaned up when idle, and orphans are automatically detected and removed between sessions.
-- **Crash recovery** — REPLs are health-checked before each execution. If a REPL is unhealthy, it's automatically restarted and the agent is warned about namespace loss.
+PTC addresses both by giving each agent a persistent Python REPL inside a Docker container. Agents write code that runs in the container and return results via `print()`. Variables persist between calls.
+
+### Persistent REPLs
+
+Each agent gets its own REPL with a namespace that survives across `ptc_execute` calls. This enables incremental workflows:
 
 ```python
-# Traditional: agent reads 15 files, all contents go into context (~50K tokens)
-# PTC: agent writes a script, only the summary comes back (~50 tokens)
+# Call 1: load and parse
+ptc_execute(agent_id="a1", role="explorer", code="import ast; tree = ast.parse(open('/workspace/main.py').read())")
 
-ptc_execute(
-    agent_id="analyzer",
-    role="explorer",
-    code="""
-import ast, os, json
-results = {}
-for f in os.listdir('/workspace/src'):
-    if f.endswith('.py'):
-        tree = ast.parse(open(f'/workspace/src/{f}').read())
-        classes = [n.name for n in ast.walk(tree) if isinstance(n, ast.ClassDef)]
-        if classes: results[f] = classes
-print(json.dumps(results, indent=2))
-"""
-)
-# Returns: {"models.py": ["User", "Config"], "utils.py": ["Logger"]}
+# Call 2: query the already-parsed tree (no re-reading)
+ptc_execute(agent_id="a1", role="explorer", code="fns = [n.name for n in ast.walk(tree) if isinstance(n, ast.FunctionDef)]; print(fns)")
 ```
 
-PTC is useful for anything that benefits from computation, persistence, or specialized packages — codebase analysis, data transformation, test execution, document parsing, code generation, validation scripts, and more.
+The namespace is tracked for memory pressure. Objects are evicted largest-first if total size exceeds 512MB.
 
-## Performance
+### Role-Specific Environments
 
-Benchmarked across 45 codebase analysis tasks against traditional Claude Code tool usage:
+Containers are created per role, each with pre-installed packages:
 
-| Metric | PTC | Traditional | Improvement |
-|--------|-----|-------------|-------------|
-| **Tasks won** | **32** | 13 | |
-| Context tokens | 424,166 | 832,595 | **49% reduction** |
-| Tool calls | 143 | 320 | **55% fewer** |
+| Role | Packages | Purpose |
+|------|----------|---------|
+| `explorer` | tree-sitter, networkx, pandas, gitpython, jedi, radon | AST parsing, dependency graphs, code metrics |
+| `coder` | pyinstrument, coverage, bandit, radon | Profiling, security scanning, complexity analysis |
+| `tester` | hypothesis, coverage, memray, big-o | Property testing, coverage, memory profiling |
+| `researcher` | trafilatura, pypdf, pdfplumber, pandas, rapidfuzz | Document parsing, web scraping, text extraction |
+| `auditor` | radon, vulture, bandit, cohesion, networkx | Dead code detection, security audit, quality metrics |
+| `strategist` | networkx, radon, cognitive-complexity | Architecture analysis, complexity metrics |
 
-PTC's advantage comes from **namespace persistence** (accumulate results across calls without re-reading files) and **filter-before-return** (process data in the container, return only what matters — keeping context windows small).
+You can create custom roles with any packages — see [Creating Custom Role Images](#creating-custom-role-images).
 
-PTC wins most on multi-file aggregation tasks (dataclass census, test coverage maps, codebase statistics) where traditional approaches consume large amounts of context reading files. Traditional tools win on simple single-file tasks where PTC's container startup adds overhead.
+### Multi-Agent and Sub-Agent Support
 
-### Projected: 40/45 with a PTC Skill
+PTC is designed for multi-agent workflows:
 
-Of the 13 tasks traditional won, **8 are flippable** with a skill that teaches agents how to use PTC effectively (filter-before-return, batch reads, structured output):
+- **Each agent gets its own REPL** — multiple agents can run concurrently in separate namespaces without interfering with each other.
+- **Sub-agents share their parent's container** — when a parent agent spawns a sub-agent, the sub-agent gets a new REPL in the same container. No duplicate container creation, and packages installed by the parent are available to the sub-agent.
+- **Any agent can call PTC** — the MCP server is available to the main session, teammates in agent teams, and sub-agents alike. There's no restriction on which agent type can use it.
+- **Up to 6 REPLs per container** — a team of agents working on related tasks can share a single container while maintaining isolated namespaces.
 
-| Category | Tasks | Skill Fix | Flippable? |
-|----------|-------|-----------|------------|
-| **Token bloat** (unfiltered output) | 4, 14, 16, 18 | Skill teaches "filter in container, print() only summaries" | Yes — Task 18 had a 78x token explosion that filtering eliminates |
-| **Over-iteration** (too many calls) | 15, 25 | Skill teaches "batch multiple file reads into one PTC call" | Yes — Task 15 used 10 calls vs 2 |
-| **Quality gap** (accuracy/completeness) | 44, 45 | Skill teaches structured output + packages like `ast` for programmatic analysis | Yes — ablation study proved V5 beats traditional on Task 45 (0.687 vs 0.635) |
-| **Container overhead** (startup cost) | 1, 3, 8, 9, 22 | Can't fix — inherent ~3s cold start per container | No — structural disadvantage on trivial tasks |
+### Container Lifecycle
 
-**Projected with skill: PTC 40 wins / Traditional 5 wins.** The 5 remaining losses are all trivial tasks (single-file reads, cold start measurement) where container startup overhead outweighs any benefit.
+Containers are managed automatically:
 
-See [`benchmark/`](benchmark/) for the full methodology, scoring engine, and per-task results.
+- Created on first `ptc_execute` call for a given role
+- Reused across subsequent calls (no repeated startup cost after the first)
+- Idle containers are cleaned up after 5 minutes with no active REPLs
+- A background pulse check detects and removes orphaned containers every 10 minutes
+- Containers are tagged with the Claude Code session ID, so cleanup is scoped to the current session
+- REPLs are health-checked before each execution; unhealthy REPLs are restarted automatically
+
+## Benchmark Results
+
+Tested across 45 codebase analysis tasks, comparing PTC-based agents against agents using only standard Claude Code tools:
+
+| Metric | PTC | Traditional |
+|--------|-----|-------------|
+| Tasks won | 32 | 13 |
+| Context tokens | 424,166 | 832,595 |
+| Tool calls | 143 | 320 |
+
+PTC's gains come primarily from namespace persistence (no re-reading files) and filtering output in the container before returning it to context. Traditional tools win on simple single-file tasks where container startup (~3s) outweighs the benefit.
+
+### Where Traditional Still Wins
+
+Of the 13 tasks traditional won:
+
+| Root Cause | Tasks | Addressable? |
+|------------|-------|-------------|
+| Container startup overhead on trivial tasks | 5 | No — structural cost of Docker |
+| Agent returned unfiltered output (token bloat) | 4 | Yes — a usage skill fixes this |
+| Agent made too many calls instead of batching | 2 | Yes — a usage skill fixes this |
+| Agent missed output structure/accuracy | 2 | Yes — skill + AST packages fix this |
+
+8 of the 13 losses trace to agent behavior, not PTC limitations. A skill that teaches filter-before-return, batch reads, and structured output patterns addresses these directly. The ablation study in `benchmark/results/` confirms this — variant V5 outperforms traditional on the hardest task (45).
+
+See [`benchmark/`](benchmark/) for the full methodology, task definitions, scoring engine, and per-task results.
 
 ---
 
-## How It Works
-
-### Architecture
+## Architecture
 
 ```
 Claude Code session
   |
   |  MCP (stdio)
   v
-server.py              ← FastMCP server, 5 tools exposed
+server.py              ← FastMCP server, 5 tools
   |
   v
 container_manager.py   ← Routes agents to containers, manages REPL pool
@@ -90,20 +109,11 @@ Docker container       ← One per role, kept alive with "sleep infinity"
 runtime.py + executor.py  ← REPL process inside container
 ```
 
-**Key concepts:**
-
-- **Container**: A long-lived Docker container for a specific role (e.g., `explorer`, `coder`). Created on first use, reused across calls. Kept alive with `sleep infinity`.
-- **REPL**: A Python process inside a container, connected to the host via a Unix socket. Each agent gets its own REPL with a persistent namespace. Up to 6 REPLs per container.
-- **IPC**: Host and container communicate via NDJSON over Unix domain sockets. The protocol supports `execute`, `ping/pong`, `complete`, and `error` messages.
-- **Namespace persistence**: Variables assigned in one `ptc_execute` call are available in the next. The executor tracks namespace size and evicts large objects at 512MB to prevent OOM.
-
-### Data Flow
-
-1. Agent calls `ptc_execute(agent_id="my-agent", role="explorer", code="x = 42")`
-2. Server routes to an existing container for that role, or creates a new one
-3. A REPL process is started inside the container (if not already running for this agent)
-4. Code is sent over the Unix socket, executed in the persistent namespace
-5. `print()` output is captured and returned. Variables persist for the next call.
+1. Agent calls `ptc_execute(agent_id, role, code)`
+2. Server routes to an existing container for that role, or creates one
+3. A REPL process starts inside the container (if not already running for this agent)
+4. Code is sent over a Unix socket, executed in the persistent namespace
+5. `print()` output is captured and returned
 
 ### MCP Tools
 
@@ -117,26 +127,17 @@ runtime.py + executor.py  ← REPL process inside container
 
 ### Resource Limits
 
-All limits are configured in `config.json`:
+Configured in `config.json`:
 
-| Limit | Default | Description |
-|-------|---------|-------------|
-| `memory_mb` | 1024 | Per-container memory limit |
-| `cpu_cores` | 1 | Per-container CPU limit |
-| `timeout_seconds` | 60 | Per-execution timeout |
-| `max_containers` | 20 | Maximum concurrent containers |
-| `max_output_bytes` | 65536 | Output truncation threshold |
-| `idle_timeout_seconds` | 300 | Idle container cleanup threshold |
-| `max_repls_per_container` | 6 | REPLs per container |
-
-### Safety Features
-
-- **Crash recovery**: Before each execution, the REPL is health-checked. If unhealthy, it's automatically restarted (namespace is lost, agent is warned).
-- **Exec ID validation**: Responses are matched to requests by ID. Stale responses from timed-out calls are stored separately, not mixed with current results.
-- **Pulse cleanup**: A background loop checks for orphaned containers every 10 minutes and removes them.
-- **Session labeling**: Containers are tagged with the Claude Code session ID, so cleanup only affects the current session.
-- **Memory eviction**: Namespace objects are evicted largest-first when total size exceeds 512MB.
-- **Serialized execution**: Per-agent locking prevents concurrent executions from interleaving.
+| Limit | Default |
+|-------|---------|
+| `memory_mb` | 1024 |
+| `cpu_cores` | 1 |
+| `timeout_seconds` | 60 |
+| `max_containers` | 20 |
+| `max_output_bytes` | 65536 |
+| `idle_timeout_seconds` | 300 |
+| `max_repls_per_container` | 6 |
 
 ---
 
@@ -144,158 +145,87 @@ All limits are configured in `config.json`:
 
 ### Prerequisites
 
-- **Docker** installed and running (`docker info` should succeed)
-- **Python 3.11+** on the host
-- **Linux or macOS** (Unix domain sockets required — Windows is not supported)
-- **Claude Code** CLI installed
+- Docker installed and running
+- Python 3.11+ on the host
+- Linux or macOS (Unix domain sockets — Windows not supported)
+- Claude Code CLI
 
-### Step 1: Install host dependencies
+### Install
 
 ```bash
-cd ~/.claude/mcp/ptc-server
+# 1. Clone the repo
+git clone https://github.com/KartikKatam/ptc-mcp-server.git
+cd ptc-mcp-server
+
+# 2. Install host dependencies
 pip install -r requirements.txt
-```
 
-This installs `mcp[cli]`, the only host-side dependency.
-
-### Step 2: Build Docker images
-
-```bash
-cd ~/.claude/mcp/ptc-server
+# 3. Build Docker images (base + 6 roles, ~15 min first time)
 ./build-images.sh
+
+# 4. Register with Claude Code
+claude mcp add local-ptc -- python $(pwd)/server.py
+
+# 5. Verify (in a new Claude Code session)
+# ptc_execute(agent_id="test", role="tester", code="print('hello')")
 ```
-
-This builds 7 images: 1 base + 6 role-specific. Takes ~15-20 minutes on first build. See [Docker Images](#docker-images) below for details.
-
-Verify the build:
-```bash
-docker images --filter reference='ptc-*' --format 'table {{.Repository}}\t{{.Tag}}\t{{.Size}}'
-```
-
-### Step 3: Register the MCP server
-
-```bash
-claude mcp add local-ptc -- python ~/.claude/mcp/ptc-server/server.py
-```
-
-This registers PTC as a stdio MCP server. One-time operation — persists across sessions.
-
-### Step 4: Verify
-
-Start a new Claude Code session and call:
-```
-ptc_execute(agent_id="test", role="tester", code="print('hello from PTC')")
-```
-
-You should see `hello from PTC` in the response.
 
 ---
 
 ## Docker Images
 
-PTC uses role-specific Docker images with pre-installed packages. All role images extend the base image.
-
-### Base Image (`ptc-sandbox:latest`)
-
-Built from `Dockerfile`. Contains only what every role needs:
-
-- **System**: `git`
-- **Python packages**: `pyyaml`, `toml`, `pytest`, `ruff`, `requests`
-- **User**: Runs as non-root `ptcuser`
-- **Workdir**: `/workspace` (project files mounted here)
-
-### Role Images
-
-Each role image adds specialized packages on top of the base:
-
-| Role | Image | Key Packages | Use Case |
-|------|-------|--------------|----------|
-| `explorer` | `ptc-explorer:latest` | tree-sitter, networkx, pandas, gitpython, pydriller, jedi, radon, vulture, tiktoken | Codebase analysis, AST parsing, dependency graphs |
-| `coder` | `ptc-coder:latest` | pyinstrument, pympler, radon, coverage, bandit, unidiff, tiktoken | Code writing, profiling, security scanning |
-| `tester` | `ptc-tester:latest` | hypothesis, coverage, pyinstrument, big-o, memray, radon, tiktoken | Test execution, property testing, performance |
-| `researcher` | `ptc-researcher:latest` | trafilatura, html2text, markdownify, readability-lxml, pypdf, pdfplumber, pandas, rapidfuzz, tiktoken | Document parsing, web scraping, text extraction |
-| `auditor` | `ptc-auditor:latest` | radon, vulture, coverage, bandit, unidiff, networkx, pydriller, tiktoken, cohesion | Code quality, dead code detection, security audit |
-| `strategist` | `ptc-strategist:latest` | networkx, radon, cognitive-complexity, tiktoken | Architecture analysis, complexity metrics |
-
 ### Creating Custom Role Images
 
-To add a new role (e.g., `ml-trainer`):
-
-1. **Create a Dockerfile** at `~/.claude/mcp/ptc-server/Dockerfile.ml-trainer`:
+To add a role with specific packages:
 
 ```dockerfile
+# Dockerfile.ml-trainer
 FROM ptc-sandbox:latest
 USER root
-RUN pip install --no-cache-dir \
-    torch torchvision scikit-learn matplotlib
+RUN pip install --no-cache-dir torch torchvision scikit-learn
 USER ptcuser
 ```
 
-2. **Build it**:
-
 ```bash
-cd ~/.claude/mcp/ptc-server
 docker build -t ptc-ml-trainer:latest -f Dockerfile.ml-trainer .
 ```
 
-3. **Use it** — call `ptc_execute` with `role="ml-trainer"`:
+Then use `role="ml-trainer"` in `ptc_execute`. The container manager resolves `ptc-{role}:latest` automatically.
 
-```
-ptc_execute(agent_id="trainer", role="ml-trainer", code="import torch; print(torch.__version__)")
-```
+### Modifying Existing Roles
 
-The container manager automatically uses `ptc-{role}:latest` as the image name.
-
-### Modifying Existing Role Images
-
-To add packages to an existing role, edit its Dockerfile and rebuild:
+Edit the role's Dockerfile and rebuild:
 
 ```bash
-# Edit Dockerfile.explorer to add a new package
-# Then rebuild just that image:
 docker build -t ptc-explorer:latest -f Dockerfile.explorer .
-```
-
-Running containers use the old image until they're stopped. Force a refresh:
-```bash
-# In Claude Code:
-ptc_shutdown_all()
-# Next ptc_execute call creates fresh containers with the new image
+ptc_shutdown_all()  # in Claude Code, to pick up the new image
 ```
 
 ### Using Only the Base Image
 
-If you don't need role-specific packages (e.g., agents pip install at runtime), you can skip building role images. Change `container_manager.py` line 249 from:
-```python
-image = f"ptc-{role}:latest"
-```
-to:
-```python
-image = docker_cfg["image"]  # uses "ptc-sandbox:latest" from config.json
-```
+If you prefer runtime `pip install` over pre-built role images, change `container_manager.py` line 249:
 
-Then only build the base: `docker build -t ptc-sandbox:latest -f Dockerfile .`
+```python
+# from:
+image = f"ptc-{role}:latest"
+# to:
+image = docker_cfg["image"]  # always uses ptc-sandbox:latest
+```
 
 ---
 
 ## Configuration
 
-All configuration lives in `config.json`. The server reads it once at startup — changes require an MCP restart (`/mcp` in Claude Code to reconnect).
+All configuration in `config.json`. Changes require an MCP restart (`/mcp` in Claude Code).
 
 ### Mount Modes
 
-Controls what host directories are available inside containers.
-
-**Default — project root** (recommended):
+**Default** — mounts the detected project root to `/workspace`:
 ```json
-"mounts": {
-    "mode": "project_root",
-    "custom": []
-}
+"mounts": { "mode": "project_root", "custom": [] }
 ```
-Mounts the detected git root (or cwd) to `/workspace` inside the container.
 
-**Custom mounts**:
+**Custom** — mount specific directories:
 ```json
 "mounts": {
     "mode": "custom",
@@ -305,60 +235,48 @@ Mounts the detected git root (or cwd) to `/workspace` inside the container.
     ]
 }
 ```
-`PYTHONPATH` is automatically set to include all `rw` mount paths + `/ptc_server`.
 
 ### Project Root Detection
 
-The server detects the project root in this order:
-1. `PTC_PROJECT_ROOT` environment variable (if set)
+1. `PTC_PROJECT_ROOT` env var (if set)
 2. `git rev-parse --show-toplevel` (if in a git repo)
-3. Current working directory (fallback)
+3. Current working directory
 
 ---
 
 ## File Structure
 
 ```
-~/.claude/mcp/ptc-server/
-  server.py               # MCP server entry point (5 tools)
-  container_manager.py     # Container lifecycle, REPL pool, routing
-  ipc_host.py              # Host-side Unix socket server
-  ipc_protocol.py          # NDJSON message types and serialization
-  event_logger.py          # Structured JSONL event logging
-  pulse_cleanup.py         # Orphaned container detection and cleanup
-  config.json              # All configuration
-  requirements.txt         # Host Python dependencies (mcp[cli])
-  Dockerfile               # Base image
-  Dockerfile.{role}        # Role-specific images (6 files)
-  build-images.sh          # Builds all 7 images
-  build-image-base.sh      # Builds base image only
-  sandbox_runtime/
-    runtime.py             # Container entry point, message loop
-    executor.py            # Code execution engine, namespace persistence
-  tests/
-    test_hardening.py      # 45 tests covering all hardening fixes
-    conftest.py            # Test configuration
+server.py                 # MCP entry point
+container_manager.py      # Container lifecycle, REPL pool
+ipc_host.py               # Host-side Unix socket server
+ipc_protocol.py           # NDJSON message protocol
+event_logger.py           # Structured JSONL logging
+pulse_cleanup.py          # Orphaned container cleanup
+config.json               # Configuration
+sandbox_runtime/
+  runtime.py              # Container-side message loop
+  executor.py             # Code execution, namespace persistence
+tests/
+  test_hardening.py       # 45 unit tests
+benchmark/                # Benchmark suite and results
 ```
 
 ## Observability
 
-Events are logged to `~/.claude/logs/ptc-events.jsonl` in structured JSONL format. Covers container lifecycle, REPL starts/stops, code execution, and IPC health events.
+Events are logged to `~/.claude/logs/ptc-events.jsonl` (JSONL). Covers container lifecycle, REPL starts/stops, code execution, and IPC health.
 
-To tail live events:
 ```bash
 tail -f ~/.claude/logs/ptc-events.jsonl | python -m json.tool
 ```
 
 ## Troubleshooting
 
-**"Docker required for PTC sandbox"** — Docker daemon isn't running. Start it with `sudo systemctl start docker` or equivalent.
-
-**Container creation fails** — Check `docker images --filter reference='ptc-*'` to verify images are built. If missing, run `./build-images.sh`.
-
-**"Container limit reached"** — 20 containers are running. Use `ptc_shutdown_all()` to clean up, or increase `max_containers` in `config.json`.
-
-**REPL not responding** — The health check will auto-restart it on next `ptc_execute` call. You'll see a warning about namespace loss.
-
-**Config changes not taking effect** — The server loads config once at startup. Use `/mcp` in Claude Code to reconnect, which restarts the server.
-
-**Stale containers after session ends** — Run `python ~/.claude/mcp/ptc-server/pulse_cleanup.py --list` to see all containers, or `--dry-run` to preview cleanup.
+| Symptom | Cause | Fix |
+|---------|-------|-----|
+| "Docker required for PTC sandbox" | Docker not running | `sudo systemctl start docker` |
+| Container creation fails | Images not built | `./build-images.sh` |
+| "Container limit reached" | 20 containers running | `ptc_shutdown_all()` or increase `max_containers` |
+| REPL not responding | Crashed REPL | Auto-restarts on next call |
+| Config changes ignored | Loaded once at startup | `/mcp` in Claude Code to restart |
+| Stale containers | Orphans from old sessions | `python pulse_cleanup.py --list` |
