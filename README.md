@@ -1,6 +1,41 @@
 # PTC (Persistent Tooling Containers) MCP Server
 
-PTC gives Claude Code agents access to sandboxed Python execution inside Docker containers. Each agent gets a persistent REPL with its own namespace — variables, imports, and data survive across calls. Containers are isolated, resource-limited, and automatically cleaned up.
+An [MCP server](https://modelcontextprotocol.io/) that gives [Claude Code](https://docs.anthropic.com/en/docs/claude-code) agents sandboxed Python execution inside Docker containers.
+
+## The Problem
+
+When Claude Code agents analyze codebases, they read files one at a time using tools like `Read`, `Grep`, and `Glob`. Every file's contents flow into the conversation context. On large projects this creates two problems:
+
+1. **Context bloat** — reading 20 files to count dataclasses dumps thousands of lines into context, most of which the agent only needs to extract a few fields from
+2. **No persistent state** — each tool call is stateless. The agent can't accumulate results in a variable, build a data structure incrementally, or reuse intermediate computations
+
+## The Solution
+
+PTC gives each agent a persistent Python REPL inside a Docker container. Instead of reading files into context, agents write Python scripts that process files *inside the container* and `print()` only the results. Variables persist across calls — an agent can build a dictionary in call 1, add to it in call 2, and summarize it in call 3.
+
+```python
+# Traditional: agent reads 15 files, all contents go into context (~50K tokens)
+# PTC: agent writes a script, only the summary comes back (~200 tokens)
+
+ptc_execute(
+    agent_id="analyzer",
+    role="explorer",
+    code="""
+import ast, os
+results = {}
+for f in os.listdir('/workspace/src'):
+    if f.endswith('.py'):
+        tree = ast.parse(open(f'/workspace/src/{f}').read())
+        classes = [n.name for n in ast.walk(tree) if isinstance(n, ast.ClassDef)]
+        if classes: results[f] = classes
+print(json.dumps(results, indent=2))
+"""
+)
+# Returns: {"models.py": ["User", "Config"], "utils.py": ["Logger"]}
+# Context cost: ~50 tokens instead of ~50,000
+```
+
+Each container is isolated with configurable memory/CPU limits, runs as a non-root user, and is automatically cleaned up when idle.
 
 ## Performance
 
