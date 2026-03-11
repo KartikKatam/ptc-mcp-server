@@ -2,6 +2,24 @@
 
 PTC gives Claude Code agents access to sandboxed Python execution inside Docker containers. Each agent gets a persistent REPL with its own namespace — variables, imports, and data survive across calls. Containers are isolated, resource-limited, and automatically cleaned up.
 
+## Performance
+
+Benchmarked across 45 codebase analysis tasks against traditional Claude Code tool usage:
+
+| Metric | PTC | Traditional | Improvement |
+|--------|-----|-------------|-------------|
+| **Tasks won** | **32** | 13 | |
+| Context tokens | 424,166 | 832,595 | **49% reduction** |
+| Tool calls | 143 | 320 | **55% fewer** |
+
+PTC's advantage comes from **namespace persistence** (accumulate results across calls without re-reading files) and **filter-before-return** (process data in the container, return only what matters — keeping context windows small).
+
+PTC wins most on multi-file aggregation tasks (dataclass census, test coverage maps, codebase statistics) where traditional approaches consume large amounts of context reading files. Traditional tools win on simple single-file tasks where PTC's container startup adds overhead.
+
+See [`benchmark/`](benchmark/) for the full methodology, scoring engine, and per-task results.
+
+---
+
 ## How It Works
 
 ### Architecture

@@ -1,0 +1,78 @@
+{
+  "tasks": [
+    {
+      "id": 34,
+      "name": "HTTP API Interaction",
+      "description": "Use the requests library to fetch data from https://httpbin.org/json. Parse the JSON response and extract: the HTTP status code, all top-level keys in the response JSON, and the full 'slideshow' object. Return the status code, the list of top-level keys, the slideshow title, and the number of slides.",
+      "files_hint": [],
+      "expected_output_schema": {
+        "type": "object",
+        "properties": {
+          "status_code": {"type": "integer"},
+          "top_level_keys": {"type": "array", "items": {"type": "string"}},
+          "slideshow_title": {"type": "string"},
+          "slide_count": {"type": "integer"},
+          "fetch_success": {"type": "boolean"}
+        }
+      },
+      "ptc_advantage": "very-high",
+      "diagnostic": "PTC executes requests.get() natively in Python. Traditional agent has no HTTP tool and must use WebFetch (lossy HTML-to-markdown conversion) or Bash curl. Tests basic outbound HTTP from container."
+    },
+    {
+      "id": 35,
+      "name": "Multi-URL Fetch and Comparison",
+      "description": "Fetch three URLs concurrently: https://httpbin.org/ip, https://httpbin.org/headers, and https://httpbin.org/user-agent. For each URL, record: the URL, whether the fetch succeeded, the HTTP status code, and the top-level keys in the JSON response. Then produce a comparison: which responses share common keys, which URL returned the smallest JSON payload (by character count of the serialized response body), and the total number of unique top-level keys across all three responses.",
+      "files_hint": [],
+      "expected_output_schema": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "url": {"type": "string"},
+                "success": {"type": "boolean"},
+                "status_code": {"type": "integer"},
+                "top_level_keys": {"type": "array", "items": {"type": "string"}}
+              }
+            }
+          },
+          "common_keys": {"type": "array", "items": {"type": "string"}},
+          "smallest_payload_url": {"type": "string"},
+          "total_unique_keys": {"type": "integer"}
+        }
+      },
+      "ptc_advantage": "extreme",
+      "diagnostic": "PTC can use asyncio/ThreadPoolExecutor for parallel HTTP fetches and compare in-memory. Traditional agent must make 3 sequential WebFetch calls and manually parse markdown output. Tests parallel networking + in-memory comparison."
+    },
+    {
+      "id": 36,
+      "name": "DNS Resolution and Connectivity Check",
+      "description": "Resolve the following hostnames using socket.getaddrinfo(): google.com, github.com, pypi.org, and example.com. For each hostname, report: the hostname, whether DNS resolution succeeded, the first resolved IPv4 address (if any), and the address family used (AF_INET or AF_INET6). Also measure the time taken (in milliseconds) for each resolution. Return the list of results, the count of successfully resolved hostnames, and the total resolution time across all lookups.",
+      "files_hint": [],
+      "expected_output_schema": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "hostname": {"type": "string"},
+                "resolved": {"type": "boolean"},
+                "ipv4_address": {"type": "string"},
+                "address_family": {"type": "string"},
+                "resolution_time_ms": {"type": "number"}
+              }
+            }
+          },
+          "resolved_count": {"type": "integer"},
+          "total_resolution_time_ms": {"type": "number"}
+        }
+      },
+      "ptc_advantage": "extreme",
+      "diagnostic": "PTC has direct socket access in its Python container. Traditional agent has no DNS/socket tool at all — would need Bash with dig/nslookup or Python subprocess. Tests socket-level network access from PTC bridge."
+    }
+  ]
+}

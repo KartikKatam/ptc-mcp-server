@@ -1,0 +1,2301 @@
+{
+  "tasks": [
+    {
+      "id": 1,
+      "name": "Single-File Config Inventory",
+      "description": "List every field in the ProducerConfig dataclass \u2014 name, type, default value. Return the total field count.",
+      "files_hint": [
+        "target-codebase/producer/config.py"
+      ],
+      "expected_output_schema": {
+        "type": "object",
+        "properties": {
+          "class_name": {
+            "type": "string"
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "default": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "total_count": {
+            "type": "integer"
+          }
+        }
+      },
+      "ptc_advantage": "minimal",
+      "diagnostic": "Measures PTC overhead on trivial tasks. If PTC loses here, IPC/container cost is too high."
+    },
+    {
+      "id": 2,
+      "name": "Cross-Module Dataclass Census",
+      "description": "Find every @dataclass across producer/, consumer/, training/, common/, tools/ (excluding tests/). For each, report: file path, class name, number of fields, and whether it is frozen. Return the total count of dataclasses found.",
+      "files_hint": [
+        "target-codebase/producer/",
+        "target-codebase/consumer/",
+        "target-codebase/training/",
+        "target-codebase/common/",
+        "target-codebase/tools/"
+      ],
+      "expected_output_schema": {
+        "type": "object",
+        "properties": {
+          "dataclasses": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "file": {
+                  "type": "string"
+                },
+                "class_name": {
+                  "type": "string"
+                },
+                "field_count": {
+                  "type": "integer"
+                },
+                "frozen": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "total_count": {
+            "type": "integer"
+          }
+        }
+      },
+      "ptc_advantage": "moderate",
+      "diagnostic": "Tests namespace persistence \u2014 accumulating results across file reads."
+    },
+    {
+      "id": 3,
+      "name": "Import Dependency Graph (Producer <-> Consumer)",
+      "description": "Map all cross-module imports between producer/ and consumer/. For each file in consumer/ that imports from producer, list the imported symbols. Check the reverse direction (producer importing from consumer). Return an adjacency list showing the dependency direction.",
+      "files_hint": [
+        "target-codebase/producer/",
+        "target-codebase/consumer/"
+      ],
+      "expected_output_schema": {
+        "type": "object",
+        "properties": {
+          "consumer_imports_from_producer": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "consumer_file": {
+                  "type": "string"
+                },
+                "producer_module": {
+                  "type": "string"
+                },
+                "symbols": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "producer_imports_from_consumer": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "producer_file": {
+                  "type": "string"
+                },
+                "consumer_module": {
+                  "type": "string"
+                },
+                "symbols": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "is_unidirectional": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ptc_advantage": "moderate-high",
+      "diagnostic": "Tests analyze_imports tool quality vs manual Grep-and-parse."
+    },
+    {
+      "id": 4,
+      "name": "Threshold Parameter Audit",
+      "description": "Across ProducerConfig and ConsumerConfig, find all params containing 'threshold', 'min', or 'max' in their name. Report: config class, field name, type, default value, and inline comment (if any). Group results by category: detection, tracking, quality, buffer, batch, ocr, recipe, geometry.",
+      "files_hint": [
+        "target-codebase/producer/config.py",
+        "target-codebase/consumer/config.py"
+      ],
+      "expected_output_schema": {
+        "type": "object",
+        "properties": {
+          "parameters": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "config_class": {
+                  "type": "string"
+                },
+                "field_name": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "default": {
+                  "type": "string"
+                },
+                "comment": {
+                  "type": "string"
+                },
+                "category": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "by_category": {
+            "type": "object"
+          },
+          "total_count": {
+            "type": "integer"
+          }
+        }
+      },
+      "ptc_advantage": "high",
+      "diagnostic": "Tests filter-before-return \u2014 read 2 files, filter in Python, return only matches."
+    },
+    {
+      "id": 5,
+      "name": "Test Coverage Map",
+      "description": "For each ops_*.py file in producer/ and consumer/, find which test file covers it and count the test functions (def test_*). Identify any ops modules that have no corresponding test file. Return per-module coverage data.",
+      "files_hint": [
+        "target-codebase/producer/ops_*.py",
+        "target-codebase/consumer/ops_*.py",
+        "target-codebase/tests/test_*.py"
+      ],
+      "expected_output_schema": {
+        "type": "object",
+        "properties": {
+          "coverage": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "ops_file": {
+                  "type": "string"
+                },
+                "test_file": {
+                  "type": "string"
+                },
+                "test_count": {
+                  "type": "integer"
+                },
+                "covered": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "uncovered_modules": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "total_ops_modules": {
+            "type": "integer"
+          },
+          "total_covered": {
+            "type": "integer"
+          }
+        }
+      },
+      "ptc_advantage": "very-high",
+      "diagnostic": "Parallelism stress test. Token savings from returning summary vs full file contents."
+    },
+    {
+      "id": 6,
+      "name": "Data Flow Trace",
+      "description": "Trace the data flow from ProducerPipeline.process_frame() through to consumer/ops_ocr_queue.py. For each stage in the pipeline, report: function/method name, the data type passed to the next stage, and the file it lives in. Produce an ordered list of pipeline stages.",
+      "files_hint": [
+        "target-codebase/producer/pipeline.py",
+        "target-codebase/producer/ops_detection.py",
+        "target-codebase/producer/ops_tracking.py",
+        "target-codebase/producer/ops_cropping.py",
+        "target-codebase/producer/ops_quality_fast.py",
+        "target-codebase/producer/buffer.py",
+        "target-codebase/consumer/"
+      ],
+      "expected_output_schema": {
+        "type": "object",
+        "properties": {
+          "pipeline_stages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "stage_number": {
+                  "type": "integer"
+                },
+                "function_name": {
+                  "type": "string"
+                },
+                "file": {
+                  "type": "string"
+                },
+                "input_type": {
+                  "type": "string"
+                },
+                "output_type": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "total_stages": {
+            "type": "integer"
+          }
+        }
+      },
+      "ptc_advantage": "moderate",
+      "diagnostic": "Tests whether PTC helps with deep comprehension or only aggregation."
+    },
+    {
+      "id": 7,
+      "name": "Codebase Statistics Dashboard",
+      "description": "Compute full codebase statistics for every *.py file in target-codebase/: per-module (top-level directory) LOC and file counts, top 10 largest files by LOC, class/function/dataclass counts per module, list of external (non-stdlib, non-local) dependencies, and mean/median file size in LOC.",
+      "files_hint": [
+        "target-codebase/"
+      ],
+      "expected_output_schema": {
+        "type": "object",
+        "properties": {
+          "per_module": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "files": {
+                  "type": "integer"
+                },
+                "total_loc": {
+                  "type": "integer"
+                },
+                "classes": {
+                  "type": "integer"
+                },
+                "functions": {
+                  "type": "integer"
+                },
+                "dataclasses": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "top_10_largest": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "file": {
+                  "type": "string"
+                },
+                "loc": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "external_dependencies": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "total_files": {
+            "type": "integer"
+          },
+          "total_loc": {
+            "type": "integer"
+          },
+          "mean_file_loc": {
+            "type": "number"
+          },
+          "median_file_loc": {
+            "type": "number"
+          }
+        }
+      },
+      "ptc_advantage": "extreme",
+      "diagnostic": "PTC showcase. If PTC doesn't win decisively, something is fundamentally wrong."
+    },
+    {
+      "id": 8,
+      "name": "Cold Start Overhead",
+      "description": "Read producer/config.py and count the total number of lines (including blank lines and comments). Return just the line count and the file path.",
+      "files_hint": [
+        "target-codebase/producer/config.py"
+      ],
+      "expected_output_schema": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string"
+          },
+          "total_lines": {
+            "type": "integer"
+          }
+        }
+      },
+      "ptc_advantage": "negative",
+      "diagnostic": "Minimal task \u2014 measures PTC bootstrapping cost vs single Read."
+    },
+    {
+      "id": 9,
+      "name": "Batch Read Efficiency",
+      "description": "Read all .py files in producer/ (excluding __init__.py). For each file, report the filename (relative to target-codebase/) and the total line count. Sort by line count descending.",
+      "files_hint": [
+        "target-codebase/producer/"
+      ],
+      "expected_output_schema": {
+        "type": "object",
+        "properties": {
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "file": {
+                  "type": "string"
+                },
+                "line_count": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "total_files": {
+            "type": "integer"
+          }
+        }
+      },
+      "ptc_advantage": "high",
+      "diagnostic": "PTC: one call with loop. Traditional: N Read calls."
+    },
+    {
+      "id": 10,
+      "name": "Iterative Refinement",
+      "description": "Find the function detect_plate_rois in the codebase. Report: file path, line number, all parameters (name and type annotation), and return type. Then find all files that call this function and list each caller's file path and the line number of the call.",
+      "files_hint": [
+        "target-codebase/producer/ops_detection.py"
+      ],
+      "expected_output_schema": {
+        "type": "object",
+        "properties": {
+          "definition": {
+            "type": "object",
+            "properties": {
+              "file": {
+                "type": "string"
+              },
+              "line": {
+                "type": "integer"
+              },
+              "parameters": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "return_type": {
+                "type": "string"
+              }
+            }
+          },
+          "callers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "file": {
+                  "type": "string"
+                },
+                "line": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        }
+      },
+      "ptc_advantage": "moderate",
+      "diagnostic": "Multi-step: find definition, then find references."
+    },
+    {
+      "id": 11,
+      "name": "Large Aggregation",
+      "description": "For every .py file in target-codebase/, compute: file path (relative to target-codebase/), LOC (total lines, not just non-blank), import count (number of import/from-import statements), and function count (def statements). Return the top 20 files sorted by LOC descending.",
+      "files_hint": [
+        "target-codebase/"
+      ],
+      "expected_output_schema": {
+        "type": "object",
+        "properties": {
+          "top_20": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "file": {
+                  "type": "string"
+                },
+                "loc": {
+                  "type": "integer"
+                },
+                "import_count": {
+                  "type": "integer"
+                },
+                "function_count": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "total_files_scanned": {
+            "type": "integer"
+          }
+        }
+      },
+      "ptc_advantage": "extreme",
+      "diagnostic": "157 files \u2014 stress test for aggregation."
+    },
+    {
+      "id": 12,
+      "name": "Small File Deep Analysis",
+      "description": "Analyze common/geometry.py in depth. Report: every function (name, line number, parameter count, has return type annotation), every class (name, line number, method count), all imports (module, symbols imported), and total LOC. Also report which functions are called by other functions within the same file (internal call graph).",
+      "files_hint": [
+        "target-codebase/common/geometry.py"
+      ],
+      "expected_output_schema": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string"
+          },
+          "total_loc": {
+            "type": "integer"
+          },
+          "functions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "line": {
+                  "type": "integer"
+                },
+                "param_count": {
+                  "type": "integer"
+                },
+                "has_return_type": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "classes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "line": {
+                  "type": "integer"
+                },
+                "method_count": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "imports": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "module": {
+                  "type": "string"
+                },
+                "symbols": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "internal_calls": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "caller": {
+                  "type": "string"
+                },
+                "callee": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "ptc_advantage": "low",
+      "diagnostic": "Single file deep analysis \u2014 tests whether PTC overhead is worth it for thorough single-file work."
+    },
+    {
+      "id": 13,
+      "name": "Large File Deep Analysis",
+      "description": "Analyze tests/test_ocr_aggregator.py (~5000 LOC). Report: total test function count, test class count, list of all test class names with their method counts, all fixtures (functions decorated with @pytest.fixture), and the 10 longest test functions by line count.",
+      "files_hint": [
+        "target-codebase/tests/test_ocr_aggregator.py"
+      ],
+      "expected_output_schema": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string"
+          },
+          "total_loc": {
+            "type": "integer"
+          },
+          "test_function_count": {
+            "type": "integer"
+          },
+          "test_class_count": {
+            "type": "integer"
+          },
+          "test_classes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "method_count": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "fixtures": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "longest_tests": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "line_count": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        }
+      },
+      "ptc_advantage": "high",
+      "diagnostic": "Large file analysis \u2014 PTC can filter in Python, Traditional must load entire 5000-line file."
+    },
+    {
+      "id": 14,
+      "name": "Cross-Codebase Search",
+      "description": "Find every import of numpy (import numpy or from numpy) across all .py files. For each file, report the file path and all numpy symbols used (e.g., np.ndarray, np.float32). Categorize files by module (producer, consumer, training, common, tools, tests). Return total files using numpy and total unique numpy symbols.",
+      "files_hint": [
+        "target-codebase/"
+      ],
+      "expected_output_schema": {
+        "type": "object",
+        "properties": {
+          "files_using_numpy": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "file": {
+                  "type": "string"
+                },
+                "module": {
+                  "type": "string"
+                },
+                "numpy_symbols": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "by_module": {
+            "type": "object"
+          },
+          "total_files": {
+            "type": "integer"
+          },
+          "total_unique_symbols": {
+            "type": "integer"
+          }
+        }
+      },
+      "ptc_advantage": "very-high",
+      "diagnostic": "Cross-codebase search \u2014 PTC can search and aggregate in one pass."
+    },
+    {
+      "id": 15,
+      "name": "Multi-Config Comparison",
+      "description": "Compare ProducerConfig and ConsumerConfig side by side. Report: fields unique to ProducerConfig, fields unique to ConsumerConfig, fields with the same name in both (shared names), and for shared-name fields, whether they have the same type and default. Return counts for each category.",
+      "files_hint": [
+        "target-codebase/producer/config.py",
+        "target-codebase/consumer/config.py"
+      ],
+      "expected_output_schema": {
+        "type": "object",
+        "properties": {
+          "producer_only": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "consumer_only": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "shared_names": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "same_type": {
+                  "type": "boolean"
+                },
+                "same_default": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "producer_field_count": {
+            "type": "integer"
+          },
+          "consumer_field_count": {
+            "type": "integer"
+          },
+          "shared_count": {
+            "type": "integer"
+          }
+        }
+      },
+      "ptc_advantage": "moderate",
+      "diagnostic": "Config comparison \u2014 tests structured analysis of two files."
+    },
+    {
+      "id": 16,
+      "name": "Symbol Rename Audit",
+      "description": "Find every occurrence of the class name RoiImage across the entire codebase (all .py files). For each occurrence, report: file path, line number, and whether it is a definition (class RoiImage), import (from ... import RoiImage), type annotation, or usage. Return the total count of occurrences and the list of files that would need modification if renaming RoiImage to RegionOfInterestImage.",
+      "files_hint": [
+        "target-codebase/"
+      ],
+      "expected_output_schema": {
+        "type": "object",
+        "properties": {
+          "occurrences": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "file": {
+                  "type": "string"
+                },
+                "line": {
+                  "type": "integer"
+                },
+                "kind": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "files_to_modify": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "total_occurrences": {
+            "type": "integer"
+          }
+        }
+      },
+      "ptc_advantage": "high",
+      "diagnostic": "Symbol rename analysis \u2014 tests cross-file search and classification."
+    },
+    {
+      "id": 17,
+      "name": "Test Stub Generation",
+      "description": "For every public function and method in producer/ops_cropping.py (functions not starting with underscore), generate a pytest test stub name (test_{function_name}) and report: function name, line number, parameter list, and whether a test already exists in any test file. Return the list of functions needing new test stubs.",
+      "files_hint": [
+        "target-codebase/producer/ops_cropping.py",
+        "target-codebase/tests/"
+      ],
+      "expected_output_schema": {
+        "type": "object",
+        "properties": {
+          "public_functions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "line": {
+                  "type": "integer"
+                },
+                "params": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "has_existing_test": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "needs_stubs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "total_public": {
+            "type": "integer"
+          },
+          "total_tested": {
+            "type": "integer"
+          }
+        }
+      },
+      "ptc_advantage": "moderate",
+      "diagnostic": "Test stub generation \u2014 tests multi-file analysis (source + tests)."
+    },
+    {
+      "id": 18,
+      "name": "Error Trace Localization",
+      "description": "Given the error: 'TypeError: unsupported operand type(s) for +: NoneType and int' potentially occurring in consumer/ops_ocr_aggregator.py, find all lines in that file where a '+' operation could fail if one operand is None. For each, report: line number, the code snippet, and the variable(s) that could be None. Also check if there are any None guards (if x is not None) protecting those operations.",
+      "files_hint": [
+        "target-codebase/consumer/ops_ocr_aggregator.py"
+      ],
+      "expected_output_schema": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string"
+          },
+          "potential_failures": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "line": {
+                  "type": "integer"
+                },
+                "code": {
+                  "type": "string"
+                },
+                "nullable_vars": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "has_guard": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "total_risks": {
+            "type": "integer"
+          }
+        }
+      },
+      "ptc_advantage": "moderate-high",
+      "diagnostic": "Error trace localization \u2014 tests deep single-file analysis with reasoning."
+    },
+    {
+      "id": 19,
+      "name": "API Surface Extraction",
+      "description": "Extract the public API of the consumer/ module. For each .py file in consumer/ (excluding __init__.py and tests), list all public symbols: classes, functions, and module-level constants (UPPER_CASE names). For each, report: symbol name, kind (class/function/constant), file, and line number. Also check consumer/__init__.py to see which symbols are explicitly exported via __all__ or re-exported.",
+      "files_hint": [
+        "target-codebase/consumer/"
+      ],
+      "expected_output_schema": {
+        "type": "object",
+        "properties": {
+          "public_symbols": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string"
+                },
+                "file": {
+                  "type": "string"
+                },
+                "line": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "exported_from_init": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "total_public": {
+            "type": "integer"
+          },
+          "files_analyzed": {
+            "type": "integer"
+          }
+        }
+      },
+      "ptc_advantage": "high",
+      "diagnostic": "API surface extraction \u2014 tests structured multi-file aggregation."
+    },
+    {
+      "id": 20,
+      "name": "Call Graph Analysis",
+      "description": "Build a function call graph for producer/pipeline.py using AST analysis. For each function/method defined in the file, list all functions/methods it calls (both local and imported). Report: each function name, its callees, and the total number of edges in the call graph. Identify any recursive calls or cycles.",
+      "files_hint": [
+        "target-codebase/producer/pipeline.py"
+      ],
+      "expected_output_schema": {
+        "type": "object",
+        "properties": {
+          "functions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "callees": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "total_edges": {
+            "type": "integer"
+          },
+          "has_cycles": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ptc_advantage": "very-high",
+      "diagnostic": "Call graph requires networkx or custom graph analysis \u2014 PTC can use libraries."
+    },
+    {
+      "id": 21,
+      "name": "Complexity Metrics",
+      "description": "For every function in producer/ops_tracking.py, compute: function name, line number, parameter count, line count (body length), and number of if/for/while/try statements (as a simple complexity proxy). Return the top 10 most complex functions sorted by complexity descending.",
+      "files_hint": [
+        "target-codebase/producer/ops_tracking.py"
+      ],
+      "expected_output_schema": {
+        "type": "object",
+        "properties": {
+          "functions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "line": {
+                  "type": "integer"
+                },
+                "param_count": {
+                  "type": "integer"
+                },
+                "body_lines": {
+                  "type": "integer"
+                },
+                "branch_count": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "top_10_complex": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "complexity": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "total_functions": {
+            "type": "integer"
+          }
+        }
+      },
+      "ptc_advantage": "high",
+      "diagnostic": "Complexity analysis \u2014 PTC can use radon or custom AST analysis."
+    },
+    {
+      "id": 22,
+      "name": "Type Reference Analysis",
+      "description": "Find every reference to the type BinSnapshot across the entire codebase. For each reference, report: file path, line number, and context (definition, type annotation, function parameter, return type, usage in expression, import). Group results by reference kind. Return total reference count.",
+      "files_hint": [
+        "target-codebase/"
+      ],
+      "expected_output_schema": {
+        "type": "object",
+        "properties": {
+          "references": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "file": {
+                  "type": "string"
+                },
+                "line": {
+                  "type": "integer"
+                },
+                "kind": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "by_kind": {
+            "type": "object"
+          },
+          "total_references": {
+            "type": "integer"
+          },
+          "files_with_references": {
+            "type": "integer"
+          }
+        }
+      },
+      "ptc_advantage": "high",
+      "diagnostic": "Type-aware reference finding \u2014 tests cross-file symbol analysis."
+    },
+    {
+      "id": 23,
+      "name": "Config Field Grouping",
+      "description": "Analyze ProducerConfig fields and group them by prefix pattern. Fields like conf_threshold, conf_nms share prefix 'conf_'. For each prefix group, report: prefix, field names, field count, and common type (if all fields share the same type). Only include groups with 2+ fields. Sort groups by field count descending.",
+      "files_hint": [
+        "target-codebase/producer/config.py"
+      ],
+      "expected_output_schema": {
+        "type": "object",
+        "properties": {
+          "groups": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "prefix": {
+                  "type": "string"
+                },
+                "fields": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "count": {
+                  "type": "integer"
+                },
+                "common_type": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "total_groups": {
+            "type": "integer"
+          },
+          "ungrouped_fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "ptc_advantage": "moderate",
+      "diagnostic": "Config grouping \u2014 tests pattern analysis and string processing."
+    },
+    {
+      "id": 24,
+      "name": "Namespace Memory Stress",
+      "description": "Read all .py files in target-codebase/ and build a dict mapping file path (relative to target-codebase/) to its line count. Return the dict sorted by line count descending, the total number of files, total LOC across all files, and the 5 smallest files by LOC.",
+      "files_hint": [
+        "target-codebase/"
+      ],
+      "expected_output_schema": {
+        "type": "object",
+        "properties": {
+          "file_line_counts": {
+            "type": "object"
+          },
+          "total_files": {
+            "type": "integer"
+          },
+          "total_loc": {
+            "type": "integer"
+          },
+          "smallest_5": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "file": {
+                  "type": "string"
+                },
+                "loc": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        }
+      },
+      "ptc_advantage": "extreme",
+      "diagnostic": "Namespace memory stress \u2014 157 files loaded into one dict in PTC."
+    },
+    {
+      "id": 25,
+      "name": "Large Output Stress",
+      "description": "Find every function definition (def and async def) across all .py files in target-codebase/. For each, report the function name and file path. Sort alphabetically by function name. Return the total count and the full sorted list.",
+      "files_hint": [
+        "target-codebase/"
+      ],
+      "expected_output_schema": {
+        "type": "object",
+        "properties": {
+          "functions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "file": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "total_count": {
+            "type": "integer"
+          }
+        }
+      },
+      "ptc_advantage": "very-high",
+      "diagnostic": "Large output stress \u2014 tests PTC output truncation vs Traditional context pressure."
+    },
+    {
+      "id": 26,
+      "name": "Complex Single-Call",
+      "description": "In a single analysis pass, compute 5 metrics for the entire codebase: (1) total classes and average methods per class, (2) total functions and average parameters per function, (3) deepest inheritance chain (class with most base classes), (4) file with most imports, (5) most commonly used decorator name. Return all 5 results.",
+      "files_hint": [
+        "target-codebase/"
+      ],
+      "expected_output_schema": {
+        "type": "object",
+        "properties": {
+          "total_classes": {
+            "type": "integer"
+          },
+          "avg_methods_per_class": {
+            "type": "number"
+          },
+          "total_functions": {
+            "type": "integer"
+          },
+          "avg_params_per_function": {
+            "type": "number"
+          },
+          "deepest_inheritance": {
+            "type": "object",
+            "properties": {
+              "class_name": {
+                "type": "string"
+              },
+              "base_count": {
+                "type": "integer"
+              },
+              "file": {
+                "type": "string"
+              }
+            }
+          },
+          "most_imports_file": {
+            "type": "object",
+            "properties": {
+              "file": {
+                "type": "string"
+              },
+              "import_count": {
+                "type": "integer"
+              }
+            }
+          },
+          "most_common_decorator": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "count": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      },
+      "ptc_advantage": "extreme",
+      "diagnostic": "Complex single-call \u2014 5 analyses in one PTC code block vs many Traditional calls."
+    },
+    {
+      "id": 27,
+      "name": "Error Recovery",
+      "description": "Attempt to parse a non-existent file (target-codebase/nonexistent.py), then recover and correctly count the number of .py files in target-codebase/producer/. Also attempt to read a binary file (any .pyc file or __pycache__ file) and handle the error. Return the producer file count, the error messages encountered, and whether recovery was successful.",
+      "files_hint": [
+        "target-codebase/producer/"
+      ],
+      "expected_output_schema": {
+        "type": "object",
+        "properties": {
+          "producer_file_count": {
+            "type": "integer"
+          },
+          "errors_encountered": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "recovery_successful": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ptc_advantage": "moderate",
+      "diagnostic": "Error recovery \u2014 tests PTC namespace survival after errors."
+    },
+    {
+      "id": 28,
+      "name": "Concurrent Module Analysis",
+      "description": "Using TWO separate agent_ids ('agent-producer' and 'agent-consumer'), analyze producer/ and consumer/ simultaneously in parallel. Agent 'agent-producer' should compute: total files, total LOC, total classes, total functions, total import statements, and list of external import root modules for producer/. Agent 'agent-consumer' should do the same for consumer/. Then merge the results: combined total files, combined total LOC, combined total classes, combined total functions, all unique external imports across both modules, and shared external imports (present in both). Return the per-module results and the merged summary.",
+      "files_hint": [
+        "target-codebase/producer/",
+        "target-codebase/consumer/"
+      ],
+      "expected_output_schema": {
+        "type": "object",
+        "properties": {
+          "producer": {
+            "type": "object",
+            "properties": {
+              "total_files": {
+                "type": "integer"
+              },
+              "total_loc": {
+                "type": "integer"
+              },
+              "total_classes": {
+                "type": "integer"
+              },
+              "total_functions": {
+                "type": "integer"
+              },
+              "total_imports": {
+                "type": "integer"
+              },
+              "external_imports": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "consumer": {
+            "type": "object",
+            "properties": {
+              "total_files": {
+                "type": "integer"
+              },
+              "total_loc": {
+                "type": "integer"
+              },
+              "total_classes": {
+                "type": "integer"
+              },
+              "total_functions": {
+                "type": "integer"
+              },
+              "total_imports": {
+                "type": "integer"
+              },
+              "external_imports": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "merged": {
+            "type": "object",
+            "properties": {
+              "total_files": {
+                "type": "integer"
+              },
+              "total_loc": {
+                "type": "integer"
+              },
+              "total_classes": {
+                "type": "integer"
+              },
+              "total_functions": {
+                "type": "integer"
+              },
+              "all_external_imports": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "shared_external_imports": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "ptc_advantage": "extreme",
+      "diagnostic": "Multi-sub-agent concurrency \u2014 tests REPL pool sharing, concurrent namespace isolation, and result merging across agent_ids. PTC advantage: parallel execution in one container."
+    },
+    {
+      "id": 29,
+      "name": "Inter-Agent File Coordination",
+      "description": "Agent A ('agent-writer') analyzes all dataclass definitions in producer/models.py and writes a JSON summary to /workspace/intermediate.json containing: each dataclass name, field count, whether it is frozen, and the list of field names. Agent B ('agent-reader') then reads /workspace/intermediate.json and extends the analysis by: (1) finding which files in the codebase import each dataclass, (2) counting total usages of each dataclass across all .py files, and (3) identifying which dataclasses are never imported outside models.py. Return the final extended analysis with import counts and unused dataclasses.",
+      "files_hint": [
+        "target-codebase/producer/models.py",
+        "target-codebase/"
+      ],
+      "expected_output_schema": {
+        "type": "object",
+        "properties": {
+          "intermediate_written": {
+            "type": "boolean"
+          },
+          "dataclasses": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "field_count": {
+                  "type": "integer"
+                },
+                "frozen": {
+                  "type": "boolean"
+                },
+                "fields": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "imported_by": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "usage_count": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "unused_dataclasses": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "total_dataclasses": {
+            "type": "integer"
+          }
+        }
+      },
+      "ptc_advantage": "very-high",
+      "diagnostic": "Inter-agent file coordination \u2014 tests /workspace:rw capability for passing structured data between agents. PTC advantage: shared filesystem for agent communication."
+    },
+    {
+      "id": 30,
+      "name": "Sub-Agent Delegation",
+      "description": "A parent agent dispatches 3 focused sub-analyses to child agents in the same container, each using a different agent_id. Child 'child-structure' analyzes the class hierarchy: for every class in producer/ and consumer/, report class name, file, base classes, and method count. Child 'child-complexity' computes complexity metrics: for every file in producer/ and consumer/, count functions, classes, LOC, and the number of if/for/while/try statements. Child 'child-dependencies' maps cross-module dependencies: which producer/ files are imported by consumer/ files, and vice versa. The parent agent ('parent-coordinator') then retrieves results from all three children and produces a unified report with: total classes across both modules, the class with the most methods, the most complex file (highest branch count), and the dependency direction (unidirectional or bidirectional).",
+      "files_hint": [
+        "target-codebase/producer/",
+        "target-codebase/consumer/"
+      ],
+      "expected_output_schema": {
+        "type": "object",
+        "properties": {
+          "structure": {
+            "type": "object",
+            "properties": {
+              "classes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "file": {
+                      "type": "string"
+                    },
+                    "base_classes": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "method_count": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              },
+              "total_classes": {
+                "type": "integer"
+              }
+            }
+          },
+          "complexity": {
+            "type": "object",
+            "properties": {
+              "files": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "file": {
+                      "type": "string"
+                    },
+                    "functions": {
+                      "type": "integer"
+                    },
+                    "classes": {
+                      "type": "integer"
+                    },
+                    "loc": {
+                      "type": "integer"
+                    },
+                    "branch_count": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              },
+              "most_complex_file": {
+                "type": "string"
+              }
+            }
+          },
+          "dependencies": {
+            "type": "object",
+            "properties": {
+              "consumer_imports_producer": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "producer_imports_consumer": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "is_bidirectional": {
+                "type": "boolean"
+              }
+            }
+          },
+          "summary": {
+            "type": "object",
+            "properties": {
+              "total_classes": {
+                "type": "integer"
+              },
+              "class_most_methods": {
+                "type": "string"
+              },
+              "most_complex_file": {
+                "type": "string"
+              },
+              "dependency_direction": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "ptc_advantage": "extreme",
+      "diagnostic": "Sub-agent delegation \u2014 tests _parent_map routing with 3 child agents populating different namespace keys. PTC advantage: single container, multiple namespaces, parent coordination."
+    },
+    {
+      "id": 31,
+      "name": "Summary Report Generation",
+      "description": "Analyze the full target-codebase/ and write a structured JSON report to /workspace/reports/analysis.json containing: (1) per-module stats (files, total_loc, classes, functions, dataclasses) for each top-level directory, (2) top 10 most complex functions sorted by complexity descending (complexity = count of if/for/while/try statements), (3) a dependency graph summary showing which modules import from which other modules. After writing the file, read it back and return: the per_module dict, the top_complexity list, the dependency_edges list, total_files, and total_loc.",
+      "files_hint": [
+        "target-codebase/"
+      ],
+      "expected_output_schema": {
+        "type": "object",
+        "properties": {
+          "per_module": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "files": {
+                  "type": "integer"
+                },
+                "total_loc": {
+                  "type": "integer"
+                },
+                "classes": {
+                  "type": "integer"
+                },
+                "functions": {
+                  "type": "integer"
+                },
+                "dataclasses": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "top_complexity": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "file": {
+                  "type": "string"
+                },
+                "complexity": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "dependency_edges": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string"
+                },
+                "target": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "total_files": {
+            "type": "integer"
+          },
+          "total_loc": {
+            "type": "integer"
+          },
+          "report_file_written": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ptc_advantage": "extreme",
+      "diagnostic": "Write+read cycle. PTC writes JSON report to /workspace, reads it back, returns summary. Tests file write persistence and read-after-write in container."
+    },
+    {
+      "id": 32,
+      "name": "Config Validation Script Generation",
+      "description": "Read producer/config.py, then generate a Python validation script that instantiates ProducerConfig with all defaults and checks: (1) every float field has a numeric default, (2) every int field has an integer default, (3) every bool field has True/False default, (4) every str field has a string default, (5) tuple fields have tuple defaults. Write the validation script to /workspace/generated_validator.py. Execute it using subprocess and capture stdout. Return: total_fields_checked, all_valid (bool), invalid_fields (list of field names that failed validation), script_exit_code, and script_output.",
+      "files_hint": [
+        "target-codebase/producer/config.py"
+      ],
+      "expected_output_schema": {
+        "type": "object",
+        "properties": {
+          "total_fields_checked": {
+            "type": "integer"
+          },
+          "all_valid": {
+            "type": "boolean"
+          },
+          "invalid_fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "script_exit_code": {
+            "type": "integer"
+          },
+          "script_output": {
+            "type": "string"
+          },
+          "script_file_written": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ptc_advantage": "very-high",
+      "diagnostic": "Write+execute loop. PTC generates code, writes to /workspace, runs with subprocess, returns structured results. Tests the full coder workflow: read \u2192 generate \u2192 write \u2192 execute \u2192 verify."
+    },
+    {
+      "id": 33,
+      "name": "Batch Config Transform",
+      "description": "Read all 7 config.py files in target-codebase/ (consumer/config.py, producer/config.py, training/config.py, training/efficientnet_b3/config.py, training/regression/config.py, training/regression/production/config.py, training/yolo/config.py). For each file, extract all dataclass fields and write a normalized JSON representation to /workspace/normalized/{module_path}.json where module_path matches the original path (e.g., producer_config.json, training_regression_config.json). Each JSON file should contain: class_name, fields sorted alphabetically by name, each with {name, type, has_default}. Return: files_written (count), files_list (paths written), per_file_field_counts (dict of filename to field count), and total_fields across all files.",
+      "files_hint": [
+        "target-codebase/producer/config.py",
+        "target-codebase/consumer/config.py",
+        "target-codebase/training/config.py",
+        "target-codebase/training/efficientnet_b3/config.py",
+        "target-codebase/training/regression/config.py",
+        "target-codebase/training/regression/production/config.py",
+        "target-codebase/training/yolo/config.py"
+      ],
+      "expected_output_schema": {
+        "type": "object",
+        "properties": {
+          "files_written": {
+            "type": "integer"
+          },
+          "files_list": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "per_file_field_counts": {
+            "type": "object"
+          },
+          "total_fields": {
+            "type": "integer"
+          }
+        }
+      },
+      "ptc_advantage": "very-high",
+      "diagnostic": "Batch write operations. PTC reads 7 config files, normalizes them, writes 7+ output files to /workspace/normalized/. Tests batch file creation, mkdir, and structured output."
+    },
+    {
+      "id": 34,
+      "name": "HTTP API Interaction",
+      "description": "Use the requests library to fetch data from https://httpbin.org/json. Parse the JSON response and extract: the HTTP status code, all top-level keys in the response JSON, and the full 'slideshow' object. Return the status code, the list of top-level keys, the slideshow title, and the number of slides.",
+      "files_hint": [],
+      "expected_output_schema": {
+        "type": "object",
+        "properties": {
+          "status_code": {
+            "type": "integer"
+          },
+          "top_level_keys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "slideshow_title": {
+            "type": "string"
+          },
+          "slide_count": {
+            "type": "integer"
+          },
+          "fetch_success": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ptc_advantage": "very-high",
+      "diagnostic": "PTC executes requests.get() natively in Python. Traditional agent has no HTTP tool and must use WebFetch (lossy HTML-to-markdown conversion) or Bash curl. Tests basic outbound HTTP from container."
+    },
+    {
+      "id": 35,
+      "name": "Multi-URL Fetch and Comparison",
+      "description": "Fetch three URLs concurrently: https://httpbin.org/ip, https://httpbin.org/headers, and https://httpbin.org/user-agent. For each URL, record: the URL, whether the fetch succeeded, the HTTP status code, and the top-level keys in the JSON response. Then produce a comparison: which responses share common keys, which URL returned the smallest JSON payload (by character count of the serialized response body), and the total number of unique top-level keys across all three responses.",
+      "files_hint": [],
+      "expected_output_schema": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string"
+                },
+                "success": {
+                  "type": "boolean"
+                },
+                "status_code": {
+                  "type": "integer"
+                },
+                "top_level_keys": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "common_keys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "smallest_payload_url": {
+            "type": "string"
+          },
+          "total_unique_keys": {
+            "type": "integer"
+          }
+        }
+      },
+      "ptc_advantage": "extreme",
+      "diagnostic": "PTC can use asyncio/ThreadPoolExecutor for parallel HTTP fetches and compare in-memory. Traditional agent must make 3 sequential WebFetch calls and manually parse markdown output. Tests parallel networking + in-memory comparison."
+    },
+    {
+      "id": 36,
+      "name": "DNS Resolution and Connectivity Check",
+      "description": "Resolve the following hostnames using socket.getaddrinfo(): google.com, github.com, pypi.org, and example.com. For each hostname, report: the hostname, whether DNS resolution succeeded, the first resolved IPv4 address (if any), and the address family used (AF_INET or AF_INET6). Also measure the time taken (in milliseconds) for each resolution. Return the list of results, the count of successfully resolved hostnames, and the total resolution time across all lookups.",
+      "files_hint": [],
+      "expected_output_schema": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "hostname": {
+                  "type": "string"
+                },
+                "resolved": {
+                  "type": "boolean"
+                },
+                "ipv4_address": {
+                  "type": "string"
+                },
+                "address_family": {
+                  "type": "string"
+                },
+                "resolution_time_ms": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "resolved_count": {
+            "type": "integer"
+          },
+          "total_resolution_time_ms": {
+            "type": "number"
+          }
+        }
+      },
+      "ptc_advantage": "extreme",
+      "diagnostic": "PTC has direct socket access in its Python container. Traditional agent has no DNS/socket tool at all \u2014 would need Bash with dig/nslookup or Python subprocess. Tests socket-level network access from PTC bridge."
+    },
+    {
+      "id": 37,
+      "name": "Simple Pattern Grep",
+      "description": "Find all TODO, FIXME, HACK, and XXX comment markers across all .py files in target-codebase/ (excluding vendor/). For each match, report: the file path (relative to target-codebase/), the line number, the marker type (TODO/FIXME/HACK/XXX), and the full comment text. Return a list sorted by file then line number, a count grouped by marker type, and the total match count.",
+      "files_hint": [
+        "target-codebase/"
+      ],
+      "expected_output_schema": {
+        "type": "object",
+        "properties": {
+          "matches": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "file": {
+                  "type": "string"
+                },
+                "line_number": {
+                  "type": "integer"
+                },
+                "marker_type": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "by_marker": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            }
+          },
+          "total_count": {
+            "type": "integer"
+          }
+        }
+      },
+      "ptc_advantage": "negative",
+      "diagnostic": "Traditional-advantage task. A single Grep call finds all TODO/FIXME/HACK/XXX markers instantly. PTC must os.walk + open + re.findall each file — pure IPC overhead for a trivial pattern search."
+    },
+    {
+      "id": 38,
+      "name": "Single-File Docstring Extraction",
+      "description": "Extract all docstrings from target-codebase/consumer/ops_ocr_aggregator.py (the largest file in the codebase at ~1349 lines). For each function or method that has a docstring, report: the function/method name, the full docstring text, and the line number where the function is defined. Return the list sorted by line number, and counts of documented vs undocumented functions.",
+      "files_hint": [
+        "target-codebase/consumer/ops_ocr_aggregator.py"
+      ],
+      "expected_output_schema": {
+        "type": "object",
+        "properties": {
+          "docstrings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "function_name": {
+                  "type": "string"
+                },
+                "docstring": {
+                  "type": "string"
+                },
+                "line_number": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "documented_count": {
+            "type": "integer"
+          },
+          "undocumented_count": {
+            "type": "integer"
+          },
+          "total_functions": {
+            "type": "integer"
+          }
+        }
+      },
+      "ptc_advantage": "minimal",
+      "diagnostic": "Traditional-advantage task. A single Read returns the whole file; the LLM scans it directly. PTC adds open+ast.parse overhead for a single-file operation with no cross-file state."
+    },
+    {
+      "id": 39,
+      "name": "File Enumeration by Convention",
+      "description": "List all test files in target-codebase/tests/ that match the pattern test_*.py. For each file, report: the file path (relative to target-codebase/), the file size in bytes, and the number of lines. Return the list sorted alphabetically by file path and the total count.",
+      "files_hint": [
+        "target-codebase/tests/"
+      ],
+      "expected_output_schema": {
+        "type": "object",
+        "properties": {
+          "test_files": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "file": {
+                  "type": "string"
+                },
+                "size_bytes": {
+                  "type": "integer"
+                },
+                "line_count": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "total_count": {
+            "type": "integer"
+          }
+        }
+      },
+      "ptc_advantage": "negative",
+      "diagnostic": "Traditional-advantage task. Glob + simple string matching produces the listing in one call. PTC must os.listdir + filter + os.stat each file \u2014 pure overhead for a trivial directory enumeration."
+    },
+    {
+      "id": 40,
+      "name": "Config Parameter Trace",
+      "description": "Perform a 4-step chain analysis of configuration parameters. Step 1: parse all config.py files (producer/config.py, consumer/config.py, training/config.py, training/yolo/config.py, training/regression/config.py, training/regression/production/config.py, training/efficientnet_b3/config.py) with AST and extract every dataclass field name. Step 2: for each field name, scan all .py files (excluding vendor/) for usages. Step 3: for each usage, extract 3 lines of surrounding context. Step 4: synthesize constraints \u2014 infer whether any usage applies a range check, conditional guard, or validation assertion. Return a dict mapping each param name to: defined_in (source config file), used_in (list of {file, line, context}), and constraints (list of inferred constraint strings).",
+      "files_hint": [
+        "target-codebase/producer/config.py",
+        "target-codebase/consumer/config.py",
+        "target-codebase/training/config.py",
+        "target-codebase/training/yolo/config.py",
+        "target-codebase/training/regression/config.py",
+        "target-codebase/training/regression/production/config.py",
+        "target-codebase/training/efficientnet_b3/config.py"
+      ],
+      "expected_output_schema": {
+        "type": "object",
+        "properties": {
+          "params": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "defined_in": {
+                  "type": "string"
+                },
+                "used_in": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "file": {
+                        "type": "string"
+                      },
+                      "line": {
+                        "type": "integer"
+                      },
+                      "context": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "constraints": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "total_params": {
+            "type": "integer"
+          },
+          "params_with_constraints": {
+            "type": "integer"
+          }
+        }
+      },
+      "ptc_advantage": "very-high",
+      "diagnostic": "CoT hypothesis task. PTC persists the config AST and usage sites in namespace across all 4 chained calls. Traditional must re-read every config file at each step or stuff all context into one massive prompt."
+    },
+    {
+      "id": 41,
+      "name": "Early Exit Path Enumeration",
+      "description": "Perform a 3-step chain analysis of exit paths in producer/pipeline.py. Step 1: parse the file with AST and build a control-flow representation for every method (capturing if-branches, loops, and exception blocks). Step 2: for each method, trace every branch to classify as early return, normal return, exception raise, or fallthrough. Step 3: for each early exit point, classify the execution stage at which it exits (validation, core-logic, cleanup, or unknown). Return a list of all exit points, each with: function_name, exit_type (return/raise/sys.exit), condition (the guarding expression or null), line_number, and stage.",
+      "files_hint": [
+        "target-codebase/producer/pipeline.py"
+      ],
+      "expected_output_schema": {
+        "type": "object",
+        "properties": {
+          "exit_points": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "function_name": {
+                  "type": "string"
+                },
+                "exit_type": {
+                  "type": "string"
+                },
+                "condition": {
+                  "type": "string"
+                },
+                "line_number": {
+                  "type": "integer"
+                },
+                "stage": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "total_exit_points": {
+            "type": "integer"
+          },
+          "by_exit_type": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            }
+          },
+          "by_stage": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            }
+          }
+        }
+      },
+      "ptc_advantage": "moderate",
+      "diagnostic": "CoT hypothesis task. PTC persists the control-flow graph built in step 1 for reuse in steps 2 and 3. Traditional must re-parse the AST or pass the full file text between every call."
+    },
+    {
+      "id": 42,
+      "name": "Error Propagation Trace",
+      "description": "Perform a 3-step chain analysis of exception handling across producer/ and consumer/. Step 1: find all raise statements in producer/pipeline.py, producer/ops_tracking.py, producer/ops_detection.py, producer/ops_cropping.py, consumer/ops_ocr_aggregator.py, consumer/ops_ocr_queue.py, and consumer/ops_batch_select.py \u2014 record exception class, enclosing function name, file, and line number. Step 2: for each raised exception class, search all .py files for except handlers that match by name. Step 3: determine whether each raised exception propagates uncaught (no matching handler found anywhere in the call chain). Return a list with: exception_class, raised_in {file, line, function}, caught_by (list of {file, line, handler}), and uncaught (bool).",
+      "files_hint": [
+        "target-codebase/producer/pipeline.py",
+        "target-codebase/producer/ops_tracking.py",
+        "target-codebase/producer/ops_detection.py",
+        "target-codebase/producer/ops_cropping.py",
+        "target-codebase/consumer/ops_ocr_aggregator.py",
+        "target-codebase/consumer/ops_ocr_queue.py",
+        "target-codebase/consumer/ops_batch_select.py"
+      ],
+      "expected_output_schema": {
+        "type": "object",
+        "properties": {
+          "error_propagations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "exception_class": {
+                  "type": "string"
+                },
+                "raised_in": {
+                  "type": "object",
+                  "properties": {
+                    "file": {
+                      "type": "string"
+                    },
+                    "line": {
+                      "type": "integer"
+                    },
+                    "function": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "caught_by": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "file": {
+                        "type": "string"
+                      },
+                      "line": {
+                        "type": "integer"
+                      },
+                      "handler": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "uncaught": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "total_raise_sites": {
+            "type": "integer"
+          },
+          "uncaught_count": {
+            "type": "integer"
+          },
+          "files_analyzed": {
+            "type": "integer"
+          }
+        }
+      },
+      "ptc_advantage": "high",
+      "diagnostic": "CoT hypothesis task. PTC holds AST of 7+ files in namespace \u2014 raise sites collected in step 1 remain in scope when searching for handlers in step 2. Traditional must re-read all files or bloat the context at each step."
+    },
+    {
+      "id": 43,
+      "name": "Cross-Module Type Flow",
+      "description": "Perform a 5-step chain analysis of type definitions flowing across modules. Step 1: read all model and dataclass files (producer/models.py, producer/config.py, consumer/models.py, consumer/config.py, training/model.py, training/config.py, training/regression/model.py, training/regression/config.py, training/regression/production/model.py, training/efficientnet_b3/model.py, common/geometry.py) and extract every class/dataclass name with its fields and type annotations. Step 2: extract all import statements across the codebase to build an import graph. Step 3: for each type, follow import edges to identify every file that imports it. Step 4: count how many times each type name appears in type annotations across all .py files. Step 5: synthesize \u2014 return a dict mapping each type name to: defined_in, fields (list of field names), imported_by (list of files), and usage_count.",
+      "files_hint": [
+        "target-codebase/producer/models.py",
+        "target-codebase/producer/config.py",
+        "target-codebase/consumer/models.py",
+        "target-codebase/consumer/config.py",
+        "target-codebase/training/model.py",
+        "target-codebase/training/config.py",
+        "target-codebase/training/regression/model.py",
+        "target-codebase/training/regression/config.py",
+        "target-codebase/training/regression/production/model.py",
+        "target-codebase/training/efficientnet_b3/model.py",
+        "target-codebase/common/geometry.py"
+      ],
+      "expected_output_schema": {
+        "type": "object",
+        "properties": {
+          "types": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "defined_in": {
+                  "type": "string"
+                },
+                "fields": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "imported_by": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "usage_count": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "total_types": {
+            "type": "integer"
+          },
+          "files_analyzed": {
+            "type": "integer"
+          }
+        }
+      },
+      "ptc_advantage": "very-high",
+      "diagnostic": "CoT hypothesis task. PTC accumulates type definitions from 11+ files in namespace across 5 chained calls. Traditional must make 11+ sequential reads and hold all symbol tables in context simultaneously, risking context overflow."
+    },
+    {
+      "id": 44,
+      "name": "Validation Rule Extraction",
+      "description": "Perform a 2-step chain analysis of validation logic in the two largest config files. Step 1: parse producer/config.py and consumer/config.py with AST and extract all if-raise patterns, assert statements, and ValueError/TypeError raise sites \u2014 each is a validation rule. Record: the field being validated, the guard condition, and the exception message. Step 2: cross-reference each validation rule with the field's default value from the dataclass definition to determine whether the default itself passes the validation. Return a list with: field, validation_rule (description of the check), error_message, default_value, passes_default (bool), file, and line.",
+      "files_hint": [
+        "target-codebase/producer/config.py",
+        "target-codebase/consumer/config.py"
+      ],
+      "expected_output_schema": {
+        "type": "object",
+        "properties": {
+          "validation_rules": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "validation_rule": {
+                  "type": "string"
+                },
+                "error_message": {
+                  "type": "string"
+                },
+                "default_value": {
+                  "type": "string"
+                },
+                "passes_default": {
+                  "type": "boolean"
+                },
+                "file": {
+                  "type": "string"
+                },
+                "line": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "total_rules": {
+            "type": "integer"
+          },
+          "fields_with_validation": {
+            "type": "integer"
+          }
+        }
+      },
+      "ptc_advantage": "moderate",
+      "diagnostic": "CoT hypothesis task. PTC persists parsed validation rules from step 1 and field defaults from step 2 in namespace with no re-reading. Traditional must either hold both parse results in one call or re-read both files."
+    },
+    {
+      "id": 45,
+      "name": "Test-to-Source Completeness",
+      "description": "Perform a 4-step chain analysis to measure symbol-level test coverage. Step 1: collect all public function and class names (symbols) defined in producer/ (pipeline.py, ops_detection.py, ops_tracking.py, ops_cropping.py, ops_quality_fast.py, buffer.py, models.py), consumer/ (ops_ocr_aggregator.py, ops_ocr_queue.py, ops_batch_select.py, ops_parseq.py, ops_preprocess_gpu.py, models.py), and common/geometry.py. Step 2: collect all test function names from every tests/test_*.py file. Step 3: for each source symbol, check whether any test function references it by name (via naming convention test_{symbol} or grep of test body). Step 4: compute coverage \u2014 source_symbols (total), tested_symbols (referenced by \u22651 test), coverage_pct (float), and untested (list of symbol names with no test coverage). Also return a symbol_map with each symbol's source file and the test functions that cover it.",
+      "files_hint": [
+        "target-codebase/producer/pipeline.py",
+        "target-codebase/producer/ops_detection.py",
+        "target-codebase/producer/ops_tracking.py",
+        "target-codebase/producer/ops_cropping.py",
+        "target-codebase/producer/ops_quality_fast.py",
+        "target-codebase/producer/buffer.py",
+        "target-codebase/producer/models.py",
+        "target-codebase/consumer/ops_ocr_aggregator.py",
+        "target-codebase/consumer/ops_ocr_queue.py",
+        "target-codebase/consumer/ops_batch_select.py",
+        "target-codebase/consumer/ops_parseq.py",
+        "target-codebase/consumer/ops_preprocess_gpu.py",
+        "target-codebase/consumer/models.py",
+        "target-codebase/common/geometry.py",
+        "target-codebase/tests/"
+      ],
+      "expected_output_schema": {
+        "type": "object",
+        "properties": {
+          "source_symbols": {
+            "type": "integer"
+          },
+          "tested_symbols": {
+            "type": "integer"
+          },
+          "coverage_pct": {
+            "type": "number"
+          },
+          "untested": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "symbol_map": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "symbol": {
+                  "type": "string"
+                },
+                "file": {
+                  "type": "string"
+                },
+                "tested_by": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "ptc_advantage": "very-high",
+      "diagnostic": "CoT hypothesis task. PTC accumulates symbol tables from 15+ source files and 20+ test files in namespace across 4 chained steps. Traditional must read all files and hold all symbol tables in context simultaneously."
+    }
+  ]
+}
