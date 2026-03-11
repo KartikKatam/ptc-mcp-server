@@ -16,6 +16,19 @@ PTC's advantage comes from **namespace persistence** (accumulate results across 
 
 PTC wins most on multi-file aggregation tasks (dataclass census, test coverage maps, codebase statistics) where traditional approaches consume large amounts of context reading files. Traditional tools win on simple single-file tasks where PTC's container startup adds overhead.
 
+### Projected: 40/45 with a PTC Skill
+
+Of the 13 tasks traditional won, **8 are flippable** with a skill that teaches agents how to use PTC effectively (filter-before-return, batch reads, structured output):
+
+| Category | Tasks | Skill Fix | Flippable? |
+|----------|-------|-----------|------------|
+| **Token bloat** (unfiltered output) | 4, 14, 16, 18 | Skill teaches "filter in container, print() only summaries" | Yes — Task 18 had a 78x token explosion that filtering eliminates |
+| **Over-iteration** (too many calls) | 15, 25 | Skill teaches "batch multiple file reads into one PTC call" | Yes — Task 15 used 10 calls vs 2 |
+| **Quality gap** (accuracy/completeness) | 44, 45 | Skill teaches structured output + packages like `ast` for programmatic analysis | Yes — ablation study proved V5 beats traditional on Task 45 (0.687 vs 0.635) |
+| **Container overhead** (startup cost) | 1, 3, 8, 9, 22 | Can't fix — inherent ~3s cold start per container | No — structural disadvantage on trivial tasks |
+
+**Projected with skill: PTC 40 wins / Traditional 5 wins.** The 5 remaining losses are all trivial tasks (single-file reads, cold start measurement) where container startup overhead outweighs any benefit.
+
 See [`benchmark/`](benchmark/) for the full methodology, scoring engine, and per-task results.
 
 ---
