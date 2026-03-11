@@ -2,26 +2,27 @@
 
 An [MCP server](https://modelcontextprotocol.io/) that gives [Claude Code](https://docs.anthropic.com/en/docs/claude-code) agents sandboxed Python execution inside Docker containers.
 
-## The Problem
+## Why PTC?
 
-When Claude Code agents analyze codebases, they read files one at a time using tools like `Read`, `Grep`, and `Glob`. Every file's contents flow into the conversation context. On large projects this creates two problems:
+Claude Code agents use tools like `Read`, `Grep`, and `Bash` — but every tool result flows into the conversation context. On complex tasks this means context bloat, no persistent state between calls, and no way to run computation-heavy work without consuming tokens.
 
-1. **Context bloat** — reading 20 files to count dataclasses dumps thousands of lines into context, most of which the agent only needs to extract a few fields from
-2. **No persistent state** — each tool call is stateless. The agent can't accumulate results in a variable, build a data structure incrementally, or reuse intermediate computations
+PTC solves this by giving each agent a **persistent Python environment** inside a Docker container:
 
-## The Solution
-
-PTC gives each agent a persistent Python REPL inside a Docker container. Instead of reading files into context, agents write Python scripts that process files *inside the container* and `print()` only the results. Variables persist across calls — an agent can build a dictionary in call 1, add to it in call 2, and summarize it in call 3.
+- **Persistent REPL per agent** — variables, imports, and data structures survive across calls. An agent can load a dataset in call 1, transform it in call 2, and query it in call 3 — without re-reading anything.
+- **Filter-before-return** — agents process data *inside the container* and `print()` only the results. A 50-file scan returns 50 tokens of summary instead of 50,000 tokens of raw file contents.
+- **Role-specific environments** — each role (explorer, coder, tester, researcher, auditor, strategist) gets a container with pre-installed packages tailored to its task. Explorers get `tree-sitter` and `networkx` for AST analysis; testers get `hypothesis` and `coverage`; researchers get `trafilatura` and `pypdf` for document parsing. You can add custom roles with any packages you need.
+- **Multi-agent container management** — in agent teams, each teammate gets its own REPL. Sub-agents share their parent's container (no duplicate setup). Containers are reused across calls, cleaned up when idle, and orphans are automatically detected and removed between sessions.
+- **Crash recovery** — REPLs are health-checked before each execution. If a REPL is unhealthy, it's automatically restarted and the agent is warned about namespace loss.
 
 ```python
 # Traditional: agent reads 15 files, all contents go into context (~50K tokens)
-# PTC: agent writes a script, only the summary comes back (~200 tokens)
+# PTC: agent writes a script, only the summary comes back (~50 tokens)
 
 ptc_execute(
     agent_id="analyzer",
     role="explorer",
     code="""
-import ast, os
+import ast, os, json
 results = {}
 for f in os.listdir('/workspace/src'):
     if f.endswith('.py'):
@@ -32,10 +33,9 @@ print(json.dumps(results, indent=2))
 """
 )
 # Returns: {"models.py": ["User", "Config"], "utils.py": ["Logger"]}
-# Context cost: ~50 tokens instead of ~50,000
 ```
 
-Each container is isolated with configurable memory/CPU limits, runs as a non-root user, and is automatically cleaned up when idle.
+PTC is useful for anything that benefits from computation, persistence, or specialized packages — codebase analysis, data transformation, test execution, document parsing, code generation, validation scripts, and more.
 
 ## Performance
 
