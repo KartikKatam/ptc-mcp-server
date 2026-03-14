@@ -11,7 +11,7 @@
     },
     "repl_pool": {
         "max_repls_per_container": 6,
-        "repl_start_timeout_seconds": 5
+        "repl_start_timeout_seconds": 10
     },
     "docker": {
         "image": "ptc-sandbox:latest",

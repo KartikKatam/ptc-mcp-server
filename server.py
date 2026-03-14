@@ -4,16 +4,28 @@
 Replaces the 15-tool architecture with a single ptc_execute tool backed by
 persistent Docker containers, IPC over Unix sockets, and REPL pools.
 
-Registration:
+Supports two transport modes:
+  stdio (default): One server per Claude Code process (legacy).
+  sse:             Single shared server — all agents connect to one process.
+                   Enables cross-agent REPL pool sharing.
+
+Registration (SSE — recommended):
+    python ~/.claude/mcp/ptc-server/server.py --transport sse --port 8741
+    claude mcp add local-ptc --transport sse http://localhost:8741/sse
+
+Registration (stdio — legacy):
     claude mcp add local-ptc -- python ~/.claude/mcp/ptc-server/server.py
 """
 
 from __future__ import annotations
 
+import argparse
 import asyncio
+import atexit
 import json
 import logging
 import os
+import signal
 import subprocess
 import sys
 from pathlib import Path
@@ -133,7 +145,10 @@ async def ptc_execute(agent_id: str, role: str, code: str, timeout: int = 0) -> 
     )
 
     try:
-        await container_manager.get_or_create_repl(agent_id, role)
+        repl = await container_manager.get_or_create_repl(agent_id, role)
+        namespace_lost = repl.exec_count == -1
+        if namespace_lost:
+            repl.exec_count = 0  # Reset the signal
         result = await container_manager.execute_code_with_recovery(agent_id, code, effective_timeout)
     except Exception as e:
         logger.error("ptc_execute error for %s: %s", agent_id, e)
@@ -144,6 +159,12 @@ async def ptc_execute(agent_id: str, role: str, code: str, timeout: int = 0) -> 
         stderr = result.get("stderr", "")
         if stderr:
             output += f"\nSTDERR: {stderr}"
+        if namespace_lost:
+            output = (
+                "⚠ REPL RESTARTED: Server was restarted. Your persistent namespace "
+                "was lost — variables from previous ptc_execute calls are gone. "
+                "Packages are still installed. Re-run any setup code you need.\n\n"
+            ) + output
         return _cap_output(output, config["resource_limits"]["max_output_bytes"])
     else:
         return _cap_output(
@@ -173,6 +194,26 @@ async def ptc_shutdown(agent_id: str) -> str:
     """Shut down REPL for a specific agent."""
     await container_manager.stop_repl(agent_id)
     return json.dumps({"status": "stopped", "agent_id": agent_id})
+
+
+@mcp.tool()
+async def ptc_register_parent(sub_agent_id: str, parent_agent_id: str) -> str:
+    """Register a sub-agent's parent so it shares the parent's container.
+
+    Call this BEFORE the sub-agent's first ptc_execute(). The sub-agent's REPL
+    will be placed in the parent's existing container (up to 6 REPLs per
+    container), sharing installed packages but with an isolated namespace.
+
+    Args:
+        sub_agent_id: The agent_id the sub-agent will use in ptc_execute().
+        parent_agent_id: The agent_id of the parent (must already have a container).
+    """
+    await container_manager.register_parent(sub_agent_id, parent_agent_id)
+    return json.dumps({
+        "status": "registered",
+        "sub_agent_id": sub_agent_id,
+        "parent_agent_id": parent_agent_id,
+    })
 
 
 @mcp.tool()
@@ -223,10 +264,114 @@ async def _ensure_cleanup_started() -> None:
 
 
 # ---------------------------------------------------------------------------
+# Lifecycle: signal handling + orphan cleanup
+# ---------------------------------------------------------------------------
+
+
+def _recover_or_cleanup() -> None:
+    """Recover state from a previous server instance, or clean up orphans.
+
+    Tries to reconnect to surviving Docker containers from a crashed server.
+    Containers that survived keep their installed packages — only the REPL
+    processes need to be restarted (happens on first ptc_execute call).
+    Containers not found in the state file are treated as orphans and removed.
+    """
+    recovered = container_manager.recover_state()
+    if recovered:
+        logger.info("Recovered %d container(s) from previous server", recovered)
+    else:
+        logger.info("No containers to recover")
+
+
+_cleanup_done = False
+
+
+def _cleanup_containers_sync() -> None:
+    """Stop all ptc-* containers via subprocess (no asyncio required).
+
+    Called from both the signal handler and atexit. Uses a flag to
+    prevent double cleanup.
+    """
+    global _cleanup_done  # noqa: PLW0603
+    if _cleanup_done:
+        return
+    _cleanup_done = True
+
+    logger.info("Cleanup: stopping all ptc-* containers")
+    try:
+        result = subprocess.run(
+            ["docker", "ps", "-q", "--filter", "name=ptc-"],
+            capture_output=True, text=True, timeout=5,
+        )
+        if result.returncode != 0 or not result.stdout.strip():
+            logger.info("Cleanup: no containers to clean up")
+            return
+
+        container_ids = result.stdout.strip().split("\n")
+        logger.info("Cleanup: removing %d container(s)", len(container_ids))
+        subprocess.run(
+            ["docker", "rm", "-f", *container_ids],
+            capture_output=True, timeout=30,
+        )
+        # Clear state file so restart doesn't try to recover dead containers
+        try:
+            container_manager.STATE_FILE.unlink(missing_ok=True)
+        except Exception:
+            pass
+        logger.info("Cleanup: done")
+    except Exception as e:
+        logger.error("Cleanup: container cleanup failed: %s", e)
+
+
+def _shutdown_signal_handler(signum: int, _frame: object) -> None:
+    """Handle SIGTERM/SIGINT: clean up containers synchronously, then exit."""
+    sig_name = signal.Signals(signum).name
+    logger.info("Received %s — cleaning up containers", sig_name)
+    _cleanup_containers_sync()
+    sys.exit(0)
+
+
+# ---------------------------------------------------------------------------
 # Entry point
 # ---------------------------------------------------------------------------
 
 if __name__ == "__main__":
-    logger.info("PTC server starting. Docker: %s", container_manager.docker_available)
+    parser = argparse.ArgumentParser(description="PTC Sandbox MCP Server")
+    parser.add_argument(
+        "--transport",
+        choices=["stdio", "sse"],
+        default="stdio",
+        help="Transport mode (default: stdio)",
+    )
+    parser.add_argument(
+        "--port",
+        type=int,
+        default=8741,
+        help="Port for SSE transport (default: 8741)",
+    )
+    args = parser.parse_args()
+
+    # Register cleanup for both signal-based and normal exits.
+    # Signal handler catches SIGTERM/SIGINT (default Python handler doesn't
+    # run atexit). atexit catches normal sys.exit() from uvicorn shutdown.
+    # The _cleanup_done flag prevents double cleanup.
+    if container_manager.docker_available:
+        signal.signal(signal.SIGTERM, _shutdown_signal_handler)
+        signal.signal(signal.SIGINT, _shutdown_signal_handler)
+        atexit.register(_cleanup_containers_sync)
+
+    # Recover containers from previous crashed server, or clean up orphans
+    if container_manager.docker_available:
+        _recover_or_cleanup()
+
+    logger.info(
+        "PTC server starting. Transport: %s, Docker: %s",
+        args.transport,
+        container_manager.docker_available,
+    )
     logger.info("Project root: %s", PROJECT_ROOT)
-    mcp.run(transport="stdio")
+
+    if args.transport == "sse":
+        logger.info("SSE mode on port %d — all agents share this process", args.port)
+        mcp.settings.port = args.port
+    mcp.run(transport=args.transport)

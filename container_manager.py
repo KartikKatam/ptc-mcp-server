@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import asyncio
+import json
 import logging
+import subprocess
 import time
 import uuid
 from dataclasses import dataclass, field
@@ -48,6 +50,8 @@ class ContainerInfo:
 class ContainerManager:
     """Manages persistent Docker containers with REPL pool."""
 
+    STATE_FILE = Path("/tmp/ptc-server-state.json")
+
     def __init__(
         self,
         config: dict,
@@ -63,46 +67,94 @@ class ContainerManager:
         self._locks: dict[str, asyncio.Lock] = {}
         self.docker_available: bool = False
         self._repl_counter: int = 0
+        self._container_start_locks: dict[str, asyncio.Lock] = {}
+        self._routing_lock = asyncio.Lock()
 
     # -------------------------------------------------------------------
     # Public API
     # -------------------------------------------------------------------
 
     async def get_or_create_repl(self, agent_id: str, role: str) -> ReplHandle:
-        """Route agent to the right container and REPL."""
-        # 1. Existing REPL?
+        """Route agent to the right container and REPL.
+
+        The routing decision (which container to use) is serialized by
+        _routing_lock to prevent races like two agents both seeing an
+        idle container and both trying to claim it, or both passing the
+        max-container check before either creates one.
+
+        The actual REPL start (docker exec) is serialized per-container
+        by _container_start_locks, so REPL starts in different containers
+        proceed in parallel.
+        """
+        # Fast path: existing REPL (no lock needed, idempotent lookup)
         if agent_id in self._agent_to_container:
             container_name = self._agent_to_container[agent_id]
-            container = self._containers[container_name]
-            return container.repls[agent_id]
+            container = self._containers.get(container_name)
+            if container and agent_id in container.repls:
+                return container.repls[agent_id]
+            # Agent mapped but REPL gone (server restarted) — start new REPL
+            if container:
+                logger.warning(
+                    "Agent %s mapped to %s but REPL gone (server restart) — creating new REPL",
+                    agent_id, container_name,
+                )
+                repl = await self._start_repl_in_container(container, agent_id)
+                repl.exec_count = -1  # Signal to ptc_execute that namespace was lost
+                return repl
+            # Container gone too — clear stale mapping, fall through
+            self._agent_to_container.pop(agent_id, None)
 
-        # 2. Sub-agent? Use parent's container
+        # Slow path: need to route and possibly create container/REPL
+        async with self._routing_lock:
+            # Re-check after acquiring lock (another coroutine may have created it)
+            if agent_id in self._agent_to_container:
+                container_name = self._agent_to_container[agent_id]
+                container = self._containers.get(container_name)
+                if container and agent_id in container.repls:
+                    return container.repls[agent_id]
+                if container:
+                    # Leave routing lock, start REPL with per-container lock
+                    pass
+                else:
+                    self._agent_to_container.pop(agent_id, None)
+                    container = await self._find_or_create_container(agent_id, role)
+            else:
+                container = await self._find_or_create_container(agent_id, role)
+
+        # Start REPL outside routing lock (per-container lock handles concurrency)
+        return await self._start_repl_in_container(container, agent_id)
+
+    async def _find_or_create_container(self, agent_id: str, role: str) -> ContainerInfo:
+        """Find or create the target container for an agent.
+
+        Must be called under _routing_lock.
+        """
+        # 1. Sub-agent? Use parent's container
         parent_id = self._parent_map.get(agent_id)
         if parent_id and parent_id in self._agent_to_container:
             container_name = self._agent_to_container[parent_id]
             container = self._containers[container_name]
             if len(container.repls) < container.max_repls:
-                return await self._start_repl_in_container(container, agent_id)
+                return container
 
-        # 3. Idle same-role container?
+        # 2. Idle same-role container?
         for container in self._containers.values():
             if container.role == role and len(container.repls) == 0:
-                return await self._start_repl_in_container(container, agent_id)
+                return container
 
-        # 4. Create new container + REPL
-        # Check container limit before creating new one
+        # 3. Create new container
         max_containers = self._config.get("resource_limits", {}).get("max_containers", 20)
         if len(self._containers) >= max_containers:
             raise RuntimeError(
                 f"Container limit reached ({max_containers}). "
                 "Stop unused containers with ptc_shutdown or ptc_shutdown_all."
             )
-        container = await self._create_container(role)
-        return await self._start_repl_in_container(container, agent_id)
+        return await self._create_container(role)
 
     async def register_parent(self, sub_agent_id: str, parent_agent_id: str) -> None:
         """Register a sub-agent's parent for container routing."""
         self._parent_map[sub_agent_id] = parent_agent_id
+        self._persist_state()
 
     async def execute_code(self, agent_id: str, code: str, timeout: int) -> dict:
         """Execute code in agent's REPL via IPC, with per-agent lock."""
@@ -188,13 +240,129 @@ class ContainerManager:
         await proc.wait()
 
         self._containers.pop(container_name, None)
+        self._container_start_locks.pop(container_name, None)
         logger.info("Stopped container %s", container_name)
+        self._persist_state()
 
     async def stop_all(self) -> None:
-        """Stop all containers."""
+        """Stop all containers and reset internal counters."""
         names = list(self._containers.keys())
         for name in names:
             await self.stop_container(name)
+        self._repl_counter = 0
+        self._persist_state()
+
+    # -------------------------------------------------------------------
+    # State persistence & recovery
+    # -------------------------------------------------------------------
+
+    def _persist_state(self) -> None:
+        """Write container/agent mappings to disk for crash recovery.
+
+        Called after every state mutation. On restart, recover_state()
+        reads this file and reconnects to surviving Docker containers
+        instead of killing them.
+        """
+        state = {
+            "containers": {
+                name: {"role": c.role, "created_at": c.created_at.isoformat()}
+                for name, c in self._containers.items()
+            },
+            "agent_to_container": dict(self._agent_to_container),
+            "parent_map": dict(self._parent_map),
+            "repl_counter": self._repl_counter,
+        }
+        try:
+            self.STATE_FILE.write_text(json.dumps(state))
+        except Exception as e:
+            logger.warning("Failed to persist state: %s", e)
+
+    def recover_state(self) -> int:
+        """Recover from a previous server's state file.
+
+        Reads persisted state, verifies which Docker containers are still
+        alive, and rebuilds in-memory mappings. Dead containers are cleaned
+        up. Returns the number of recovered containers.
+
+        Call this on startup INSTEAD of blanket orphan cleanup.
+        """
+        if not self.STATE_FILE.exists():
+            return 0
+
+        try:
+            state = json.loads(self.STATE_FILE.read_text())
+        except (json.JSONDecodeError, OSError) as e:
+            logger.warning("Failed to read state file: %s", e)
+            return 0
+
+        persisted_containers = state.get("containers", {})
+        if not persisted_containers:
+            return 0
+
+        # Check which containers are still alive
+        alive = self._get_alive_containers()
+        recovered = 0
+
+        for name, info in persisted_containers.items():
+            if name in alive:
+                # Container survived — restore to in-memory state
+                created_at = datetime.fromisoformat(info["created_at"])
+                container = ContainerInfo(
+                    container_name=name,
+                    role=info["role"],
+                    created_at=created_at,
+                    last_used_at=datetime.now(timezone.utc),
+                    # repls is empty — REPLs died with old server.
+                    # New REPLs will be started on first ptc_execute.
+                )
+                self._containers[name] = container
+                recovered += 1
+                logger.info("Recovered container %s (role=%s)", name, info["role"])
+            else:
+                logger.info("Container %s from state file is dead, skipping", name)
+
+        # Restore agent-to-container mappings (only for recovered containers)
+        for agent_id, container_name in state.get("agent_to_container", {}).items():
+            if container_name in self._containers:
+                self._agent_to_container[agent_id] = container_name
+
+        # Restore parent map
+        self._parent_map.update(state.get("parent_map", {}))
+
+        # Restore repl counter
+        self._repl_counter = state.get("repl_counter", 0)
+
+        # Clean up truly orphaned containers (running but not in state file)
+        for name in alive:
+            if name not in self._containers:
+                logger.info("Removing orphaned container %s (not in state file)", name)
+                try:
+                    subprocess.run(
+                        ["docker", "rm", "-f", name],
+                        capture_output=True, timeout=10,
+                    )
+                except Exception:
+                    pass
+
+        logger.info(
+            "State recovery complete: %d container(s) recovered, %d agent mapping(s)",
+            recovered, len(self._agent_to_container),
+        )
+        return recovered
+
+    @staticmethod
+    def _get_alive_containers() -> set[str]:
+        """Return set of running ptc-* Docker container names."""
+        try:
+            result = subprocess.run(
+                ["docker", "ps", "--filter", "name=ptc-", "--format", "{{.Names}}"],
+                capture_output=True, text=True, timeout=10,
+            )
+            if result.returncode != 0 or not result.stdout.strip():
+                return set()
+            return set(result.stdout.strip().split("\n"))
+        except Exception:
+            return set()
 
     async def reset_namespace(self, agent_id: str) -> dict:
         """Clear persistent namespace in agent's REPL, preserving builtins."""
@@ -221,7 +389,7 @@ class ContainerManager:
         return args
 
     def _build_pythonpath(self) -> str:
-        """Build PYTHONPATH from rw mount container paths + /ptc_server."""
+        """Build PYTHONPATH from rw mount container paths + /ptc_server + user site-packages."""
         mount_cfg = self._config.get("mounts", {})
         paths = []
         if mount_cfg.get("mode") == "custom" and mount_cfg.get("custom"):
@@ -231,6 +399,8 @@ class ContainerManager:
         if not paths:
             paths.append("/workspace")
         paths.append("/ptc_server")
+        # Include user site-packages so runtime pip installs are importable
+        paths.append("/home/ptcuser/.local/lib/python3.11/site-packages")
         return ":".join(paths)
 
     async def _create_container(self, role: str) -> ContainerInfo:
@@ -310,6 +480,7 @@ class ContainerManager:
             "", container_name, role, image, limits["memory_mb"]
         )
         logger.info("Created container %s for role %s", container_name, role)
+        self._persist_state()
 
         return container
 
@@ -424,7 +595,22 @@ class ContainerManager:
     async def _start_repl_in_container(
         self, container: ContainerInfo, agent_id: str
     ) -> ReplHandle:
-        """Start a new REPL process inside an existing container."""
+        """Start a new REPL process inside an existing container.
+
+        Serialized per-container to prevent parallel docker exec on the same
+        container (which causes startup timeouts from CPU contention).
+        Starts in *different* containers proceed concurrently.
+        """
+        name = container.container_name
+        if name not in self._container_start_locks:
+            self._container_start_locks[name] = asyncio.Lock()
+        async with self._container_start_locks[name]:
+            return await self._start_repl_in_container_locked(container, agent_id)
+
+    async def _start_repl_in_container_locked(
+        self, container: ContainerInfo, agent_id: str
+    ) -> ReplHandle:
+        """Inner REPL start — must be called under per-container lock."""
         # Enforce max REPLs per container
         if len(container.repls) >= container.max_repls:
             raise RuntimeError(
@@ -463,7 +649,7 @@ class ContainerManager:
 
             # Wait for REPL to connect and respond
             repl_timeout = self._config.get("repl_pool", {}).get(
-                "repl_start_timeout_seconds", 5
+                "repl_start_timeout_seconds", 10
             )
             await self._wait_for_repl_ready(ipc, repl_timeout)
         except Exception:
@@ -493,5 +679,6 @@ class ContainerManager:
             agent_id,
             container.container_name,
         )
+        self._persist_state()
 
         return repl

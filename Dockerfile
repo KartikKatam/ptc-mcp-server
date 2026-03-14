@@ -15,6 +15,7 @@ RUN pip install --no-cache-dir \
 # Create non-root user
 RUN useradd -m -s /bin/bash ptcuser
 USER ptcuser
+ENV PATH="/home/ptcuser/.local/bin:$PATH"
 WORKDIR /workspace
 
 # No entrypoint — container kept alive with "sleep infinity"
