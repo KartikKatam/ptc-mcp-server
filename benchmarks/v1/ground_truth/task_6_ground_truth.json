@@ -1,0 +1,89 @@
+{
+  "pipeline_stages": [
+    {
+      "stage_number": 1,
+      "function_name": "detect_plate_rois",
+      "file": "producer/ops_detection.py",
+      "input_type": "np.ndarray (BGR frame H\u00d7W\u00d73 uint8)",
+      "output_type": "DetectorOutput"
+    },
+    {
+      "stage_number": 2,
+      "function_name": "track_detections",
+      "file": "producer/ops_tracking.py",
+      "input_type": "list[FilteredDetection]",
+      "output_type": "TrackerOutput"
+    },
+    {
+      "stage_number": 3,
+      "function_name": "crop_tracks",
+      "file": "producer/ops_cropping.py",
+      "input_type": "list[ConfirmedTrack] + np.ndarray",
+      "output_type": "list[ROI]"
+    },
+    {
+      "stage_number": 4,
+      "function_name": "predict_corners (optional)",
+      "file": "producer/ops_corner_cnn.py",
+      "input_type": "list[ROI]",
+      "output_type": "list[ROI] (with keypoints)"
+    },
+    {
+      "stage_number": 5,
+      "function_name": "fast_quality_analyze_rois",
+      "file": "producer/ops_quality_fast.py",
+      "input_type": "list[ROI]",
+      "output_type": "list[ROIFastQuality]"
+    },
+    {
+      "stage_number": 6,
+      "function_name": "IdBufferManager.insert_roi",
+      "file": "producer/buffer.py",
+      "input_type": "ROIFastQuality",
+      "output_type": "bool (inserted)"
+    },
+    {
+      "stage_number": 7,
+      "function_name": "ProducerPipeline.get_updated_bins",
+      "file": "producer/pipeline.py",
+      "input_type": "dict[TrackId, int] (versions)",
+      "output_type": "list[BinSnapshot]"
+    },
+    {
+      "stage_number": 8,
+      "function_name": "Consumer batch selection",
+      "file": "consumer/ops_batch_select.py",
+      "input_type": "list[BinSnapshot]",
+      "output_type": "list[SelectedROI]"
+    },
+    {
+      "stage_number": 9,
+      "function_name": "Consumer preprocessing",
+      "file": "consumer/ops_preprocess_gpu.py",
+      "input_type": "list[SelectedROI]",
+      "output_type": "list[PreprocessedROI]"
+    },
+    {
+      "stage_number": 10,
+      "function_name": "Consumer OCR (PARSeq)",
+      "file": "consumer/ops_parseq.py",
+      "input_type": "list[PreprocessedROI]",
+      "output_type": "OCR logits"
+    },
+    {
+      "stage_number": 11,
+      "function_name": "OCR aggregation",
+      "file": "consumer/ops_ocr_aggregator.py",
+      "input_type": "OCR logits + hypothesis bank",
+      "output_type": "AggregationDecision"
+    },
+    {
+      "stage_number": 12,
+      "function_name": "OCR queue dispatch",
+      "file": "consumer/ops_ocr_queue.py",
+      "input_type": "AggregationDecision",
+      "output_type": "CommittedResult"
+    }
+  ],
+  "total_stages": 12
+}

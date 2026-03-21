@@ -1,0 +1,288 @@
+{
+  "references": [
+    {
+      "file": "consumer/ops_quality_rich.py",
+      "line": 7,
+      "kind": "import"
+    },
+    {
+      "file": "consumer/ops_quality_rich.py",
+      "line": 1055,
+      "kind": "annotation"
+    },
+    {
+      "file": "consumer/ops_quality_rich.py",
+      "line": 1064,
+      "kind": "annotation"
+    },
+    {
+      "file": "consumer/ops_scheduler.py",
+      "line": 7,
+      "kind": "import"
+    },
+    {
+      "file": "consumer/ops_scheduler.py",
+      "line": 24,
+      "kind": "return_type"
+    },
+    {
+      "file": "consumer/ops_scheduler.py",
+      "line": 33,
+      "kind": "usage"
+    },
+    {
+      "file": "consumer/ops_scheduler.py",
+      "line": 39,
+      "kind": "annotation"
+    },
+    {
+      "file": "consumer/ops_scheduler.py",
+      "line": 40,
+      "kind": "return_type"
+    },
+    {
+      "file": "consumer/ops_scheduler.py",
+      "line": 61,
+      "kind": "return_type"
+    },
+    {
+      "file": "consumer/ops_scheduler.py",
+      "line": 71,
+      "kind": "usage"
+    },
+    {
+      "file": "producer/__init__.py",
+      "line": 12,
+      "kind": "usage"
+    },
+    {
+      "file": "producer/__init__.py",
+      "line": 60,
+      "kind": "usage"
+    },
+    {
+      "file": "producer/buffer.py",
+      "line": 20,
+      "kind": "import"
+    },
+    {
+      "file": "producer/buffer.py",
+      "line": 302,
+      "kind": "return_type"
+    },
+    {
+      "file": "producer/buffer.py",
+      "line": 311,
+      "kind": "usage"
+    },
+    {
+      "file": "producer/buffer.py",
+      "line": 331,
+      "kind": "usage"
+    },
+    {
+      "file": "producer/buffer.py",
+      "line": 338,
+      "kind": "return_type"
+    },
+    {
+      "file": "producer/models.py",
+      "line": 212,
+      "kind": "definition"
+    },
+    {
+      "file": "producer/pipeline.py",
+      "line": 21,
+      "kind": "usage"
+    },
+    {
+      "file": "producer/pipeline.py",
+      "line": 829,
+      "kind": "return_type"
+    },
+    {
+      "file": "producer/pipeline.py",
+      "line": 837,
+      "kind": "usage"
+    },
+    {
+      "file": "tests/conftest_producer.py",
+      "line": 17,
+      "kind": "usage"
+    },
+    {
+      "file": "tests/conftest_producer.py",
+      "line": 149,
+      "kind": "return_type"
+    },
+    {
+      "file": "tests/conftest_producer.py",
+      "line": 150,
+      "kind": "usage"
+    },
+    {
+      "file": "tests/conftest_producer.py",
+      "line": 158,
+      "kind": "usage"
+    },
+    {
+      "file": "tests/test_producer_types.py",
+      "line": 296,
+      "kind": "usage"
+    },
+    {
+      "file": "tests/test_producer_types.py",
+      "line": 301,
+      "kind": "usage"
+    }
+  ],
+  "by_kind": {
+    "import": [
+      {
+        "file": "consumer/ops_quality_rich.py",
+        "line": 7,
+        "kind": "import"
+      },
+      {
+        "file": "consumer/ops_scheduler.py",
+        "line": 7,
+        "kind": "import"
+      },
+      {
+        "file": "producer/buffer.py",
+        "line": 20,
+        "kind": "import"
+      }
+    ],
+    "annotation": [
+      {
+        "file": "consumer/ops_quality_rich.py",
+        "line": 1055,
+        "kind": "annotation"
+      },
+      {
+        "file": "consumer/ops_quality_rich.py",
+        "line": 1064,
+        "kind": "annotation"
+      },
+      {
+        "file": "consumer/ops_scheduler.py",
+        "line": 39,
+        "kind": "annotation"
+      }
+    ],
+    "return_type": [
+      {
+        "file": "consumer/ops_scheduler.py",
+        "line": 24,
+        "kind": "return_type"
+      },
+      {
+        "file": "consumer/ops_scheduler.py",
+        "line": 40,
+        "kind": "return_type"
+      },
+      {
+        "file": "consumer/ops_scheduler.py",
+        "line": 61,
+        "kind": "return_type"
+      },
+      {
+        "file": "producer/buffer.py",
+        "line": 302,
+        "kind": "return_type"
+      },
+      {
+        "file": "producer/buffer.py",
+        "line": 338,
+        "kind": "return_type"
+      },
+      {
+        "file": "producer/pipeline.py",
+        "line": 829,
+        "kind": "return_type"
+      },
+      {
+        "file": "tests/conftest_producer.py",
+        "line": 149,
+        "kind": "return_type"
+      }
+    ],
+    "usage": [
+      {
+        "file": "consumer/ops_scheduler.py",
+        "line": 33,
+        "kind": "usage"
+      },
+      {
+        "file": "consumer/ops_scheduler.py",
+        "line": 71,
+        "kind": "usage"
+      },
+      {
+        "file": "producer/__init__.py",
+        "line": 12,
+        "kind": "usage"
+      },
+      {
+        "file": "producer/__init__.py",
+        "line": 60,
+        "kind": "usage"
+      },
+      {
+        "file": "producer/buffer.py",
+        "line": 311,
+        "kind": "usage"
+      },
+      {
+        "file": "producer/buffer.py",
+        "line": 331,
+        "kind": "usage"
+      },
+      {
+        "file": "producer/pipeline.py",
+        "line": 21,
+        "kind": "usage"
+      },
+      {
+        "file": "producer/pipeline.py",
+        "line": 837,
+        "kind": "usage"
+      },
+      {
+        "file": "tests/conftest_producer.py",
+        "line": 17,
+        "kind": "usage"
+      },
+      {
+        "file": "tests/conftest_producer.py",
+        "line": 150,
+        "kind": "usage"
+      },
+      {
+        "file": "tests/conftest_producer.py",
+        "line": 158,
+        "kind": "usage"
+      },
+      {
+        "file": "tests/test_producer_types.py",
+        "line": 296,
+        "kind": "usage"
+      },
+      {
+        "file": "tests/test_producer_types.py",
+        "line": 301,
+        "kind": "usage"
+      }
+    ],
+    "definition": [
+      {
+        "file": "producer/models.py",
+        "line": 212,
+        "kind": "definition"
+      }
+    ]
+  },
+  "total_references": 27,
+  "files_with_references": 8
+}

@@ -1,0 +1,195 @@
+{
+  "test_files": [
+    {
+      "file": "tests/test_annotation_tool.py",
+      "size_bytes": 18524,
+      "line_count": 473
+    },
+    {
+      "file": "tests/test_batch_select.py",
+      "size_bytes": 107765,
+      "line_count": 2917
+    },
+    {
+      "file": "tests/test_corner_cnn.py",
+      "size_bytes": 32331,
+      "line_count": 846
+    },
+    {
+      "file": "tests/test_efficientnet_model.py",
+      "size_bytes": 6761,
+      "line_count": 159
+    },
+    {
+      "file": "tests/test_efficientnet_train.py",
+      "size_bytes": 14559,
+      "line_count": 372
+    },
+    {
+      "file": "tests/test_ocr_aggregator.py",
+      "size_bytes": 189317,
+      "line_count": 4992
+    },
+    {
+      "file": "tests/test_ocr_queue.py",
+      "size_bytes": 110218,
+      "line_count": 2911
+    },
+    {
+      "file": "tests/test_parseq.py",
+      "size_bytes": 55005,
+      "line_count": 1424
+    },
+    {
+      "file": "tests/test_placeholder.py",
+      "size_bytes": 210,
+      "line_count": 10
+    },
+    {
+      "file": "tests/test_preprocess.py",
+      "size_bytes": 53721,
+      "line_count": 1448
+    },
+    {
+      "file": "tests/test_producer_buffer.py",
+      "size_bytes": 31070,
+      "line_count": 793
+    },
+    {
+      "file": "tests/test_producer_cropping.py",
+      "size_bytes": 25579,
+      "line_count": 718
+    },
+    {
+      "file": "tests/test_producer_geometry.py",
+      "size_bytes": 17695,
+      "line_count": 452
+    },
+    {
+      "file": "tests/test_producer_pipeline.py",
+      "size_bytes": 24949,
+      "line_count": 653
+    },
+    {
+      "file": "tests/test_producer_quality.py",
+      "size_bytes": 18688,
+      "line_count": 468
+    },
+    {
+      "file": "tests/test_producer_tracking.py",
+      "size_bytes": 28579,
+      "line_count": 721
+    },
+    {
+      "file": "tests/test_producer_types.py",
+      "size_bytes": 23877,
+      "line_count": 653
+    },
+    {
+      "file": "tests/test_production_training.py",
+      "size_bytes": 27982,
+      "line_count": 773
+    },
+    {
+      "file": "tests/test_recipe.py",
+      "size_bytes": 36617,
+      "line_count": 992
+    },
+    {
+      "file": "tests/test_synthetic_data.py",
+      "size_bytes": 45888,
+      "line_count": 1190
+    },
+    {
+      "file": "tests/test_training_augmentations.py",
+      "size_bytes": 19385,
+      "line_count": 489
+    },
+    {
+      "file": "tests/test_training_config.py",
+      "size_bytes": 5464,
+      "line_count": 153
+    },
+    {
+      "file": "tests/test_training_dataset.py",
+      "size_bytes": 15287,
+      "line_count": 413
+    },
+    {
+      "file": "tests/test_training_evaluate.py",
+      "size_bytes": 11479,
+      "line_count": 294
+    },
+    {
+      "file": "tests/test_training_loop.py",
+      "size_bytes": 16124,
+      "line_count": 412
+    },
+    {
+      "file": "tests/test_training_losses.py",
+      "size_bytes": 6761,
+      "line_count": 169
+    },
+    {
+      "file": "tests/test_training_model.py",
+      "size_bytes": 5594,
+      "line_count": 147
+    },
+    {
+      "file": "tests/test_training_train.py",
+      "size_bytes": 14489,
+      "line_count": 372
+    },
+    {
+      "file": "tests/test_yolo_config.py",
+      "size_bytes": 12773,
+      "line_count": 354
+    },
+    {
+      "file": "tests/test_yolo_curriculum.py",
+      "size_bytes": 11189,
+      "line_count": 292
+    },
+    {
+      "file": "tests/test_yolo_dataset.py",
+      "size_bytes": 10977,
+      "line_count": 287
+    },
+    {
+      "file": "tests/test_yolo_drone_augmentations.py",
+      "size_bytes": 15346,
+      "line_count": 350
+    },
+    {
+      "file": "tests/test_yolo_export.py",
+      "size_bytes": 13206,
+      "line_count": 360
+    },
+    {
+      "file": "tests/test_yolo_integration.py",
+      "size_bytes": 36542,
+      "line_count": 927
+    },
+    {
+      "file": "tests/test_yolo_mining.py",
+      "size_bytes": 12580,
+      "line_count": 307
+    },
+    {
+      "file": "tests/test_yolo_train.py",
+      "size_bytes": 9152,
+      "line_count": 262
+    },
+    {
+      "file": "tests/test_yolo_trainer.py",
+      "size_bytes": 9686,
+      "line_count": 251
+    },
+    {
+      "file": "vendor/parseq/tools/test_abinet_lm_acc.py",
+      "size_bytes": 3805,
+      "line_count": 101
+    }
+  ],
+  "total_count": 38
+}

@@ -1,0 +1,4622 @@
+{
+  "generated_at": "2026-03-10T16:10:50.889550",
+  "ptc_scores": [
+    {
+      "task_id": 1,
+      "agent": "ptc",
+      "metrics": {
+        "total_tool_calls": 3,
+        "total_input_tokens": 2549,
+        "total_output_tokens": 5108,
+        "wall_clock_seconds": 50.23,
+        "tool_breakdown": {
+          "Bash": 1,
+          "mcp__local-ptc__ptc_execute": 1,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "mcp__local-ptc__ptc_execute": 11479,
+          "Write": 8865
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 2,
+      "agent": "ptc",
+      "metrics": {
+        "total_tool_calls": 3,
+        "total_input_tokens": 1968,
+        "total_output_tokens": 3067,
+        "wall_clock_seconds": 27.56,
+        "tool_breakdown": {
+          "Bash": 1,
+          "mcp__local-ptc__ptc_execute": 1,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "mcp__local-ptc__ptc_execute": 6794,
+          "Write": 5384
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 3,
+      "agent": "ptc",
+      "metrics": {
+        "total_tool_calls": 3,
+        "total_input_tokens": 1102,
+        "total_output_tokens": 775,
+        "wall_clock_seconds": 15.8,
+        "tool_breakdown": {
+          "Bash": 1,
+          "mcp__local-ptc__ptc_execute": 1,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "mcp__local-ptc__ptc_execute": 1643,
+          "Write": 1369
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.5
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 4,
+      "agent": "ptc",
+      "metrics": {
+        "total_tool_calls": 3,
+        "total_input_tokens": 5869,
+        "total_output_tokens": 11210,
+        "wall_clock_seconds": 73.48,
+        "tool_breakdown": {
+          "Bash": 1,
+          "mcp__local-ptc__ptc_execute": 1,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "mcp__local-ptc__ptc_execute": 24726,
+          "Write": 20027
+        }
+      },
+      "quality_scores": {
+        "accuracy": 0.892,
+        "completeness": 0.867,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 5,
+      "agent": "ptc",
+      "metrics": {
+        "total_tool_calls": 3,
+        "total_input_tokens": 1217,
+        "total_output_tokens": 1170,
+        "wall_clock_seconds": 19.6,
+        "tool_breakdown": {
+          "Bash": 1,
+          "mcp__local-ptc__ptc_execute": 1,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "mcp__local-ptc__ptc_execute": 2457,
+          "Write": 2132
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.5
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 6,
+      "agent": "ptc",
+      "metrics": {
+        "total_tool_calls": 4,
+        "total_input_tokens": 1241,
+        "total_output_tokens": 4367,
+        "wall_clock_seconds": 28.12,
+        "tool_breakdown": {
+          "Bash": 1,
+          "mcp__local-ptc__ptc_execute": 2,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "mcp__local-ptc__ptc_execute": 7574,
+          "Write": 2234
+        }
+      },
+      "quality_scores": {
+        "accuracy": 0.083,
+        "completeness": 0.054,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 7,
+      "agent": "ptc",
+      "metrics": {
+        "total_tool_calls": 4,
+        "total_input_tokens": 2195,
+        "total_output_tokens": 1554,
+        "wall_clock_seconds": 39.98,
+        "tool_breakdown": {
+          "Bash": 1,
+          "mcp__local-ptc__ptc_execute": 2,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "mcp__local-ptc__ptc_execute": 1892,
+          "Write": 2344
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.5
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 8,
+      "agent": "ptc",
+      "metrics": {
+        "total_tool_calls": 3,
+        "total_input_tokens": 155,
+        "total_output_tokens": 92,
+        "wall_clock_seconds": 5.71,
+        "tool_breakdown": {
+          "Bash": 1,
+          "mcp__local-ptc__ptc_execute": 1,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "mcp__local-ptc__ptc_execute": 71,
+          "Write": 210
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 9,
+      "agent": "ptc",
+      "metrics": {
+        "total_tool_calls": 3,
+        "total_input_tokens": 414,
+        "total_output_tokens": 432,
+        "wall_clock_seconds": 7.52,
+        "tool_breakdown": {
+          "Bash": 1,
+          "mcp__local-ptc__ptc_execute": 1,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "mcp__local-ptc__ptc_execute": 848,
+          "Write": 789
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 10,
+      "agent": "ptc",
+      "metrics": {
+        "total_tool_calls": 3,
+        "total_input_tokens": 852,
+        "total_output_tokens": 539,
+        "wall_clock_seconds": 14.2,
+        "tool_breakdown": {
+          "Bash": 1,
+          "mcp__local-ptc__ptc_execute": 1,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "mcp__local-ptc__ptc_execute": 1042,
+          "Write": 1025
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 11,
+      "agent": "ptc",
+      "metrics": {
+        "total_tool_calls": 3,
+        "total_input_tokens": 1020,
+        "total_output_tokens": 1375,
+        "wall_clock_seconds": 17.2,
+        "tool_breakdown": {
+          "Bash": 1,
+          "mcp__local-ptc__ptc_execute": 1,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "mcp__local-ptc__ptc_execute": 2989,
+          "Write": 2420
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 12,
+      "agent": "ptc",
+      "metrics": {
+        "total_tool_calls": 3,
+        "total_input_tokens": 926,
+        "total_output_tokens": 284,
+        "wall_clock_seconds": 15.19,
+        "tool_breakdown": {
+          "Bash": 1,
+          "mcp__local-ptc__ptc_execute": 1,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "mcp__local-ptc__ptc_execute": 488,
+          "Write": 559
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 13,
+      "agent": "ptc",
+      "metrics": {
+        "total_tool_calls": 3,
+        "total_input_tokens": 1262,
+        "total_output_tokens": 1266,
+        "wall_clock_seconds": 20.33,
+        "tool_breakdown": {
+          "Bash": 1,
+          "mcp__local-ptc__ptc_execute": 1,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "mcp__local-ptc__ptc_execute": 2704,
+          "Write": 2268
+        }
+      },
+      "quality_scores": {
+        "accuracy": 0.75,
+        "completeness": 0.7,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 14,
+      "agent": "ptc",
+      "metrics": {
+        "total_tool_calls": 3,
+        "total_input_tokens": 4750,
+        "total_output_tokens": 9901,
+        "wall_clock_seconds": 60.71,
+        "tool_breakdown": {
+          "Bash": 1,
+          "mcp__local-ptc__ptc_execute": 1,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "mcp__local-ptc__ptc_execute": 23419,
+          "Write": 16096
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 15,
+      "agent": "ptc",
+      "metrics": {
+        "total_tool_calls": 10,
+        "total_input_tokens": 3739,
+        "total_output_tokens": 3424,
+        "wall_clock_seconds": 80.9,
+        "tool_breakdown": {
+          "Bash": 1,
+          "mcp__local-ptc__ptc_execute": 7,
+          "mcp__local-ptc__ptc_shutdown": 1,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "mcp__local-ptc__ptc_execute": 1064,
+          "mcp__local-ptc__ptc_shutdown": 71,
+          "Write": 6100
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 16,
+      "agent": "ptc",
+      "metrics": {
+        "total_tool_calls": 3,
+        "total_input_tokens": 2304,
+        "total_output_tokens": 4125,
+        "wall_clock_seconds": 32.4,
+        "tool_breakdown": {
+          "Bash": 1,
+          "mcp__local-ptc__ptc_execute": 1,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "mcp__local-ptc__ptc_execute": 9134,
+          "Write": 7277
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 17,
+      "agent": "ptc",
+      "metrics": {
+        "total_tool_calls": 3,
+        "total_input_tokens": 869,
+        "total_output_tokens": 689,
+        "wall_clock_seconds": 15.94,
+        "tool_breakdown": {
+          "Bash": 1,
+          "mcp__local-ptc__ptc_execute": 1,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "mcp__local-ptc__ptc_execute": 1490,
+          "Write": 1179
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 18,
+      "agent": "ptc",
+      "metrics": {
+        "total_tool_calls": 4,
+        "total_input_tokens": 1304,
+        "total_output_tokens": 307340,
+        "wall_clock_seconds": 22.07,
+        "tool_breakdown": {
+          "Bash": 1,
+          "TaskOutput": 1,
+          "mcp__local-ptc__ptc_execute": 1,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "TaskOutput": 1228294,
+          "mcp__local-ptc__ptc_execute": 441,
+          "Write": 536
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 0.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 19,
+      "agent": "ptc",
+      "metrics": {
+        "total_tool_calls": 3,
+        "total_input_tokens": 3586,
+        "total_output_tokens": 6543,
+        "wall_clock_seconds": 47.11,
+        "tool_breakdown": {
+          "Bash": 1,
+          "mcp__local-ptc__ptc_execute": 1,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "mcp__local-ptc__ptc_execute": 14782,
+          "Write": 11301
+        }
+      },
+      "quality_scores": {
+        "accuracy": 0.0,
+        "completeness": 0.0,
+        "structural_fidelity": 0.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 20,
+      "agent": "ptc",
+      "metrics": {
+        "total_tool_calls": 3,
+        "total_input_tokens": 985,
+        "total_output_tokens": 1292,
+        "wall_clock_seconds": 17.0,
+        "tool_breakdown": {
+          "Bash": 1,
+          "mcp__local-ptc__ptc_execute": 1,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "mcp__local-ptc__ptc_execute": 2977,
+          "Write": 2100
+        }
+      },
+      "quality_scores": {
+        "accuracy": 0.0,
+        "completeness": 0.0,
+        "structural_fidelity": 0.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 21,
+      "agent": "ptc",
+      "metrics": {
+        "total_tool_calls": 3,
+        "total_input_tokens": 1107,
+        "total_output_tokens": 1645,
+        "wall_clock_seconds": 18.63,
+        "tool_breakdown": {
+          "Bash": 1,
+          "mcp__local-ptc__ptc_execute": 1,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "mcp__local-ptc__ptc_execute": 3641,
+          "Write": 2848
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 0.5,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 22,
+      "agent": "ptc",
+      "metrics": {
+        "total_tool_calls": 3,
+        "total_input_tokens": 1218,
+        "total_output_tokens": 1603,
+        "wall_clock_seconds": 19.51,
+        "tool_breakdown": {
+          "Bash": 1,
+          "mcp__local-ptc__ptc_execute": 1,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "mcp__local-ptc__ptc_execute": 3514,
+          "Write": 2808
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 0.75,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 23,
+      "agent": "ptc",
+      "metrics": {
+        "total_tool_calls": 3,
+        "total_input_tokens": 1678,
+        "total_output_tokens": 2356,
+        "wall_clock_seconds": 29.27,
+        "tool_breakdown": {
+          "Bash": 1,
+          "mcp__local-ptc__ptc_execute": 1,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "mcp__local-ptc__ptc_execute": 5314,
+          "Write": 4022
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 24,
+      "agent": "ptc",
+      "metrics": {
+        "total_tool_calls": 3,
+        "total_input_tokens": 2109,
+        "total_output_tokens": 3753,
+        "wall_clock_seconds": 40.63,
+        "tool_breakdown": {
+          "Bash": 1,
+          "mcp__local-ptc__ptc_execute": 1,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "mcp__local-ptc__ptc_execute": 7645,
+          "Write": 7276
+        }
+      },
+      "quality_scores": {
+        "accuracy": 0.5,
+        "completeness": 0.427,
+        "structural_fidelity": 0.5,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 25,
+      "agent": "ptc",
+      "metrics": {
+        "total_tool_calls": 13,
+        "total_input_tokens": 1411,
+        "total_output_tokens": 37484,
+        "wall_clock_seconds": 77.57,
+        "tool_breakdown": {
+          "Bash": 3,
+          "mcp__local-ptc__ptc_execute": 10
+        },
+        "per_tool_output_sizes": {
+          "Bash": 115,
+          "mcp__local-ptc__ptc_execute": 14961
+        }
+      },
+      "quality_scores": {
+        "accuracy": 0.571,
+        "completeness": 0.502,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": true
+    },
+    {
+      "task_id": 26,
+      "agent": "ptc",
+      "metrics": {
+        "total_tool_calls": 3,
+        "total_input_tokens": 1062,
+        "total_output_tokens": 292,
+        "wall_clock_seconds": 17.21,
+        "tool_breakdown": {
+          "Bash": 1,
+          "mcp__local-ptc__ptc_execute": 1,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "mcp__local-ptc__ptc_execute": 475,
+          "Write": 606
+        }
+      },
+      "quality_scores": {
+        "accuracy": 0.489,
+        "completeness": 0.416,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 27,
+      "agent": "ptc",
+      "metrics": {
+        "total_tool_calls": 5,
+        "total_input_tokens": 582,
+        "total_output_tokens": 2649,
+        "wall_clock_seconds": 41.69,
+        "tool_breakdown": {
+          "Bash": 2,
+          "mcp__local-ptc__ptc_execute": 1,
+          "Write": 1,
+          "TaskOutput": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 764,
+          "mcp__local-ptc__ptc_execute": 289,
+          "Write": 420,
+          "TaskOutput": 8366
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 28,
+      "agent": "ptc",
+      "metrics": {
+        "total_tool_calls": 2,
+        "total_input_tokens": 0,
+        "total_output_tokens": 0,
+        "wall_clock_seconds": 0.0,
+        "tool_breakdown": {
+          "unknown": 2
+        },
+        "per_tool_output_sizes": {
+          "unknown": 0
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 0.999,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 29,
+      "agent": "ptc",
+      "metrics": {
+        "total_tool_calls": 2,
+        "total_input_tokens": 0,
+        "total_output_tokens": 0,
+        "wall_clock_seconds": 0.0,
+        "tool_breakdown": {
+          "unknown": 2
+        },
+        "per_tool_output_sizes": {
+          "unknown": 0
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 30,
+      "agent": "ptc",
+      "metrics": {
+        "total_tool_calls": 2,
+        "total_input_tokens": 0,
+        "total_output_tokens": 0,
+        "wall_clock_seconds": 0.0,
+        "tool_breakdown": {
+          "unknown": 2
+        },
+        "per_tool_output_sizes": {
+          "unknown": 0
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 31,
+      "agent": "ptc",
+      "metrics": {
+        "total_tool_calls": 2,
+        "total_input_tokens": 0,
+        "total_output_tokens": 0,
+        "wall_clock_seconds": 0.0,
+        "tool_breakdown": {
+          "unknown": 2
+        },
+        "per_tool_output_sizes": {
+          "unknown": 0
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 32,
+      "agent": "ptc",
+      "metrics": {
+        "total_tool_calls": 2,
+        "total_input_tokens": 0,
+        "total_output_tokens": 0,
+        "wall_clock_seconds": 0.0,
+        "tool_breakdown": {
+          "unknown": 2
+        },
+        "per_tool_output_sizes": {
+          "unknown": 0
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 33,
+      "agent": "ptc",
+      "metrics": {
+        "total_tool_calls": 2,
+        "total_input_tokens": 0,
+        "total_output_tokens": 0,
+        "wall_clock_seconds": 0.0,
+        "tool_breakdown": {
+          "unknown": 2
+        },
+        "per_tool_output_sizes": {
+          "unknown": 0
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 34,
+      "agent": "ptc",
+      "metrics": {
+        "total_tool_calls": 2,
+        "total_input_tokens": 0,
+        "total_output_tokens": 0,
+        "wall_clock_seconds": 0.0,
+        "tool_breakdown": {
+          "unknown": 2
+        },
+        "per_tool_output_sizes": {
+          "unknown": 0
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 35,
+      "agent": "ptc",
+      "metrics": {
+        "total_tool_calls": 2,
+        "total_input_tokens": 0,
+        "total_output_tokens": 0,
+        "wall_clock_seconds": 0.0,
+        "tool_breakdown": {
+          "unknown": 2
+        },
+        "per_tool_output_sizes": {
+          "unknown": 0
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 36,
+      "agent": "ptc",
+      "metrics": {
+        "total_tool_calls": 2,
+        "total_input_tokens": 0,
+        "total_output_tokens": 0,
+        "wall_clock_seconds": 0.0,
+        "tool_breakdown": {
+          "unknown": 2
+        },
+        "per_tool_output_sizes": {
+          "unknown": 0
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 37,
+      "agent": "ptc",
+      "metrics": {
+        "total_tool_calls": 2,
+        "total_input_tokens": 0,
+        "total_output_tokens": 0,
+        "wall_clock_seconds": 0.0,
+        "tool_breakdown": {
+          "unknown": 2
+        },
+        "per_tool_output_sizes": {
+          "unknown": 0
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 0.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 38,
+      "agent": "ptc",
+      "metrics": {
+        "total_tool_calls": 2,
+        "total_input_tokens": 0,
+        "total_output_tokens": 0,
+        "wall_clock_seconds": 0.0,
+        "tool_breakdown": {
+          "unknown": 2
+        },
+        "per_tool_output_sizes": {
+          "unknown": 0
+        }
+      },
+      "quality_scores": {
+        "accuracy": 0.933,
+        "completeness": 0.917,
+        "structural_fidelity": 0.0,
+        "synthesis_depth": 0.3
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 39,
+      "agent": "ptc",
+      "metrics": {
+        "total_tool_calls": 2,
+        "total_input_tokens": 0,
+        "total_output_tokens": 0,
+        "wall_clock_seconds": 0.0,
+        "tool_breakdown": {
+          "unknown": 2
+        },
+        "per_tool_output_sizes": {
+          "unknown": 0
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.3
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 40,
+      "agent": "ptc",
+      "metrics": {
+        "total_tool_calls": 2,
+        "total_input_tokens": 0,
+        "total_output_tokens": 0,
+        "wall_clock_seconds": 0.0,
+        "tool_breakdown": {
+          "unknown": 2
+        },
+        "per_tool_output_sizes": {
+          "unknown": 0
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 0.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 41,
+      "agent": "ptc",
+      "metrics": {
+        "total_tool_calls": 2,
+        "total_input_tokens": 0,
+        "total_output_tokens": 0,
+        "wall_clock_seconds": 0.0,
+        "tool_breakdown": {
+          "unknown": 2
+        },
+        "per_tool_output_sizes": {
+          "unknown": 0
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 0.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 42,
+      "agent": "ptc",
+      "metrics": {
+        "total_tool_calls": 2,
+        "total_input_tokens": 0,
+        "total_output_tokens": 0,
+        "wall_clock_seconds": 0.0,
+        "tool_breakdown": {
+          "unknown": 2
+        },
+        "per_tool_output_sizes": {
+          "unknown": 0
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 0.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 43,
+      "agent": "ptc",
+      "metrics": {
+        "total_tool_calls": 2,
+        "total_input_tokens": 0,
+        "total_output_tokens": 0,
+        "wall_clock_seconds": 0.0,
+        "tool_breakdown": {
+          "unknown": 2
+        },
+        "per_tool_output_sizes": {
+          "unknown": 0
+        }
+      },
+      "quality_scores": {
+        "accuracy": 0.995,
+        "completeness": 0.994,
+        "structural_fidelity": 0.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 44,
+      "agent": "ptc",
+      "metrics": {
+        "total_tool_calls": 2,
+        "total_input_tokens": 0,
+        "total_output_tokens": 0,
+        "wall_clock_seconds": 0.0,
+        "tool_breakdown": {
+          "unknown": 2
+        },
+        "per_tool_output_sizes": {
+          "unknown": 0
+        }
+      },
+      "quality_scores": {
+        "accuracy": 0.978,
+        "completeness": 0.973,
+        "structural_fidelity": 0.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 45,
+      "agent": "ptc",
+      "metrics": {
+        "total_tool_calls": 2,
+        "total_input_tokens": 0,
+        "total_output_tokens": 0,
+        "wall_clock_seconds": 0.0,
+        "tool_breakdown": {
+          "unknown": 2
+        },
+        "per_tool_output_sizes": {
+          "unknown": 0
+        }
+      },
+      "quality_scores": {
+        "accuracy": 0.719,
+        "completeness": 0.664,
+        "structural_fidelity": 0.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    }
+  ],
+  "traditional_scores": [
+    {
+      "task_id": 1,
+      "agent": "traditional",
+      "metrics": {
+        "total_tool_calls": 3,
+        "total_input_tokens": 2282,
+        "total_output_tokens": 5681,
+        "wall_clock_seconds": 31.22,
+        "tool_breakdown": {
+          "Bash": 1,
+          "Read": 1,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "Read": 13713,
+          "Write": 8922
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 2,
+      "agent": "traditional",
+      "metrics": {
+        "total_tool_calls": 19,
+        "total_input_tokens": 1869,
+        "total_output_tokens": 69483,
+        "wall_clock_seconds": 43.26,
+        "tool_breakdown": {
+          "Bash": 1,
+          "Grep": 2,
+          "Read": 15,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "Grep": 31666,
+          "Read": 13942,
+          "Write": 5394
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 3,
+      "agent": "traditional",
+      "metrics": {
+        "total_tool_calls": 4,
+        "total_input_tokens": 517,
+        "total_output_tokens": 642,
+        "wall_clock_seconds": 7.84,
+        "tool_breakdown": {
+          "Bash": 1,
+          "Grep": 2,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "Grep": 440,
+          "Write": 1603
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.5
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 4,
+      "agent": "traditional",
+      "metrics": {
+        "total_tool_calls": 2,
+        "total_input_tokens": 5616,
+        "total_output_tokens": 5609,
+        "wall_clock_seconds": 81.28,
+        "tool_breakdown": {
+          "Bash": 1,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "Write": 22344
+        }
+      },
+      "quality_scores": {
+        "accuracy": 0.892,
+        "completeness": 0.867,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 5,
+      "agent": "traditional",
+      "metrics": {
+        "total_tool_calls": 21,
+        "total_input_tokens": 1236,
+        "total_output_tokens": 2047,
+        "wall_clock_seconds": 37.76,
+        "tool_breakdown": {
+          "Bash": 1,
+          "Glob": 3,
+          "Grep": 16,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "Glob": 1461,
+          "Grep": 104,
+          "Write": 2089
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.5
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 6,
+      "agent": "traditional",
+      "metrics": {
+        "total_tool_calls": 5,
+        "total_input_tokens": 843,
+        "total_output_tokens": 14764,
+        "wall_clock_seconds": 22.39,
+        "tool_breakdown": {
+          "Bash": 1,
+          "Read": 3,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "Read": 18672,
+          "Write": 2953
+        }
+      },
+      "quality_scores": {
+        "accuracy": 0.083,
+        "completeness": 0.054,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 7,
+      "agent": "traditional",
+      "metrics": {
+        "total_tool_calls": 27,
+        "total_input_tokens": 1875,
+        "total_output_tokens": 34948,
+        "wall_clock_seconds": 68.75,
+        "tool_breakdown": {
+          "Bash": 6,
+          "Glob": 1,
+          "Grep": 19,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 2445,
+          "Glob": 8346,
+          "Grep": 6004,
+          "Write": 2740
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.5
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 8,
+      "agent": "traditional",
+      "metrics": {
+        "total_tool_calls": 2,
+        "total_input_tokens": 85,
+        "total_output_tokens": 78,
+        "wall_clock_seconds": 4.27,
+        "tool_breakdown": {
+          "Bash": 1,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "Write": 220
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 9,
+      "agent": "traditional",
+      "metrics": {
+        "total_tool_calls": 3,
+        "total_input_tokens": 252,
+        "total_output_tokens": 434,
+        "wall_clock_seconds": 6.03,
+        "tool_breakdown": {
+          "Bash": 1,
+          "Glob": 1,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "Glob": 850,
+          "Write": 799
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 10,
+      "agent": "traditional",
+      "metrics": {
+        "total_tool_calls": 4,
+        "total_input_tokens": 380,
+        "total_output_tokens": 1593,
+        "wall_clock_seconds": 9.04,
+        "tool_breakdown": {
+          "Bash": 1,
+          "Grep": 2,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "Grep": 2597,
+          "Write": 1092
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 11,
+      "agent": "traditional",
+      "metrics": {
+        "total_tool_calls": 42,
+        "total_input_tokens": 2039,
+        "total_output_tokens": 1431,
+        "wall_clock_seconds": 52.92,
+        "tool_breakdown": {
+          "Bash": 1,
+          "Grep": 40,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "Grep": 83,
+          "Write": 2426
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 12,
+      "agent": "traditional",
+      "metrics": {
+        "total_tool_calls": 3,
+        "total_input_tokens": 252,
+        "total_output_tokens": 564,
+        "wall_clock_seconds": 4.91,
+        "tool_breakdown": {
+          "Bash": 1,
+          "Read": 1,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "Read": 1364,
+          "Write": 802
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 13,
+      "agent": "traditional",
+      "metrics": {
+        "total_tool_calls": 7,
+        "total_input_tokens": 756,
+        "total_output_tokens": 2638,
+        "wall_clock_seconds": 33.27,
+        "tool_breakdown": {
+          "Bash": 1,
+          "Grep": 5,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "Grep": 1673,
+          "Write": 2104
+        }
+      },
+      "quality_scores": {
+        "accuracy": 0.75,
+        "completeness": 0.7,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 14,
+      "agent": "traditional",
+      "metrics": {
+        "total_tool_calls": 4,
+        "total_input_tokens": 2614,
+        "total_output_tokens": 8778,
+        "wall_clock_seconds": 41.27,
+        "tool_breakdown": {
+          "Bash": 1,
+          "Grep": 2,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "Grep": 12503,
+          "Write": 10018
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 15,
+      "agent": "traditional",
+      "metrics": {
+        "total_tool_calls": 2,
+        "total_input_tokens": 1661,
+        "total_output_tokens": 1654,
+        "wall_clock_seconds": 53.52,
+        "tool_breakdown": {
+          "Bash": 1,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "Write": 6525
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 16,
+      "agent": "traditional",
+      "metrics": {
+        "total_tool_calls": 3,
+        "total_input_tokens": 1872,
+        "total_output_tokens": 3519,
+        "wall_clock_seconds": 25.14,
+        "tool_breakdown": {
+          "Bash": 1,
+          "Grep": 1,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "Grep": 6756,
+          "Write": 7229
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 17,
+      "agent": "traditional",
+      "metrics": {
+        "total_tool_calls": 11,
+        "total_input_tokens": 610,
+        "total_output_tokens": 527528,
+        "wall_clock_seconds": 18.5,
+        "tool_breakdown": {
+          "Bash": 1,
+          "Grep": 2,
+          "TaskOutput": 1,
+          "Read": 6,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "Grep": 3131,
+          "TaskOutput": 2098682,
+          "Read": 665,
+          "Write": 1102
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 18,
+      "agent": "traditional",
+      "metrics": {
+        "total_tool_calls": 8,
+        "total_input_tokens": 698,
+        "total_output_tokens": 3945,
+        "wall_clock_seconds": 19.48,
+        "tool_breakdown": {
+          "Bash": 1,
+          "Grep": 1,
+          "Read": 5,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "Grep": 2758,
+          "Read": 2210,
+          "Write": 1884
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 0.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 19,
+      "agent": "traditional",
+      "metrics": {
+        "total_tool_calls": 12,
+        "total_input_tokens": 3463,
+        "total_output_tokens": 7886,
+        "wall_clock_seconds": 72.44,
+        "tool_breakdown": {
+          "Bash": 7,
+          "Read": 2,
+          "Grep": 1,
+          "Write": 1,
+          "TaskOutput": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 833,
+          "Read": 2817,
+          "Grep": 7218,
+          "Write": 11375,
+          "TaskOutput": 1512
+        }
+      },
+      "quality_scores": {
+        "accuracy": 0.0,
+        "completeness": 0.0,
+        "structural_fidelity": 0.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": true
+    },
+    {
+      "task_id": 20,
+      "agent": "traditional",
+      "metrics": {
+        "total_tool_calls": 6,
+        "total_input_tokens": 1291,
+        "total_output_tokens": 19585,
+        "wall_clock_seconds": 55.85,
+        "tool_breakdown": {
+          "Bash": 2,
+          "Task": 1,
+          "Read": 2,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "Task": 1860,
+          "Read": 36708,
+          "Write": 2884
+        }
+      },
+      "quality_scores": {
+        "accuracy": 0.0,
+        "completeness": 0.0,
+        "structural_fidelity": 0.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 21,
+      "agent": "traditional",
+      "metrics": {
+        "total_tool_calls": 3,
+        "total_input_tokens": 955,
+        "total_output_tokens": 7305,
+        "wall_clock_seconds": 33.16,
+        "tool_breakdown": {
+          "Bash": 1,
+          "Read": 1,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "Read": 25527,
+          "Write": 3606
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 0.5,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 22,
+      "agent": "traditional",
+      "metrics": {
+        "total_tool_calls": 3,
+        "total_input_tokens": 591,
+        "total_output_tokens": 1670,
+        "wall_clock_seconds": 11.98,
+        "tool_breakdown": {
+          "Bash": 1,
+          "Grep": 1,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "Grep": 4469,
+          "Write": 2121
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 0.75,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 23,
+      "agent": "traditional",
+      "metrics": {
+        "total_tool_calls": 3,
+        "total_input_tokens": 1381,
+        "total_output_tokens": 4781,
+        "wall_clock_seconds": 47.13,
+        "tool_breakdown": {
+          "Bash": 1,
+          "Read": 1,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "Read": 13713,
+          "Write": 5321
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 24,
+      "agent": "traditional",
+      "metrics": {
+        "total_tool_calls": 7,
+        "total_input_tokens": 2216,
+        "total_output_tokens": 7317,
+        "wall_clock_seconds": 50.68,
+        "tool_breakdown": {
+          "Bash": 6,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 3597,
+          "Write": 7696
+        }
+      },
+      "quality_scores": {
+        "accuracy": 0.5,
+        "completeness": 0.427,
+        "structural_fidelity": 0.5,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 25,
+      "agent": "traditional",
+      "metrics": {
+        "total_tool_calls": 8,
+        "total_input_tokens": 549,
+        "total_output_tokens": 75373,
+        "wall_clock_seconds": 34.72,
+        "tool_breakdown": {
+          "Bash": 6,
+          "Grep": 1,
+          "Read": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 5336,
+          "Grep": 221298,
+          "Read": 48192
+        }
+      },
+      "quality_scores": {
+        "accuracy": 0.571,
+        "completeness": 0.502,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 26,
+      "agent": "traditional",
+      "metrics": {
+        "total_tool_calls": 15,
+        "total_input_tokens": 863,
+        "total_output_tokens": 11237,
+        "wall_clock_seconds": 71.21,
+        "tool_breakdown": {
+          "Bash": 6,
+          "Grep": 7,
+          "Read": 1,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 520,
+          "Grep": 5794,
+          "Read": 637,
+          "Write": 655
+        }
+      },
+      "quality_scores": {
+        "accuracy": 0.489,
+        "completeness": 0.416,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 27,
+      "agent": "traditional",
+      "metrics": {
+        "total_tool_calls": 7,
+        "total_input_tokens": 266,
+        "total_output_tokens": 2397,
+        "wall_clock_seconds": 41.92,
+        "tool_breakdown": {
+          "Bash": 3,
+          "Glob": 2,
+          "Write": 1,
+          "TaskOutput": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 388,
+          "Glob": 460,
+          "Write": 407,
+          "TaskOutput": 7113
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 28,
+      "agent": "traditional",
+      "metrics": {
+        "total_tool_calls": 5,
+        "total_input_tokens": 0,
+        "total_output_tokens": 0,
+        "wall_clock_seconds": 0.0,
+        "tool_breakdown": {
+          "unknown": 5
+        },
+        "per_tool_output_sizes": {
+          "unknown": 0
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 0.999,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 29,
+      "agent": "traditional",
+      "metrics": {
+        "total_tool_calls": 4,
+        "total_input_tokens": 0,
+        "total_output_tokens": 0,
+        "wall_clock_seconds": 0.0,
+        "tool_breakdown": {
+          "unknown": 4
+        },
+        "per_tool_output_sizes": {
+          "unknown": 0
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 30,
+      "agent": "traditional",
+      "metrics": {
+        "total_tool_calls": 5,
+        "total_input_tokens": 0,
+        "total_output_tokens": 0,
+        "wall_clock_seconds": 0.0,
+        "tool_breakdown": {
+          "unknown": 5
+        },
+        "per_tool_output_sizes": {
+          "unknown": 0
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 31,
+      "agent": "traditional",
+      "metrics": {
+        "total_tool_calls": 5,
+        "total_input_tokens": 0,
+        "total_output_tokens": 0,
+        "wall_clock_seconds": 0.0,
+        "tool_breakdown": {
+          "unknown": 5
+        },
+        "per_tool_output_sizes": {
+          "unknown": 0
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 32,
+      "agent": "traditional",
+      "metrics": {
+        "total_tool_calls": 5,
+        "total_input_tokens": 0,
+        "total_output_tokens": 0,
+        "wall_clock_seconds": 0.0,
+        "tool_breakdown": {
+          "unknown": 5
+        },
+        "per_tool_output_sizes": {
+          "unknown": 0
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 33,
+      "agent": "traditional",
+      "metrics": {
+        "total_tool_calls": 10,
+        "total_input_tokens": 0,
+        "total_output_tokens": 0,
+        "wall_clock_seconds": 0.0,
+        "tool_breakdown": {
+          "unknown": 10
+        },
+        "per_tool_output_sizes": {
+          "unknown": 0
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 34,
+      "agent": "traditional",
+      "metrics": {
+        "total_tool_calls": 3,
+        "total_input_tokens": 0,
+        "total_output_tokens": 0,
+        "wall_clock_seconds": 0.0,
+        "tool_breakdown": {
+          "unknown": 3
+        },
+        "per_tool_output_sizes": {
+          "unknown": 0
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 35,
+      "agent": "traditional",
+      "metrics": {
+        "total_tool_calls": 5,
+        "total_input_tokens": 0,
+        "total_output_tokens": 0,
+        "wall_clock_seconds": 0.0,
+        "tool_breakdown": {
+          "unknown": 5
+        },
+        "per_tool_output_sizes": {
+          "unknown": 0
+        }
+      },
+      "quality_scores": {
+        "accuracy": 0.9,
+        "completeness": 0.877,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 36,
+      "agent": "traditional",
+      "metrics": {
+        "total_tool_calls": 6,
+        "total_input_tokens": 0,
+        "total_output_tokens": 0,
+        "wall_clock_seconds": 0.0,
+        "tool_breakdown": {
+          "unknown": 6
+        },
+        "per_tool_output_sizes": {
+          "unknown": 0
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 37,
+      "agent": "traditional",
+      "metrics": {
+        "total_tool_calls": 3,
+        "total_input_tokens": 0,
+        "total_output_tokens": 0,
+        "wall_clock_seconds": 0.0,
+        "tool_breakdown": {
+          "unknown": 3
+        },
+        "per_tool_output_sizes": {
+          "unknown": 0
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 0.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 38,
+      "agent": "traditional",
+      "metrics": {
+        "total_tool_calls": 4,
+        "total_input_tokens": 0,
+        "total_output_tokens": 0,
+        "wall_clock_seconds": 0.0,
+        "tool_breakdown": {
+          "unknown": 4
+        },
+        "per_tool_output_sizes": {
+          "unknown": 0
+        }
+      },
+      "quality_scores": {
+        "accuracy": 0.0,
+        "completeness": 0.0,
+        "structural_fidelity": 0.0,
+        "synthesis_depth": 0.3
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 39,
+      "agent": "traditional",
+      "metrics": {
+        "total_tool_calls": 3,
+        "total_input_tokens": 0,
+        "total_output_tokens": 0,
+        "wall_clock_seconds": 0.0,
+        "tool_breakdown": {
+          "unknown": 3
+        },
+        "per_tool_output_sizes": {
+          "unknown": 0
+        }
+      },
+      "quality_scores": {
+        "accuracy": 0.0,
+        "completeness": 0.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.3
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 40,
+      "agent": "traditional",
+      "metrics": {
+        "total_tool_calls": 4,
+        "total_input_tokens": 0,
+        "total_output_tokens": 0,
+        "wall_clock_seconds": 0.0,
+        "tool_breakdown": {
+          "unknown": 4
+        },
+        "per_tool_output_sizes": {
+          "unknown": 0
+        }
+      },
+      "quality_scores": {
+        "accuracy": 0.6,
+        "completeness": 0.532,
+        "structural_fidelity": 0.0,
+        "synthesis_depth": 0.3
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 41,
+      "agent": "traditional",
+      "metrics": {
+        "total_tool_calls": 4,
+        "total_input_tokens": 0,
+        "total_output_tokens": 0,
+        "wall_clock_seconds": 0.0,
+        "tool_breakdown": {
+          "unknown": 4
+        },
+        "per_tool_output_sizes": {
+          "unknown": 0
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 0.0,
+        "synthesis_depth": 0.3
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 42,
+      "agent": "traditional",
+      "metrics": {
+        "total_tool_calls": 4,
+        "total_input_tokens": 0,
+        "total_output_tokens": 0,
+        "wall_clock_seconds": 0.0,
+        "tool_breakdown": {
+          "unknown": 4
+        },
+        "per_tool_output_sizes": {
+          "unknown": 0
+        }
+      },
+      "quality_scores": {
+        "accuracy": 0.358,
+        "completeness": 0.286,
+        "structural_fidelity": 0.0,
+        "synthesis_depth": 0.8
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 43,
+      "agent": "traditional",
+      "metrics": {
+        "total_tool_calls": 4,
+        "total_input_tokens": 0,
+        "total_output_tokens": 0,
+        "wall_clock_seconds": 0.0,
+        "tool_breakdown": {
+          "unknown": 4
+        },
+        "per_tool_output_sizes": {
+          "unknown": 0
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 0.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 44,
+      "agent": "traditional",
+      "metrics": {
+        "total_tool_calls": 4,
+        "total_input_tokens": 0,
+        "total_output_tokens": 0,
+        "wall_clock_seconds": 0.0,
+        "tool_breakdown": {
+          "unknown": 4
+        },
+        "per_tool_output_sizes": {
+          "unknown": 0
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 0.5,
+        "synthesis_depth": 0.3
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 45,
+      "agent": "traditional",
+      "metrics": {
+        "total_tool_calls": 4,
+        "total_input_tokens": 0,
+        "total_output_tokens": 0,
+        "wall_clock_seconds": 0.0,
+        "tool_breakdown": {
+          "unknown": 4
+        },
+        "per_tool_output_sizes": {
+          "unknown": 0
+        }
+      },
+      "quality_scores": {
+        "accuracy": 0.97,
+        "completeness": 0.963,
+        "structural_fidelity": 0.0,
+        "synthesis_depth": 0.8
+      },
+      "has_result": true,
+      "instrumented": true,
+      "python_escape_detected": false
+    }
+  ],
+  "comparisons": [
+    {
+      "task_id": 1,
+      "context_tokens": {
+        "ptc": 0.527,
+        "traditional": 0.473,
+        "ptc_raw": 5108,
+        "trad_raw": 5681
+      },
+      "tool_calls": {
+        "ptc": 0.5,
+        "traditional": 0.5,
+        "ptc_raw": 3,
+        "trad_raw": 3
+      },
+      "wall_clock": {
+        "ptc": 0.383,
+        "traditional": 0.617,
+        "ptc_raw": 50.23,
+        "trad_raw": 31.22
+      },
+      "accuracy": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "completeness": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "structural_fidelity": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "synthesis_depth": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "instrumentation": {
+        "ptc_instrumented": true,
+        "traditional_instrumented": true,
+        "identical_results": true
+      },
+      "composite": {
+        "ptc": 0.72,
+        "traditional": 0.73,
+        "winner": "traditional"
+      }
+    },
+    {
+      "task_id": 2,
+      "context_tokens": {
+        "ptc": 0.958,
+        "traditional": 0.042,
+        "ptc_raw": 3067,
+        "trad_raw": 69483
+      },
+      "tool_calls": {
+        "ptc": 0.864,
+        "traditional": 0.136,
+        "ptc_raw": 3,
+        "trad_raw": 19
+      },
+      "wall_clock": {
+        "ptc": 0.611,
+        "traditional": 0.389,
+        "ptc_raw": 27.56,
+        "trad_raw": 43.26
+      },
+      "accuracy": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "completeness": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "structural_fidelity": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "synthesis_depth": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "instrumentation": {
+        "ptc_instrumented": true,
+        "traditional_instrumented": true,
+        "identical_results": true
+      },
+      "composite": {
+        "ptc": 0.887,
+        "traditional": 0.563,
+        "winner": "ptc"
+      }
+    },
+    {
+      "task_id": 3,
+      "context_tokens": {
+        "ptc": 0.453,
+        "traditional": 0.547,
+        "ptc_raw": 775,
+        "trad_raw": 642
+      },
+      "tool_calls": {
+        "ptc": 0.571,
+        "traditional": 0.429,
+        "ptc_raw": 3,
+        "trad_raw": 4
+      },
+      "wall_clock": {
+        "ptc": 0.332,
+        "traditional": 0.668,
+        "ptc_raw": 15.8,
+        "trad_raw": 7.84
+      },
+      "accuracy": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "completeness": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "structural_fidelity": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "synthesis_depth": {
+        "ptc": 0.5,
+        "traditional": 0.5
+      },
+      "instrumentation": {
+        "ptc_instrumented": true,
+        "traditional_instrumented": true,
+        "identical_results": true
+      },
+      "composite": {
+        "ptc": 0.729,
+        "traditional": 0.771,
+        "winner": "traditional"
+      }
+    },
+    {
+      "task_id": 4,
+      "context_tokens": {
+        "ptc": 0.333,
+        "traditional": 0.667,
+        "ptc_raw": 11210,
+        "trad_raw": 5609
+      },
+      "tool_calls": {
+        "ptc": 0.4,
+        "traditional": 0.6,
+        "ptc_raw": 3,
+        "trad_raw": 2
+      },
+      "wall_clock": {
+        "ptc": 0.525,
+        "traditional": 0.475,
+        "ptc_raw": 73.48,
+        "trad_raw": 81.28
+      },
+      "accuracy": {
+        "ptc": 0.892,
+        "traditional": 0.892
+      },
+      "completeness": {
+        "ptc": 0.867,
+        "traditional": 0.867
+      },
+      "structural_fidelity": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "synthesis_depth": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "instrumentation": {
+        "ptc_instrumented": true,
+        "traditional_instrumented": true,
+        "identical_results": true
+      },
+      "composite": {
+        "ptc": 0.629,
+        "traditional": 0.727,
+        "winner": "traditional"
+      }
+    },
+    {
+      "task_id": 5,
+      "context_tokens": {
+        "ptc": 0.636,
+        "traditional": 0.364,
+        "ptc_raw": 1170,
+        "trad_raw": 2047
+      },
+      "tool_calls": {
+        "ptc": 0.875,
+        "traditional": 0.125,
+        "ptc_raw": 3,
+        "trad_raw": 21
+      },
+      "wall_clock": {
+        "ptc": 0.658,
+        "traditional": 0.342,
+        "ptc_raw": 19.6,
+        "trad_raw": 37.76
+      },
+      "accuracy": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "completeness": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "structural_fidelity": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "synthesis_depth": {
+        "ptc": 0.5,
+        "traditional": 0.5
+      },
+      "instrumentation": {
+        "ptc_instrumented": true,
+        "traditional_instrumented": true,
+        "identical_results": true
+      },
+      "composite": {
+        "ptc": 0.837,
+        "traditional": 0.663,
+        "winner": "ptc"
+      }
+    },
+    {
+      "task_id": 6,
+      "context_tokens": {
+        "ptc": 0.772,
+        "traditional": 0.228,
+        "ptc_raw": 4367,
+        "trad_raw": 14764
+      },
+      "tool_calls": {
+        "ptc": 0.556,
+        "traditional": 0.444,
+        "ptc_raw": 4,
+        "trad_raw": 5
+      },
+      "wall_clock": {
+        "ptc": 0.443,
+        "traditional": 0.557,
+        "ptc_raw": 28.12,
+        "trad_raw": 22.39
+      },
+      "accuracy": {
+        "ptc": 0.083,
+        "traditional": 0.083
+      },
+      "completeness": {
+        "ptc": 0.054,
+        "traditional": 0.054
+      },
+      "structural_fidelity": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "synthesis_depth": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "instrumentation": {
+        "ptc_instrumented": true,
+        "traditional_instrumented": true,
+        "identical_results": true
+      },
+      "composite": {
+        "ptc": 0.422,
+        "traditional": 0.286,
+        "winner": "ptc"
+      }
+    },
+    {
+      "task_id": 7,
+      "context_tokens": {
+        "ptc": 0.957,
+        "traditional": 0.043,
+        "ptc_raw": 1554,
+        "trad_raw": 34948
+      },
+      "tool_calls": {
+        "ptc": 0.871,
+        "traditional": 0.129,
+        "ptc_raw": 4,
+        "trad_raw": 27
+      },
+      "wall_clock": {
+        "ptc": 0.632,
+        "traditional": 0.368,
+        "ptc_raw": 39.98,
+        "trad_raw": 68.75
+      },
+      "accuracy": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "completeness": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "structural_fidelity": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "synthesis_depth": {
+        "ptc": 0.5,
+        "traditional": 0.5
+      },
+      "instrumentation": {
+        "ptc_instrumented": true,
+        "traditional_instrumented": true,
+        "identical_results": true
+      },
+      "composite": {
+        "ptc": 0.915,
+        "traditional": 0.585,
+        "winner": "ptc"
+      }
+    },
+    {
+      "task_id": 8,
+      "context_tokens": {
+        "ptc": 0.459,
+        "traditional": 0.541,
+        "ptc_raw": 92,
+        "trad_raw": 78
+      },
+      "tool_calls": {
+        "ptc": 0.4,
+        "traditional": 0.6,
+        "ptc_raw": 3,
+        "trad_raw": 2
+      },
+      "wall_clock": {
+        "ptc": 0.428,
+        "traditional": 0.572,
+        "ptc_raw": 5.71,
+        "trad_raw": 4.27
+      },
+      "accuracy": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "completeness": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "structural_fidelity": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "synthesis_depth": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "instrumentation": {
+        "ptc_instrumented": true,
+        "traditional_instrumented": true,
+        "identical_results": true
+      },
+      "composite": {
+        "ptc": 0.698,
+        "traditional": 0.752,
+        "winner": "traditional"
+      }
+    },
+    {
+      "task_id": 9,
+      "context_tokens": {
+        "ptc": 0.501,
+        "traditional": 0.499,
+        "ptc_raw": 432,
+        "trad_raw": 434
+      },
+      "tool_calls": {
+        "ptc": 0.5,
+        "traditional": 0.5,
+        "ptc_raw": 3,
+        "trad_raw": 3
+      },
+      "wall_clock": {
+        "ptc": 0.445,
+        "traditional": 0.555,
+        "ptc_raw": 7.52,
+        "trad_raw": 6.03
+      },
+      "accuracy": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "completeness": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "structural_fidelity": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "synthesis_depth": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "instrumentation": {
+        "ptc_instrumented": true,
+        "traditional_instrumented": true,
+        "identical_results": true
+      },
+      "composite": {
+        "ptc": 0.72,
+        "traditional": 0.73,
+        "winner": "traditional"
+      }
+    },
+    {
+      "task_id": 10,
+      "context_tokens": {
+        "ptc": 0.747,
+        "traditional": 0.253,
+        "ptc_raw": 539,
+        "trad_raw": 1593
+      },
+      "tool_calls": {
+        "ptc": 0.571,
+        "traditional": 0.429,
+        "ptc_raw": 3,
+        "trad_raw": 4
+      },
+      "wall_clock": {
+        "ptc": 0.389,
+        "traditional": 0.611,
+        "ptc_raw": 14.2,
+        "trad_raw": 9.04
+      },
+      "accuracy": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "completeness": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "structural_fidelity": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "synthesis_depth": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "instrumentation": {
+        "ptc_instrumented": true,
+        "traditional_instrumented": true,
+        "identical_results": true
+      },
+      "composite": {
+        "ptc": 0.783,
+        "traditional": 0.667,
+        "winner": "ptc"
+      }
+    },
+    {
+      "task_id": 11,
+      "context_tokens": {
+        "ptc": 0.51,
+        "traditional": 0.49,
+        "ptc_raw": 1375,
+        "trad_raw": 1431
+      },
+      "tool_calls": {
+        "ptc": 0.933,
+        "traditional": 0.067,
+        "ptc_raw": 3,
+        "trad_raw": 42
+      },
+      "wall_clock": {
+        "ptc": 0.755,
+        "traditional": 0.245,
+        "ptc_raw": 17.2,
+        "trad_raw": 52.92
+      },
+      "accuracy": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "completeness": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "structural_fidelity": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "synthesis_depth": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "instrumentation": {
+        "ptc_instrumented": true,
+        "traditional_instrumented": true,
+        "identical_results": true
+      },
+      "composite": {
+        "ptc": 0.796,
+        "traditional": 0.654,
+        "winner": "ptc"
+      }
+    },
+    {
+      "task_id": 12,
+      "context_tokens": {
+        "ptc": 0.665,
+        "traditional": 0.335,
+        "ptc_raw": 284,
+        "trad_raw": 564
+      },
+      "tool_calls": {
+        "ptc": 0.5,
+        "traditional": 0.5,
+        "ptc_raw": 3,
+        "trad_raw": 3
+      },
+      "wall_clock": {
+        "ptc": 0.244,
+        "traditional": 0.756,
+        "ptc_raw": 15.19,
+        "trad_raw": 4.91
+      },
+      "accuracy": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "completeness": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "structural_fidelity": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "synthesis_depth": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "instrumentation": {
+        "ptc_instrumented": true,
+        "traditional_instrumented": true,
+        "identical_results": true
+      },
+      "composite": {
+        "ptc": 0.741,
+        "traditional": 0.709,
+        "winner": "ptc"
+      }
+    },
+    {
+      "task_id": 13,
+      "context_tokens": {
+        "ptc": 0.676,
+        "traditional": 0.324,
+        "ptc_raw": 1266,
+        "trad_raw": 2638
+      },
+      "tool_calls": {
+        "ptc": 0.7,
+        "traditional": 0.3,
+        "ptc_raw": 3,
+        "trad_raw": 7
+      },
+      "wall_clock": {
+        "ptc": 0.621,
+        "traditional": 0.379,
+        "ptc_raw": 20.33,
+        "trad_raw": 33.27
+      },
+      "accuracy": {
+        "ptc": 0.75,
+        "traditional": 0.75
+      },
+      "completeness": {
+        "ptc": 0.7,
+        "traditional": 0.7
+      },
+      "structural_fidelity": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "synthesis_depth": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "instrumentation": {
+        "ptc_instrumented": true,
+        "traditional_instrumented": true,
+        "identical_results": true
+      },
+      "composite": {
+        "ptc": 0.694,
+        "traditional": 0.541,
+        "winner": "ptc"
+      }
+    },
+    {
+      "task_id": 14,
+      "context_tokens": {
+        "ptc": 0.47,
+        "traditional": 0.53,
+        "ptc_raw": 9901,
+        "trad_raw": 8778
+      },
+      "tool_calls": {
+        "ptc": 0.571,
+        "traditional": 0.429,
+        "ptc_raw": 3,
+        "trad_raw": 4
+      },
+      "wall_clock": {
+        "ptc": 0.405,
+        "traditional": 0.595,
+        "ptc_raw": 60.71,
+        "trad_raw": 41.27
+      },
+      "accuracy": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "completeness": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "structural_fidelity": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "synthesis_depth": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "instrumentation": {
+        "ptc_instrumented": true,
+        "traditional_instrumented": true,
+        "identical_results": true
+      },
+      "composite": {
+        "ptc": 0.715,
+        "traditional": 0.735,
+        "winner": "traditional"
+      }
+    },
+    {
+      "task_id": 15,
+      "context_tokens": {
+        "ptc": 0.326,
+        "traditional": 0.674,
+        "ptc_raw": 3424,
+        "trad_raw": 1654
+      },
+      "tool_calls": {
+        "ptc": 0.167,
+        "traditional": 0.833,
+        "ptc_raw": 10,
+        "trad_raw": 2
+      },
+      "wall_clock": {
+        "ptc": 0.398,
+        "traditional": 0.602,
+        "ptc_raw": 80.9,
+        "trad_raw": 53.52
+      },
+      "accuracy": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "completeness": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "structural_fidelity": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "synthesis_depth": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "instrumentation": {
+        "ptc_instrumented": true,
+        "traditional_instrumented": true,
+        "identical_results": true
+      },
+      "composite": {
+        "ptc": 0.638,
+        "traditional": 0.812,
+        "winner": "traditional"
+      }
+    },
+    {
+      "task_id": 16,
+      "context_tokens": {
+        "ptc": 0.46,
+        "traditional": 0.54,
+        "ptc_raw": 4125,
+        "trad_raw": 3519
+      },
+      "tool_calls": {
+        "ptc": 0.5,
+        "traditional": 0.5,
+        "ptc_raw": 3,
+        "trad_raw": 3
+      },
+      "wall_clock": {
+        "ptc": 0.437,
+        "traditional": 0.563,
+        "ptc_raw": 32.4,
+        "trad_raw": 25.14
+      },
+      "accuracy": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "completeness": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "structural_fidelity": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "synthesis_depth": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "instrumentation": {
+        "ptc_instrumented": true,
+        "traditional_instrumented": true,
+        "identical_results": false
+      },
+      "composite": {
+        "ptc": 0.709,
+        "traditional": 0.741,
+        "winner": "traditional"
+      }
+    },
+    {
+      "task_id": 17,
+      "context_tokens": {
+        "ptc": 0.999,
+        "traditional": 0.001,
+        "ptc_raw": 689,
+        "trad_raw": 527528
+      },
+      "tool_calls": {
+        "ptc": 0.786,
+        "traditional": 0.214,
+        "ptc_raw": 3,
+        "trad_raw": 11
+      },
+      "wall_clock": {
+        "ptc": 0.537,
+        "traditional": 0.463,
+        "ptc_raw": 15.94,
+        "trad_raw": 18.5
+      },
+      "accuracy": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "completeness": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "structural_fidelity": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "synthesis_depth": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "instrumentation": {
+        "ptc_instrumented": true,
+        "traditional_instrumented": true,
+        "identical_results": true
+      },
+      "composite": {
+        "ptc": 0.882,
+        "traditional": 0.568,
+        "winner": "ptc"
+      }
+    },
+    {
+      "task_id": 18,
+      "context_tokens": {
+        "ptc": 0.013,
+        "traditional": 0.987,
+        "ptc_raw": 307340,
+        "trad_raw": 3945
+      },
+      "tool_calls": {
+        "ptc": 0.667,
+        "traditional": 0.333,
+        "ptc_raw": 4,
+        "trad_raw": 8
+      },
+      "wall_clock": {
+        "ptc": 0.469,
+        "traditional": 0.531,
+        "ptc_raw": 22.07,
+        "trad_raw": 19.48
+      },
+      "accuracy": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "completeness": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "structural_fidelity": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "synthesis_depth": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "instrumentation": {
+        "ptc_instrumented": true,
+        "traditional_instrumented": true,
+        "identical_results": true
+      },
+      "composite": {
+        "ptc": 0.517,
+        "traditional": 0.733,
+        "winner": "traditional"
+      }
+    },
+    {
+      "task_id": 19,
+      "context_tokens": {
+        "ptc": 0.547,
+        "traditional": 0.453,
+        "ptc_raw": 6543,
+        "trad_raw": 7886
+      },
+      "tool_calls": {
+        "ptc": 0.8,
+        "traditional": 0.2,
+        "ptc_raw": 3,
+        "trad_raw": 12
+      },
+      "wall_clock": {
+        "ptc": 0.606,
+        "traditional": 0.394,
+        "ptc_raw": 47.11,
+        "trad_raw": 72.44
+      },
+      "accuracy": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "completeness": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "structural_fidelity": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "synthesis_depth": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "instrumentation": {
+        "ptc_instrumented": true,
+        "traditional_instrumented": true,
+        "identical_results": true
+      },
+      "composite": {
+        "ptc": 0.277,
+        "traditional": 0.138,
+        "winner": "ptc"
+      }
+    },
+    {
+      "task_id": 20,
+      "context_tokens": {
+        "ptc": 0.938,
+        "traditional": 0.062,
+        "ptc_raw": 1292,
+        "trad_raw": 19585
+      },
+      "tool_calls": {
+        "ptc": 0.667,
+        "traditional": 0.333,
+        "ptc_raw": 3,
+        "trad_raw": 6
+      },
+      "wall_clock": {
+        "ptc": 0.767,
+        "traditional": 0.233,
+        "ptc_raw": 17.0,
+        "trad_raw": 55.85
+      },
+      "accuracy": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "completeness": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "structural_fidelity": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "synthesis_depth": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "instrumentation": {
+        "ptc_instrumented": true,
+        "traditional_instrumented": true,
+        "identical_results": true
+      },
+      "composite": {
+        "ptc": 0.378,
+        "traditional": 0.072,
+        "winner": "ptc"
+      }
+    },
+    {
+      "task_id": 21,
+      "context_tokens": {
+        "ptc": 0.816,
+        "traditional": 0.184,
+        "ptc_raw": 1645,
+        "trad_raw": 7305
+      },
+      "tool_calls": {
+        "ptc": 0.5,
+        "traditional": 0.5,
+        "ptc_raw": 3,
+        "trad_raw": 3
+      },
+      "wall_clock": {
+        "ptc": 0.64,
+        "traditional": 0.36,
+        "ptc_raw": 18.63,
+        "trad_raw": 33.16
+      },
+      "accuracy": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "completeness": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "structural_fidelity": {
+        "ptc": 0.5,
+        "traditional": 0.5
+      },
+      "synthesis_depth": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "instrumentation": {
+        "ptc_instrumented": true,
+        "traditional_instrumented": true,
+        "identical_results": true
+      },
+      "composite": {
+        "ptc": 0.768,
+        "traditional": 0.582,
+        "winner": "ptc"
+      }
+    },
+    {
+      "task_id": 22,
+      "context_tokens": {
+        "ptc": 0.51,
+        "traditional": 0.49,
+        "ptc_raw": 1603,
+        "trad_raw": 1670
+      },
+      "tool_calls": {
+        "ptc": 0.5,
+        "traditional": 0.5,
+        "ptc_raw": 3,
+        "trad_raw": 3
+      },
+      "wall_clock": {
+        "ptc": 0.38,
+        "traditional": 0.62,
+        "ptc_raw": 19.51,
+        "trad_raw": 11.98
+      },
+      "accuracy": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "completeness": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "structural_fidelity": {
+        "ptc": 0.75,
+        "traditional": 0.75
+      },
+      "synthesis_depth": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "instrumentation": {
+        "ptc_instrumented": true,
+        "traditional_instrumented": true,
+        "identical_results": true
+      },
+      "composite": {
+        "ptc": 0.691,
+        "traditional": 0.71,
+        "winner": "traditional"
+      }
+    },
+    {
+      "task_id": 23,
+      "context_tokens": {
+        "ptc": 0.67,
+        "traditional": 0.33,
+        "ptc_raw": 2356,
+        "trad_raw": 4781
+      },
+      "tool_calls": {
+        "ptc": 0.5,
+        "traditional": 0.5,
+        "ptc_raw": 3,
+        "trad_raw": 3
+      },
+      "wall_clock": {
+        "ptc": 0.617,
+        "traditional": 0.383,
+        "ptc_raw": 29.27,
+        "trad_raw": 47.13
+      },
+      "accuracy": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "completeness": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "structural_fidelity": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "synthesis_depth": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "instrumentation": {
+        "ptc_instrumented": true,
+        "traditional_instrumented": true,
+        "identical_results": true
+      },
+      "composite": {
+        "ptc": 0.779,
+        "traditional": 0.671,
+        "winner": "ptc"
+      }
+    },
+    {
+      "task_id": 24,
+      "context_tokens": {
+        "ptc": 0.661,
+        "traditional": 0.339,
+        "ptc_raw": 3753,
+        "trad_raw": 7317
+      },
+      "tool_calls": {
+        "ptc": 0.7,
+        "traditional": 0.3,
+        "ptc_raw": 3,
+        "trad_raw": 7
+      },
+      "wall_clock": {
+        "ptc": 0.555,
+        "traditional": 0.445,
+        "ptc_raw": 40.63,
+        "trad_raw": 50.68
+      },
+      "accuracy": {
+        "ptc": 0.5,
+        "traditional": 0.5
+      },
+      "completeness": {
+        "ptc": 0.427,
+        "traditional": 0.427
+      },
+      "structural_fidelity": {
+        "ptc": 0.5,
+        "traditional": 0.5
+      },
+      "synthesis_depth": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "instrumentation": {
+        "ptc_instrumented": true,
+        "traditional_instrumented": true,
+        "identical_results": true
+      },
+      "composite": {
+        "ptc": 0.53,
+        "traditional": 0.398,
+        "winner": "ptc"
+      }
+    },
+    {
+      "task_id": 25,
+      "context_tokens": {
+        "ptc": 0.668,
+        "traditional": 0.332,
+        "ptc_raw": 37484,
+        "trad_raw": 75373
+      },
+      "tool_calls": {
+        "ptc": 0.381,
+        "traditional": 0.619,
+        "ptc_raw": 13,
+        "trad_raw": 8
+      },
+      "wall_clock": {
+        "ptc": 0.309,
+        "traditional": 0.691,
+        "ptc_raw": 77.57,
+        "trad_raw": 34.72
+      },
+      "accuracy": {
+        "ptc": 0.571,
+        "traditional": 0.571
+      },
+      "completeness": {
+        "ptc": 0.502,
+        "traditional": 0.502
+      },
+      "structural_fidelity": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "synthesis_depth": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "instrumentation": {
+        "ptc_instrumented": true,
+        "traditional_instrumented": true,
+        "identical_results": true
+      },
+      "composite": {
+        "ptc": 0.443,
+        "traditional": 0.532,
+        "winner": "traditional"
+      }
+    },
+    {
+      "task_id": 26,
+      "context_tokens": {
+        "ptc": 0.975,
+        "traditional": 0.025,
+        "ptc_raw": 292,
+        "trad_raw": 11237
+      },
+      "tool_calls": {
+        "ptc": 0.833,
+        "traditional": 0.167,
+        "ptc_raw": 3,
+        "trad_raw": 15
+      },
+      "wall_clock": {
+        "ptc": 0.805,
+        "traditional": 0.195,
+        "ptc_raw": 17.21,
+        "trad_raw": 71.21
+      },
+      "accuracy": {
+        "ptc": 0.489,
+        "traditional": 0.489
+      },
+      "completeness": {
+        "ptc": 0.416,
+        "traditional": 0.416
+      },
+      "structural_fidelity": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "synthesis_depth": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "instrumentation": {
+        "ptc_instrumented": true,
+        "traditional_instrumented": true,
+        "identical_results": true
+      },
+      "composite": {
+        "ptc": 0.692,
+        "traditional": 0.327,
+        "winner": "ptc"
+      }
+    },
+    {
+      "task_id": 27,
+      "context_tokens": {
+        "ptc": 0.475,
+        "traditional": 0.525,
+        "ptc_raw": 2649,
+        "trad_raw": 2397
+      },
+      "tool_calls": {
+        "ptc": 0.583,
+        "traditional": 0.417,
+        "ptc_raw": 5,
+        "trad_raw": 7
+      },
+      "wall_clock": {
+        "ptc": 0.501,
+        "traditional": 0.499,
+        "ptc_raw": 41.69,
+        "trad_raw": 41.92
+      },
+      "accuracy": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "completeness": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "structural_fidelity": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "synthesis_depth": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "instrumentation": {
+        "ptc_instrumented": true,
+        "traditional_instrumented": true,
+        "identical_results": false
+      },
+      "composite": {
+        "ptc": 0.727,
+        "traditional": 0.723,
+        "winner": "ptc"
+      }
+    },
+    {
+      "task_id": 28,
+      "context_tokens": {
+        "ptc": 0.5,
+        "traditional": 0.5,
+        "ptc_raw": 0,
+        "trad_raw": 0
+      },
+      "tool_calls": {
+        "ptc": 0.714,
+        "traditional": 0.286,
+        "ptc_raw": 2,
+        "trad_raw": 5
+      },
+      "wall_clock": {
+        "ptc": 0.5,
+        "traditional": 0.5,
+        "ptc_raw": 0,
+        "trad_raw": 0
+      },
+      "accuracy": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "completeness": {
+        "ptc": 0.999,
+        "traditional": 0.999
+      },
+      "structural_fidelity": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "synthesis_depth": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "instrumentation": {
+        "ptc_instrumented": true,
+        "traditional_instrumented": true,
+        "identical_results": true
+      },
+      "composite": {
+        "ptc": 0.746,
+        "traditional": 0.703,
+        "winner": "ptc"
+      }
+    },
+    {
+      "task_id": 29,
+      "context_tokens": {
+        "ptc": 0.5,
+        "traditional": 0.5,
+        "ptc_raw": 0,
+        "trad_raw": 0
+      },
+      "tool_calls": {
+        "ptc": 0.667,
+        "traditional": 0.333,
+        "ptc_raw": 2,
+        "trad_raw": 4
+      },
+      "wall_clock": {
+        "ptc": 0.5,
+        "traditional": 0.5,
+        "ptc_raw": 0,
+        "trad_raw": 0
+      },
+      "accuracy": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "completeness": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "structural_fidelity": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "synthesis_depth": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "instrumentation": {
+        "ptc_instrumented": true,
+        "traditional_instrumented": true,
+        "identical_results": false
+      },
+      "composite": {
+        "ptc": 0.742,
+        "traditional": 0.708,
+        "winner": "ptc"
+      }
+    },
+    {
+      "task_id": 30,
+      "context_tokens": {
+        "ptc": 0.5,
+        "traditional": 0.5,
+        "ptc_raw": 0,
+        "trad_raw": 0
+      },
+      "tool_calls": {
+        "ptc": 0.714,
+        "traditional": 0.286,
+        "ptc_raw": 2,
+        "trad_raw": 5
+      },
+      "wall_clock": {
+        "ptc": 0.5,
+        "traditional": 0.5,
+        "ptc_raw": 0,
+        "trad_raw": 0
+      },
+      "accuracy": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "completeness": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "structural_fidelity": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "synthesis_depth": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "instrumentation": {
+        "ptc_instrumented": true,
+        "traditional_instrumented": true,
+        "identical_results": false
+      },
+      "composite": {
+        "ptc": 0.746,
+        "traditional": 0.704,
+        "winner": "ptc"
+      }
+    },
+    {
+      "task_id": 31,
+      "context_tokens": {
+        "ptc": 0.5,
+        "traditional": 0.5,
+        "ptc_raw": 0,
+        "trad_raw": 0
+      },
+      "tool_calls": {
+        "ptc": 0.714,
+        "traditional": 0.286,
+        "ptc_raw": 2,
+        "trad_raw": 5
+      },
+      "wall_clock": {
+        "ptc": 0.5,
+        "traditional": 0.5,
+        "ptc_raw": 0,
+        "trad_raw": 0
+      },
+      "accuracy": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "completeness": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "structural_fidelity": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "synthesis_depth": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "instrumentation": {
+        "ptc_instrumented": true,
+        "traditional_instrumented": true,
+        "identical_results": false
+      },
+      "composite": {
+        "ptc": 0.746,
+        "traditional": 0.704,
+        "winner": "ptc"
+      }
+    },
+    {
+      "task_id": 32,
+      "context_tokens": {
+        "ptc": 0.5,
+        "traditional": 0.5,
+        "ptc_raw": 0,
+        "trad_raw": 0
+      },
+      "tool_calls": {
+        "ptc": 0.714,
+        "traditional": 0.286,
+        "ptc_raw": 2,
+        "trad_raw": 5
+      },
+      "wall_clock": {
+        "ptc": 0.5,
+        "traditional": 0.5,
+        "ptc_raw": 0,
+        "trad_raw": 0
+      },
+      "accuracy": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "completeness": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "structural_fidelity": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "synthesis_depth": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "instrumentation": {
+        "ptc_instrumented": true,
+        "traditional_instrumented": true,
+        "identical_results": true
+      },
+      "composite": {
+        "ptc": 0.746,
+        "traditional": 0.704,
+        "winner": "ptc"
+      }
+    },
+    {
+      "task_id": 33,
+      "context_tokens": {
+        "ptc": 0.5,
+        "traditional": 0.5,
+        "ptc_raw": 0,
+        "trad_raw": 0
+      },
+      "tool_calls": {
+        "ptc": 0.833,
+        "traditional": 0.167,
+        "ptc_raw": 2,
+        "trad_raw": 10
+      },
+      "wall_clock": {
+        "ptc": 0.5,
+        "traditional": 0.5,
+        "ptc_raw": 0,
+        "trad_raw": 0
+      },
+      "accuracy": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "completeness": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "structural_fidelity": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "synthesis_depth": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "instrumentation": {
+        "ptc_instrumented": true,
+        "traditional_instrumented": true,
+        "identical_results": false
+      },
+      "composite": {
+        "ptc": 0.758,
+        "traditional": 0.692,
+        "winner": "ptc"
+      }
+    },
+    {
+      "task_id": 34,
+      "context_tokens": {
+        "ptc": 0.5,
+        "traditional": 0.5,
+        "ptc_raw": 0,
+        "trad_raw": 0
+      },
+      "tool_calls": {
+        "ptc": 0.6,
+        "traditional": 0.4,
+        "ptc_raw": 2,
+        "trad_raw": 3
+      },
+      "wall_clock": {
+        "ptc": 0.5,
+        "traditional": 0.5,
+        "ptc_raw": 0,
+        "trad_raw": 0
+      },
+      "accuracy": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "completeness": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "structural_fidelity": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "synthesis_depth": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "instrumentation": {
+        "ptc_instrumented": true,
+        "traditional_instrumented": true,
+        "identical_results": true
+      },
+      "composite": {
+        "ptc": 0.735,
+        "traditional": 0.715,
+        "winner": "ptc"
+      }
+    },
+    {
+      "task_id": 35,
+      "context_tokens": {
+        "ptc": 0.5,
+        "traditional": 0.5,
+        "ptc_raw": 0,
+        "trad_raw": 0
+      },
+      "tool_calls": {
+        "ptc": 0.714,
+        "traditional": 0.286,
+        "ptc_raw": 2,
+        "trad_raw": 5
+      },
+      "wall_clock": {
+        "ptc": 0.5,
+        "traditional": 0.5,
+        "ptc_raw": 0,
+        "trad_raw": 0
+      },
+      "accuracy": {
+        "ptc": 1.0,
+        "traditional": 0.9
+      },
+      "completeness": {
+        "ptc": 1.0,
+        "traditional": 0.877
+      },
+      "structural_fidelity": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "synthesis_depth": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "instrumentation": {
+        "ptc_instrumented": true,
+        "traditional_instrumented": true,
+        "identical_results": false
+      },
+      "composite": {
+        "ptc": 0.746,
+        "traditional": 0.66,
+        "winner": "ptc"
+      }
+    },
+    {
+      "task_id": 36,
+      "context_tokens": {
+        "ptc": 0.5,
+        "traditional": 0.5,
+        "ptc_raw": 0,
+        "trad_raw": 0
+      },
+      "tool_calls": {
+        "ptc": 0.75,
+        "traditional": 0.25,
+        "ptc_raw": 2,
+        "trad_raw": 6
+      },
+      "wall_clock": {
+        "ptc": 0.5,
+        "traditional": 0.5,
+        "ptc_raw": 0,
+        "trad_raw": 0
+      },
+      "accuracy": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "completeness": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "structural_fidelity": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "synthesis_depth": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "instrumentation": {
+        "ptc_instrumented": true,
+        "traditional_instrumented": true,
+        "identical_results": false
+      },
+      "composite": {
+        "ptc": 0.75,
+        "traditional": 0.7,
+        "winner": "ptc"
+      }
+    },
+    {
+      "task_id": 37,
+      "context_tokens": {
+        "ptc": 0.5,
+        "traditional": 0.5,
+        "ptc_raw": 0,
+        "trad_raw": 0
+      },
+      "tool_calls": {
+        "ptc": 0.6,
+        "traditional": 0.4,
+        "ptc_raw": 2,
+        "trad_raw": 3
+      },
+      "wall_clock": {
+        "ptc": 0.5,
+        "traditional": 0.5,
+        "ptc_raw": 0,
+        "trad_raw": 0
+      },
+      "accuracy": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "completeness": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "structural_fidelity": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "synthesis_depth": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "instrumentation": {
+        "ptc_instrumented": true,
+        "traditional_instrumented": true,
+        "identical_results": true
+      },
+      "composite": {
+        "ptc": 0.635,
+        "traditional": 0.615,
+        "winner": "ptc"
+      }
+    },
+    {
+      "task_id": 38,
+      "context_tokens": {
+        "ptc": 0.5,
+        "traditional": 0.5,
+        "ptc_raw": 0,
+        "trad_raw": 0
+      },
+      "tool_calls": {
+        "ptc": 0.667,
+        "traditional": 0.333,
+        "ptc_raw": 2,
+        "trad_raw": 4
+      },
+      "wall_clock": {
+        "ptc": 0.5,
+        "traditional": 0.5,
+        "ptc_raw": 0,
+        "trad_raw": 0
+      },
+      "accuracy": {
+        "ptc": 0.933,
+        "traditional": 0.0
+      },
+      "completeness": {
+        "ptc": 0.917,
+        "traditional": 0.0
+      },
+      "structural_fidelity": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "synthesis_depth": {
+        "ptc": 0.3,
+        "traditional": 0.3
+      },
+      "instrumentation": {
+        "ptc_instrumented": true,
+        "traditional_instrumented": true,
+        "identical_results": false
+      },
+      "composite": {
+        "ptc": 0.628,
+        "traditional": 0.223,
+        "winner": "ptc"
+      }
+    },
+    {
+      "task_id": 39,
+      "context_tokens": {
+        "ptc": 0.5,
+        "traditional": 0.5,
+        "ptc_raw": 0,
+        "trad_raw": 0
+      },
+      "tool_calls": {
+        "ptc": 0.6,
+        "traditional": 0.4,
+        "ptc_raw": 2,
+        "trad_raw": 3
+      },
+      "wall_clock": {
+        "ptc": 0.5,
+        "traditional": 0.5,
+        "ptc_raw": 0,
+        "trad_raw": 0
+      },
+      "accuracy": {
+        "ptc": 1.0,
+        "traditional": 0.0
+      },
+      "completeness": {
+        "ptc": 1.0,
+        "traditional": 0.0
+      },
+      "structural_fidelity": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "synthesis_depth": {
+        "ptc": 0.3,
+        "traditional": 0.3
+      },
+      "instrumentation": {
+        "ptc_instrumented": true,
+        "traditional_instrumented": true,
+        "identical_results": false
+      },
+      "composite": {
+        "ptc": 0.75,
+        "traditional": 0.33,
+        "winner": "ptc"
+      }
+    },
+    {
+      "task_id": 40,
+      "context_tokens": {
+        "ptc": 0.5,
+        "traditional": 0.5,
+        "ptc_raw": 0,
+        "trad_raw": 0
+      },
+      "tool_calls": {
+        "ptc": 0.667,
+        "traditional": 0.333,
+        "ptc_raw": 2,
+        "trad_raw": 4
+      },
+      "wall_clock": {
+        "ptc": 0.5,
+        "traditional": 0.5,
+        "ptc_raw": 0,
+        "trad_raw": 0
+      },
+      "accuracy": {
+        "ptc": 1.0,
+        "traditional": 0.6
+      },
+      "completeness": {
+        "ptc": 1.0,
+        "traditional": 0.532
+      },
+      "structural_fidelity": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "synthesis_depth": {
+        "ptc": 0.0,
+        "traditional": 0.3
+      },
+      "instrumentation": {
+        "ptc_instrumented": true,
+        "traditional_instrumented": true,
+        "identical_results": false
+      },
+      "composite": {
+        "ptc": 0.642,
+        "traditional": 0.453,
+        "winner": "ptc"
+      }
+    },
+    {
+      "task_id": 41,
+      "context_tokens": {
+        "ptc": 0.5,
+        "traditional": 0.5,
+        "ptc_raw": 0,
+        "trad_raw": 0
+      },
+      "tool_calls": {
+        "ptc": 0.667,
+        "traditional": 0.333,
+        "ptc_raw": 2,
+        "trad_raw": 4
+      },
+      "wall_clock": {
+        "ptc": 0.5,
+        "traditional": 0.5,
+        "ptc_raw": 0,
+        "trad_raw": 0
+      },
+      "accuracy": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "completeness": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "structural_fidelity": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "synthesis_depth": {
+        "ptc": 0.0,
+        "traditional": 0.3
+      },
+      "instrumentation": {
+        "ptc_instrumented": true,
+        "traditional_instrumented": true,
+        "identical_results": false
+      },
+      "composite": {
+        "ptc": 0.642,
+        "traditional": 0.623,
+        "winner": "ptc"
+      }
+    },
+    {
+      "task_id": 42,
+      "context_tokens": {
+        "ptc": 0.5,
+        "traditional": 0.5,
+        "ptc_raw": 0,
+        "trad_raw": 0
+      },
+      "tool_calls": {
+        "ptc": 0.667,
+        "traditional": 0.333,
+        "ptc_raw": 2,
+        "trad_raw": 4
+      },
+      "wall_clock": {
+        "ptc": 0.5,
+        "traditional": 0.5,
+        "ptc_raw": 0,
+        "trad_raw": 0
+      },
+      "accuracy": {
+        "ptc": 1.0,
+        "traditional": 0.358
+      },
+      "completeness": {
+        "ptc": 1.0,
+        "traditional": 0.286
+      },
+      "structural_fidelity": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "synthesis_depth": {
+        "ptc": 0.0,
+        "traditional": 0.8
+      },
+      "instrumentation": {
+        "ptc_instrumented": true,
+        "traditional_instrumented": true,
+        "identical_results": false
+      },
+      "composite": {
+        "ptc": 0.642,
+        "traditional": 0.381,
+        "winner": "ptc"
+      }
+    },
+    {
+      "task_id": 43,
+      "context_tokens": {
+        "ptc": 0.5,
+        "traditional": 0.5,
+        "ptc_raw": 0,
+        "trad_raw": 0
+      },
+      "tool_calls": {
+        "ptc": 0.667,
+        "traditional": 0.333,
+        "ptc_raw": 2,
+        "trad_raw": 4
+      },
+      "wall_clock": {
+        "ptc": 0.5,
+        "traditional": 0.5,
+        "ptc_raw": 0,
+        "trad_raw": 0
+      },
+      "accuracy": {
+        "ptc": 0.995,
+        "traditional": 1.0
+      },
+      "completeness": {
+        "ptc": 0.994,
+        "traditional": 1.0
+      },
+      "structural_fidelity": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "synthesis_depth": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "instrumentation": {
+        "ptc_instrumented": true,
+        "traditional_instrumented": true,
+        "identical_results": false
+      },
+      "composite": {
+        "ptc": 0.64,
+        "traditional": 0.608,
+        "winner": "ptc"
+      }
+    },
+    {
+      "task_id": 44,
+      "context_tokens": {
+        "ptc": 0.5,
+        "traditional": 0.5,
+        "ptc_raw": 0,
+        "trad_raw": 0
+      },
+      "tool_calls": {
+        "ptc": 0.667,
+        "traditional": 0.333,
+        "ptc_raw": 2,
+        "trad_raw": 4
+      },
+      "wall_clock": {
+        "ptc": 0.5,
+        "traditional": 0.5,
+        "ptc_raw": 0,
+        "trad_raw": 0
+      },
+      "accuracy": {
+        "ptc": 0.978,
+        "traditional": 1.0
+      },
+      "completeness": {
+        "ptc": 0.973,
+        "traditional": 1.0
+      },
+      "structural_fidelity": {
+        "ptc": 0.0,
+        "traditional": 0.5
+      },
+      "synthesis_depth": {
+        "ptc": 0.0,
+        "traditional": 0.3
+      },
+      "instrumentation": {
+        "ptc_instrumented": true,
+        "traditional_instrumented": true,
+        "identical_results": false
+      },
+      "composite": {
+        "ptc": 0.632,
+        "traditional": 0.673,
+        "winner": "traditional"
+      }
+    },
+    {
+      "task_id": 45,
+      "context_tokens": {
+        "ptc": 0.5,
+        "traditional": 0.5,
+        "ptc_raw": 0,
+        "trad_raw": 0
+      },
+      "tool_calls": {
+        "ptc": 0.667,
+        "traditional": 0.333,
+        "ptc_raw": 2,
+        "trad_raw": 4
+      },
+      "wall_clock": {
+        "ptc": 0.5,
+        "traditional": 0.5,
+        "ptc_raw": 0,
+        "trad_raw": 0
+      },
+      "accuracy": {
+        "ptc": 0.719,
+        "traditional": 0.97
+      },
+      "completeness": {
+        "ptc": 0.664,
+        "traditional": 0.963
+      },
+      "structural_fidelity": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "synthesis_depth": {
+        "ptc": 0.0,
+        "traditional": 0.8
+      },
+      "instrumentation": {
+        "ptc_instrumented": true,
+        "traditional_instrumented": true,
+        "identical_results": false
+      },
+      "composite": {
+        "ptc": 0.521,
+        "traditional": 0.635,
+        "winner": "traditional"
+      }
+    }
+  ],
+  "diagnostics": {
+    "ptc": {
+      "context_buildup_final": 424166,
+      "filter_before_return_ratio": 0.113,
+      "error_count": 0,
+      "total_calls": 143
+    },
+    "traditional": {
+      "context_buildup_final": 832595,
+      "filter_before_return_ratio": 0.045,
+      "error_count": 0,
+      "total_calls": 320
+    }
+  }
+}

@@ -1,0 +1,1017 @@
+{
+  "files_using_numpy": [
+    {
+      "file": "common/geometry.py",
+      "module": "common",
+      "numpy_symbols": [
+        "arctan2"
+      ]
+    },
+    {
+      "file": "consumer/models.py",
+      "module": "consumer",
+      "numpy_symbols": [
+        "ndarray"
+      ]
+    },
+    {
+      "file": "consumer/ops_ocr_aggregator.py",
+      "module": "consumer",
+      "numpy_symbols": [
+        "argmax",
+        "argsort",
+        "array",
+        "cumsum",
+        "empty",
+        "exp",
+        "float64",
+        "full",
+        "intp",
+        "log",
+        "max",
+        "minimum",
+        "ndarray",
+        "ones",
+        "tanh",
+        "where",
+        "zeros"
+      ]
+    },
+    {
+      "file": "consumer/ops_parseq.py",
+      "module": "consumer",
+      "numpy_symbols": [
+        "ndarray"
+      ]
+    },
+    {
+      "file": "consumer/ops_preprocess_gpu.py",
+      "module": "consumer",
+      "numpy_symbols": [
+        "array",
+        "float32",
+        "ndarray"
+      ]
+    },
+    {
+      "file": "consumer/ops_quality_rich.py",
+      "module": "consumer",
+      "numpy_symbols": [
+        "abs",
+        "arctan2",
+        "clip",
+        "degrees",
+        "float32",
+        "hypot",
+        "mean",
+        "median",
+        "ndarray",
+        "ones",
+        "percentile",
+        "std",
+        "sum",
+        "uint8",
+        "zeros"
+      ]
+    },
+    {
+      "file": "consumer/ops_recipe.py",
+      "module": "consumer",
+      "numpy_symbols": [
+        "array",
+        "float32",
+        "ndarray",
+        "zeros"
+      ]
+    },
+    {
+      "file": "producer/buffer.py",
+      "module": "producer",
+      "numpy_symbols": [
+        "argmax",
+        "argmin",
+        "dot"
+      ]
+    },
+    {
+      "file": "producer/models.py",
+      "module": "producer",
+      "numpy_symbols": [
+        "ndarray",
+        "percentile"
+      ]
+    },
+    {
+      "file": "producer/ops_corner_cnn.py",
+      "module": "producer",
+      "numpy_symbols": [
+        "argmax",
+        "clip",
+        "float32",
+        "ndarray",
+        "newaxis",
+        "uint8",
+        "zeros"
+      ]
+    },
+    {
+      "file": "producer/ops_cropping.py",
+      "module": "producer",
+      "numpy_symbols": [
+        "ndarray"
+      ]
+    },
+    {
+      "file": "producer/ops_detection.py",
+      "module": "producer",
+      "numpy_symbols": [
+        "ascontiguousarray",
+        "clip",
+        "float32",
+        "ndarray",
+        "uint8",
+        "zeros"
+      ]
+    },
+    {
+      "file": "producer/ops_quality_fast.py",
+      "module": "producer",
+      "numpy_symbols": [
+        "pi",
+        "uint8",
+        "zeros"
+      ]
+    },
+    {
+      "file": "producer/ops_tracking.py",
+      "module": "producer",
+      "numpy_symbols": [
+        "median",
+        "ndarray",
+        "sqrt",
+        "unravel_index",
+        "zeros"
+      ]
+    },
+    {
+      "file": "producer/pipeline.py",
+      "module": "producer",
+      "numpy_symbols": [
+        "ndarray"
+      ]
+    },
+    {
+      "file": "scripts/build_golden_fixtures.py",
+      "module": "scripts",
+      "numpy_symbols": [
+        "ndarray",
+        "save"
+      ]
+    },
+    {
+      "file": "scripts/export_parseq_trt.py",
+      "module": "scripts",
+      "numpy_symbols": [
+        "abs",
+        "isinf",
+        "isnan",
+        "ndarray"
+      ]
+    },
+    {
+      "file": "scripts/golden_crops_generator.py",
+      "module": "scripts",
+      "numpy_symbols": [
+        "float32",
+        "ndarray",
+        "save",
+        "uint8",
+        "zeros"
+      ]
+    },
+    {
+      "file": "scripts/run_golden_comparison_grid.py",
+      "module": "scripts",
+      "numpy_symbols": [
+        "argmax",
+        "array",
+        "exp",
+        "float32",
+        "full",
+        "load",
+        "log",
+        "ndarray",
+        "uint8",
+        "zeros"
+      ]
+    },
+    {
+      "file": "scripts/run_golden_ocr_pipeline.py",
+      "module": "scripts",
+      "numpy_symbols": [
+        "array",
+        "float32",
+        "full",
+        "load",
+        "ndarray",
+        "uint8",
+        "zeros"
+      ]
+    },
+    {
+      "file": "scripts/run_golden_parseq.py",
+      "module": "scripts",
+      "numpy_symbols": [
+        "argmax",
+        "array",
+        "exp",
+        "float32",
+        "full",
+        "load",
+        "log",
+        "ndarray",
+        "uint8",
+        "zeros"
+      ]
+    },
+    {
+      "file": "scripts/sweep_photometric_parseq.py",
+      "module": "scripts",
+      "numpy_symbols": [
+        "argmax",
+        "array",
+        "exp",
+        "float32",
+        "full",
+        "load",
+        "log",
+        "ndarray",
+        "uint8",
+        "zeros"
+      ]
+    },
+    {
+      "file": "scripts/view_golden_crops.py",
+      "module": "scripts",
+      "numpy_symbols": [
+        "hstack",
+        "load",
+        "uint8",
+        "vstack",
+        "zeros"
+      ]
+    },
+    {
+      "file": "tests/conftest_producer.py",
+      "module": "tests",
+      "numpy_symbols": [
+        "float32",
+        "full",
+        "sqrt",
+        "uint8",
+        "zeros"
+      ]
+    },
+    {
+      "file": "tests/conftest_training.py",
+      "module": "tests",
+      "numpy_symbols": [
+        "random",
+        "uint8"
+      ]
+    },
+    {
+      "file": "tests/test_batch_select.py",
+      "module": "tests",
+      "numpy_symbols": [
+        "array",
+        "float32",
+        "uint8",
+        "zeros"
+      ]
+    },
+    {
+      "file": "tests/test_corner_cnn.py",
+      "module": "tests",
+      "numpy_symbols": [
+        "array_equal",
+        "float32",
+        "full",
+        "ndarray",
+        "random",
+        "testing",
+        "uint8",
+        "zeros"
+      ]
+    },
+    {
+      "file": "tests/test_efficientnet_train.py",
+      "module": "tests",
+      "numpy_symbols": [
+        "array"
+      ]
+    },
+    {
+      "file": "tests/test_ocr_aggregator.py",
+      "module": "tests",
+      "numpy_symbols": [
+        "all",
+        "any",
+        "argmax",
+        "array",
+        "array_equal",
+        "clip",
+        "exp",
+        "float64",
+        "full",
+        "intp",
+        "isclose",
+        "isinf",
+        "isnan",
+        "linalg",
+        "log",
+        "max",
+        "mean",
+        "minimum",
+        "ndarray",
+        "ones",
+        "random",
+        "stack",
+        "tanh",
+        "testing",
+        "where",
+        "zeros"
+      ]
+    },
+    {
+      "file": "tests/test_ocr_queue.py",
+      "module": "tests",
+      "numpy_symbols": [
+        "ndarray",
+        "zeros"
+      ]
+    },
+    {
+      "file": "tests/test_parseq.py",
+      "module": "tests",
+      "numpy_symbols": [
+        "argmax",
+        "array",
+        "float32",
+        "ndarray",
+        "ones",
+        "random",
+        "testing",
+        "uint8",
+        "zeros"
+      ]
+    },
+    {
+      "file": "tests/test_preprocess.py",
+      "module": "tests",
+      "numpy_symbols": [
+        "all",
+        "array",
+        "array_equal",
+        "broadcast_to",
+        "float32",
+        "float64",
+        "full",
+        "linspace",
+        "load",
+        "mean",
+        "ndarray",
+        "newaxis",
+        "std",
+        "testing",
+        "uint8",
+        "zeros"
+      ]
+    },
+    {
+      "file": "tests/test_producer_buffer.py",
+      "module": "tests",
+      "numpy_symbols": [
+        "float32",
+        "linalg",
+        "random",
+        "uint8"
+      ]
+    },
+    {
+      "file": "tests/test_producer_cropping.py",
+      "module": "tests",
+      "numpy_symbols": [
+        "ndarray",
+        "random",
+        "testing",
+        "uint8",
+        "zeros"
+      ]
+    },
+    {
+      "file": "tests/test_producer_geometry.py",
+      "module": "tests",
+      "numpy_symbols": [
+        "all"
+      ]
+    },
+    {
+      "file": "tests/test_producer_pipeline.py",
+      "module": "tests",
+      "numpy_symbols": [
+        "ndarray",
+        "testing",
+        "uint8",
+        "zeros"
+      ]
+    },
+    {
+      "file": "tests/test_producer_quality.py",
+      "module": "tests",
+      "numpy_symbols": [
+        "dot",
+        "float32",
+        "full",
+        "linalg",
+        "testing",
+        "uint8",
+        "zeros"
+      ]
+    },
+    {
+      "file": "tests/test_producer_tracking.py",
+      "module": "tests",
+      "numpy_symbols": [
+        "array",
+        "float64",
+        "full",
+        "ndarray",
+        "random",
+        "uint8"
+      ]
+    },
+    {
+      "file": "tests/test_producer_types.py",
+      "module": "tests",
+      "numpy_symbols": [
+        "float32",
+        "uint8"
+      ]
+    },
+    {
+      "file": "tests/test_production_training.py",
+      "module": "tests",
+      "numpy_symbols": [
+        "array_equal",
+        "random",
+        "uint8"
+      ]
+    },
+    {
+      "file": "tests/test_recipe.py",
+      "module": "tests",
+      "numpy_symbols": [
+        "all",
+        "array",
+        "array_equal",
+        "float32",
+        "ndarray",
+        "uint8",
+        "zeros"
+      ]
+    },
+    {
+      "file": "tests/test_synthetic_data.py",
+      "module": "tests",
+      "numpy_symbols": [
+        "all",
+        "array_equal",
+        "full",
+        "int16",
+        "ndarray",
+        "random",
+        "testing",
+        "uint8",
+        "zeros"
+      ]
+    },
+    {
+      "file": "tests/test_training_augmentations.py",
+      "module": "tests",
+      "numpy_symbols": [
+        "array",
+        "float32",
+        "full",
+        "ndarray",
+        "random",
+        "testing",
+        "uint8",
+        "vstack",
+        "zeros"
+      ]
+    },
+    {
+      "file": "tests/test_training_dataset.py",
+      "module": "tests",
+      "numpy_symbols": [
+        "random",
+        "uint8",
+        "zeros"
+      ]
+    },
+    {
+      "file": "tests/test_training_evaluate.py",
+      "module": "tests",
+      "numpy_symbols": [
+        "float32",
+        "full",
+        "ndarray",
+        "uint8",
+        "zeros"
+      ]
+    },
+    {
+      "file": "tests/test_training_train.py",
+      "module": "tests",
+      "numpy_symbols": [
+        "array"
+      ]
+    },
+    {
+      "file": "tests/test_yolo_dataset.py",
+      "module": "tests",
+      "numpy_symbols": [
+        "allclose",
+        "array",
+        "array_equal",
+        "ndarray",
+        "ones",
+        "random",
+        "uint8",
+        "zeros"
+      ]
+    },
+    {
+      "file": "tests/test_yolo_drone_augmentations.py",
+      "module": "tests",
+      "numpy_symbols": [
+        "random",
+        "uint8"
+      ]
+    },
+    {
+      "file": "tests/test_yolo_export.py",
+      "module": "tests",
+      "numpy_symbols": [
+        "float32",
+        "random"
+      ]
+    },
+    {
+      "file": "tests/test_yolo_integration.py",
+      "module": "tests",
+      "numpy_symbols": [
+        "array",
+        "ndarray",
+        "percentile",
+        "random",
+        "sum",
+        "testing",
+        "uint8",
+        "zeros"
+      ]
+    },
+    {
+      "file": "tests/test_yolo_mining.py",
+      "module": "tests",
+      "numpy_symbols": [
+        "array",
+        "ndarray",
+        "zeros"
+      ]
+    },
+    {
+      "file": "tests/test_yolo_trainer.py",
+      "module": "tests",
+      "numpy_symbols": [
+        "array",
+        "array_equal"
+      ]
+    },
+    {
+      "file": "tools/compare_models.py",
+      "module": "tools",
+      "numpy_symbols": [
+        "hstack",
+        "ones",
+        "uint8",
+        "vstack",
+        "zeros"
+      ]
+    },
+    {
+      "file": "tools/corner_annotator/annotate.py",
+      "module": "tools",
+      "numpy_symbols": [
+        "ndarray",
+        "random",
+        "uint8",
+        "vstack",
+        "zeros"
+      ]
+    },
+    {
+      "file": "tools/synthetic_data/generate_composites.py",
+      "module": "tools",
+      "numpy_symbols": [
+        "array",
+        "clip",
+        "float32",
+        "full",
+        "int16",
+        "ndarray",
+        "newaxis",
+        "random",
+        "uint8",
+        "zeros"
+      ]
+    },
+    {
+      "file": "tools/synthetic_data/generate_samples.py",
+      "module": "tools",
+      "numpy_symbols": [
+        "ndarray",
+        "random"
+      ]
+    },
+    {
+      "file": "tools/synthetic_data/validate_synthetic.py",
+      "module": "tools",
+      "numpy_symbols": [
+        "full",
+        "mean",
+        "ndarray",
+        "random",
+        "uint8"
+      ]
+    },
+    {
+      "file": "training/augmentations.py",
+      "module": "training",
+      "numpy_symbols": [
+        "array",
+        "clip",
+        "cos",
+        "deg2rad",
+        "float32",
+        "float64",
+        "int32",
+        "ndarray",
+        "newaxis",
+        "ogrid",
+        "pi",
+        "power",
+        "random",
+        "sin",
+        "sort",
+        "sqrt",
+        "uint8",
+        "zeros"
+      ]
+    },
+    {
+      "file": "training/dataset.py",
+      "module": "training",
+      "numpy_symbols": [
+        "float32",
+        "ndarray"
+      ]
+    },
+    {
+      "file": "training/efficientnet_b3/train.py",
+      "module": "training",
+      "numpy_symbols": [
+        "clip",
+        "ndarray",
+        "uint8",
+        "unravel_index",
+        "zeros"
+      ]
+    },
+    {
+      "file": "training/evaluate.py",
+      "module": "training",
+      "numpy_symbols": [
+        "argmax",
+        "array",
+        "int32",
+        "max",
+        "ndarray",
+        "nonzero",
+        "uint8",
+        "zeros"
+      ]
+    },
+    {
+      "file": "training/regression/dataset.py",
+      "module": "training",
+      "numpy_symbols": [
+        "float32",
+        "ndarray"
+      ]
+    },
+    {
+      "file": "training/regression/evaluate.py",
+      "module": "training",
+      "numpy_symbols": [
+        "array",
+        "int32",
+        "max",
+        "ndarray",
+        "uint8",
+        "zeros"
+      ]
+    },
+    {
+      "file": "training/regression/production/train.py",
+      "module": "training",
+      "numpy_symbols": [
+        "clip",
+        "corrcoef",
+        "float32",
+        "isnan",
+        "mean",
+        "ndarray",
+        "ones",
+        "zeros"
+      ]
+    },
+    {
+      "file": "training/regression/stride2/run.py",
+      "module": "training",
+      "numpy_symbols": [
+        "ndarray",
+        "zeros"
+      ]
+    },
+    {
+      "file": "training/regression/train.py",
+      "module": "training",
+      "numpy_symbols": [
+        "clip",
+        "ndarray",
+        "uint8",
+        "zeros"
+      ]
+    },
+    {
+      "file": "training/regression/train_ema.py",
+      "module": "training",
+      "numpy_symbols": [
+        "clip",
+        "ndarray",
+        "uint8",
+        "zeros"
+      ]
+    },
+    {
+      "file": "training/regression/train_progressive.py",
+      "module": "training",
+      "numpy_symbols": [
+        "ndarray",
+        "zeros"
+      ]
+    },
+    {
+      "file": "training/regression/variance/evaluate.py",
+      "module": "training",
+      "numpy_symbols": [
+        "array",
+        "clip",
+        "corrcoef",
+        "log"
+      ]
+    },
+    {
+      "file": "training/regression/variance/report.py",
+      "module": "training",
+      "numpy_symbols": [
+        "array",
+        "clip",
+        "corrcoef",
+        "log",
+        "median",
+        "ndarray"
+      ]
+    },
+    {
+      "file": "training/regression/variance/train.py",
+      "module": "training",
+      "numpy_symbols": [
+        "clip",
+        "ndarray",
+        "zeros"
+      ]
+    },
+    {
+      "file": "training/train.py",
+      "module": "training",
+      "numpy_symbols": [
+        "clip",
+        "ndarray",
+        "uint8",
+        "unravel_index",
+        "zeros"
+      ]
+    },
+    {
+      "file": "training/yolo/dataset.py",
+      "module": "training",
+      "numpy_symbols": [
+        "allclose",
+        "array",
+        "asarray",
+        "clip",
+        "empty",
+        "float32",
+        "float64",
+        "ndarray",
+        "ones",
+        "ones_like",
+        "random"
+      ]
+    },
+    {
+      "file": "training/yolo/export.py",
+      "module": "training",
+      "numpy_symbols": [
+        "random",
+        "uint8"
+      ]
+    },
+    {
+      "file": "training/yolo/mining.py",
+      "module": "training",
+      "numpy_symbols": [
+        "array",
+        "float64",
+        "ones",
+        "percentile",
+        "zeros"
+      ]
+    },
+    {
+      "file": "training/yolo/trainer.py",
+      "module": "training",
+      "numpy_symbols": [
+        "ndarray"
+      ]
+    },
+    {
+      "file": "vendor/parseq/tools/create_lmdb_dataset.py",
+      "module": "vendor",
+      "numpy_symbols": [
+        "prod"
+      ]
+    },
+    {
+      "file": "vendor/parseq/tools/filter_lmdb.py",
+      "module": "vendor",
+      "numpy_symbols": [
+        "array_split"
+      ]
+    },
+    {
+      "file": "vendor/parseq/tools/lsvt_converter.py",
+      "module": "vendor",
+      "numpy_symbols": [
+        "asarray"
+      ]
+    },
+    {
+      "file": "vendor/parseq/tools/textocr_converter.py",
+      "module": "vendor",
+      "numpy_symbols": [
+        "asarray"
+      ]
+    },
+    {
+      "file": "vendor/parseq/tune.py",
+      "module": "vendor",
+      "numpy_symbols": [
+        "arange",
+        "clip",
+        "convolve",
+        "exp",
+        "gradient",
+        "isnan",
+        "log10",
+        "logspace",
+        "pi",
+        "sqrt"
+      ]
+    }
+  ],
+  "by_module": {
+    "common": [
+      "common/geometry.py"
+    ],
+    "consumer": [
+      "consumer/models.py",
+      "consumer/ops_ocr_aggregator.py",
+      "consumer/ops_parseq.py",
+      "consumer/ops_preprocess_gpu.py",
+      "consumer/ops_quality_rich.py",
+      "consumer/ops_recipe.py"
+    ],
+    "producer": [
+      "producer/buffer.py",
+      "producer/models.py",
+      "producer/ops_corner_cnn.py",
+      "producer/ops_cropping.py",
+      "producer/ops_detection.py",
+      "producer/ops_quality_fast.py",
+      "producer/ops_tracking.py",
+      "producer/pipeline.py"
+    ],
+    "scripts": [
+      "scripts/build_golden_fixtures.py",
+      "scripts/export_parseq_trt.py",
+      "scripts/golden_crops_generator.py",
+      "scripts/run_golden_comparison_grid.py",
+      "scripts/run_golden_ocr_pipeline.py",
+      "scripts/run_golden_parseq.py",
+      "scripts/sweep_photometric_parseq.py",
+      "scripts/view_golden_crops.py"
+    ],
+    "tests": [
+      "tests/conftest_producer.py",
+      "tests/conftest_training.py",
+      "tests/test_batch_select.py",
+      "tests/test_corner_cnn.py",
+      "tests/test_efficientnet_train.py",
+      "tests/test_ocr_aggregator.py",
+      "tests/test_ocr_queue.py",
+      "tests/test_parseq.py",
+      "tests/test_preprocess.py",
+      "tests/test_producer_buffer.py",
+      "tests/test_producer_cropping.py",
+      "tests/test_producer_geometry.py",
+      "tests/test_producer_pipeline.py",
+      "tests/test_producer_quality.py",
+      "tests/test_producer_tracking.py",
+      "tests/test_producer_types.py",
+      "tests/test_production_training.py",
+      "tests/test_recipe.py",
+      "tests/test_synthetic_data.py",
+      "tests/test_training_augmentations.py",
+      "tests/test_training_dataset.py",
+      "tests/test_training_evaluate.py",
+      "tests/test_training_train.py",
+      "tests/test_yolo_dataset.py",
+      "tests/test_yolo_drone_augmentations.py",
+      "tests/test_yolo_export.py",
+      "tests/test_yolo_integration.py",
+      "tests/test_yolo_mining.py",
+      "tests/test_yolo_trainer.py"
+    ],
+    "tools": [
+      "tools/compare_models.py",
+      "tools/corner_annotator/annotate.py",
+      "tools/synthetic_data/generate_composites.py",
+      "tools/synthetic_data/generate_samples.py",
+      "tools/synthetic_data/validate_synthetic.py"
+    ],
+    "training": [
+      "training/augmentations.py",
+      "training/dataset.py",
+      "training/efficientnet_b3/train.py",
+      "training/evaluate.py",
+      "training/regression/dataset.py",
+      "training/regression/evaluate.py",
+      "training/regression/production/train.py",
+      "training/regression/stride2/run.py",
+      "training/regression/train.py",
+      "training/regression/train_ema.py",
+      "training/regression/train_progressive.py",
+      "training/regression/variance/evaluate.py",
+      "training/regression/variance/report.py",
+      "training/regression/variance/train.py",
+      "training/train.py",
+      "training/yolo/dataset.py",
+      "training/yolo/export.py",
+      "training/yolo/mining.py",
+      "training/yolo/trainer.py"
+    ],
+    "vendor": [
+      "vendor/parseq/tools/create_lmdb_dataset.py",
+      "vendor/parseq/tools/filter_lmdb.py",
+      "vendor/parseq/tools/lsvt_converter.py",
+      "vendor/parseq/tools/textocr_converter.py",
+      "vendor/parseq/tune.py"
+    ]
+  },
+  "total_files": 81,
+  "total_unique_symbols": 72
+}

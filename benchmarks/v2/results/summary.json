@@ -1,0 +1,4063 @@
+{
+  "generated_at": "2026-03-17T08:58:02.301117+00:00",
+  "total_results": 588,
+  "unique_tasks": 49,
+  "task_stats": [
+    {
+      "task_id": "A1",
+      "approach": "agent_baseline",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 683.88,
+        "median": 682.49,
+        "std": 5.76,
+        "p5": 676.88,
+        "p95": 691.68
+      },
+      "output_tokens_est": {
+        "mean": 24064,
+        "median": 24064,
+        "std": 0.0,
+        "p5": 24064,
+        "p95": 24064
+      },
+      "tool_calls": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.0,
+        "p5": 2.0,
+        "p95": 2.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "A1",
+      "approach": "ptc",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 670.44,
+        "median": 670.8,
+        "std": 8.16,
+        "p5": 661.3,
+        "p95": 680.0
+      },
+      "output_tokens_est": {
+        "mean": 24064,
+        "median": 24064,
+        "std": 0.0,
+        "p5": 24064,
+        "p95": 24064
+      },
+      "tool_calls": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "A2",
+      "approach": "agent_baseline",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 919.16,
+        "median": 916.06,
+        "std": 10.0,
+        "p5": 909.79,
+        "p95": 930.89
+      },
+      "output_tokens_est": {
+        "mean": 475,
+        "median": 475,
+        "std": 0.0,
+        "p5": 475,
+        "p95": 475
+      },
+      "tool_calls": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.0,
+        "p5": 2.0,
+        "p95": 2.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "A2",
+      "approach": "ptc",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 926.5,
+        "median": 928.6,
+        "std": 4.72,
+        "p5": 918.4,
+        "p95": 930.2
+      },
+      "output_tokens_est": {
+        "mean": 475,
+        "median": 475,
+        "std": 0.0,
+        "p5": 475,
+        "p95": 475
+      },
+      "tool_calls": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "A3",
+      "approach": "agent_baseline",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 1574.03,
+        "median": 1574.88,
+        "std": 11.01,
+        "p5": 1562.64,
+        "p95": 1587.59
+      },
+      "output_tokens_est": {
+        "mean": 191,
+        "median": 191,
+        "std": 0.0,
+        "p5": 191,
+        "p95": 191
+      },
+      "tool_calls": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.0,
+        "p5": 2.0,
+        "p95": 2.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "A3",
+      "approach": "ptc",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 1376.04,
+        "median": 1374.9,
+        "std": 4.59,
+        "p5": 1371.7,
+        "p95": 1383.1
+      },
+      "output_tokens_est": {
+        "mean": 214,
+        "median": 214,
+        "std": 0.0,
+        "p5": 214,
+        "p95": 214
+      },
+      "tool_calls": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "A4",
+      "approach": "agent_baseline",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 5059.16,
+        "median": 5056.7,
+        "std": 65.18,
+        "p5": 4985.26,
+        "p95": 5162.15
+      },
+      "output_tokens_est": {
+        "mean": 352,
+        "median": 352,
+        "std": 0.0,
+        "p5": 352,
+        "p95": 352
+      },
+      "tool_calls": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.0,
+        "p5": 2.0,
+        "p95": 2.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "A4",
+      "approach": "ptc",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 5467.7,
+        "median": 5453.3,
+        "std": 39.11,
+        "p5": 5435.0,
+        "p95": 5530.2
+      },
+      "output_tokens_est": {
+        "mean": 352,
+        "median": 352,
+        "std": 0.0,
+        "p5": 352,
+        "p95": 352
+      },
+      "tool_calls": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "A5",
+      "approach": "agent_baseline",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 973.02,
+        "median": 971.92,
+        "std": 8.54,
+        "p5": 964.88,
+        "p95": 987.28
+      },
+      "output_tokens_est": {
+        "mean": 310,
+        "median": 310,
+        "std": 0.0,
+        "p5": 310,
+        "p95": 310
+      },
+      "tool_calls": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.0,
+        "p5": 2.0,
+        "p95": 2.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "A5",
+      "approach": "ptc",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 813.88,
+        "median": 815.9,
+        "std": 10.42,
+        "p5": 802.9,
+        "p95": 828.7
+      },
+      "output_tokens_est": {
+        "mean": 310,
+        "median": 310,
+        "std": 0.0,
+        "p5": 310,
+        "p95": 310
+      },
+      "tool_calls": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "A6",
+      "approach": "agent_baseline",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 793.8,
+        "median": 793.77,
+        "std": 8.26,
+        "p5": 780.61,
+        "p95": 802.7
+      },
+      "output_tokens_est": {
+        "mean": 19,
+        "median": 19,
+        "std": 0.0,
+        "p5": 19,
+        "p95": 19
+      },
+      "tool_calls": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.0,
+        "p5": 2.0,
+        "p95": 2.0
+      },
+      "correctness": {
+        "mean": 0.9,
+        "median": 0.9,
+        "std": 0.0,
+        "p5": 0.9,
+        "p95": 0.9
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "A6",
+      "approach": "ptc",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 837.76,
+        "median": 842.4,
+        "std": 11.29,
+        "p5": 819.1,
+        "p95": 846.2
+      },
+      "output_tokens_est": {
+        "mean": 19,
+        "median": 19,
+        "std": 0.0,
+        "p5": 19,
+        "p95": 19
+      },
+      "tool_calls": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "correctness": {
+        "mean": 0.9,
+        "median": 0.9,
+        "std": 0.0,
+        "p5": 0.9,
+        "p95": 0.9
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "A7",
+      "approach": "agent_baseline",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 60233.89,
+        "median": 60220.24,
+        "std": 204.53,
+        "p5": 59987.34,
+        "p95": 60518.2
+      },
+      "output_tokens_est": {
+        "mean": 592,
+        "median": 592,
+        "std": 0.0,
+        "p5": 592,
+        "p95": 592
+      },
+      "tool_calls": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.0,
+        "p5": 2.0,
+        "p95": 2.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "A7",
+      "approach": "ptc",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 60286.2,
+        "median": 60311.0,
+        "std": 89.54,
+        "p5": 60149.8,
+        "p95": 60392.0
+      },
+      "output_tokens_est": {
+        "mean": 592,
+        "median": 592,
+        "std": 0.0,
+        "p5": 592,
+        "p95": 592
+      },
+      "tool_calls": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "B1",
+      "approach": "agent_baseline",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 234.23,
+        "median": 237.87,
+        "std": 10.72,
+        "p5": 217.76,
+        "p95": 243.14
+      },
+      "output_tokens_est": {
+        "mean": 721,
+        "median": 721,
+        "std": 0.0,
+        "p5": 721,
+        "p95": 721
+      },
+      "tool_calls": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.0,
+        "p5": 2.0,
+        "p95": 2.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "B1",
+      "approach": "ptc",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 112.66,
+        "median": 100.9,
+        "std": 27.41,
+        "p5": 86.8,
+        "p95": 143.5
+      },
+      "output_tokens_est": {
+        "mean": 721,
+        "median": 721,
+        "std": 0.0,
+        "p5": 721,
+        "p95": 721
+      },
+      "tool_calls": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "B2",
+      "approach": "agent_baseline",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 399.22,
+        "median": 407.05,
+        "std": 50.79,
+        "p5": 340.69,
+        "p95": 459.25
+      },
+      "output_tokens_est": {
+        "mean": 468,
+        "median": 468,
+        "std": 0.0,
+        "p5": 468,
+        "p95": 468
+      },
+      "tool_calls": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.0,
+        "p5": 2.0,
+        "p95": 2.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "B2",
+      "approach": "ptc",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 205.38,
+        "median": 208.9,
+        "std": 9.45,
+        "p5": 193.3,
+        "p95": 215.8
+      },
+      "output_tokens_est": {
+        "mean": 468,
+        "median": 468,
+        "std": 0.0,
+        "p5": 468,
+        "p95": 468
+      },
+      "tool_calls": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "B3",
+      "approach": "agent_baseline",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 445.0,
+        "median": 443.59,
+        "std": 56.36,
+        "p5": 387.28,
+        "p95": 531.51
+      },
+      "output_tokens_est": {
+        "mean": 276,
+        "median": 276,
+        "std": 0.0,
+        "p5": 276,
+        "p95": 276
+      },
+      "tool_calls": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.0,
+        "p5": 2.0,
+        "p95": 2.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "B3",
+      "approach": "ptc",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 271.64,
+        "median": 267.6,
+        "std": 8.09,
+        "p5": 262.8,
+        "p95": 280.6
+      },
+      "output_tokens_est": {
+        "mean": 276,
+        "median": 276,
+        "std": 0.0,
+        "p5": 276,
+        "p95": 276
+      },
+      "tool_calls": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "B4",
+      "approach": "agent_baseline",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 368.72,
+        "median": 374.66,
+        "std": 17.32,
+        "p5": 346.41,
+        "p95": 389.98
+      },
+      "output_tokens_est": {
+        "mean": 432,
+        "median": 432,
+        "std": 0.0,
+        "p5": 432,
+        "p95": 432
+      },
+      "tool_calls": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.0,
+        "p5": 2.0,
+        "p95": 2.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "B4",
+      "approach": "ptc",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 256.72,
+        "median": 240.2,
+        "std": 43.65,
+        "p5": 221.6,
+        "p95": 332.6
+      },
+      "output_tokens_est": {
+        "mean": 432,
+        "median": 432,
+        "std": 0.0,
+        "p5": 432,
+        "p95": 432
+      },
+      "tool_calls": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "B5",
+      "approach": "agent_baseline",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 489.6,
+        "median": 499.08,
+        "std": 29.67,
+        "p5": 437.85,
+        "p95": 513.53
+      },
+      "output_tokens_est": {
+        "mean": 447,
+        "median": 447,
+        "std": 0.0,
+        "p5": 447,
+        "p95": 447
+      },
+      "tool_calls": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.0,
+        "p5": 2.0,
+        "p95": 2.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "B5",
+      "approach": "ptc",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 319.88,
+        "median": 315.2,
+        "std": 39.48,
+        "p5": 273.6,
+        "p95": 380.0
+      },
+      "output_tokens_est": {
+        "mean": 447,
+        "median": 447,
+        "std": 0.0,
+        "p5": 447,
+        "p95": 447
+      },
+      "tool_calls": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "C1",
+      "approach": "agent_baseline",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 26.52,
+        "median": 26.4,
+        "std": 2.93,
+        "p5": 22.16,
+        "p95": 29.82
+      },
+      "output_tokens_est": {
+        "mean": 241,
+        "median": 241,
+        "std": 0.0,
+        "p5": 241,
+        "p95": 241
+      },
+      "tool_calls": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.0,
+        "p5": 2.0,
+        "p95": 2.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "C1",
+      "approach": "ptc",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 5.02,
+        "median": 5.0,
+        "std": 0.16,
+        "p5": 4.9,
+        "p95": 5.3
+      },
+      "output_tokens_est": {
+        "mean": 241,
+        "median": 241,
+        "std": 0.0,
+        "p5": 241,
+        "p95": 241
+      },
+      "tool_calls": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "C2",
+      "approach": "agent_baseline",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 503.19,
+        "median": 497.18,
+        "std": 12.54,
+        "p5": 489.84,
+        "p95": 518.35
+      },
+      "output_tokens_est": {
+        "mean": 336.2,
+        "median": 333,
+        "std": 16.63,
+        "p5": 319,
+        "p95": 364
+      },
+      "tool_calls": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.0,
+        "p5": 2.0,
+        "p95": 2.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "C2",
+      "approach": "ptc",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 3.34,
+        "median": 3.3,
+        "std": 0.05,
+        "p5": 3.3,
+        "p95": 3.4
+      },
+      "output_tokens_est": {
+        "mean": 336.2,
+        "median": 333,
+        "std": 16.63,
+        "p5": 319,
+        "p95": 364
+      },
+      "tool_calls": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "C3",
+      "approach": "agent_baseline",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 628.87,
+        "median": 628.48,
+        "std": 12.91,
+        "p5": 609.28,
+        "p95": 643.06
+      },
+      "output_tokens_est": {
+        "mean": 312,
+        "median": 312,
+        "std": 0.0,
+        "p5": 312,
+        "p95": 312
+      },
+      "tool_calls": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.0,
+        "p5": 2.0,
+        "p95": 2.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "C3",
+      "approach": "ptc",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 29.48,
+        "median": 29.1,
+        "std": 0.66,
+        "p5": 28.9,
+        "p95": 30.3
+      },
+      "output_tokens_est": {
+        "mean": 312,
+        "median": 312,
+        "std": 0.0,
+        "p5": 312,
+        "p95": 312
+      },
+      "tool_calls": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "C4",
+      "approach": "agent_baseline",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 250.63,
+        "median": 245.27,
+        "std": 12.28,
+        "p5": 243.58,
+        "p95": 272.44
+      },
+      "output_tokens_est": {
+        "mean": 669,
+        "median": 669,
+        "std": 0.0,
+        "p5": 669,
+        "p95": 669
+      },
+      "tool_calls": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.0,
+        "p5": 2.0,
+        "p95": 2.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "C4",
+      "approach": "ptc",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 4.96,
+        "median": 4.9,
+        "std": 0.18,
+        "p5": 4.8,
+        "p95": 5.2
+      },
+      "output_tokens_est": {
+        "mean": 669,
+        "median": 669,
+        "std": 0.0,
+        "p5": 669,
+        "p95": 669
+      },
+      "tool_calls": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "D1",
+      "approach": "agent_baseline",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 88.24,
+        "median": 84.02,
+        "std": 6.67,
+        "p5": 83.41,
+        "p95": 98.45
+      },
+      "output_tokens_est": {
+        "mean": 270,
+        "median": 270,
+        "std": 0.0,
+        "p5": 270,
+        "p95": 270
+      },
+      "tool_calls": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.0,
+        "p5": 2.0,
+        "p95": 2.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "D1",
+      "approach": "ptc",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 0.2,
+        "median": 0.2,
+        "std": 0.0,
+        "p5": 0.2,
+        "p95": 0.2
+      },
+      "output_tokens_est": {
+        "mean": 270,
+        "median": 270,
+        "std": 0.0,
+        "p5": 270,
+        "p95": 270
+      },
+      "tool_calls": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "D2",
+      "approach": "agent_baseline",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 89.28,
+        "median": 83.9,
+        "std": 10.76,
+        "p5": 77.36,
+        "p95": 101.15
+      },
+      "output_tokens_est": {
+        "mean": 109,
+        "median": 109,
+        "std": 0.0,
+        "p5": 109,
+        "p95": 109
+      },
+      "tool_calls": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.0,
+        "p5": 2.0,
+        "p95": 2.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "D2",
+      "approach": "ptc",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.07,
+        "p5": 1.9,
+        "p95": 2.1
+      },
+      "output_tokens_est": {
+        "mean": 109,
+        "median": 109,
+        "std": 0.0,
+        "p5": 109,
+        "p95": 109
+      },
+      "tool_calls": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "D3",
+      "approach": "agent_baseline",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 92.06,
+        "median": 87.5,
+        "std": 10.99,
+        "p5": 82.63,
+        "p95": 106.22
+      },
+      "output_tokens_est": {
+        "mean": 179,
+        "median": 179,
+        "std": 0.0,
+        "p5": 179,
+        "p95": 179
+      },
+      "tool_calls": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.0,
+        "p5": 2.0,
+        "p95": 2.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "D3",
+      "approach": "ptc",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 0.58,
+        "median": 0.6,
+        "std": 0.04,
+        "p5": 0.5,
+        "p95": 0.6
+      },
+      "output_tokens_est": {
+        "mean": 179,
+        "median": 179,
+        "std": 0.0,
+        "p5": 179,
+        "p95": 179
+      },
+      "tool_calls": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "D4",
+      "approach": "agent_baseline",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 123.78,
+        "median": 123.2,
+        "std": 1.85,
+        "p5": 122.26,
+        "p95": 126.65
+      },
+      "output_tokens_est": {
+        "mean": 476,
+        "median": 476,
+        "std": 0.0,
+        "p5": 476,
+        "p95": 476
+      },
+      "tool_calls": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.0,
+        "p5": 2.0,
+        "p95": 2.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "D4",
+      "approach": "ptc",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 17.98,
+        "median": 14.2,
+        "std": 8.51,
+        "p5": 14.0,
+        "p95": 33.2
+      },
+      "output_tokens_est": {
+        "mean": 476,
+        "median": 476,
+        "std": 0.0,
+        "p5": 476,
+        "p95": 476
+      },
+      "tool_calls": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "D5",
+      "approach": "agent_baseline",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 71.71,
+        "median": 62.76,
+        "std": 18.77,
+        "p5": 62.34,
+        "p95": 105.2
+      },
+      "output_tokens_est": {
+        "mean": 285,
+        "median": 285,
+        "std": 0.0,
+        "p5": 285,
+        "p95": 285
+      },
+      "tool_calls": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.0,
+        "p5": 2.0,
+        "p95": 2.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "D5",
+      "approach": "ptc",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 0.4,
+        "median": 0.4,
+        "std": 0.0,
+        "p5": 0.4,
+        "p95": 0.4
+      },
+      "output_tokens_est": {
+        "mean": 285,
+        "median": 285,
+        "std": 0.0,
+        "p5": 285,
+        "p95": 285
+      },
+      "tool_calls": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "D6",
+      "approach": "agent_baseline",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 133.61,
+        "median": 133.09,
+        "std": 9.83,
+        "p5": 120.47,
+        "p95": 147.95
+      },
+      "output_tokens_est": {
+        "mean": 175,
+        "median": 175,
+        "std": 0.0,
+        "p5": 175,
+        "p95": 175
+      },
+      "tool_calls": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.0,
+        "p5": 2.0,
+        "p95": 2.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "D6",
+      "approach": "ptc",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 37.46,
+        "median": 37.7,
+        "std": 0.87,
+        "p5": 36.4,
+        "p95": 38.4
+      },
+      "output_tokens_est": {
+        "mean": 175,
+        "median": 175,
+        "std": 0.0,
+        "p5": 175,
+        "p95": 175
+      },
+      "tool_calls": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "D7",
+      "approach": "agent_baseline",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 318.44,
+        "median": 321.98,
+        "std": 11.57,
+        "p5": 299.23,
+        "p95": 329.96
+      },
+      "output_tokens_est": {
+        "mean": 371,
+        "median": 371,
+        "std": 0.0,
+        "p5": 371,
+        "p95": 371
+      },
+      "tool_calls": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.0,
+        "p5": 2.0,
+        "p95": 2.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "D7",
+      "approach": "ptc",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 221.6,
+        "median": 220.6,
+        "std": 1.62,
+        "p5": 220.5,
+        "p95": 224.2
+      },
+      "output_tokens_est": {
+        "mean": 371,
+        "median": 371,
+        "std": 0.0,
+        "p5": 371,
+        "p95": 371
+      },
+      "tool_calls": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "E1",
+      "approach": "agent_baseline",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 782.56,
+        "median": 783.45,
+        "std": 2.68,
+        "p5": 778.02,
+        "p95": 784.49
+      },
+      "output_tokens_est": {
+        "mean": 511.4,
+        "median": 512,
+        "std": 1.82,
+        "p5": 509,
+        "p95": 513
+      },
+      "tool_calls": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.0,
+        "p5": 2.0,
+        "p95": 2.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "E1",
+      "approach": "ptc",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 84.66,
+        "median": 84.5,
+        "std": 0.86,
+        "p5": 83.5,
+        "p95": 85.7
+      },
+      "output_tokens_est": {
+        "mean": 511.4,
+        "median": 512,
+        "std": 1.82,
+        "p5": 509,
+        "p95": 513
+      },
+      "tool_calls": {
+        "mean": 4.0,
+        "median": 4.0,
+        "std": 0.0,
+        "p5": 4.0,
+        "p95": 4.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "E2",
+      "approach": "agent_baseline",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 1019.75,
+        "median": 1012.92,
+        "std": 11.25,
+        "p5": 1010.34,
+        "p95": 1034.86
+      },
+      "output_tokens_est": {
+        "mean": 287.8,
+        "median": 288,
+        "std": 0.45,
+        "p5": 287,
+        "p95": 288
+      },
+      "tool_calls": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.0,
+        "p5": 2.0,
+        "p95": 2.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "E2",
+      "approach": "ptc",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 273.56,
+        "median": 264.6,
+        "std": 20.43,
+        "p5": 261.8,
+        "p95": 309.9
+      },
+      "output_tokens_est": {
+        "mean": 287.8,
+        "median": 288,
+        "std": 0.45,
+        "p5": 287,
+        "p95": 288
+      },
+      "tool_calls": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "E3",
+      "approach": "agent_baseline",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 6962.32,
+        "median": 6945.27,
+        "std": 48.8,
+        "p5": 6918.23,
+        "p95": 7040.19
+      },
+      "output_tokens_est": {
+        "mean": 466,
+        "median": 466,
+        "std": 0.0,
+        "p5": 466,
+        "p95": 466
+      },
+      "tool_calls": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.0,
+        "p5": 2.0,
+        "p95": 2.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "E3",
+      "approach": "ptc",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 6217.66,
+        "median": 6236.0,
+        "std": 40.18,
+        "p5": 6152.0,
+        "p95": 6250.0
+      },
+      "output_tokens_est": {
+        "mean": 466,
+        "median": 466,
+        "std": 0.0,
+        "p5": 466,
+        "p95": 466
+      },
+      "tool_calls": {
+        "mean": 5.0,
+        "median": 5.0,
+        "std": 0.0,
+        "p5": 5.0,
+        "p95": 5.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "F1",
+      "approach": "agent_baseline",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 98.44,
+        "median": 99.44,
+        "std": 3.29,
+        "p5": 93.88,
+        "p95": 102.63
+      },
+      "output_tokens_est": {
+        "mean": 443,
+        "median": 443,
+        "std": 0.0,
+        "p5": 443,
+        "p95": 443
+      },
+      "tool_calls": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.0,
+        "p5": 2.0,
+        "p95": 2.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "F1",
+      "approach": "ptc",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 1.88,
+        "median": 1.9,
+        "std": 0.08,
+        "p5": 1.8,
+        "p95": 2.0
+      },
+      "output_tokens_est": {
+        "mean": 443,
+        "median": 443,
+        "std": 0.0,
+        "p5": 443,
+        "p95": 443
+      },
+      "tool_calls": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "F2",
+      "approach": "agent_baseline",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 1612.59,
+        "median": 1598.28,
+        "std": 154.39,
+        "p5": 1457.92,
+        "p95": 1835.59
+      },
+      "output_tokens_est": {
+        "mean": 39,
+        "median": 39,
+        "std": 0.0,
+        "p5": 39,
+        "p95": 39
+      },
+      "tool_calls": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.0,
+        "p5": 2.0,
+        "p95": 2.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "F2",
+      "approach": "ptc",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 1547.66,
+        "median": 1554.0,
+        "std": 229.73,
+        "p5": 1204.1,
+        "p95": 1810.1
+      },
+      "output_tokens_est": {
+        "mean": 39,
+        "median": 39,
+        "std": 0.0,
+        "p5": 39,
+        "p95": 39
+      },
+      "tool_calls": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "F3",
+      "approach": "agent_baseline",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 36.92,
+        "median": 37.79,
+        "std": 1.87,
+        "p5": 34.74,
+        "p95": 38.95
+      },
+      "output_tokens_est": {
+        "mean": 183,
+        "median": 183,
+        "std": 0.0,
+        "p5": 183,
+        "p95": 183
+      },
+      "tool_calls": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.0,
+        "p5": 2.0,
+        "p95": 2.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "F3",
+      "approach": "ptc",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 6.06,
+        "median": 5.4,
+        "std": 2.07,
+        "p5": 4.5,
+        "p95": 9.7
+      },
+      "output_tokens_est": {
+        "mean": 183,
+        "median": 183,
+        "std": 0.0,
+        "p5": 183,
+        "p95": 183
+      },
+      "tool_calls": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "G1",
+      "approach": "agent_baseline",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 17.75,
+        "median": 17.45,
+        "std": 3.21,
+        "p5": 14.55,
+        "p95": 23.08
+      },
+      "output_tokens_est": {
+        "mean": 131,
+        "median": 131,
+        "std": 0.0,
+        "p5": 131,
+        "p95": 131
+      },
+      "tool_calls": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.0,
+        "p5": 2.0,
+        "p95": 2.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "G1",
+      "approach": "ptc",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 0.26,
+        "median": 0.3,
+        "std": 0.05,
+        "p5": 0.2,
+        "p95": 0.3
+      },
+      "output_tokens_est": {
+        "mean": 131,
+        "median": 131,
+        "std": 0.0,
+        "p5": 131,
+        "p95": 131
+      },
+      "tool_calls": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "G2",
+      "approach": "agent_baseline",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 13.26,
+        "median": 11.81,
+        "std": 3.0,
+        "p5": 11.06,
+        "p95": 18.37
+      },
+      "output_tokens_est": {
+        "mean": 17602,
+        "median": 17602,
+        "std": 0.0,
+        "p5": 17602,
+        "p95": 17602
+      },
+      "tool_calls": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.0,
+        "p5": 2.0,
+        "p95": 2.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "G2",
+      "approach": "ptc",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 0.22,
+        "median": 0.2,
+        "std": 0.04,
+        "p5": 0.2,
+        "p95": 0.3
+      },
+      "output_tokens_est": {
+        "mean": 17602,
+        "median": 17602,
+        "std": 0.0,
+        "p5": 17602,
+        "p95": 17602
+      },
+      "tool_calls": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "G3",
+      "approach": "agent_baseline",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 1794.6,
+        "median": 1795.14,
+        "std": 10.63,
+        "p5": 1778.53,
+        "p95": 1808.27
+      },
+      "output_tokens_est": {
+        "mean": 171,
+        "median": 171,
+        "std": 0.0,
+        "p5": 171,
+        "p95": 171
+      },
+      "tool_calls": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.0,
+        "p5": 2.0,
+        "p95": 2.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "G3",
+      "approach": "ptc",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 1186.0,
+        "median": 1178.7,
+        "std": 19.53,
+        "p5": 1172.4,
+        "p95": 1220.5
+      },
+      "output_tokens_est": {
+        "mean": 171,
+        "median": 171,
+        "std": 0.0,
+        "p5": 171,
+        "p95": 171
+      },
+      "tool_calls": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "G4",
+      "approach": "agent_baseline",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 96.44,
+        "median": 96.63,
+        "std": 1.07,
+        "p5": 95.18,
+        "p95": 97.89
+      },
+      "output_tokens_est": {
+        "mean": 68,
+        "median": 68,
+        "std": 0.0,
+        "p5": 68,
+        "p95": 68
+      },
+      "tool_calls": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.0,
+        "p5": 2.0,
+        "p95": 2.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "G4",
+      "approach": "ptc",
+      "n": 5,
+      "success_rate": 0.0,
+      "wall_time": {
+        "mean": 0.44,
+        "median": 0.4,
+        "std": 0.05,
+        "p5": 0.4,
+        "p95": 0.5
+      },
+      "output_tokens_est": {
+        "mean": 19,
+        "median": 19,
+        "std": 0.0,
+        "p5": 19,
+        "p95": 19
+      },
+      "tool_calls": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "correctness": {
+        "mean": 0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "H1",
+      "approach": "agent_baseline",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 215.22,
+        "median": 208.95,
+        "std": 14.72,
+        "p5": 200.01,
+        "p95": 232.16
+      },
+      "output_tokens_est": {
+        "mean": 435.6,
+        "median": 435,
+        "std": 2.7,
+        "p5": 433,
+        "p95": 440
+      },
+      "tool_calls": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.0,
+        "p5": 2.0,
+        "p95": 2.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "H1",
+      "approach": "ptc",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 6.72,
+        "median": 6.8,
+        "std": 0.24,
+        "p5": 6.3,
+        "p95": 6.9
+      },
+      "output_tokens_est": {
+        "mean": 207,
+        "median": 207,
+        "std": 0.0,
+        "p5": 207,
+        "p95": 207
+      },
+      "tool_calls": {
+        "mean": 3.0,
+        "median": 3.0,
+        "std": 0.0,
+        "p5": 3.0,
+        "p95": 3.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "H10",
+      "approach": "agent_baseline",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 815.56,
+        "median": 797.63,
+        "std": 40.98,
+        "p5": 775.25,
+        "p95": 868.85
+      },
+      "output_tokens_est": {
+        "mean": 12289,
+        "median": 12289,
+        "std": 0.0,
+        "p5": 12289,
+        "p95": 12289
+      },
+      "tool_calls": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.0,
+        "p5": 2.0,
+        "p95": 2.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "H10",
+      "approach": "ptc",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 1061.32,
+        "median": 1060.2,
+        "std": 6.88,
+        "p5": 1054.1,
+        "p95": 1072.4
+      },
+      "output_tokens_est": {
+        "mean": 322,
+        "median": 322,
+        "std": 0.0,
+        "p5": 322,
+        "p95": 322
+      },
+      "tool_calls": {
+        "mean": 3.0,
+        "median": 3.0,
+        "std": 0.0,
+        "p5": 3.0,
+        "p95": 3.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "H11",
+      "approach": "agent_baseline",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 232.26,
+        "median": 237.28,
+        "std": 12.34,
+        "p5": 213.74,
+        "p95": 243.78
+      },
+      "output_tokens_est": {
+        "mean": 891.4,
+        "median": 891,
+        "std": 3.21,
+        "p5": 888,
+        "p95": 896
+      },
+      "tool_calls": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.0,
+        "p5": 2.0,
+        "p95": 2.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "H11",
+      "approach": "ptc",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 10.88,
+        "median": 10.8,
+        "std": 0.22,
+        "p5": 10.7,
+        "p95": 11.2
+      },
+      "output_tokens_est": {
+        "mean": 261.2,
+        "median": 261,
+        "std": 0.84,
+        "p5": 260,
+        "p95": 262
+      },
+      "tool_calls": {
+        "mean": 3.0,
+        "median": 3.0,
+        "std": 0.0,
+        "p5": 3.0,
+        "p95": 3.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "H12",
+      "approach": "agent_baseline",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 1650.02,
+        "median": 1649.46,
+        "std": 28.64,
+        "p5": 1621.09,
+        "p95": 1693.77
+      },
+      "output_tokens_est": {
+        "mean": 5618,
+        "median": 5618,
+        "std": 0.0,
+        "p5": 5618,
+        "p95": 5618
+      },
+      "tool_calls": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.0,
+        "p5": 2.0,
+        "p95": 2.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "H12",
+      "approach": "ptc",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 1836.26,
+        "median": 1834.2,
+        "std": 27.43,
+        "p5": 1800.4,
+        "p95": 1876.6
+      },
+      "output_tokens_est": {
+        "mean": 388,
+        "median": 388,
+        "std": 0.0,
+        "p5": 388,
+        "p95": 388
+      },
+      "tool_calls": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "H13",
+      "approach": "agent_baseline",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 14.1,
+        "median": 13.93,
+        "std": 2.0,
+        "p5": 11.83,
+        "p95": 16.57
+      },
+      "output_tokens_est": {
+        "mean": 1689.4,
+        "median": 1704,
+        "std": 59.03,
+        "p5": 1596,
+        "p95": 1747
+      },
+      "tool_calls": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.0,
+        "p5": 2.0,
+        "p95": 2.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "H13",
+      "approach": "ptc",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 0.56,
+        "median": 0.6,
+        "std": 0.05,
+        "p5": 0.5,
+        "p95": 0.6
+      },
+      "output_tokens_est": {
+        "mean": 730.4,
+        "median": 742,
+        "std": 59.96,
+        "p5": 635,
+        "p95": 790
+      },
+      "tool_calls": {
+        "mean": 3.0,
+        "median": 3.0,
+        "std": 0.0,
+        "p5": 3.0,
+        "p95": 3.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "H14",
+      "approach": "agent_baseline",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 968.23,
+        "median": 968.36,
+        "std": 8.8,
+        "p5": 958.96,
+        "p95": 979.67
+      },
+      "output_tokens_est": {
+        "mean": 23000,
+        "median": 23000,
+        "std": 0.0,
+        "p5": 23000,
+        "p95": 23000
+      },
+      "tool_calls": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.0,
+        "p5": 2.0,
+        "p95": 2.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "H14",
+      "approach": "ptc",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 1217.1,
+        "median": 1204.8,
+        "std": 26.58,
+        "p5": 1202.0,
+        "p95": 1264.3
+      },
+      "output_tokens_est": {
+        "mean": 385,
+        "median": 385,
+        "std": 0.0,
+        "p5": 385,
+        "p95": 385
+      },
+      "tool_calls": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "H15",
+      "approach": "agent_baseline",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 761.12,
+        "median": 763.38,
+        "std": 5.72,
+        "p5": 751.2,
+        "p95": 764.96
+      },
+      "output_tokens_est": {
+        "mean": 28825,
+        "median": 28825,
+        "std": 0.0,
+        "p5": 28825,
+        "p95": 28825
+      },
+      "tool_calls": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.0,
+        "p5": 2.0,
+        "p95": 2.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "H15",
+      "approach": "ptc",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 1015.56,
+        "median": 1012.2,
+        "std": 6.63,
+        "p5": 1010.3,
+        "p95": 1025.2
+      },
+      "output_tokens_est": {
+        "mean": 343,
+        "median": 343,
+        "std": 0.0,
+        "p5": 343,
+        "p95": 343
+      },
+      "tool_calls": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.0,
+        "p5": 2.0,
+        "p95": 2.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "H16",
+      "approach": "agent_baseline",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 530.93,
+        "median": 537.06,
+        "std": 18.58,
+        "p5": 498.11,
+        "p95": 543.29
+      },
+      "output_tokens_est": {
+        "mean": 618.6,
+        "median": 619,
+        "std": 0.55,
+        "p5": 618,
+        "p95": 619
+      },
+      "tool_calls": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.0,
+        "p5": 2.0,
+        "p95": 2.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "H16",
+      "approach": "ptc",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 1.06,
+        "median": 1.1,
+        "std": 0.05,
+        "p5": 1.0,
+        "p95": 1.1
+      },
+      "output_tokens_est": {
+        "mean": 191,
+        "median": 191,
+        "std": 0.0,
+        "p5": 191,
+        "p95": 191
+      },
+      "tool_calls": {
+        "mean": 3.0,
+        "median": 3.0,
+        "std": 0.0,
+        "p5": 3.0,
+        "p95": 3.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "H2",
+      "approach": "agent_baseline",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 37.88,
+        "median": 37.98,
+        "std": 0.64,
+        "p5": 36.96,
+        "p95": 38.66
+      },
+      "output_tokens_est": {
+        "mean": 1462,
+        "median": 1461,
+        "std": 2.92,
+        "p5": 1460,
+        "p95": 1467
+      },
+      "tool_calls": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.0,
+        "p5": 2.0,
+        "p95": 2.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "H2",
+      "approach": "ptc",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 17.8,
+        "median": 17.7,
+        "std": 0.28,
+        "p5": 17.6,
+        "p95": 18.3
+      },
+      "output_tokens_est": {
+        "mean": 177.6,
+        "median": 178,
+        "std": 0.55,
+        "p5": 177,
+        "p95": 178
+      },
+      "tool_calls": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "H3",
+      "approach": "agent_baseline",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 875.5,
+        "median": 873.71,
+        "std": 16.6,
+        "p5": 857.04,
+        "p95": 902.37
+      },
+      "output_tokens_est": {
+        "mean": 2563,
+        "median": 2563,
+        "std": 0.0,
+        "p5": 2563,
+        "p95": 2563
+      },
+      "tool_calls": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.0,
+        "p5": 2.0,
+        "p95": 2.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "H3",
+      "approach": "ptc",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 1166.92,
+        "median": 1166.3,
+        "std": 7.24,
+        "p5": 1160.0,
+        "p95": 1179.0
+      },
+      "output_tokens_est": {
+        "mean": 2084,
+        "median": 2084,
+        "std": 0.0,
+        "p5": 2084,
+        "p95": 2084
+      },
+      "tool_calls": {
+        "mean": 3.0,
+        "median": 3.0,
+        "std": 0.0,
+        "p5": 3.0,
+        "p95": 3.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "H4",
+      "approach": "agent_baseline",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 9.74,
+        "median": 7.9,
+        "std": 3.03,
+        "p5": 7.52,
+        "p95": 14.62
+      },
+      "output_tokens_est": {
+        "mean": 16,
+        "median": 16,
+        "std": 0.0,
+        "p5": 16,
+        "p95": 16
+      },
+      "tool_calls": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.0,
+        "p5": 2.0,
+        "p95": 2.0
+      },
+      "correctness": {
+        "mean": 0.8,
+        "median": 0.8,
+        "std": 0.0,
+        "p5": 0.8,
+        "p95": 0.8
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "H4",
+      "approach": "ptc",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 0.34,
+        "median": 0.3,
+        "std": 0.05,
+        "p5": 0.3,
+        "p95": 0.4
+      },
+      "output_tokens_est": {
+        "mean": 55,
+        "median": 55,
+        "std": 0.0,
+        "p5": 55,
+        "p95": 55
+      },
+      "tool_calls": {
+        "mean": 3.0,
+        "median": 3.0,
+        "std": 0.0,
+        "p5": 3.0,
+        "p95": 3.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "H5",
+      "approach": "agent_baseline",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 1182.05,
+        "median": 1186.38,
+        "std": 8.87,
+        "p5": 1168.39,
+        "p95": 1189.65
+      },
+      "output_tokens_est": {
+        "mean": 14194,
+        "median": 14194,
+        "std": 0.0,
+        "p5": 14194,
+        "p95": 14194
+      },
+      "tool_calls": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.0,
+        "p5": 2.0,
+        "p95": 2.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "H5",
+      "approach": "ptc",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 1450.24,
+        "median": 1441.9,
+        "std": 52.91,
+        "p5": 1404.5,
+        "p95": 1537.0
+      },
+      "output_tokens_est": {
+        "mean": 243,
+        "median": 243,
+        "std": 0.0,
+        "p5": 243,
+        "p95": 243
+      },
+      "tool_calls": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "H6",
+      "approach": "agent_baseline",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 503.93,
+        "median": 499.96,
+        "std": 17.16,
+        "p5": 485.85,
+        "p95": 525.12
+      },
+      "output_tokens_est": {
+        "mean": 422.4,
+        "median": 422,
+        "std": 0.89,
+        "p5": 422,
+        "p95": 424
+      },
+      "tool_calls": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.0,
+        "p5": 2.0,
+        "p95": 2.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "H6",
+      "approach": "ptc",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 0.92,
+        "median": 0.9,
+        "std": 0.04,
+        "p5": 0.9,
+        "p95": 1.0
+      },
+      "output_tokens_est": {
+        "mean": 155,
+        "median": 155,
+        "std": 0.0,
+        "p5": 155,
+        "p95": 155
+      },
+      "tool_calls": {
+        "mean": 3.0,
+        "median": 3.0,
+        "std": 0.0,
+        "p5": 3.0,
+        "p95": 3.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "H7",
+      "approach": "agent_baseline",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 751.55,
+        "median": 746.11,
+        "std": 25.91,
+        "p5": 727.84,
+        "p95": 791.35
+      },
+      "output_tokens_est": {
+        "mean": 1494.8,
+        "median": 1258,
+        "std": 623.18,
+        "p5": 1130,
+        "p95": 2605
+      },
+      "tool_calls": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.0,
+        "p5": 2.0,
+        "p95": 2.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "H7",
+      "approach": "ptc",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 1083.16,
+        "median": 1067.9,
+        "std": 70.7,
+        "p5": 1003.6,
+        "p95": 1191.9
+      },
+      "output_tokens_est": {
+        "mean": 426.4,
+        "median": 434,
+        "std": 18.82,
+        "p5": 403,
+        "p95": 446
+      },
+      "tool_calls": {
+        "mean": 3.0,
+        "median": 3.0,
+        "std": 0.0,
+        "p5": 3.0,
+        "p95": 3.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "H8",
+      "approach": "agent_baseline",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 16.79,
+        "median": 16.68,
+        "std": 1.7,
+        "p5": 14.92,
+        "p95": 18.8
+      },
+      "output_tokens_est": {
+        "mean": 782.2,
+        "median": 777,
+        "std": 148.91,
+        "p5": 617,
+        "p95": 1005
+      },
+      "tool_calls": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.0,
+        "p5": 2.0,
+        "p95": 2.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "H8",
+      "approach": "ptc",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 0.78,
+        "median": 0.8,
+        "std": 0.04,
+        "p5": 0.7,
+        "p95": 0.8
+      },
+      "output_tokens_est": {
+        "mean": 403.4,
+        "median": 399,
+        "std": 8.96,
+        "p5": 398,
+        "p95": 419
+      },
+      "tool_calls": {
+        "mean": 3.0,
+        "median": 3.0,
+        "std": 0.0,
+        "p5": 3.0,
+        "p95": 3.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "H9",
+      "approach": "agent_baseline",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 17.4,
+        "median": 17.49,
+        "std": 1.39,
+        "p5": 16.08,
+        "p95": 19.59
+      },
+      "output_tokens_est": {
+        "mean": 738,
+        "median": 738,
+        "std": 191.56,
+        "p5": 476,
+        "p95": 1015
+      },
+      "tool_calls": {
+        "mean": 2.0,
+        "median": 2.0,
+        "std": 0.0,
+        "p5": 2.0,
+        "p95": 2.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    },
+    {
+      "task_id": "H9",
+      "approach": "ptc",
+      "n": 5,
+      "success_rate": 1.0,
+      "wall_time": {
+        "mean": 2.88,
+        "median": 2.8,
+        "std": 0.4,
+        "p5": 2.3,
+        "p95": 3.3
+      },
+      "output_tokens_est": {
+        "mean": 134.2,
+        "median": 136,
+        "std": 67.43,
+        "p5": 60,
+        "p95": 203
+      },
+      "tool_calls": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "correctness": {
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "p5": 1.0,
+        "p95": 1.0
+      },
+      "docker_mem_mb": {
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p5": 0.0,
+        "p95": 0.0
+      }
+    }
+  ],
+  "category_summaries": {
+    "A": {
+      "tasks": 7,
+      "ptc_wins": 2,
+      "baseline_wins": 5
+    },
+    "B": {
+      "tasks": 5,
+      "ptc_wins": 5,
+      "baseline_wins": 0
+    },
+    "C": {
+      "tasks": 4,
+      "ptc_wins": 4,
+      "baseline_wins": 0
+    },
+    "D": {
+      "tasks": 7,
+      "ptc_wins": 7,
+      "baseline_wins": 0
+    },
+    "E": {
+      "tasks": 3,
+      "ptc_wins": 3,
+      "baseline_wins": 0
+    },
+    "F": {
+      "tasks": 3,
+      "ptc_wins": 3,
+      "baseline_wins": 0
+    },
+    "G": {
+      "tasks": 4,
+      "ptc_wins": 4,
+      "baseline_wins": 0
+    },
+    "H": {
+      "tasks": 16,
+      "ptc_wins": 15,
+      "baseline_wins": 1
+    }
+  }
+}

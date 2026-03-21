@@ -1,0 +1,22 @@
+{
+  "results": [
+    {
+      "hostname": "google.com",
+      "resolved": true
+    },
+    {
+      "hostname": "github.com",
+      "resolved": true
+    },
+    {
+      "hostname": "pypi.org",
+      "resolved": true
+    },
+    {
+      "hostname": "example.com",
+      "resolved": true
+    }
+  ],
+  "resolved_count": 4,
+  "total_resolution_time_ms": 0
+}

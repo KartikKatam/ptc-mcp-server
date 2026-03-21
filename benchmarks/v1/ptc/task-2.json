@@ -1,0 +1,269 @@
+{
+  "dataclasses": [
+    {
+      "file": "producer/config.py",
+      "class_name": "ProducerConfig",
+      "field_count": 98,
+      "frozen": false
+    },
+    {
+      "file": "producer/models.py",
+      "class_name": "Detection",
+      "field_count": 6,
+      "frozen": false
+    },
+    {
+      "file": "producer/models.py",
+      "class_name": "DetectionTimings",
+      "field_count": 4,
+      "frozen": false
+    },
+    {
+      "file": "producer/models.py",
+      "class_name": "DetectorOutput",
+      "field_count": 5,
+      "frozen": false
+    },
+    {
+      "file": "producer/models.py",
+      "class_name": "Track",
+      "field_count": 10,
+      "frozen": false
+    },
+    {
+      "file": "producer/models.py",
+      "class_name": "TrackingTimings",
+      "field_count": 6,
+      "frozen": false
+    },
+    {
+      "file": "producer/models.py",
+      "class_name": "TrackerOutput",
+      "field_count": 8,
+      "frozen": false
+    },
+    {
+      "file": "producer/models.py",
+      "class_name": "RoiImage",
+      "field_count": 14,
+      "frozen": false
+    },
+    {
+      "file": "producer/models.py",
+      "class_name": "FastQualityMetrics",
+      "field_count": 7,
+      "frozen": false
+    },
+    {
+      "file": "producer/models.py",
+      "class_name": "RoiFastQuality",
+      "field_count": 5,
+      "frozen": false
+    },
+    {
+      "file": "producer/models.py",
+      "class_name": "IdBin",
+      "field_count": 6,
+      "frozen": false
+    },
+    {
+      "file": "producer/models.py",
+      "class_name": "BinSnapshot",
+      "field_count": 4,
+      "frozen": false
+    },
+    {
+      "file": "producer/models.py",
+      "class_name": "BufferStats",
+      "field_count": 9,
+      "frozen": false
+    },
+    {
+      "file": "producer/models.py",
+      "class_name": "PercentileWindow",
+      "field_count": 2,
+      "frozen": false
+    },
+    {
+      "file": "producer/models.py",
+      "class_name": "FrameResult",
+      "field_count": 19,
+      "frozen": false
+    },
+    {
+      "file": "producer/models.py",
+      "class_name": "PipelineStats",
+      "field_count": 33,
+      "frozen": false
+    },
+    {
+      "file": "producer/ops_corner_cnn.py",
+      "class_name": "CornerCnnOutput",
+      "field_count": 2,
+      "frozen": false
+    },
+    {
+      "file": "consumer/config.py",
+      "class_name": "ConsumerConfig",
+      "field_count": 128,
+      "frozen": false
+    },
+    {
+      "file": "consumer/models.py",
+      "class_name": "RichQualityMetrics",
+      "field_count": 45,
+      "frozen": false
+    },
+    {
+      "file": "consumer/models.py",
+      "class_name": "RoiRichQuality",
+      "field_count": 2,
+      "frozen": false
+    },
+    {
+      "file": "consumer/models.py",
+      "class_name": "EnhancedBatchSelection",
+      "field_count": 5,
+      "frozen": false
+    },
+    {
+      "file": "consumer/models.py",
+      "class_name": "RecipeRow",
+      "field_count": 8,
+      "frozen": false
+    },
+    {
+      "file": "consumer/models.py",
+      "class_name": "PostProcessingMeta",
+      "field_count": 4,
+      "frozen": false
+    },
+    {
+      "file": "consumer/models.py",
+      "class_name": "ProcessorOutput",
+      "field_count": 3,
+      "frozen": false
+    },
+    {
+      "file": "consumer/models.py",
+      "class_name": "TrackMetrics",
+      "field_count": 5,
+      "frozen": false
+    },
+    {
+      "file": "consumer/models.py",
+      "class_name": "CommitRecord",
+      "field_count": 9,
+      "frozen": false
+    },
+    {
+      "file": "consumer/models.py",
+      "class_name": "InFlightRecord",
+      "field_count": 3,
+      "frozen": false
+    },
+    {
+      "file": "consumer/models.py",
+      "class_name": "TrackState",
+      "field_count": 7,
+      "frozen": false
+    },
+    {
+      "file": "consumer/models.py",
+      "class_name": "OcrWorkItem",
+      "field_count": 7,
+      "frozen": true
+    },
+    {
+      "file": "consumer/models.py",
+      "class_name": "CandidateResult",
+      "field_count": 6,
+      "frozen": true
+    },
+    {
+      "file": "consumer/models.py",
+      "class_name": "HypothesisState",
+      "field_count": 7,
+      "frozen": false
+    },
+    {
+      "file": "consumer/models.py",
+      "class_name": "EvidenceUnit",
+      "field_count": 7,
+      "frozen": true
+    },
+    {
+      "file": "consumer/models.py",
+      "class_name": "OcrQueueItem",
+      "field_count": 5,
+      "frozen": false
+    },
+    {
+      "file": "consumer/models.py",
+      "class_name": "AggregationDebugPayload",
+      "field_count": 16,
+      "frozen": true
+    },
+    {
+      "file": "consumer/models.py",
+      "class_name": "AggregationDecision",
+      "field_count": 8,
+      "frozen": true
+    },
+    {
+      "file": "consumer/ops_parseq.py",
+      "class_name": "ParseqInferenceResult",
+      "field_count": 5,
+      "frozen": true
+    },
+    {
+      "file": "consumer/ops_parseq.py",
+      "class_name": "OcrWorkerTickResult",
+      "field_count": 5,
+      "frozen": true
+    },
+    {
+      "file": "consumer/ops_scheduler.py",
+      "class_name": "IdPoolState",
+      "field_count": 1,
+      "frozen": false
+    },
+    {
+      "file": "consumer/queue.py",
+      "class_name": "OcrQueueStats",
+      "field_count": 2,
+      "frozen": false
+    },
+    {
+      "file": "training/config.py",
+      "class_name": "TrainingConfig",
+      "field_count": 96,
+      "frozen": false
+    },
+    {
+      "file": "training/efficientnet_b3/config.py",
+      "class_name": "TrainingConfig",
+      "field_count": 78,
+      "frozen": false
+    },
+    {
+      "file": "training/regression/config.py",
+      "class_name": "RegressionConfig",
+      "field_count": 90,
+      "frozen": false
+    },
+    {
+      "file": "training/regression/production/config.py",
+      "class_name": "ProductionConfig",
+      "field_count": 5,
+      "frozen": false
+    },
+    {
+      "file": "training/yolo/config.py",
+      "class_name": "YoloTrainingConfig",
+      "field_count": 64,
+      "frozen": false
+    }
+  ],
+  "total_count": 44
+}

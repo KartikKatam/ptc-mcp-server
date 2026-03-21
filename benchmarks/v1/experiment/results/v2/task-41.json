@@ -1,0 +1,43 @@
+{
+  "function": "ProducerPipeline.process_frame",
+  "file": "producer/pipeline.py",
+  "exit_paths": [
+    {
+      "exit_type": "return",
+      "condition": "not detector_output.sampled",
+      "line_number": 368,
+      "stage": "validation"
+    },
+    {
+      "exit_type": "return",
+      "condition": "num_filtered == 0",
+      "line_number": 422,
+      "stage": "core-logic"
+    },
+    {
+      "exit_type": "return",
+      "condition": "num_confirmed == 0 and self.cfg.pipeline_skip_on_no_confirmed",
+      "line_number": 450,
+      "stage": "core-logic"
+    },
+    {
+      "exit_type": "return",
+      "condition": "len(rois) == 0",
+      "line_number": 490,
+      "stage": "core-logic"
+    },
+    {
+      "exit_type": "return",
+      "condition": null,
+      "line_number": 568,
+      "stage": "cleanup"
+    },
+    {
+      "exit_type": "return",
+      "condition": null,
+      "line_number": 593,
+      "stage": "cleanup"
+    }
+  ],
+  "total_exits": 6
+}

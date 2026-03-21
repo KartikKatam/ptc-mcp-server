@@ -1,0 +1,55 @@
+{
+  "definition": {
+    "file": "producer/ops_detection.py",
+    "line": 342,
+    "parameters": [
+      {
+        "name": "frame_img",
+        "type": "np.ndarray"
+      },
+      {
+        "name": "frame_idx",
+        "type": "int"
+      },
+      {
+        "name": "detector",
+        "type": "YoloDetector"
+      },
+      {
+        "name": "sampler",
+        "type": "FrameSampler"
+      },
+      {
+        "name": "cfg",
+        "type": "ProducerConfig"
+      },
+      {
+        "name": "timestamp_ms",
+        "type": "int | None"
+      }
+    ],
+    "return_type": "DetectorOutput"
+  },
+  "callers": [
+    {
+      "file": "producer/pipeline.py",
+      "line": 353
+    },
+    {
+      "file": "tests/test_producer_pipeline.py",
+      "line": 244
+    },
+    {
+      "file": "tests/test_producer_pipeline.py",
+      "line": 261
+    },
+    {
+      "file": "tests/test_producer_pipeline.py",
+      "line": 282
+    },
+    {
+      "file": "tests/test_producer_pipeline.py",
+      "line": 304
+    }
+  ]
+}

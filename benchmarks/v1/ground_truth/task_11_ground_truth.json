@@ -1,0 +1,125 @@
+{
+  "top_20": [
+    {
+      "file": "tests/test_ocr_aggregator.py",
+      "loc": 4992,
+      "import_count": 7,
+      "function_count": 169
+    },
+    {
+      "file": "tests/test_batch_select.py",
+      "loc": 2917,
+      "import_count": 22,
+      "function_count": 97
+    },
+    {
+      "file": "tests/test_ocr_queue.py",
+      "loc": 2911,
+      "import_count": 12,
+      "function_count": 145
+    },
+    {
+      "file": "tests/test_preprocess.py",
+      "loc": 1448,
+      "import_count": 34,
+      "function_count": 60
+    },
+    {
+      "file": "tests/test_parseq.py",
+      "loc": 1424,
+      "import_count": 51,
+      "function_count": 86
+    },
+    {
+      "file": "consumer/ops_ocr_aggregator.py",
+      "loc": 1349,
+      "import_count": 7,
+      "function_count": 23
+    },
+    {
+      "file": "tests/test_synthetic_data.py",
+      "loc": 1190,
+      "import_count": 47,
+      "function_count": 65
+    },
+    {
+      "file": "consumer/ops_quality_rich.py",
+      "loc": 1074,
+      "import_count": 7,
+      "function_count": 23
+    },
+    {
+      "file": "tests/test_recipe.py",
+      "loc": 992,
+      "import_count": 70,
+      "function_count": 64
+    },
+    {
+      "file": "tests/test_yolo_integration.py",
+      "loc": 927,
+      "import_count": 31,
+      "function_count": 40
+    },
+    {
+      "file": "training/regression/production/train.py",
+      "loc": 913,
+      "import_count": 25,
+      "function_count": 19
+    },
+    {
+      "file": "producer/pipeline.py",
+      "loc": 858,
+      "import_count": 17,
+      "function_count": 15
+    },
+    {
+      "file": "tests/test_corner_cnn.py",
+      "loc": 846,
+      "import_count": 10,
+      "function_count": 45
+    },
+    {
+      "file": "tools/synthetic_data/generate_composites.py",
+      "loc": 825,
+      "import_count": 11,
+      "function_count": 17
+    },
+    {
+      "file": "tests/test_producer_buffer.py",
+      "loc": 793,
+      "import_count": 8,
+      "function_count": 56
+    },
+    {
+      "file": "tests/test_production_training.py",
+      "loc": 773,
+      "import_count": 33,
+      "function_count": 42
+    },
+    {
+      "file": "training/efficientnet_b3/train.py",
+      "loc": 772,
+      "import_count": 21,
+      "function_count": 19
+    },
+    {
+      "file": "training/train.py",
+      "loc": 767,
+      "import_count": 21,
+      "function_count": 19
+    },
+    {
+      "file": "producer/ops_tracking.py",
+      "loc": 747,
+      "import_count": 8,
+      "function_count": 17
+    },
+    {
+      "file": "training/regression/train_ema.py",
+      "loc": 724,
+      "import_count": 23,
+      "function_count": 18
+    }
+  ],
+  "total_files_scanned": 157
+}

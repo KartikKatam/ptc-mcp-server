@@ -1,0 +1,117 @@
+{
+  "docstrings": [
+    {
+      "function_name": "form_evidence_units",
+      "docstring": "Fuse base/enhanced ROI pairs into evidence units.\n\nFor each duplicate group:\n- Base ROI is always the first index in the group.\n- If an enhanced ROI exists (second index), fuse distributions by\n  normalizing (base + enhanced) and compute per-position agreement signals.\n- If base-only, the distribution passes through unchanged.\n\nArgs:\n    distributions: (N, max_T, vocab_size) softmax distributions for all ROIs.\n    duplicate_groups: Maps group_id to list of ROI indices [base, enhanced?].\n    quality_scores: Per-ROI quality scores (indexed same as distributions).\n\nReturns:\n    One EvidenceUnit per group, preserving group insertion order.",
+      "line_number": 45
+    },
+    {
+      "function_name": "compute_quality_weights",
+      "docstring": "Compute tanh-bounded symmetric quality weights for evidence units.\n\nAlgorithm:\n1. raw_w[i] = 1.0 + beta * tanh(k * (quality_i - q0))\n2. mean_w = mean(raw_w)\n3. w_norm = raw_w / mean_w  (mean becomes 1.0)\n4. w_final = min(w_cap, w_norm) per element\n\nArgs:\n    units: Evidence units with quality scores.\n    cfg: Config with agg_quality_q0, agg_quality_k, agg_quality_beta, agg_quality_w_cap.\n\nReturns:\n    (len(units),) array of normalized, capped weights.",
+      "line_number": 132
+    },
+    {
+      "function_name": "compute_eos_hazard",
+      "docstring": "Compute length distribution P(L=t) via EOS hazard/survival in log-space.\n\nFor each candidate length t (1-indexed):\n    logP(L=t) = log(eps + EOS[t-1]) + sum_{k=0}^{t-2} log(eps + (1 - EOS[k]))\n\nwhere EOS[k] = distribution[k, eos_index] is the probability of end-of-sequence\nat position k. The result is softmax-normalized to sum to 1.0.\n\nArgs:\n    distribution: (max_T, vocab_size) softmax distribution for one evidence unit.\n    eos_index: Index of the EOS token in the vocabulary.\n    max_T: Number of positions (length of output).\n    eps: Epsilon floor to prevent log(0).\n\nReturns:\n    (max_T,) array of P(L=t) values summing to ~1.0.",
+      "line_number": 187
+    },
+    {
+      "function_name": "aggregate_length_distributions",
+      "docstring": "Aggregate per-unit length distributions into a pass-level distribution.\n\nAlgorithm:\n1. Compute per-unit hazard distributions via compute_eos_hazard.\n2. Weighted log aggregation: log_P_agg(t) = sum_u weights[u] * log(eps + hazard_u(t)).\n3. Softmax normalize to get P_pass_len.\n4. L1 = argmax + 1 (1-indexed), L2 = second argmax + 1.\n\nArgs:\n    units: Evidence units from form_evidence_units.\n    weights: (len(units),) quality weights from compute_quality_weights.\n    eos_index: Index of the EOS token in the vocabulary.\n    cfg: Config with agg_eps and agg_max_positions.\n\nReturns:\n    (P_pass_len, L1, L2) where P_pass_len is (agg_max_positions,) distribution,\n    L1 is the most likely length (1-indexed), L2 is the second most likely.",
+      "line_number": 241
+    },
+    {
+      "function_name": "aggregate_characters",
+      "docstring": "Per-position weighted log-space character distribution fusion with EOS removal.\n\nFor each position t in 0..candidate_length-1:\n1. Extract allowed character probabilities (exclude EOS), renormalize per unit.\n2. Weighted log aggregation: log_P(t,c) = sum_u weights[u] * log(eps + p_u(t,c)).\n3. Softmax normalize to get P_pass_char(t,:).\n4. decoded[t] = argmax(P_pass_char(t,:)).\n\nArgs:\n    units: Evidence units from form_evidence_units.\n    weights: (len(units),) quality weights.\n    candidate_length: Number of character positions to decode.\n    eos_index: Index of the EOS token in the full vocabulary.\n    allowed_chars: String of allowed characters (e.g. \"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\").\n    eps: Epsilon floor for log-space.\n\nReturns:\n    (char_dists, decoded) where char_dists is (candidate_length, n_allowed_chars)\n    and decoded is list of allowed-char indices.",
+      "line_number": 306
+    },
+    {
+      "function_name": "apply_duplicate_agreement_override",
+      "docstring": "Narrow-band duplicate agreement override for ambiguous positions.\n\nFor each position t where the margin (p1 - p2) is within delta_agree_override:\n1. Check margin <= delta_agree_override.\n2. Identify runner-up character (second argmax in char_dists[t]).\n3. Map runner-up to vocab index.\n4. For each unit with has_enhanced: check all 3 conditions:\n   a) agree_mask[t] == True\n   b) agree_char_indices[t] == runner_up_vocab_idx\n   c) pair_min_p1[t] >= agg_pair_agree_min_p1\n5. If all met: override decoded[t] to runner-up, record position.\n\nArgs:\n    char_dists: (L, n_allowed_chars) per-position character distributions.\n    decoded_chars: List of allowed-char indices from aggregate_characters.\n    units: Evidence units (for raw agreement signals).\n    eos_index: EOS token vocab index.\n    allowed_chars: String of allowed characters.\n    cfg: Config with agg_delta_agree_override, agg_pair_agree_min_p1.\n\nReturns:\n    (new_decoded, overridden_positions) where new_decoded is the updated list\n    and overridden_positions lists the positions where override fired.",
+      "line_number": 374
+    },
+    {
+      "function_name": "score_candidate",
+      "docstring": "Composite scoring combining character and length log-probabilities.\n\nscore = sum_{t=0}^{L-1} log(eps + char_dists[t, decoded[t]])\n      + lambda_len * log(eps + len_dist[candidate_length - 1])\n\nArgs:\n    char_dists: (L, n_allowed_chars) per-position character distributions.\n    decoded_chars: List of allowed-char indices.\n    len_dist: (max_T,) pass-level length distribution.\n    candidate_length: Number of characters (L).\n    lambda_len: Weight of length term in composite score.\n    eps: Epsilon floor for log.\n\nReturns:\n    Composite log-probability score (negative, closer to 0 = more confident).",
+      "line_number": 473
+    },
+    {
+      "function_name": "_init_hypothesis",
+      "docstring": "Create a new hypothesis initialized from a candidate.",
+      "line_number": 539
+    },
+    {
+      "function_name": "_update_ema",
+      "docstring": "EMA update of hypothesis distributions from candidate (mutates in place).\n\nDoes NOT re-decode \u2014 re-decode happens in update_hypotheses after all\ncandidates are processed.",
+      "line_number": 551
+    },
+    {
+      "function_name": "_re_decode",
+      "docstring": "Re-decode string and candidate_length from EMA distributions.",
+      "line_number": 594
+    },
+    {
+      "function_name": "update_hypotheses",
+      "docstring": "Process candidates through 7-branch hypothesis matching.\n\nCandidates are processed sequentially (C1 then C2). After processing:\n- H1/H2 are swapped if H2.score > H1.score (H1 dominance).\n- Both hypotheses are re-decoded from their EMA distributions.\n\nArgs:\n    track_id: Track identifier.\n    candidates: List of CandidateResult from this pass (typically 1-2).\n    pass_num: Current pass number (monotonically increasing).\n\nReturns:\n    (H1, H2) where either may be None.",
+      "line_number": 622
+    },
+    {
+      "function_name": "get_hypotheses",
+      "docstring": "Return current (H1, H2) for a track, (None, None) if unknown.",
+      "line_number": 748
+    },
+    {
+      "function_name": "clear_track",
+      "docstring": "Remove all state for a track.",
+      "line_number": 757
+    },
+    {
+      "function_name": "aggregate_pass",
+      "docstring": "Full aggregation pipeline entry point.\n\nOrchestrates the complete pass: evidence formation \u2192 length resolution \u2192\ncharacter aggregation \u2192 duplicate override \u2192 scoring \u2192 hypothesis update \u2192\nconfidence \u2192 DONE evaluation \u2192 CA tiebreak \u2192 AggregationDecision.\n\nArgs:\n    track_id: Track identifier.\n    distributions: (N, max_T, vocab_size) softmax distributions.\n    duplicate_groups: Maps group_id to ROI indices.\n    quality_scores: Per-ROI quality scores.\n    eos_index: EOS token index in vocabulary.\n\nReturns:\n    AggregationDecision with best string, confidence, done status, and reason.",
+      "line_number": 763
+    },
+    {
+      "function_name": "compute_confidence_bucket",
+      "docstring": "Compute confidence bucket from aggregated character distributions.\n\nPer position: extract top-1 prob, top-2 prob, margin, and decoded/runner-up chars.\nConfusion check: if {decoded_char, runner_up_char} is a subset of any core confusion\nset AND margin < agg_confusion_margin_high \u2192 confusion_blocked.\n\nHIGH if mean_p1 >= threshold AND min_margin >= threshold AND NOT confusion_blocked.\nMED if mean_p1 >= threshold AND mean_margin >= threshold.\nElse LOW.\n\nArgs:\n    char_dists: (L, n_allowed_chars) per-position distributions.\n    decoded_chars: List of allowed-char indices (argmax per position).\n    allowed_chars: Character set string.\n    core_confusion_sets: List of frozenset pairs for confusion detection.\n    cfg: Config with confidence thresholds.\n\nReturns:\n    ConfidenceBucket (HIGH, MED, or LOW).",
+      "line_number": 960
+    },
+    {
+      "function_name": "evaluate_done",
+      "docstring": "Two-pathway DONE evaluation.\n\nPath A (one-pass): Uses pass_c1 (NOT EMA). Requires strong length agreement,\nall positions with p1 >= threshold and margin >= threshold, confusion positions\nwith margin >= stricter threshold.\n\nPath B (multi-pass): Uses H1 EMA state. Requires HIGH bucket, sufficient wins,\nand H2 non-competitive (None/stale/lower-bucket/score-gap > threshold).\n\nArgs:\n    h1: Current H1 hypothesis (may be None).\n    h2: Current H2 hypothesis (may be None).\n    pass_c1: First candidate from this pass (for Path A).\n    core_confusion_sets: Confusion pair sets.\n    allowed_chars: Character set string.\n    pass_len_dist: Pass-level length distribution.\n    h1_bucket: Confidence bucket for H1.\n    pass_num: Current pass number.\n    cfg: Config with DONE thresholds.\n\nReturns:\n    (done, reason_code) tuple.",
+      "line_number": 1045
+    },
+    {
+      "function_name": "_check_path_a",
+      "docstring": "Check Path A one-pass DONE conditions.",
+      "line_number": 1098
+    },
+    {
+      "function_name": "_check_path_b",
+      "docstring": "Check Path B multi-pass DONE conditions.",
+      "line_number": 1146
+    },
+    {
+      "function_name": "_has_confusion_below_threshold",
+      "docstring": "Check if any position has a confusion pair below the confusion margin.",
+      "line_number": 1170
+    },
+    {
+      "function_name": "apply_ca_tiebreak",
+      "docstring": "Confusion-aware regex tiebreak with ambiguity dominance gate.\n\n1. Score gate: if score difference >= tie_score \u2192 no tiebreak.\n2. Ambiguity dominance gate: >=50% confusion positions OR length_ambiguity >= 0.30.\n3. CA regex match: check both candidates against US plate patterns.\n\nArgs:\n    c1: First candidate (typically H1's best).\n    c2: Second candidate.\n    c1_char_dists: Character distributions from C1 for confusion analysis.\n    pass_len_dist: Pass-level length distribution.\n    allowed_chars: Character set string.\n    core_confusion_sets: Core confusion pairs.\n    cfg: Config with tiebreak thresholds.\n\nReturns:\n    (choice, fired) where choice is 0 (C1) or 1 (C2), fired is True if\n    tiebreak logic was applied.",
+      "line_number": 1196
+    },
+    {
+      "function_name": "_matches_ca_pattern",
+      "docstring": "Check if string matches California license plate patterns.",
+      "line_number": 1281
+    },
+    {
+      "function_name": "_build_debug_payload",
+      "docstring": "Build the 16-field debug payload.",
+      "line_number": 1286
+    }
+  ],
+  "documented_count": 22,
+  "undocumented_count": 1,
+  "total_functions": 23
+}

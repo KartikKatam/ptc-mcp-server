@@ -1,0 +1,172 @@
+{
+  "file": "consumer/ops_ocr_aggregator.py",
+  "total_loc": 1349,
+  "addition_operations": [
+    {
+      "line": 155,
+      "code": "raw_w = 1.0 + cfg.agg_quality_beta * np.tanh(",
+      "left": "1.0",
+      "right": "cfg.agg_quality_beta * np.tanh(cfg.agg_quality_k * (qualities - cfg.agg_quality_q0))"
+    },
+    {
+      "line": 224,
+      "code": "log_p[1:] = log_hazard[1:] + cum_log_survival[:-1]",
+      "left": "log_hazard[1:]",
+      "right": "cum_log_survival[:-1]"
+    },
+    {
+      "line": 281,
+      "code": "l1 = l1_idx + 1",
+      "left": "l1_idx",
+      "right": "1"
+    },
+    {
+      "line": 287,
+      "code": "l2 = l2_idx + 1",
+      "left": "l2_idx",
+      "right": "1"
+    },
+    {
+      "line": 213,
+      "code": "log_hazard = np.log(eps + eos_probs)  # (max_T,)",
+      "left": "eps",
+      "right": "eos_probs"
+    },
+    {
+      "line": 214,
+      "code": "log_survival = np.log(eps + (1.0 - eos_probs))  # (max_T,)",
+      "left": "eps",
+      "right": "1.0 - eos_probs"
+    },
+    {
+      "line": 234,
+      "code": "int(np.argmax(result)) + 1,",
+      "left": "int(np.argmax(result))",
+      "right": "1"
+    },
+    {
+      "line": 412,
+      "code": "vocab_size = units[0].distribution.shape[1] if units else n_chars + 1",
+      "left": "n_chars",
+      "right": "1"
+    },
+    {
+      "line": 503,
+      "code": "total = float(char_score + len_score)",
+      "left": "char_score",
+      "right": "len_score"
+    },
+    {
+      "line": 572,
+      "code": "hypothesis.ema_char_dists = (",
+      "left": "(1.0 - alpha_char) * hypothesis.ema_char_dists",
+      "right": "alpha_char * c_char"
+    },
+    {
+      "line": 588,
+      "code": "hypothesis.ema_len_dist = (",
+      "left": "(1.0 - alpha_len) * hypothesis.ema_len_dist",
+      "right": "alpha_len * c_len_dist"
+    },
+    {
+      "line": 597,
+      "code": "hypothesis.candidate_length = int(np.argmax(hypothesis.ema_len_dist)) + 1",
+      "left": "int(np.argmax(hypothesis.ema_len_dist))",
+      "right": "1"
+    },
+    {
+      "line": 620,
+      "code": "hypothesis.score = char_score + len_score",
+      "left": "char_score",
+      "right": "len_score"
+    },
+    {
+      "line": 788,
+      "code": "pass_num = self._pass_counts.get(track_id, 0) + 1",
+      "left": "self._pass_counts.get(track_id, 0)",
+      "right": "1"
+    },
+    {
+      "line": 82,
+      "code": "fused_raw = base_dist + enhanced_dist",
+      "left": "base_dist",
+      "right": "enhanced_dist"
+    },
+    {
+      "line": 499,
+      "code": "char_score += np.log(eps + char_dists[t, decoded_chars[t]])",
+      "left": "eps",
+      "right": "char_dists[t, decoded_chars[t]]"
+    },
+    {
+      "line": 501,
+      "code": "len_score = lambda_len * np.log(eps + len_dist[candidate_length - 1])",
+      "left": "eps",
+      "right": "len_dist[candidate_length - 1]"
+    },
+    {
+      "line": 272,
+      "code": "log_p_agg += weights[i] * np.log(eps + hazard)",
+      "left": "eps",
+      "right": "hazard"
+    },
+    {
+      "line": 355,
+      "code": "log_agg += weights[i] * np.log(eps + p_u)",
+      "left": "eps",
+      "right": "p_u"
+    },
+    {
+      "line": 616,
+      "code": "char_score += float(np.log(eps + hypothesis.ema_char_dists[t, idx]))",
+      "left": "eps",
+      "right": "hypothesis.ema_char_dists[t, idx]"
+    },
+    {
+      "line": 618,
+      "code": "np.log(eps + hypothesis.ema_len_dist[hypothesis.candidate_length - 1])",
+      "left": "eps",
+      "right": "hypothesis.ema_len_dist[hypothesis.candidate_length - 1]"
+    }
+  ],
+  "functions_returning_none": [
+    {
+      "name": "__init__",
+      "line": 534,
+      "return_type": "None"
+    },
+    {
+      "name": "_update_ema",
+      "line": 551,
+      "return_type": "None"
+    },
+    {
+      "name": "_re_decode",
+      "line": 594,
+      "return_type": "None"
+    },
+    {
+      "name": "update_hypotheses",
+      "line": 622,
+      "return_type": "tuple[HypothesisState | None, HypothesisState | None]"
+    },
+    {
+      "name": "get_hypotheses",
+      "line": 748,
+      "return_type": "tuple[HypothesisState | None, HypothesisState | None]"
+    },
+    {
+      "name": "clear_track",
+      "line": 757,
+      "return_type": "None"
+    }
+  ],
+  "potential_none_variables": [
+    {
+      "variable": "debug_payload",
+      "line": 911,
+      "reason": "assigned None"
+    }
+  ],
+  "diagnosis": "TypeError: unsupported operand type(s) for +: NoneType and int occurs when a variable is None and used in addition"
+}

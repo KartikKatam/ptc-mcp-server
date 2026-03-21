@@ -1,0 +1,54 @@
+{
+  "pipeline_stages": [
+    {
+      "stage_number": 1,
+      "function_name": "process_frame",
+      "file": "producer/pipeline.py",
+      "input_type": "numpy.ndarray (frame)",
+      "output_type": "PipelineResult"
+    },
+    {
+      "stage_number": 2,
+      "function_name": "detect_plate_rois",
+      "file": "producer/ops_detection.py",
+      "input_type": "numpy.ndarray",
+      "output_type": "list[RoiImage]"
+    },
+    {
+      "stage_number": 3,
+      "function_name": "update_tracks",
+      "file": "producer/ops_tracking.py",
+      "input_type": "list[RoiImage]",
+      "output_type": "list[Track]"
+    },
+    {
+      "stage_number": 4,
+      "function_name": "crop_plates",
+      "file": "producer/ops_cropping.py",
+      "input_type": "Track, numpy.ndarray",
+      "output_type": "CroppedPlate"
+    },
+    {
+      "stage_number": 5,
+      "function_name": "compute_quality",
+      "file": "producer/ops_quality_fast.py",
+      "input_type": "CroppedPlate",
+      "output_type": "QualityMetrics"
+    },
+    {
+      "stage_number": 6,
+      "function_name": "insert/should_insert",
+      "file": "producer/buffer.py",
+      "input_type": "CroppedPlate + QualityMetrics",
+      "output_type": "BinSnapshot"
+    },
+    {
+      "stage_number": 7,
+      "function_name": "enqueue_ocr",
+      "file": "consumer/ops_ocr_queue.py",
+      "input_type": "BinSnapshot",
+      "output_type": "OCR result"
+    }
+  ],
+  "total_stages": 7
+}

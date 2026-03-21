@@ -1,0 +1,428 @@
+{
+  "intermediate_written": true,
+  "dataclasses": [
+    {
+      "name": "Detection",
+      "field_count": 6,
+      "frozen": false,
+      "fields": [
+        "bbox",
+        "confidence",
+        "class_id",
+        "frame_idx",
+        "keypoints",
+        "keypoint_scores"
+      ],
+      "imported_by": [
+        "consumer/models.py",
+        "consumer/ops_batch_select.py",
+        "producer/__init__.py",
+        "producer/config.py",
+        "producer/ops_detection.py",
+        "producer/ops_tracking.py",
+        "producer/pipeline.py",
+        "tests/conftest_producer.py",
+        "tests/test_parseq.py",
+        "tests/test_producer_geometry.py",
+        "tests/test_producer_pipeline.py",
+        "tests/test_producer_tracking.py",
+        "tests/test_producer_types.py",
+        "tests/test_yolo_integration.py",
+        "tests/test_yolo_train.py",
+        "tests/test_yolo_trainer.py",
+        "training/yolo/run_experiments.py",
+        "training/yolo/train.py",
+        "training/yolo/trainer.py"
+      ],
+      "usage_count": 103
+    },
+    {
+      "name": "DetectionTimings",
+      "field_count": 4,
+      "frozen": false,
+      "fields": [
+        "prepare_ms",
+        "inference_ms",
+        "postprocess_ms",
+        "total_ms"
+      ],
+      "imported_by": [
+        "producer/__init__.py",
+        "producer/ops_detection.py",
+        "tests/test_producer_pipeline.py"
+      ],
+      "usage_count": 13
+    },
+    {
+      "name": "DetectorOutput",
+      "field_count": 5,
+      "frozen": false,
+      "fields": [
+        "raw_detections",
+        "filtered_detections",
+        "filter_reasons",
+        "timings",
+        "sampled"
+      ],
+      "imported_by": [
+        "producer/__init__.py",
+        "producer/ops_detection.py",
+        "tests/test_producer_pipeline.py",
+        "tests/test_producer_types.py"
+      ],
+      "usage_count": 18
+    },
+    {
+      "name": "Track",
+      "field_count": 10,
+      "frozen": false,
+      "fields": [
+        "track_id",
+        "confidence",
+        "position",
+        "velocity",
+        "keypoints",
+        "keypoint_scores",
+        "age",
+        "hits",
+        "frames_lost",
+        "last_seen_frame"
+      ],
+      "imported_by": [
+        "consumer/models.py",
+        "consumer/ops_batch_select.py",
+        "consumer/ops_ocr_aggregator.py",
+        "consumer/ops_ocr_queue.py",
+        "consumer/ops_parseq.py",
+        "consumer/ops_scheduler.py",
+        "producer/__init__.py",
+        "producer/buffer.py",
+        "producer/config.py",
+        "producer/ops_cropping.py",
+        "producer/ops_tracking.py",
+        "producer/pipeline.py",
+        "tests/conftest_producer.py",
+        "tests/test_ocr_queue.py",
+        "tests/test_parseq.py",
+        "tests/test_producer_buffer.py",
+        "tests/test_producer_cropping.py",
+        "tests/test_producer_geometry.py",
+        "tests/test_producer_pipeline.py",
+        "tests/test_producer_tracking.py",
+        "tests/test_producer_types.py",
+        "tests/test_training_augmentations.py",
+        "tests/test_yolo_integration.py",
+        "training/yolo/curriculum.py",
+        "vendor/parseq/tune.py"
+      ],
+      "usage_count": 251
+    },
+    {
+      "name": "TrackingTimings",
+      "field_count": 6,
+      "frozen": false,
+      "fields": [
+        "lk_motion_ms",
+        "prediction_ms",
+        "matching_ms",
+        "update_ms",
+        "cleanup_ms",
+        "total_ms"
+      ],
+      "imported_by": [
+        "producer/__init__.py",
+        "producer/ops_tracking.py",
+        "tests/test_producer_pipeline.py"
+      ],
+      "usage_count": 9
+    },
+    {
+      "name": "TrackerOutput",
+      "field_count": 8,
+      "frozen": false,
+      "fields": [
+        "tracks",
+        "confirmed_tracks",
+        "camera_motion",
+        "timings",
+        "lost_track_ids",
+        "num_tracks_created",
+        "num_tracks_confirmed",
+        "num_tracks_lost"
+      ],
+      "imported_by": [
+        "producer/__init__.py",
+        "producer/ops_tracking.py",
+        "tests/test_producer_pipeline.py",
+        "tests/test_producer_types.py"
+      ],
+      "usage_count": 18
+    },
+    {
+      "name": "RoiImage",
+      "field_count": 14,
+      "frozen": false,
+      "fields": [
+        "track_id",
+        "crop_img",
+        "bbox",
+        "padded_bbox",
+        "frame_idx",
+        "confidence",
+        "frame_width",
+        "frame_height",
+        "keypoints",
+        "keypoint_scores",
+        "was_resized",
+        "resize_scale",
+        "crop_width",
+        "crop_height"
+      ],
+      "imported_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/__init__.py",
+        "producer/ops_corner_cnn.py",
+        "producer/ops_cropping.py",
+        "producer/ops_quality_fast.py",
+        "scripts/build_golden_fixtures.py",
+        "scripts/golden_crops_generator.py",
+        "scripts/run_golden_comparison_grid.py",
+        "scripts/run_golden_ocr_pipeline.py",
+        "scripts/run_golden_parseq.py",
+        "scripts/sweep_photometric_parseq.py",
+        "tests/conftest_producer.py",
+        "tests/test_batch_select.py",
+        "tests/test_corner_cnn.py",
+        "tests/test_preprocess.py",
+        "tests/test_producer_cropping.py",
+        "tests/test_producer_types.py",
+        "tests/test_recipe.py"
+      ],
+      "usage_count": 71
+    },
+    {
+      "name": "FastQualityMetrics",
+      "field_count": 7,
+      "frozen": false,
+      "fields": [
+        "focus_tenengrad",
+        "brightness_mean",
+        "contrast_std",
+        "over_exposed_frac",
+        "under_exposed_frac",
+        "band_edge_mean",
+        "gradient_histogram"
+      ],
+      "imported_by": [
+        "producer/__init__.py",
+        "producer/ops_quality_fast.py",
+        "scripts/golden_crops_generator.py",
+        "scripts/run_golden_comparison_grid.py",
+        "scripts/run_golden_ocr_pipeline.py",
+        "scripts/run_golden_parseq.py",
+        "scripts/sweep_photometric_parseq.py",
+        "tests/conftest_producer.py",
+        "tests/test_batch_select.py",
+        "tests/test_preprocess.py",
+        "tests/test_producer_types.py",
+        "tests/test_recipe.py"
+      ],
+      "usage_count": 30
+    },
+    {
+      "name": "RoiFastQuality",
+      "field_count": 5,
+      "frozen": false,
+      "fields": [
+        "roi",
+        "metrics",
+        "quality_score",
+        "passes_min_quality",
+        "thumb_gray"
+      ],
+      "imported_by": [
+        "consumer/models.py",
+        "consumer/ops_quality_rich.py",
+        "producer/__init__.py",
+        "producer/buffer.py",
+        "producer/ops_quality_fast.py",
+        "scripts/golden_crops_generator.py",
+        "scripts/run_golden_comparison_grid.py",
+        "scripts/run_golden_ocr_pipeline.py",
+        "scripts/run_golden_parseq.py",
+        "scripts/sweep_photometric_parseq.py",
+        "tests/conftest_producer.py",
+        "tests/test_batch_select.py",
+        "tests/test_preprocess.py",
+        "tests/test_producer_buffer.py",
+        "tests/test_producer_quality.py",
+        "tests/test_producer_types.py",
+        "tests/test_recipe.py"
+      ],
+      "usage_count": 61
+    },
+    {
+      "name": "IdBin",
+      "field_count": 6,
+      "frozen": false,
+      "fields": [
+        "track_id",
+        "entries",
+        "version",
+        "last_update_frame_idx",
+        "successful_insertions",
+        "attempted_insertions"
+      ],
+      "imported_by": [
+        "producer/__init__.py",
+        "producer/buffer.py",
+        "tests/conftest_producer.py",
+        "tests/test_producer_types.py"
+      ],
+      "usage_count": 19
+    },
+    {
+      "name": "BinSnapshot",
+      "field_count": 4,
+      "frozen": false,
+      "fields": [
+        "track_id",
+        "version",
+        "entries",
+        "last_update_frame_idx"
+      ],
+      "imported_by": [
+        "consumer/ops_quality_rich.py",
+        "consumer/ops_scheduler.py",
+        "producer/__init__.py",
+        "producer/buffer.py",
+        "producer/pipeline.py",
+        "tests/conftest_producer.py",
+        "tests/test_producer_types.py"
+      ],
+      "usage_count": 29
+    },
+    {
+      "name": "BufferStats",
+      "field_count": 9,
+      "frozen": false,
+      "fields": [
+        "track_id",
+        "total_attempts",
+        "quality_gate_drops",
+        "out_of_order_drops",
+        "appends",
+        "replaces",
+        "similarity_drops",
+        "current_bin_size",
+        "current_version"
+      ],
+      "imported_by": [
+        "producer/__init__.py",
+        "producer/buffer.py",
+        "producer/pipeline.py",
+        "tests/conftest_producer.py",
+        "tests/test_producer_buffer.py",
+        "tests/test_producer_types.py"
+      ],
+      "usage_count": 22
+    },
+    {
+      "name": "PercentileWindow",
+      "field_count": 2,
+      "frozen": false,
+      "fields": [
+        "maxlen",
+        "values"
+      ],
+      "imported_by": [
+        "tests/test_producer_types.py"
+      ],
+      "usage_count": 15
+    },
+    {
+      "name": "FrameResult",
+      "field_count": 19,
+      "frozen": false,
+      "fields": [
+        "frame_idx",
+        "timestamp_ms",
+        "num_raw_detections",
+        "num_filtered_detections",
+        "num_rejected_detections",
+        "num_active_tracks",
+        "num_confirmed_tracks",
+        "num_crops",
+        "num_quality_passed",
+        "buffer_updates",
+        "detection_ms",
+        "tracking_ms",
+        "cropping_ms",
+        "quality_ms",
+        "buffer_ms",
+        "total_ms",
+        "sampled",
+        "corner_cnn_ms",
+        "error"
+      ],
+      "imported_by": [
+        "producer/__init__.py",
+        "producer/pipeline.py",
+        "tests/conftest_producer.py",
+        "tests/test_corner_cnn.py",
+        "tests/test_producer_pipeline.py",
+        "tests/test_producer_types.py"
+      ],
+      "usage_count": 31
+    },
+    {
+      "name": "PipelineStats",
+      "field_count": 33,
+      "frozen": false,
+      "fields": [
+        "total_frames_received",
+        "total_frames_sampled",
+        "total_frames_skipped",
+        "total_raw_detections",
+        "total_valid_detections",
+        "total_filtered_detections",
+        "total_tracks_created",
+        "total_tracks_confirmed",
+        "total_tracks_lost",
+        "total_crop_attempts",
+        "total_crop_successes",
+        "total_crop_failures",
+        "total_quality_analyzed",
+        "total_quality_passed",
+        "total_quality_failed",
+        "total_buffer_insertions",
+        "total_buffer_drops",
+        "avg_frame_ms",
+        "max_frame_ms",
+        "min_frame_ms",
+        "frames_over_budget",
+        "avg_detection_ms",
+        "avg_tracking_ms",
+        "avg_cropping_ms",
+        "avg_quality_ms",
+        "avg_buffer_ms",
+        "avg_corner_cnn_ms",
+        "total_corner_cnn_analyzed",
+        "total_errors",
+        "last_error",
+        "last_error_frame",
+        "_windows",
+        "_window_size"
+      ],
+      "imported_by": [
+        "producer/__init__.py",
+        "producer/pipeline.py",
+        "tests/test_corner_cnn.py",
+        "tests/test_producer_types.py"
+      ],
+      "usage_count": 22
+    }
+  ],
+  "unused_dataclasses": [],
+  "total_dataclasses": 15
+}

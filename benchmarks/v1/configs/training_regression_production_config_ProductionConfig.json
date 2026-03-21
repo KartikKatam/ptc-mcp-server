@@ -1,0 +1,32 @@
+{
+  "source_file": "training/regression/production/config.py",
+  "class_name": "ProductionConfig",
+  "field_count": 5,
+  "fields": [
+    {
+      "name": "ema_enabled",
+      "type": "bool",
+      "default": "True"
+    },
+    {
+      "name": "ema_decay",
+      "type": "float",
+      "default": "0.9999"
+    },
+    {
+      "name": "synthetic_data_dir",
+      "type": "str",
+      "default": "'data/synthetic_crops'"
+    },
+    {
+      "name": "synthetic_annotations_path",
+      "type": "str",
+      "default": "'data/synthetic_annotations.json'"
+    },
+    {
+      "name": "synthetic_ratio",
+      "type": "float",
+      "default": "0.5"
+    }
+  ]
+}

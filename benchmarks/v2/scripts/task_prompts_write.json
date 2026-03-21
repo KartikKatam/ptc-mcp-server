@@ -1,0 +1,96 @@
+{
+  "tasks": [
+    {
+      "id": 31,
+      "name": "Summary Report Generation",
+      "description": "Analyze the full target-codebase/ and write a structured JSON report to /workspace/reports/analysis.json containing: (1) per-module stats (files, total_loc, classes, functions, dataclasses) for each top-level directory, (2) top 10 most complex functions sorted by complexity descending (complexity = count of if/for/while/try statements), (3) a dependency graph summary showing which modules import from which other modules. After writing the file, read it back and return: the per_module dict, the top_complexity list, the dependency_edges list, total_files, and total_loc.",
+      "files_hint": ["target-codebase/"],
+      "expected_output_schema": {
+        "type": "object",
+        "properties": {
+          "per_module": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "files": {"type": "integer"},
+                "total_loc": {"type": "integer"},
+                "classes": {"type": "integer"},
+                "functions": {"type": "integer"},
+                "dataclasses": {"type": "integer"}
+              }
+            }
+          },
+          "top_complexity": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {"type": "string"},
+                "file": {"type": "string"},
+                "complexity": {"type": "integer"}
+              }
+            }
+          },
+          "dependency_edges": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {"type": "string"},
+                "target": {"type": "string"}
+              }
+            }
+          },
+          "total_files": {"type": "integer"},
+          "total_loc": {"type": "integer"},
+          "report_file_written": {"type": "boolean"}
+        }
+      },
+      "ptc_advantage": "extreme",
+      "diagnostic": "Write+read cycle. PTC writes JSON report to /workspace, reads it back, returns summary. Tests file write persistence and read-after-write in container."
+    },
+    {
+      "id": 32,
+      "name": "Config Validation Script Generation",
+      "description": "Read producer/config.py, then generate a Python validation script that instantiates ProducerConfig with all defaults and checks: (1) every float field has a numeric default, (2) every int field has an integer default, (3) every bool field has True/False default, (4) every str field has a string default, (5) tuple fields have tuple defaults. Write the validation script to /workspace/generated_validator.py. Execute it using subprocess and capture stdout. Return: total_fields_checked, all_valid (bool), invalid_fields (list of field names that failed validation), script_exit_code, and script_output.",
+      "files_hint": ["target-codebase/producer/config.py"],
+      "expected_output_schema": {
+        "type": "object",
+        "properties": {
+          "total_fields_checked": {"type": "integer"},
+          "all_valid": {"type": "boolean"},
+          "invalid_fields": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "script_exit_code": {"type": "integer"},
+          "script_output": {"type": "string"},
+          "script_file_written": {"type": "boolean"}
+        }
+      },
+      "ptc_advantage": "very-high",
+      "diagnostic": "Write+execute loop. PTC generates code, writes to /workspace, runs with subprocess, returns structured results. Tests the full coder workflow: read → generate → write → execute → verify."
+    },
+    {
+      "id": 33,
+      "name": "Batch Config Transform",
+      "description": "Read all 7 config.py files in target-codebase/ (consumer/config.py, producer/config.py, training/config.py, training/efficientnet_b3/config.py, training/regression/config.py, training/regression/production/config.py, training/yolo/config.py). For each file, extract all dataclass fields and write a normalized JSON representation to /workspace/normalized/{module_path}.json where module_path matches the original path (e.g., producer_config.json, training_regression_config.json). Each JSON file should contain: class_name, fields sorted alphabetically by name, each with {name, type, has_default}. Return: files_written (count), files_list (paths written), per_file_field_counts (dict of filename to field count), and total_fields across all files.",
+      "files_hint": ["target-codebase/producer/config.py", "target-codebase/consumer/config.py", "target-codebase/training/config.py", "target-codebase/training/efficientnet_b3/config.py", "target-codebase/training/regression/config.py", "target-codebase/training/regression/production/config.py", "target-codebase/training/yolo/config.py"],
+      "expected_output_schema": {
+        "type": "object",
+        "properties": {
+          "files_written": {"type": "integer"},
+          "files_list": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "per_file_field_counts": {"type": "object"},
+          "total_fields": {"type": "integer"}
+        }
+      },
+      "ptc_advantage": "very-high",
+      "diagnostic": "Batch write operations. PTC reads 7 config files, normalizes them, writes 7+ output files to /workspace/normalized/. Tests batch file creation, mkdir, and structured output."
+    }
+  ]
+}

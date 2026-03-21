@@ -1,0 +1,73 @@
+{
+  "public_functions": [
+    {
+      "name": "compute_padded_bbox",
+      "line": 21,
+      "params": [
+        "bbox",
+        "frame_shape",
+        "cfg"
+      ],
+      "has_existing_test": false
+    },
+    {
+      "name": "extract_crop_from_bbox",
+      "line": 68,
+      "params": [
+        "frame_img",
+        "padded_bbox"
+      ],
+      "has_existing_test": false
+    },
+    {
+      "name": "adaptive_resize_crop",
+      "line": 108,
+      "params": [
+        "crop_img",
+        "threshold"
+      ],
+      "has_existing_test": false
+    },
+    {
+      "name": "validate_crop_dimensions",
+      "line": 152,
+      "params": [
+        "crop_img",
+        "cfg"
+      ],
+      "has_existing_test": false
+    },
+    {
+      "name": "crop_track_roi",
+      "line": 170,
+      "params": [
+        "frame_img",
+        "track",
+        "frame_idx",
+        "cfg"
+      ],
+      "has_existing_test": false
+    },
+    {
+      "name": "crop_tracks",
+      "line": 249,
+      "params": [
+        "frame_img",
+        "tracks",
+        "frame_idx",
+        "cfg"
+      ],
+      "has_existing_test": false
+    }
+  ],
+  "needs_stubs": [
+    "compute_padded_bbox",
+    "extract_crop_from_bbox",
+    "adaptive_resize_crop",
+    "validate_crop_dimensions",
+    "crop_track_roi",
+    "crop_tracks"
+  ],
+  "total_public": 6,
+  "total_tested": 0
+}

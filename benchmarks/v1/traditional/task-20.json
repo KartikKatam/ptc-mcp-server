@@ -1,0 +1,188 @@
+{
+  "file": "producer/pipeline.py",
+  "call_graph": [
+    {
+      "function": "enqueue",
+      "line": 42,
+      "calls": [
+        "get_nowait",
+        "put_nowait"
+      ],
+      "is_method": true,
+      "param_count": 2
+    },
+    {
+      "function": "format",
+      "line": 71,
+      "calls": [
+        "dumps",
+        "formatException",
+        "formatTime",
+        "getMessage",
+        "getattr",
+        "update"
+      ],
+      "is_method": true,
+      "param_count": 2
+    },
+    {
+      "function": "setup_async_logging",
+      "line": 102,
+      "calls": [
+        "FileHandler",
+        "Formatter",
+        "JSONLFormatter",
+        "NonBlockingQueueHandler",
+        "Queue",
+        "QueueListener",
+        "StreamHandler",
+        "addHandler",
+        "append",
+        "clear",
+        "getLogger",
+        "setFormatter",
+        "setLevel",
+        "start"
+      ],
+      "is_method": false,
+      "param_count": 2
+    },
+    {
+      "function": "build_frame_metrics",
+      "line": 191,
+      "calls": [],
+      "is_method": false,
+      "param_count": 3
+    },
+    {
+      "function": "__init__",
+      "line": 274,
+      "calls": [
+        "CornerCnnPredictor",
+        "FrameSampler",
+        "IdBufferManager",
+        "PipelineStats",
+        "PlateTracker",
+        "YoloDetector",
+        "info",
+        "set_window_size",
+        "setup_async_logging"
+      ],
+      "is_method": true,
+      "param_count": 3
+    },
+    {
+      "function": "process_frame",
+      "line": 328,
+      "calls": [
+        "_build_frame_result",
+        "_check_over_budget",
+        "_maybe_log_frame_result",
+        "_maybe_log_pipeline_stats",
+        "_update_stats",
+        "crop_tracks",
+        "detect_plate_rois",
+        "error",
+        "evict_tracks",
+        "fast_quality_analyze_rois",
+        "format_exc",
+        "insert_roi",
+        "len",
+        "monotonic",
+        "predict_corners",
+        "str",
+        "sum",
+        "track_detections",
+        "type"
+      ],
+      "is_method": true,
+      "param_count": 4
+    },
+    {
+      "function": "_build_frame_result",
+      "line": 595,
+      "calls": [
+        "FrameResult"
+      ],
+      "is_method": true,
+      "param_count": 20
+    },
+    {
+      "function": "_update_stats",
+      "line": 644,
+      "calls": [
+        "append",
+        "max",
+        "min"
+      ],
+      "is_method": true,
+      "param_count": 8
+    },
+    {
+      "function": "_check_over_budget",
+      "line": 688,
+      "calls": [
+        "warning"
+      ],
+      "is_method": true,
+      "param_count": 2
+    },
+    {
+      "function": "_maybe_log_frame_result",
+      "line": 709,
+      "calls": [
+        "build_frame_metrics",
+        "handle",
+        "makeRecord"
+      ],
+      "is_method": true,
+      "param_count": 2
+    },
+    {
+      "function": "_maybe_log_pipeline_stats",
+      "line": 776,
+      "calls": [
+        "info",
+        "max"
+      ],
+      "is_method": true,
+      "param_count": 2
+    },
+    {
+      "function": "get_updated_bins",
+      "line": 829,
+      "calls": [
+        "get_all_updated_bins"
+      ],
+      "is_method": true,
+      "param_count": 2
+    },
+    {
+      "function": "get_buffer_stats",
+      "line": 841,
+      "calls": [
+        "get_all_stats"
+      ],
+      "is_method": true,
+      "param_count": 1
+    },
+    {
+      "function": "get_pipeline_stats",
+      "line": 845,
+      "calls": [],
+      "is_method": true,
+      "param_count": 1
+    },
+    {
+      "function": "shutdown",
+      "line": 849,
+      "calls": [
+        "info",
+        "stop"
+      ],
+      "is_method": true,
+      "param_count": 1
+    }
+  ],
+  "total_functions": 15
+}

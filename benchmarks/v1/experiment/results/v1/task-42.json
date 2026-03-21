@@ -1,0 +1,2685 @@
+{
+  "error_propagations": [
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "common/geometry.py",
+        "line": 22,
+        "function": "order_keypoints_by_angle"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "RuntimeError",
+      "raised_in": {
+        "file": "tests/test_parseq.py",
+        "line": 1029,
+        "function": "agg_side_effect"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "tests/conftest_training.py",
+        "line": 107,
+        "function": "make_synthetic_dataset"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "tests/test_ocr_aggregator.py",
+        "line": 1922,
+        "function": "_char_idx"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "training/dataset.py",
+        "line": 140,
+        "function": "generate_heatmap_target"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "FileNotFoundError",
+      "raised_in": {
+        "file": "training/dataset.py",
+        "line": 318,
+        "function": "__getitem__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "FileNotFoundError",
+      "raised_in": {
+        "file": "training/dataset.py",
+        "line": 322,
+        "function": "__getitem__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "training/train.py",
+        "line": 511,
+        "function": "train"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "training/efficientnet_b3/train.py",
+        "line": 511,
+        "function": "train"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "FileNotFoundError",
+      "raised_in": {
+        "file": "training/regression/dataset.py",
+        "line": 141,
+        "function": "__getitem__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "FileNotFoundError",
+      "raised_in": {
+        "file": "training/regression/dataset.py",
+        "line": 145,
+        "function": "__getitem__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "training/regression/train_ema.py",
+        "line": 469,
+        "function": "train"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "training/regression/train_progressive.py",
+        "line": 182,
+        "function": "train_progressive"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "training/regression/train.py",
+        "line": 453,
+        "function": "train"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "training/regression/variance/train.py",
+        "line": 407,
+        "function": "train"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "FileNotFoundError",
+      "raised_in": {
+        "file": "training/regression/production/train.py",
+        "line": 182,
+        "function": "__getitem__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "training/regression/production/train.py",
+        "line": 610,
+        "function": "train"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "training/regression/stride2/run.py",
+        "line": 79,
+        "function": "train_stride2"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "SystemExit",
+      "raised_in": {
+        "file": "training/yolo/export.py",
+        "line": 166,
+        "function": "main"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "SystemExit",
+      "raised_in": {
+        "file": "training/yolo/train.py",
+        "line": 90,
+        "function": "main"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "tools/synthetic_data/validate_synthetic.py",
+        "line": 43,
+        "function": "check_no_val_leakage"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "tools/synthetic_data/validate_synthetic.py",
+        "line": 96,
+        "function": "check_annotations_format"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "tools/synthetic_data/generate_composites.py",
+        "line": 658,
+        "function": "generate_all"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "SystemExit",
+      "raised_in": {
+        "file": "tools/corner_annotator/__main__.py",
+        "line": 5,
+        "function": "<module>"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "FileNotFoundError",
+      "raised_in": {
+        "file": "scripts/export_parseq_trt.py",
+        "line": 45,
+        "function": "load_parseq_model"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ImportError",
+      "raised_in": {
+        "file": "scripts/export_parseq_trt.py",
+        "line": 58,
+        "function": "load_parseq_model"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "tests/test_yolo_export.py",
+          "line": 320,
+          "handler": "ImportError"
+        },
+        {
+          "file": "tests/test_yolo_export.py",
+          "line": 325,
+          "handler": "ImportError"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "scripts/export_parseq_trt.py",
+        "line": 122,
+        "function": "extract_vocab"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "scripts/export_parseq_trt.py",
+        "line": 127,
+        "function": "extract_vocab"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "RuntimeError",
+      "raised_in": {
+        "file": "scripts/export_parseq_trt.py",
+        "line": 215,
+        "function": "build_trt_engine"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "RuntimeError",
+      "raised_in": {
+        "file": "scripts/export_parseq_trt.py",
+        "line": 246,
+        "function": "build_trt_engine"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "RuntimeError",
+      "raised_in": {
+        "file": "scripts/export_parseq_trt.py",
+        "line": 286,
+        "function": "verify_engine"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "scripts/export_parseq_trt.py",
+        "line": 325,
+        "function": "verify_engine"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "scripts/export_parseq_trt.py",
+        "line": 333,
+        "function": "verify_engine"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "scripts/export_parseq_trt.py",
+        "line": 335,
+        "function": "verify_engine"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "scripts/export_parseq_trt.py",
+        "line": 344,
+        "function": "verify_engine"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "scripts/export_parseq_trt.py",
+        "line": 346,
+        "function": "verify_engine"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "scripts/export_parseq_trt.py",
+        "line": 355,
+        "function": "verify_engine"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "consumer/config.py",
+        "line": 443,
+        "function": "__post_init__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "consumer/config.py",
+        "line": 448,
+        "function": "__post_init__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "consumer/config.py",
+        "line": 455,
+        "function": "__post_init__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "consumer/config.py",
+        "line": 460,
+        "function": "__post_init__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "consumer/config.py",
+        "line": 465,
+        "function": "__post_init__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "consumer/config.py",
+        "line": 471,
+        "function": "__post_init__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "consumer/config.py",
+        "line": 486,
+        "function": "__post_init__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "consumer/config.py",
+        "line": 489,
+        "function": "__post_init__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "consumer/config.py",
+        "line": 492,
+        "function": "__post_init__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "consumer/config.py",
+        "line": 496,
+        "function": "__post_init__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "consumer/config.py",
+        "line": 498,
+        "function": "__post_init__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "consumer/config.py",
+        "line": 500,
+        "function": "__post_init__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "consumer/config.py",
+        "line": 502,
+        "function": "__post_init__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "consumer/config.py",
+        "line": 506,
+        "function": "__post_init__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "consumer/config.py",
+        "line": 508,
+        "function": "__post_init__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "consumer/config.py",
+        "line": 510,
+        "function": "__post_init__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "consumer/config.py",
+        "line": 514,
+        "function": "__post_init__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "consumer/config.py",
+        "line": 516,
+        "function": "__post_init__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "consumer/config.py",
+        "line": 518,
+        "function": "__post_init__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "consumer/config.py",
+        "line": 522,
+        "function": "__post_init__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "consumer/config.py",
+        "line": 526,
+        "function": "__post_init__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "consumer/config.py",
+        "line": 528,
+        "function": "__post_init__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "consumer/config.py",
+        "line": 533,
+        "function": "__post_init__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "consumer/config.py",
+        "line": 553,
+        "function": "__post_init__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "consumer/config.py",
+        "line": 563,
+        "function": "__post_init__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "consumer/config.py",
+        "line": 565,
+        "function": "__post_init__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "consumer/config.py",
+        "line": 577,
+        "function": "__post_init__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "consumer/config.py",
+        "line": 579,
+        "function": "__post_init__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "consumer/config.py",
+        "line": 583,
+        "function": "__post_init__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "consumer/config.py",
+        "line": 587,
+        "function": "__post_init__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "consumer/config.py",
+        "line": 593,
+        "function": "__post_init__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "consumer/config.py",
+        "line": 595,
+        "function": "__post_init__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "consumer/config.py",
+        "line": 597,
+        "function": "__post_init__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "consumer/config.py",
+        "line": 599,
+        "function": "__post_init__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "consumer/config.py",
+        "line": 601,
+        "function": "__post_init__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "consumer/config.py",
+        "line": 606,
+        "function": "__post_init__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "consumer/config.py",
+        "line": 610,
+        "function": "__post_init__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "consumer/config.py",
+        "line": 612,
+        "function": "__post_init__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "consumer/config.py",
+        "line": 618,
+        "function": "__post_init__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "consumer/config.py",
+        "line": 620,
+        "function": "__post_init__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "consumer/config.py",
+        "line": 622,
+        "function": "__post_init__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "consumer/config.py",
+        "line": 626,
+        "function": "__post_init__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "consumer/config.py",
+        "line": 631,
+        "function": "__post_init__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "consumer/config.py",
+        "line": 636,
+        "function": "__post_init__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "consumer/config.py",
+        "line": 640,
+        "function": "__post_init__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "consumer/config.py",
+        "line": 642,
+        "function": "__post_init__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "consumer/config.py",
+        "line": 644,
+        "function": "__post_init__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "consumer/config.py",
+        "line": 648,
+        "function": "__post_init__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "consumer/config.py",
+        "line": 667,
+        "function": "load_consumer_config"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "FileNotFoundError",
+      "raised_in": {
+        "file": "consumer/ops_parseq.py",
+        "line": 72,
+        "function": "load_vocab"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "consumer/ops_parseq.py",
+        "line": 83,
+        "function": "load_vocab"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "consumer/ops_parseq.py",
+        "line": 125,
+        "function": "build_allowed_indices"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "consumer/ops_parseq.py",
+        "line": 135,
+        "function": "build_allowed_indices"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "RuntimeError",
+      "raised_in": {
+        "file": "consumer/ops_parseq.py",
+        "line": 227,
+        "function": "__init__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "FileNotFoundError",
+      "raised_in": {
+        "file": "consumer/ops_parseq.py",
+        "line": 236,
+        "function": "__init__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "consumer/ops_parseq.py",
+        "line": 272,
+        "function": "__init__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "consumer/ops_parseq.py",
+        "line": 338,
+        "function": "_run_impl"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "consumer/ops_parseq.py",
+        "line": 344,
+        "function": "_run_impl"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "consumer/ops_parseq.py",
+        "line": 348,
+        "function": "_run_impl"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "FileNotFoundError",
+      "raised_in": {
+        "file": "producer/ops_corner_cnn.py",
+        "line": 85,
+        "function": "_load_model"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "RuntimeError",
+      "raised_in": {
+        "file": "producer/ops_corner_cnn.py",
+        "line": 101,
+        "function": "_load_model"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "producer/config.py",
+        "line": 272,
+        "function": "load_producer_config"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "raised_in": {
+        "file": "producer/config.py",
+        "line": 279,
+        "function": "load_producer_config"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "RuntimeError",
+      "raised_in": {
+        "file": "producer/ops_detection.py",
+        "line": 70,
+        "function": "__init__"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "FileNotFoundError",
+      "raised_in": {
+        "file": "producer/ops_detection.py",
+        "line": 98,
+        "function": "_load_model"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "RuntimeError",
+      "raised_in": {
+        "file": "producer/ops_detection.py",
+        "line": 111,
+        "function": "_load_model"
+      },
+      "caught_by": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 375,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/dataset.py",
+          "line": 120,
+          "handler": "Exception"
+        },
+        {
+          "file": "training/yolo/mining.py",
+          "line": 115,
+          "handler": "Exception"
+        }
+      ],
+      "uncaught": false
+    }
+  ],
+  "total_raise_sites": 103,
+  "uncaught_count": 0,
+  "files_analyzed": 138
+}

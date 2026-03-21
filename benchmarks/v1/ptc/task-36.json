@@ -1,0 +1,57 @@
+{
+  "results": [
+    {
+      "hostname": "google.com",
+      "resolved": true,
+      "addresses": [
+        "2607:f8b0:4002:c05::64",
+        "2607:f8b0:4002:c05::66",
+        "2607:f8b0:4002:c05::71",
+        "2607:f8b0:4002:c05::8b",
+        "64.233.176.100",
+        "64.233.176.101",
+        "64.233.176.102",
+        "64.233.176.113",
+        "64.233.176.138",
+        "64.233.176.139"
+      ],
+      "resolution_time_ms": 8.67
+    },
+    {
+      "hostname": "github.com",
+      "resolved": true,
+      "addresses": [
+        "140.82.116.3"
+      ],
+      "resolution_time_ms": 7.61
+    },
+    {
+      "hostname": "pypi.org",
+      "resolved": true,
+      "addresses": [
+        "151.101.0.223",
+        "151.101.128.223",
+        "151.101.192.223",
+        "151.101.64.223",
+        "2a04:4e42:200::223",
+        "2a04:4e42:400::223",
+        "2a04:4e42:600::223",
+        "2a04:4e42::223"
+      ],
+      "resolution_time_ms": 8.42
+    },
+    {
+      "hostname": "example.com",
+      "resolved": true,
+      "addresses": [
+        "104.18.26.120",
+        "104.18.27.120",
+        "2606:4700::6812:1a78",
+        "2606:4700::6812:1b78"
+      ],
+      "resolution_time_ms": 8.44
+    }
+  ],
+  "resolved_count": 4,
+  "total_resolution_time_ms": 33
+}

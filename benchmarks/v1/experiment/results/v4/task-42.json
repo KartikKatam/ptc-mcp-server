@@ -1,0 +1,34 @@
+{
+  "error_propagations": [
+    {
+      "exception_class": "RuntimeError",
+      "raised_in": {"file": "producer/ops_detection.py", "line": 70, "function": "__init__"},
+      "caught_by": [
+        {"file": "producer/ops_detection.py", "line": 110, "handler": "except Exception"},
+        {"file": "producer/ops_detection.py", "line": 139, "handler": "except Exception"}
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "FileNotFoundError",
+      "raised_in": {"file": "producer/ops_detection.py", "line": 98, "function": "_load_model"},
+      "caught_by": [
+        {"file": "producer/ops_detection.py", "line": 110, "handler": "except Exception"},
+        {"file": "producer/ops_detection.py", "line": 139, "handler": "except Exception"}
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "RuntimeError",
+      "raised_in": {"file": "producer/ops_detection.py", "line": 111, "function": "_load_model"},
+      "caught_by": [
+        {"file": "producer/ops_detection.py", "line": 110, "handler": "except Exception"},
+        {"file": "producer/ops_detection.py", "line": 139, "handler": "except Exception"}
+      ],
+      "uncaught": false
+    }
+  ],
+  "total_raise_sites": 3,
+  "uncaught_count": 0,
+  "files_analyzed": 7
+}

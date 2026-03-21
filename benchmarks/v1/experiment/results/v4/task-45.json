@@ -1,0 +1,1837 @@
+{
+  "source_symbols": 164,
+  "tested_symbols": 148,
+  "coverage_pct": 90.24,
+  "untested": [
+    "JSONLFormatter",
+    "build_frame_metrics",
+    "ProducerPipeline",
+    "get_buffer_stats",
+    "YoloDetector",
+    "match_tracks_to_detections",
+    "TrackingTimings",
+    "FastQualityMetrics",
+    "RoiFastQuality",
+    "IdBin",
+    "BinSnapshot",
+    "OcrAggregator",
+    "InFlightRecord",
+    "HypothesisState",
+    "OcrQueueItem",
+    "angle_from_centroid"
+  ],
+  "symbol_map": [
+    {
+      "symbol": "NonBlockingQueueHandler",
+      "file": "producer/pipeline.py",
+      "tested_by": [
+        "test_queue_handler_normal",
+        "test_queue_handler_full",
+        "test_setup_async_logging_modes"
+      ]
+    },
+    {
+      "symbol": "JSONLFormatter",
+      "file": "producer/pipeline.py",
+      "tested_by": []
+    },
+    {
+      "symbol": "setup_async_logging",
+      "file": "producer/pipeline.py",
+      "tested_by": [
+        "test_setup_async_logging_modes"
+      ]
+    },
+    {
+      "symbol": "build_frame_metrics",
+      "file": "producer/pipeline.py",
+      "tested_by": []
+    },
+    {
+      "symbol": "ProducerPipeline",
+      "file": "producer/pipeline.py",
+      "tested_by": []
+    },
+    {
+      "symbol": "enqueue",
+      "file": "producer/pipeline.py",
+      "tested_by": [
+        "test_queue_handler_normal",
+        "test_queue_handler_full"
+      ]
+    },
+    {
+      "symbol": "format",
+      "file": "producer/pipeline.py",
+      "tested_by": [
+        "test_golden_evidence_formation",
+        "test_submit_pull_infer_real_engine",
+        "test_safe_ingest_output_shape_chw",
+        "test_init_track_uuid",
+        "test_synthetic_matches_real_format",
+        "test_getitem_returns_valid_result",
+        "test_ramp_pipeline_on_real_image",
+        "test_onnx_export_calls_model_export",
+        "test_onnx_export_skipped_when_disabled",
+        "test_trt_export_calls_model_export"
+      ]
+    },
+    {
+      "symbol": "process_frame",
+      "file": "producer/pipeline.py",
+      "tested_by": [
+        "test_pipeline_never_raises",
+        "test_pipeline_not_sampled",
+        "test_pipeline_frames_received",
+        "test_pipeline_no_filtered_detections",
+        "test_pipeline_no_confirmed_tracks",
+        "test_pipeline_no_successful_crops",
+        "test_pipeline_full_path",
+        "test_pipeline_corner_cnn_disabled",
+        "test_pipeline_corner_cnn_enabled",
+        "test_pipeline_error_recovery"
+      ]
+    },
+    {
+      "symbol": "get_updated_bins",
+      "file": "producer/pipeline.py",
+      "tested_by": [
+        "test_pipeline_get_updated_bins"
+      ]
+    },
+    {
+      "symbol": "get_buffer_stats",
+      "file": "producer/pipeline.py",
+      "tested_by": []
+    },
+    {
+      "symbol": "get_pipeline_stats",
+      "file": "producer/pipeline.py",
+      "tested_by": [
+        "test_pipeline_get_stats_identity"
+      ]
+    },
+    {
+      "symbol": "shutdown",
+      "file": "producer/pipeline.py",
+      "tested_by": [
+        "test_pipeline_shutdown_idempotent",
+        "test_pipeline_shutdown_no_listener"
+      ]
+    },
+    {
+      "symbol": "FrameSampler",
+      "file": "producer/ops_detection.py",
+      "tested_by": [
+        "test_frame_sampler_init",
+        "test_frame_sampler_first_call",
+        "test_frame_sampler_rapid_calls",
+        "test_frame_sampler_exact_boundary",
+        "test_frame_sampler_below_boundary",
+        "test_frame_sampler_none_timestamp",
+        "test_frame_sampler_state_on_true",
+        "test_detect_not_sampled",
+        "test_detect_sampled_no_detections",
+        "test_detect_sampled_with_detections"
+      ]
+    },
+    {
+      "symbol": "YoloDetector",
+      "file": "producer/ops_detection.py",
+      "tested_by": []
+    },
+    {
+      "symbol": "detect_plate_rois",
+      "file": "producer/ops_detection.py",
+      "tested_by": [
+        "test_detect_not_sampled",
+        "test_detect_sampled_no_detections",
+        "test_detect_sampled_with_detections",
+        "test_detect_accounting",
+        "test_pipeline_never_raises",
+        "test_pipeline_not_sampled",
+        "test_pipeline_frames_received",
+        "test_pipeline_no_filtered_detections",
+        "test_pipeline_no_confirmed_tracks",
+        "test_pipeline_no_successful_crops"
+      ]
+    },
+    {
+      "symbol": "should_sample",
+      "file": "producer/ops_detection.py",
+      "tested_by": [
+        "test_frame_sampler_first_call",
+        "test_frame_sampler_rapid_calls",
+        "test_frame_sampler_exact_boundary",
+        "test_frame_sampler_below_boundary",
+        "test_frame_sampler_none_timestamp",
+        "test_frame_sampler_state_on_true",
+        "test_detect_not_sampled"
+      ]
+    },
+    {
+      "symbol": "run",
+      "file": "producer/ops_detection.py",
+      "tested_by": [
+        "test_override_agree_on_runner_up_only",
+        "test_output_truncation_shape",
+        "test_overflow_returns_none",
+        "test_empty_batch_returns_none",
+        "test_run_top_level_exception_returns_none",
+        "test_logit_dynamic_range_warning",
+        "test_happy_path_returns_tuple",
+        "test_inference_failure_calls_fail_commit",
+        "test_preserves_metadata",
+        "test_tick_happy_not_done"
+      ]
+    },
+    {
+      "symbol": "bbox_to_position",
+      "file": "producer/ops_tracking.py",
+      "tested_by": [
+        "test_bbox_to_position_known",
+        "test_bbox_to_position_zero_area",
+        "test_bbox_to_position_center_midpoint",
+        "test_bbox_to_position_width_positive",
+        "test_roundtrip_bbox_position_bbox",
+        "test_roundtrip_position_bbox_position",
+        "test_update_state_alpha_blending",
+        "test_update_state_beta_blending",
+        "test_update_state_alpha_one",
+        "test_init_track_position"
+      ]
+    },
+    {
+      "symbol": "position_to_bbox",
+      "file": "producer/ops_tracking.py",
+      "tested_by": [
+        "test_position_to_bbox_known",
+        "test_roundtrip_bbox_position_bbox",
+        "test_roundtrip_position_bbox_position"
+      ]
+    },
+    {
+      "symbol": "compute_iou",
+      "file": "producer/ops_tracking.py",
+      "tested_by": [
+        "test_iou_identical",
+        "test_iou_non_overlapping",
+        "test_iou_edge_touching",
+        "test_iou_containment",
+        "test_iou_zero_union",
+        "test_iou_symmetric",
+        "test_iou_range",
+        "test_iou_self"
+      ]
+    },
+    {
+      "symbol": "compute_aspect_ratio",
+      "file": "producer/ops_tracking.py",
+      "tested_by": [
+        "test_aspect_ratio_normal",
+        "test_aspect_ratio_square",
+        "test_aspect_ratio_zero_height",
+        "test_aspect_ratio_negative_height"
+      ]
+    },
+    {
+      "symbol": "estimate_camera_motion",
+      "file": "producer/ops_tracking.py",
+      "tested_by": [
+        "test_camera_motion_identical",
+        "test_camera_motion_translation",
+        "test_camera_motion_uniform",
+        "test_camera_motion_disabled"
+      ]
+    },
+    {
+      "symbol": "predict_track_alpha_beta",
+      "file": "producer/ops_tracking.py",
+      "tested_by": [
+        "test_predict_zero_velocity_zero_camera",
+        "test_predict_camera_additive",
+        "test_predict_positive_dimensions",
+        "test_predict_negative_velocity_clamped",
+        "test_predict_dimensions_property",
+        "test_predict_camera_additivity_property"
+      ]
+    },
+    {
+      "symbol": "filter_detections_geometric",
+      "file": "producer/ops_tracking.py",
+      "tested_by": [
+        "test_filter_geometric_tracking_empty",
+        "test_filter_geometric_tracking_all_pass",
+        "test_filter_geometric_tracking_all_fail",
+        "test_filter_geometric_tracking_at_threshold",
+        "test_filter_geometric_tracking_below_threshold",
+        "test_filter_geometric_tracking_aspect_boundaries",
+        "test_filter_geometric_tracking_order"
+      ]
+    },
+    {
+      "symbol": "compute_iou_matrix",
+      "file": "producer/ops_tracking.py",
+      "tested_by": [
+        "test_iou_matrix_shape",
+        "test_iou_matrix_range",
+        "test_iou_matrix_empty",
+        "test_iou_matrix_diagonal"
+      ]
+    },
+    {
+      "symbol": "match_tracks_to_detections",
+      "file": "producer/ops_tracking.py",
+      "tested_by": []
+    },
+    {
+      "symbol": "check_velocity_consistency",
+      "file": "producer/ops_tracking.py",
+      "tested_by": [
+        "test_velocity_consistency_low_hits",
+        "test_velocity_consistency_first_check",
+        "test_velocity_consistency_zero_change",
+        "test_velocity_consistency_stationary",
+        "test_velocity_consistency_fast_track",
+        "test_velocity_consistency_excessive",
+        "test_velocity_consistency_property"
+      ]
+    },
+    {
+      "symbol": "update_track_state_alpha_beta",
+      "file": "producer/ops_tracking.py",
+      "tested_by": [
+        "test_update_state_true_hits",
+        "test_update_state_true_frames_lost",
+        "test_update_state_true_last_seen",
+        "test_update_state_alpha_blending",
+        "test_update_state_beta_blending",
+        "test_update_state_false_no_mutation",
+        "test_update_state_velocity_inconsistency",
+        "test_update_state_alpha_zero",
+        "test_update_state_alpha_one"
+      ]
+    },
+    {
+      "symbol": "initialize_new_track",
+      "file": "producer/ops_tracking.py",
+      "tested_by": [
+        "test_init_track_uuid",
+        "test_init_track_distinct",
+        "test_init_track_position",
+        "test_init_track_defaults",
+        "test_init_track_keypoints"
+      ]
+    },
+    {
+      "symbol": "cleanup_lost_tracks",
+      "file": "producer/ops_tracking.py",
+      "tested_by": [
+        "test_cleanup_below_max",
+        "test_cleanup_at_max",
+        "test_cleanup_one_below_max",
+        "test_cleanup_empty",
+        "test_cleanup_order"
+      ]
+    },
+    {
+      "symbol": "PlateTracker",
+      "file": "producer/ops_tracking.py",
+      "tested_by": [
+        "test_tracker_init_state",
+        "test_tracker_first_frame",
+        "test_tracker_repeated_detection",
+        "test_tracker_empty_detections",
+        "test_tracker_confirmation",
+        "test_tracker_death",
+        "test_tracker_velocity_rejection",
+        "test_tracker_age_all_tracks",
+        "test_tracker_lk_coast",
+        "test_tracker_lk_reenable"
+      ]
+    },
+    {
+      "symbol": "track_detections",
+      "file": "producer/ops_tracking.py",
+      "tested_by": [
+        "test_pipeline_no_filtered_detections",
+        "test_pipeline_no_confirmed_tracks",
+        "test_pipeline_no_successful_crops",
+        "test_pipeline_full_path",
+        "test_pipeline_corner_cnn_disabled",
+        "test_pipeline_corner_cnn_enabled",
+        "test_pipeline_error_sampled_flag",
+        "test_track_detections_wrapper"
+      ]
+    },
+    {
+      "symbol": "update",
+      "file": "producer/ops_tracking.py",
+      "tested_by": [
+        "test_full_pipeline_diverse_bin",
+        "test_match_h2_ema_update",
+        "test_h1_always_stronger",
+        "test_re_decode_from_ema",
+        "test_fail_commit_preserves_consumed_version",
+        "test_insert_last_update_frame",
+        "test_all_updated_empty",
+        "test_all_updated_default_versions",
+        "test_all_updated_all_current",
+        "test_all_updated_extra_keys"
+      ]
+    },
+    {
+      "symbol": "compute_padded_bbox",
+      "file": "producer/ops_cropping.py",
+      "tested_by": [
+        "test_padded_bbox_normal",
+        "test_padded_bbox_clamp_left",
+        "test_padded_bbox_clamp_right",
+        "test_padded_bbox_clamp_top",
+        "test_padded_bbox_clamp_bottom",
+        "test_padded_bbox_fills_frame",
+        "test_padded_bbox_small_min_floor",
+        "test_padded_bbox_large_proportional",
+        "test_padded_bbox_near_edge",
+        "test_padded_bbox_int_truncation"
+      ]
+    },
+    {
+      "symbol": "extract_crop_from_bbox",
+      "file": "producer/ops_cropping.py",
+      "tested_by": [
+        "test_extract_crop_normal",
+        "test_extract_crop_memory_independence",
+        "test_extract_crop_degenerate_x",
+        "test_extract_crop_degenerate_y",
+        "test_extract_crop_zero_size",
+        "test_extract_crop_exact_integer",
+        "test_extract_crop_bankers_rounding",
+        "test_extract_crop_shape"
+      ]
+    },
+    {
+      "symbol": "adaptive_resize_crop",
+      "file": "producer/ops_cropping.py",
+      "tested_by": [
+        "test_adaptive_resize_disabled_zero",
+        "test_adaptive_resize_disabled_negative",
+        "test_adaptive_resize_below_threshold",
+        "test_adaptive_resize_at_threshold",
+        "test_adaptive_resize_above_threshold",
+        "test_adaptive_resize_scale_factor",
+        "test_adaptive_resize_exact_width",
+        "test_adaptive_resize_aspect_preserved",
+        "test_adaptive_resize_scale_range",
+        "test_adaptive_resize_inter_area"
+      ]
+    },
+    {
+      "symbol": "validate_crop_dimensions",
+      "file": "producer/ops_cropping.py",
+      "tested_by": [
+        "test_validate_crop_at_threshold",
+        "test_validate_crop_below_width",
+        "test_validate_crop_below_height",
+        "test_validate_crop_both_below"
+      ]
+    },
+    {
+      "symbol": "crop_track_roi",
+      "file": "producer/ops_cropping.py",
+      "tested_by": [
+        "test_crop_track_roi_normal",
+        "test_crop_track_roi_field_consistency",
+        "test_crop_track_roi_keypoint_translation",
+        "test_crop_track_roi_stale_keypoints",
+        "test_crop_track_roi_no_keypoints",
+        "test_crop_track_roi_too_small",
+        "test_crop_track_roi_degenerate",
+        "test_crop_track_roi_keypoint_roundtrip"
+      ]
+    },
+    {
+      "symbol": "crop_tracks",
+      "file": "producer/ops_cropping.py",
+      "tested_by": [
+        "test_crop_tracks_empty",
+        "test_crop_tracks_all_fail",
+        "test_crop_tracks_mixed",
+        "test_crop_tracks_memory_independence",
+        "test_crop_tracks_count_property",
+        "test_pipeline_no_successful_crops",
+        "test_pipeline_full_path",
+        "test_pipeline_corner_cnn_disabled",
+        "test_pipeline_corner_cnn_enabled"
+      ]
+    },
+    {
+      "symbol": "fast_quality_analyze_rois",
+      "file": "producer/ops_quality_fast.py",
+      "tested_by": [
+        "test_pipeline_full_path",
+        "test_pipeline_corner_cnn_disabled",
+        "test_pipeline_corner_cnn_enabled",
+        "test_analyze_rois_empty",
+        "test_analyze_rois_single",
+        "test_analyze_rois_batch_order",
+        "test_analyze_rois_reference_preserved",
+        "test_gradient_histogram_determinism",
+        "test_hard_gate_all_at_threshold",
+        "test_hard_gate_one_below"
+      ]
+    },
+    {
+      "symbol": "IdBufferManager",
+      "file": "producer/buffer.py",
+      "tested_by": [
+        "test_buffer_init_empty",
+        "test_buffer_init_default_logger",
+        "test_insert_new_track",
+        "test_insert_ooo_drop",
+        "test_insert_same_frame_drop",
+        "test_insert_quality_below",
+        "test_insert_quality_at_threshold",
+        "test_insert_bootstrap_discount",
+        "test_insert_post_bootstrap",
+        "test_insert_kth_full_threshold"
+      ]
+    },
+    {
+      "symbol": "insert_roi",
+      "file": "producer/buffer.py",
+      "tested_by": [
+        "test_insert_new_track",
+        "test_insert_ooo_drop",
+        "test_insert_same_frame_drop",
+        "test_insert_quality_below",
+        "test_insert_quality_at_threshold",
+        "test_insert_bootstrap_discount",
+        "test_insert_post_bootstrap",
+        "test_insert_kth_full_threshold",
+        "test_insert_band_edge_min",
+        "test_insert_attempted_before_check"
+      ]
+    },
+    {
+      "symbol": "get_snapshot_if_updated",
+      "file": "producer/buffer.py",
+      "tested_by": [
+        "test_snapshot_newer_version",
+        "test_snapshot_same_version",
+        "test_snapshot_older_version",
+        "test_snapshot_missing_track",
+        "test_snapshot_entries_independent",
+        "test_snapshot_default_last_seen",
+        "test_snapshot_empty_bin",
+        "test_all_updated_equivalence",
+        "test_evict_null_queries"
+      ]
+    },
+    {
+      "symbol": "get_all_updated_bins",
+      "file": "producer/buffer.py",
+      "tested_by": [
+        "test_all_updated_empty",
+        "test_all_updated_default_versions",
+        "test_all_updated_all_current",
+        "test_all_updated_extra_keys",
+        "test_all_updated_equivalence",
+        "test_pipeline_get_updated_bins"
+      ]
+    },
+    {
+      "symbol": "evict_tracks",
+      "file": "producer/buffer.py",
+      "tested_by": [
+        "test_evict_both_deleted",
+        "test_evict_unknown",
+        "test_evict_count_accuracy",
+        "test_evict_idempotent",
+        "test_evict_no_side_effects",
+        "test_evict_null_queries",
+        "test_active_track_ids_after_eviction"
+      ]
+    },
+    {
+      "symbol": "get_active_track_ids",
+      "file": "producer/buffer.py",
+      "tested_by": [
+        "test_active_track_ids_empty",
+        "test_active_track_ids_nonempty_filter",
+        "test_active_track_ids_after_eviction"
+      ]
+    },
+    {
+      "symbol": "get_stats",
+      "file": "producer/buffer.py",
+      "tested_by": [
+        "test_evict_null_queries",
+        "test_get_stats_known",
+        "test_get_stats_unknown",
+        "test_pipeline_get_stats_identity"
+      ]
+    },
+    {
+      "symbol": "get_all_stats",
+      "file": "producer/buffer.py",
+      "tested_by": [
+        "test_get_all_stats_shallow_copy"
+      ]
+    },
+    {
+      "symbol": "LoggingMode",
+      "file": "producer/models.py",
+      "tested_by": [
+        "test_setup_async_logging_modes",
+        "test_logging_mode_members",
+        "test_logging_mode_string_construction",
+        "test_logging_mode_invalid",
+        "test_producer_config_defaults",
+        "test_load_config_logging_mode_string",
+        "test_load_config_logging_mode_uppercase",
+        "test_load_config_enum_passthrough"
+      ]
+    },
+    {
+      "symbol": "Detection",
+      "file": "producer/models.py",
+      "tested_by": [
+        "test_filter_geometric_detection_returns_tuple",
+        "test_filter_geometric_detection_accounting",
+        "test_filter_geometric_detection_reason_keys",
+        "test_filter_geometric_detection_reason_strings",
+        "test_filter_geometric_detection_width_reason",
+        "test_filter_geometric_detection_height_reason",
+        "test_filter_geometric_detection_narrow_reason",
+        "test_filter_geometric_detection_wide_reason",
+        "test_filter_geometric_detection_zero_height",
+        "test_detect_sampled_no_detections"
+      ]
+    },
+    {
+      "symbol": "DetectionTimings",
+      "file": "producer/models.py",
+      "tested_by": [
+        "test_detect_sampled_no_detections",
+        "test_detect_sampled_with_detections",
+        "test_detect_accounting"
+      ]
+    },
+    {
+      "symbol": "DetectorOutput",
+      "file": "producer/models.py",
+      "tested_by": [
+        "test_detect_not_sampled",
+        "test_detector_output_accounting"
+      ]
+    },
+    {
+      "symbol": "Track",
+      "file": "producer/models.py",
+      "tested_by": [
+        "test_override_positions_tracked",
+        "test_clear_track",
+        "test_independent_tracks",
+        "test_done_track_always_rejects",
+        "test_gate_does_not_mutate_track_state",
+        "test_pull_track_id_tiebreak",
+        "test_pull_skips_done_tracks",
+        "test_finish_unknown_track",
+        "test_finish_no_in_flight",
+        "test_mark_done_unknown_track"
+      ]
+    },
+    {
+      "symbol": "TrackingTimings",
+      "file": "producer/models.py",
+      "tested_by": []
+    },
+    {
+      "symbol": "TrackerOutput",
+      "file": "producer/models.py",
+      "tested_by": [
+        "test_tracker_output_confirmed_subset"
+      ]
+    },
+    {
+      "symbol": "RoiImage",
+      "file": "producer/models.py",
+      "tested_by": [
+        "test_predict_corners_writes_keypoints",
+        "test_crop_track_roi_normal",
+        "test_crop_track_roi_field_consistency",
+        "test_roi_image_field_access"
+      ]
+    },
+    {
+      "symbol": "FastQualityMetrics",
+      "file": "producer/models.py",
+      "tested_by": []
+    },
+    {
+      "symbol": "RoiFastQuality",
+      "file": "producer/models.py",
+      "tested_by": []
+    },
+    {
+      "symbol": "IdBin",
+      "file": "producer/models.py",
+      "tested_by": []
+    },
+    {
+      "symbol": "BinSnapshot",
+      "file": "producer/models.py",
+      "tested_by": []
+    },
+    {
+      "symbol": "BufferStats",
+      "file": "producer/models.py",
+      "tested_by": [
+        "test_get_stats_known"
+      ]
+    },
+    {
+      "symbol": "PercentileWindow",
+      "file": "producer/models.py",
+      "tested_by": [
+        "test_percentile_window_below_min",
+        "test_percentile_window_at_min",
+        "test_percentile_window_eviction",
+        "test_percentile_window_monotonicity",
+        "test_percentile_window_nan_propagation",
+        "test_percentile_window_all_same",
+        "test_percentile_window_convenience_properties"
+      ]
+    },
+    {
+      "symbol": "FrameResult",
+      "file": "producer/models.py",
+      "tested_by": [
+        "test_frame_result_has_corner_cnn_ms",
+        "test_pipeline_never_raises",
+        "test_pipeline_not_sampled",
+        "test_frame_result_field_access"
+      ]
+    },
+    {
+      "symbol": "PipelineStats",
+      "file": "producer/models.py",
+      "tested_by": [
+        "test_pipeline_stats_has_counter",
+        "test_pipeline_stats_post_init",
+        "test_pipeline_stats_set_window_size",
+        "test_pipeline_stats_unknown_metric",
+        "test_pipeline_stats_percentile_properties"
+      ]
+    },
+    {
+      "symbol": "get_bbox",
+      "file": "producer/models.py",
+      "tested_by": [
+        "test_crop_track_roi_field_consistency",
+        "test_track_get_bbox_math",
+        "test_track_get_bbox_property"
+      ]
+    },
+    {
+      "symbol": "is_confirmed",
+      "file": "producer/models.py",
+      "tested_by": [
+        "test_track_is_confirmed_boundary",
+        "test_track_is_confirmed_min_hits_zero"
+      ]
+    },
+    {
+      "symbol": "is_bootstrapping",
+      "file": "producer/models.py",
+      "tested_by": [
+        "test_id_bin_is_bootstrapping_boundary"
+      ]
+    },
+    {
+      "symbol": "append",
+      "file": "producer/models.py",
+      "tested_by": [
+        "test_diversity_respects_max",
+        "test_diversity_min_distance_enforced",
+        "test_e2e_high_quality_bin",
+        "test_e2e_low_quality_bin",
+        "test_e2e_homogeneous_bin",
+        "test_e2e_hopeless_bin",
+        "test_e2e_all_none_keypoints",
+        "test_e2e_base_rois_all_eligible",
+        "test_e2e_enhance_rois_all_eligible",
+        "test_full_pipeline_diverse_bin"
+      ]
+    },
+    {
+      "symbol": "percentile",
+      "file": "producer/models.py",
+      "tested_by": [
+        "test_percentile_window_below_min",
+        "test_percentile_window_at_min",
+        "test_percentile_window_eviction",
+        "test_percentile_window_monotonicity",
+        "test_percentile_window_nan_propagation",
+        "test_percentile_window_all_same",
+        "test_percentile_window_convenience_properties",
+        "test_pipeline_stats_percentile_properties",
+        "test_mining_top_fraction_affects_weight_count"
+      ]
+    },
+    {
+      "symbol": "p50",
+      "file": "producer/models.py",
+      "tested_by": [
+        "test_percentile_window_monotonicity",
+        "test_percentile_window_convenience_properties"
+      ]
+    },
+    {
+      "symbol": "p95",
+      "file": "producer/models.py",
+      "tested_by": [
+        "test_percentile_window_convenience_properties"
+      ]
+    },
+    {
+      "symbol": "p99",
+      "file": "producer/models.py",
+      "tested_by": [
+        "test_percentile_window_monotonicity",
+        "test_percentile_window_convenience_properties"
+      ]
+    },
+    {
+      "symbol": "set_window_size",
+      "file": "producer/models.py",
+      "tested_by": [
+        "test_pipeline_stats_set_window_size"
+      ]
+    },
+    {
+      "symbol": "get_percentile",
+      "file": "producer/models.py",
+      "tested_by": [
+        "test_percentile_window_convenience_properties",
+        "test_pipeline_stats_unknown_metric",
+        "test_pipeline_stats_percentile_properties"
+      ]
+    },
+    {
+      "symbol": "p50_frame_ms",
+      "file": "producer/models.py",
+      "tested_by": [
+        "test_pipeline_stats_percentile_properties"
+      ]
+    },
+    {
+      "symbol": "p95_frame_ms",
+      "file": "producer/models.py",
+      "tested_by": [
+        "test_pipeline_stats_percentile_properties"
+      ]
+    },
+    {
+      "symbol": "p99_frame_ms",
+      "file": "producer/models.py",
+      "tested_by": [
+        "test_pipeline_stats_percentile_properties"
+      ]
+    },
+    {
+      "symbol": "p50_detection_ms",
+      "file": "producer/models.py",
+      "tested_by": [
+        "test_pipeline_stats_percentile_properties"
+      ]
+    },
+    {
+      "symbol": "p95_detection_ms",
+      "file": "producer/models.py",
+      "tested_by": [
+        "test_pipeline_stats_percentile_properties"
+      ]
+    },
+    {
+      "symbol": "p99_detection_ms",
+      "file": "producer/models.py",
+      "tested_by": [
+        "test_pipeline_stats_percentile_properties"
+      ]
+    },
+    {
+      "symbol": "p50_tracking_ms",
+      "file": "producer/models.py",
+      "tested_by": [
+        "test_pipeline_stats_percentile_properties"
+      ]
+    },
+    {
+      "symbol": "p95_tracking_ms",
+      "file": "producer/models.py",
+      "tested_by": [
+        "test_pipeline_stats_percentile_properties"
+      ]
+    },
+    {
+      "symbol": "p99_tracking_ms",
+      "file": "producer/models.py",
+      "tested_by": [
+        "test_pipeline_stats_percentile_properties"
+      ]
+    },
+    {
+      "symbol": "p50_cropping_ms",
+      "file": "producer/models.py",
+      "tested_by": [
+        "test_pipeline_stats_percentile_properties"
+      ]
+    },
+    {
+      "symbol": "p95_cropping_ms",
+      "file": "producer/models.py",
+      "tested_by": [
+        "test_pipeline_stats_percentile_properties"
+      ]
+    },
+    {
+      "symbol": "p99_cropping_ms",
+      "file": "producer/models.py",
+      "tested_by": [
+        "test_pipeline_stats_percentile_properties"
+      ]
+    },
+    {
+      "symbol": "p50_quality_ms",
+      "file": "producer/models.py",
+      "tested_by": [
+        "test_pipeline_stats_percentile_properties"
+      ]
+    },
+    {
+      "symbol": "p95_quality_ms",
+      "file": "producer/models.py",
+      "tested_by": [
+        "test_pipeline_stats_percentile_properties"
+      ]
+    },
+    {
+      "symbol": "p99_quality_ms",
+      "file": "producer/models.py",
+      "tested_by": [
+        "test_pipeline_stats_percentile_properties"
+      ]
+    },
+    {
+      "symbol": "p50_buffer_ms",
+      "file": "producer/models.py",
+      "tested_by": [
+        "test_pipeline_stats_percentile_properties"
+      ]
+    },
+    {
+      "symbol": "p95_buffer_ms",
+      "file": "producer/models.py",
+      "tested_by": [
+        "test_pipeline_stats_percentile_properties"
+      ]
+    },
+    {
+      "symbol": "p99_buffer_ms",
+      "file": "producer/models.py",
+      "tested_by": [
+        "test_pipeline_stats_percentile_properties"
+      ]
+    },
+    {
+      "symbol": "p50_corner_cnn_ms",
+      "file": "producer/models.py",
+      "tested_by": [
+        "test_pipeline_stats_percentile_properties"
+      ]
+    },
+    {
+      "symbol": "p95_corner_cnn_ms",
+      "file": "producer/models.py",
+      "tested_by": [
+        "test_pipeline_stats_percentile_properties"
+      ]
+    },
+    {
+      "symbol": "p99_corner_cnn_ms",
+      "file": "producer/models.py",
+      "tested_by": [
+        "test_pipeline_stats_percentile_properties"
+      ]
+    },
+    {
+      "symbol": "form_evidence_units",
+      "file": "consumer/ops_ocr_aggregator.py",
+      "tested_by": [
+        "test_single_base_no_enhanced",
+        "test_base_enhanced_pair_fused",
+        "test_agree_mask_positions",
+        "test_agree_char_indices",
+        "test_pair_min_p1",
+        "test_one_unit_per_group",
+        "test_quality_from_base_roi",
+        "test_empty_groups_empty_list",
+        "test_fused_distribution_normalized",
+        "test_group_id_propagated"
+      ]
+    },
+    {
+      "symbol": "compute_quality_weights",
+      "file": "consumer/ops_ocr_aggregator.py",
+      "tested_by": [
+        "test_uniform_quality_uniform_weights",
+        "test_weights_normalized_mean_one",
+        "test_weights_capped_at_w_cap",
+        "test_symmetry",
+        "test_higher_quality_higher_weight",
+        "test_single_unit_weight_one",
+        "test_golden_quality_weights",
+        "test_extreme_qualities_capped",
+        "test_beta_zero_uniform_weights",
+        "test_prop_weight_normalization"
+      ]
+    },
+    {
+      "symbol": "compute_eos_hazard",
+      "file": "consumer/ops_ocr_aggregator.py",
+      "tested_by": [
+        "test_eos_distribution_sums_to_one",
+        "test_clear_eos_peak",
+        "test_monotonic_survival_after_peak",
+        "test_numerical_stability_near_zero",
+        "test_immediate_eos",
+        "test_uniform_eos_geometric",
+        "test_output_length_matches_max_t",
+        "test_golden_eos_hazard",
+        "test_golden_length_aggregation",
+        "test_prop_length_dist_valid"
+      ]
+    },
+    {
+      "symbol": "aggregate_length_distributions",
+      "file": "consumer/ops_ocr_aggregator.py",
+      "tested_by": [
+        "test_agg_valid_distribution",
+        "test_l1_is_argmax",
+        "test_l2_is_second_argmax",
+        "test_length_monotonic_evidence",
+        "test_length_weighted_by_quality",
+        "test_single_unit_passthrough",
+        "test_two_competing_near_tie",
+        "test_golden_length_aggregation"
+      ]
+    },
+    {
+      "symbol": "aggregate_characters",
+      "file": "consumer/ops_ocr_aggregator.py",
+      "tested_by": [
+        "test_eos_removed_renormalized",
+        "test_decoded_is_argmax",
+        "test_char_monotonic_evidence",
+        "test_char_weighted_by_quality",
+        "test_single_unit_char_match",
+        "test_allowed_chars_dimension",
+        "test_char_output_shape",
+        "test_golden_characters",
+        "test_all_units_agree_high_prob",
+        "test_prop_char_dist_valid"
+      ]
+    },
+    {
+      "symbol": "apply_duplicate_agreement_override",
+      "file": "consumer/ops_ocr_aggregator.py",
+      "tested_by": [
+        "test_override_margin_gate_fires",
+        "test_wide_margin_no_override",
+        "test_pair_confidence_gate",
+        "test_override_pair_confident_fires",
+        "test_override_agree_on_runner_up_only",
+        "test_override_no_enhanced_no_fire",
+        "test_override_multiple_positions",
+        "test_override_positions_tracked",
+        "test_override_no_conditions_preserved",
+        "test_golden_O_to_0_override"
+      ]
+    },
+    {
+      "symbol": "score_candidate",
+      "file": "consumer/ops_ocr_aggregator.py",
+      "tested_by": [
+        "test_score_confident_negative",
+        "test_score_lambda_zero_pure_char",
+        "test_score_length_term",
+        "test_golden_score",
+        "test_score_deterministic"
+      ]
+    },
+    {
+      "symbol": "OcrAggregator",
+      "file": "consumer/ops_ocr_aggregator.py",
+      "tested_by": []
+    },
+    {
+      "symbol": "compute_confidence_bucket",
+      "file": "consumer/ops_ocr_aggregator.py",
+      "tested_by": [
+        "test_high_confidence_all_clear",
+        "test_confusion_blocks_high",
+        "test_med_confidence",
+        "test_low_confidence",
+        "test_confusion_does_not_block_med",
+        "test_high_requires_min_margin",
+        "test_golden_confidence",
+        "test_boundary_mean_p1_at_090",
+        "test_no_confidence_raise",
+        "test_boundary_high_mean_p1"
+      ]
+    },
+    {
+      "symbol": "evaluate_done",
+      "file": "consumer/ops_ocr_aggregator.py",
+      "tested_by": [
+        "test_path_a_all_clear",
+        "test_path_a_thresholds",
+        "test_path_a_confusion_strict",
+        "test_path_a_length_prob_gate",
+        "test_path_b_requirements",
+        "test_path_b_not_high",
+        "test_path_b_win_count_low",
+        "test_path_b_h2_competitive",
+        "test_interim_confusion",
+        "test_interim_ambiguous"
+      ]
+    },
+    {
+      "symbol": "apply_ca_tiebreak",
+      "file": "consumer/ops_ocr_aggregator.py",
+      "tested_by": [
+        "test_score_gate",
+        "test_ca_close_scores_c2_wins",
+        "test_no_confidence_raise",
+        "test_ca_ambiguity_dominance_required",
+        "test_ca_confusion_dominated",
+        "test_ca_length_ambiguity_dominated",
+        "test_ca_both_match_no_swap",
+        "test_ca_c1_matches_c2_doesnt",
+        "test_boundary_tie_score"
+      ]
+    },
+    {
+      "symbol": "update_hypotheses",
+      "file": "consumer/ops_ocr_aggregator.py",
+      "tested_by": [
+        "test_bootstrap_h1",
+        "test_second_different_creates_h2",
+        "test_match_h1_increments_win",
+        "test_match_h2_ema_update",
+        "test_h1_always_stronger",
+        "test_ema_convergence",
+        "test_length_converges_faster",
+        "test_stale_replacement",
+        "test_weak_replacement",
+        "test_close_score_discard"
+      ]
+    },
+    {
+      "symbol": "get_hypotheses",
+      "file": "consumer/ops_ocr_aggregator.py",
+      "tested_by": [
+        "test_weak_replacement",
+        "test_clear_track",
+        "test_independent_tracks"
+      ]
+    },
+    {
+      "symbol": "clear_track",
+      "file": "consumer/ops_ocr_aggregator.py",
+      "tested_by": [
+        "test_clear_track"
+      ]
+    },
+    {
+      "symbol": "aggregate_pass",
+      "file": "consumer/ops_ocr_aggregator.py",
+      "tested_by": [
+        "test_always_produces_output",
+        "test_deterministic",
+        "test_empty_input_no_prior",
+        "test_empty_input_with_prior",
+        "test_reason_precedence_done_wins",
+        "test_debug_payload_all_fields",
+        "test_empty_degenerate",
+        "test_single_pass_insufficient",
+        "test_happy_unambig_abc1234",
+        "test_all_low_quality_conservative"
+      ]
+    },
+    {
+      "symbol": "OcrReadyQueue",
+      "file": "consumer/ops_ocr_queue.py",
+      "tested_by": [
+        "test_below_margin_rejected",
+        "test_first_candidate_committed",
+        "test_improvement_accepted",
+        "test_supersedence_counter_increments",
+        "test_no_supersedence_when_consumed",
+        "test_b0_rejected_immediately",
+        "test_metrics_candidates_received",
+        "test_metrics_total_commits",
+        "test_commit_version_starts_at_1",
+        "test_commit_version_increments"
+      ]
+    },
+    {
+      "symbol": "submit_candidate",
+      "file": "consumer/ops_ocr_queue.py",
+      "tested_by": [
+        "test_below_margin_rejected",
+        "test_first_candidate_committed",
+        "test_improvement_accepted",
+        "test_supersedence_counter_increments",
+        "test_no_supersedence_when_consumed",
+        "test_b0_rejected_immediately",
+        "test_metrics_candidates_received",
+        "test_metrics_total_commits",
+        "test_commit_version_starts_at_1",
+        "test_commit_version_increments"
+      ]
+    },
+    {
+      "symbol": "pull_next",
+      "file": "consumer/ops_ocr_queue.py",
+      "tested_by": [
+        "test_pull_empty_queue",
+        "test_pull_returns_work_item",
+        "test_pull_p0_before_p1",
+        "test_pull_oldest_first_within_tier",
+        "test_pull_track_id_tiebreak",
+        "test_pull_in_flight_blocks_redispatch",
+        "test_pull_skips_done_tracks",
+        "test_finish_matching_version",
+        "test_finish_version_mismatch",
+        "test_finish_increments_total_consumed"
+      ]
+    },
+    {
+      "symbol": "finish_commit",
+      "file": "consumer/ops_ocr_queue.py",
+      "tested_by": [
+        "test_no_supersedence_when_consumed",
+        "test_pull_p0_before_p1",
+        "test_finish_matching_version",
+        "test_finish_version_mismatch",
+        "test_finish_unknown_track",
+        "test_finish_no_in_flight",
+        "test_finish_increments_total_consumed",
+        "test_full_lifecycle",
+        "test_at_most_once_consumption",
+        "test_log_consumption"
+      ]
+    },
+    {
+      "symbol": "fail_commit",
+      "file": "consumer/ops_ocr_queue.py",
+      "tested_by": [
+        "test_fail_commit_clears_inflight",
+        "test_fail_commit_version_mismatch",
+        "test_fail_commit_track_not_found",
+        "test_fail_commit_preserves_consumed_version",
+        "test_fail_commit_logs_info",
+        "test_fail_commit_warning_on_mismatch",
+        "test_inference_failure_calls_fail_commit",
+        "test_tick_inference_failure",
+        "test_tick_aggregation_exception",
+        "test_tick_batch_overflow"
+      ]
+    },
+    {
+      "symbol": "mark_done",
+      "file": "consumer/ops_ocr_queue.py",
+      "tested_by": [
+        "test_pull_skips_done_tracks",
+        "test_mark_done_success",
+        "test_mark_done_unknown_track",
+        "test_mark_done_force_evicts_in_flight",
+        "test_mark_done_retains_metrics",
+        "test_done_track_rejects_future_submits",
+        "test_full_lifecycle",
+        "test_log_done_with_full_metrics",
+        "test_log_force_evict_warning",
+        "test_get_metrics_done_track"
+      ]
+    },
+    {
+      "symbol": "get_metrics",
+      "file": "consumer/ops_ocr_queue.py",
+      "tested_by": [
+        "test_get_metrics_active_track",
+        "test_get_metrics_done_track",
+        "test_get_metrics_unknown_returns_none",
+        "test_metrics_consumed_leq_commits",
+        "test_metrics_superseded_leq_uncommitted",
+        "test_metrics_first_seen_ms_on_first_submit",
+        "test_happy_path_single_track",
+        "test_multi_track_lifecycle",
+        "test_get_metrics_after_eviction",
+        "test_eviction_preserves_active_track_metrics"
+      ]
+    },
+    {
+      "symbol": "normalize_metric",
+      "file": "consumer/ops_batch_select.py",
+      "tested_by": [
+        "test_midpoint",
+        "test_at_low",
+        "test_at_high",
+        "test_below_low_clamps",
+        "test_above_high_clamps",
+        "test_degenerate_range",
+        "test_inverted_range"
+      ]
+    },
+    {
+      "symbol": "apply_eligibility_gate",
+      "file": "consumer/ops_batch_select.py",
+      "tested_by": [
+        "test_golden_chunk01_gate_and_score",
+        "test_gate_empty_input",
+        "test_gate_filters_ineligible",
+        "test_gate_all_fail",
+        "test_gate_tenengrad_floor_toggle"
+      ]
+    },
+    {
+      "symbol": "compute_ocr_likelihood_score",
+      "file": "consumer/ops_batch_select.py",
+      "tested_by": [
+        "test_golden_chunk01_gate_and_score",
+        "test_golden_anchor_diversity",
+        "test_ocr_score_bounded",
+        "test_ocr_score_weights",
+        "test_ocr_score_per_bin_normalization",
+        "test_ocr_score_single_candidate_no_crash",
+        "test_ocr_score_ideal_roi_floor",
+        "test_anchors_are_top2",
+        "test_scoring_enhancement_interaction",
+        "test_ocr_score_ranking_flips_with_weights"
+      ]
+    },
+    {
+      "symbol": "select_anchors",
+      "file": "consumer/ops_batch_select.py",
+      "tested_by": [
+        "test_golden_anchor_diversity",
+        "test_anchors_are_top2",
+        "test_anchors_single_eligible",
+        "test_anchor2_respects_pose_min_distance",
+        "test_anchor2_fallback_when_no_diverse",
+        "test_anchors_zero_eligible"
+      ]
+    },
+    {
+      "symbol": "compute_pose_distance",
+      "file": "consumer/ops_batch_select.py",
+      "tested_by": [
+        "test_pose_distance_identical",
+        "test_pose_distance_skew_dominant",
+        "test_pose_distance_jitter_clamping",
+        "test_pose_distance_none_keypoints_fallback",
+        "test_pose_distance_symmetric",
+        "test_pose_distance_weight_sensitivity",
+        "test_pose_distance_zero_weight_ignores_component",
+        "test_pose_distance_always_nonneg_and_symmetric",
+        "test_diversity_fill_min_distance_invariant"
+      ]
+    },
+    {
+      "symbol": "diversity_fill",
+      "file": "consumer/ops_batch_select.py",
+      "tested_by": [
+        "test_golden_anchor_diversity",
+        "test_diversity_respects_max",
+        "test_diversity_min_distance_enforced",
+        "test_diversity_fills_all_novel",
+        "test_diversity_fill_respects_max_batch_size",
+        "test_diversity_fill_min_distance_invariant"
+      ]
+    },
+    {
+      "symbol": "compute_enhancement_upside_score",
+      "file": "consumer/ops_batch_select.py",
+      "tested_by": [
+        "test_upside_excellent_suppressed",
+        "test_upside_blurry_zero",
+        "test_upside_blown_highlights_zero",
+        "test_upside_low_contrast_only",
+        "test_upside_all_deficiencies",
+        "test_enhance_only_eligible_positive",
+        "test_upside_score_weight_sensitivity",
+        "test_enhancement_upside_always_nonneg"
+      ]
+    },
+    {
+      "symbol": "select_enhancement_duplicates",
+      "file": "consumer/ops_batch_select.py",
+      "tested_by": [
+        "test_golden_enhancement_selection",
+        "test_enhance_max_duplicates",
+        "test_enhance_empty_when_none_eligible",
+        "test_enhance_only_eligible_positive",
+        "test_enhancement_count_respects_max"
+      ]
+    },
+    {
+      "symbol": "package_batch_output",
+      "file": "consumer/ops_batch_select.py",
+      "tested_by": [
+        "test_golden_packaging",
+        "test_package_indices_valid",
+        "test_package_empty_enhance",
+        "test_package_group_count_matches",
+        "test_package_base_first_ordering",
+        "test_package_orphan_enhance_roi_warns"
+      ]
+    },
+    {
+      "symbol": "log_batch_selection_metrics",
+      "file": "consumer/ops_batch_select.py",
+      "tested_by": [
+        "test_golden_logging_full",
+        "test_log_funnel_enabled",
+        "test_log_disabled_silent",
+        "test_log_diversity_stats",
+        "test_log_enhancement_reasons"
+      ]
+    },
+    {
+      "symbol": "select_batch_with_enhancement",
+      "file": "consumer/ops_batch_select.py",
+      "tested_by": [
+        "test_e2e_high_quality_bin",
+        "test_e2e_low_quality_bin",
+        "test_e2e_homogeneous_bin",
+        "test_e2e_hopeless_bin",
+        "test_e2e_all_none_keypoints",
+        "test_e2e_single_candidate",
+        "test_e2e_exactly_8_all_novel",
+        "test_e2e_zero_enhancement_qualifying",
+        "test_import_from_consumer",
+        "test_e2e_base_rois_all_eligible"
+      ]
+    },
+    {
+      "symbol": "ParseqInferenceResult",
+      "file": "consumer/ops_parseq.py",
+      "tested_by": [
+        "test_frozen_immutable",
+        "test_all_fields_accessible",
+        "test_happy_path_returns_tuple",
+        "test_mixed_ticks_no_orphan",
+        "test_submit_pull_infer_real_engine",
+        "test_ingest_and_infer_real_engine"
+      ]
+    },
+    {
+      "symbol": "load_vocab",
+      "file": "consumer/ops_parseq.py",
+      "tested_by": [
+        "test_load_standard_vocab",
+        "test_eos_first_line",
+        "test_missing_file_raises",
+        "test_empty_file_raises",
+        "test_strips_whitespace",
+        "test_missing_allowed_char_raises",
+        "test_make_vocab_file_readable",
+        "test_make_parseq_logits_target_peak"
+      ]
+    },
+    {
+      "symbol": "build_allowed_indices",
+      "file": "consumer/ops_parseq.py",
+      "tested_by": [
+        "test_standard_mapping_length_37",
+        "test_eos_at_index_36",
+        "test_output_order_AZ_09_EOS",
+        "test_missing_eos_raises",
+        "test_missing_allowed_char_raises",
+        "test_indices_point_to_correct_chars",
+        "test_make_parseq_logits_target_peak"
+      ]
+    },
+    {
+      "symbol": "ParseqEngine",
+      "file": "consumer/ops_parseq.py",
+      "tested_by": [
+        "test_minus1_to_imagenet",
+        "test_plus1_to_imagenet",
+        "test_normalize_preserves_shape",
+        "test_bgr_to_rgb_channel_flip",
+        "test_filter_reduces_dim",
+        "test_filter_gathers_correct_logits",
+        "test_temperature_1_identity",
+        "test_temperature_high_softer",
+        "test_temperature_low_sharper",
+        "test_temperature_preserves_argmax"
+      ]
+    },
+    {
+      "symbol": "OcrWorkerTickResult",
+      "file": "consumer/ops_parseq.py",
+      "tested_by": [
+        "test_importable",
+        "test_tick_result_frozen_immutable",
+        "test_tick_happy_not_done",
+        "test_ocr_worker_tick_real_engine_mock_aggregator"
+      ]
+    },
+    {
+      "symbol": "ingest_and_infer",
+      "file": "consumer/ops_parseq.py",
+      "tested_by": [
+        "test_empty_queue_returns_none",
+        "test_happy_path_returns_tuple",
+        "test_inference_failure_calls_fail_commit",
+        "test_preserves_metadata",
+        "test_ingest_and_infer_real_engine"
+      ]
+    },
+    {
+      "symbol": "ocr_worker_tick",
+      "file": "consumer/ops_parseq.py",
+      "tested_by": [
+        "test_tick_empty_returns_none",
+        "test_tick_happy_not_done",
+        "test_tick_happy_done",
+        "test_tick_inference_failure",
+        "test_tick_aggregation_exception",
+        "test_tick_batch_overflow",
+        "test_mixed_ticks_no_orphan",
+        "test_sequential_success_ticks_all_clean",
+        "test_inference_failure_logs_error",
+        "test_aggregation_exception_logs_error"
+      ]
+    },
+    {
+      "symbol": "normalize",
+      "file": "consumer/ops_parseq.py",
+      "tested_by": [
+        "test_denormalize_golden_wide_crop",
+        "test_denormalize_clips_to_crop_bounds",
+        "test_denormalize_identity_no_pad_no_scale",
+        "test_base_enhanced_pair_fused",
+        "test_fused_distribution_normalized",
+        "test_golden_evidence_formation",
+        "test_weights_normalized_mean_one",
+        "test_eos_removed_renormalized",
+        "test_minus1_to_imagenet",
+        "test_plus1_to_imagenet"
+      ]
+    },
+    {
+      "symbol": "bgr_to_rgb",
+      "file": "consumer/ops_parseq.py",
+      "tested_by": [
+        "test_bgr_to_rgb_channel_flip"
+      ]
+    },
+    {
+      "symbol": "vocab_filter",
+      "file": "consumer/ops_parseq.py",
+      "tested_by": [
+        "test_filter_reduces_dim",
+        "test_filter_gathers_correct_logits"
+      ]
+    },
+    {
+      "symbol": "temperature_scale_and_softmax",
+      "file": "consumer/ops_parseq.py",
+      "tested_by": [
+        "test_temperature_1_identity",
+        "test_temperature_high_softer",
+        "test_temperature_low_sharper",
+        "test_temperature_preserves_argmax",
+        "test_temperature_magnitude_floor",
+        "test_softmax_sums_to_one",
+        "test_softmax_non_negative"
+      ]
+    },
+    {
+      "symbol": "truncate",
+      "file": "consumer/ops_parseq.py",
+      "tested_by": [
+        "test_output_truncation_shape"
+      ]
+    },
+    {
+      "symbol": "has_nan_inf",
+      "file": "consumer/ops_parseq.py",
+      "tested_by": [
+        "test_nan_detected",
+        "test_inf_detected"
+      ]
+    },
+    {
+      "symbol": "run",
+      "file": "consumer/ops_parseq.py",
+      "tested_by": [
+        "test_override_agree_on_runner_up_only",
+        "test_output_truncation_shape",
+        "test_overflow_returns_none",
+        "test_empty_batch_returns_none",
+        "test_run_top_level_exception_returns_none",
+        "test_logit_dynamic_range_warning",
+        "test_happy_path_returns_tuple",
+        "test_inference_failure_calls_fail_commit",
+        "test_preserves_metadata",
+        "test_tick_happy_not_done"
+      ]
+    },
+    {
+      "symbol": "process_batch_gpu",
+      "file": "consumer/ops_preprocess_gpu.py",
+      "tested_by": [
+        "test_process_batch_gpu_importable",
+        "test_empty_batch_returns_empty_tensor",
+        "test_single_image_geometry_only",
+        "test_identity_recipe_uniform_crop",
+        "test_identity_recipe_preserves_mean",
+        "test_e2e_pipeline_output_shape",
+        "test_e2e_single_image",
+        "test_row_isolation_modify_one_row",
+        "test_row_isolation_property",
+        "test_e2e_non_mutation_crop_arrays"
+      ]
+    },
+    {
+      "symbol": "RichQualityMetrics",
+      "file": "consumer/models.py",
+      "tested_by": [
+        "test_post_metrics_values_in_01_range",
+        "test_post_metrics_luma_delta_negative_when_improved",
+        "test_post_metrics_delta_formula_correctness"
+      ]
+    },
+    {
+      "symbol": "RoiRichQuality",
+      "file": "consumer/models.py",
+      "tested_by": [
+        "test_e2e_high_quality_bin",
+        "test_e2e_low_quality_bin",
+        "test_e2e_homogeneous_bin",
+        "test_e2e_hopeless_bin",
+        "test_e2e_all_none_keypoints",
+        "test_e2e_base_rois_all_eligible",
+        "test_e2e_enhance_rois_all_eligible",
+        "test_full_pipeline_diverse_bin",
+        "test_latency_32_candidates",
+        "test_memory_under_512kb"
+      ]
+    },
+    {
+      "symbol": "EnhancedBatchSelection",
+      "file": "consumer/models.py",
+      "tested_by": [
+        "test_package_indices_valid",
+        "test_e2e_high_quality_bin",
+        "test_e2e_all_none_keypoints",
+        "test_import_from_consumer",
+        "test_full_pipeline_diverse_bin",
+        "test_empty_candidate_list",
+        "test_mixed_keypoints_in_batch",
+        "test_submit_stores_duplicate_groups",
+        "test_pull_next_includes_duplicate_groups",
+        "test_submit_base_only_identity_mapping"
+      ]
+    },
+    {
+      "symbol": "RecipeRow",
+      "file": "consumer/models.py",
+      "tested_by": [
+        "test_recipe_row_constructible"
+      ]
+    },
+    {
+      "symbol": "PostProcessingMeta",
+      "file": "consumer/models.py",
+      "tested_by": [
+        "test_submit_pull_infer_real_engine",
+        "test_ingest_and_infer_real_engine",
+        "test_ocr_worker_tick_real_engine_mock_aggregator",
+        "test_duplicate_groups_flow_through",
+        "test_tick_done_marks_track_complete",
+        "test_multi_track_sequential_real_engine",
+        "test_post_metrics_values_in_01_range",
+        "test_post_processing_meta_constructible",
+        "test_processor_output_constructible"
+      ]
+    },
+    {
+      "symbol": "ProcessorOutput",
+      "file": "consumer/models.py",
+      "tested_by": [
+        "test_submit_pull_infer_real_engine",
+        "test_ingest_and_infer_real_engine",
+        "test_ocr_worker_tick_real_engine_mock_aggregator",
+        "test_duplicate_groups_flow_through",
+        "test_tick_done_marks_track_complete",
+        "test_multi_track_sequential_real_engine",
+        "test_processor_output_constructible"
+      ]
+    },
+    {
+      "symbol": "TrackMetrics",
+      "file": "consumer/models.py",
+      "tested_by": [
+        "test_log_done_with_full_metrics",
+        "test_get_metrics_active_track",
+        "test_get_metrics_done_track"
+      ]
+    },
+    {
+      "symbol": "CommitRecord",
+      "file": "consumer/models.py",
+      "tested_by": [
+        "test_commit_record_accepts_duplicate_groups",
+        "test_commit_record_default_empty_dict",
+        "test_commit_record_stores_per_roi_quality",
+        "test_commit_record_default_empty_list"
+      ]
+    },
+    {
+      "symbol": "InFlightRecord",
+      "file": "consumer/models.py",
+      "tested_by": []
+    },
+    {
+      "symbol": "TrackState",
+      "file": "consumer/models.py",
+      "tested_by": [
+        "test_gate_does_not_mutate_track_state"
+      ]
+    },
+    {
+      "symbol": "OcrWorkItem",
+      "file": "consumer/models.py",
+      "tested_by": [
+        "test_pull_returns_work_item",
+        "test_work_item_accepts_duplicate_groups",
+        "test_work_item_default_empty_dict",
+        "test_work_item_stores_per_roi_quality",
+        "test_work_item_default_empty_list"
+      ]
+    },
+    {
+      "symbol": "CandidateResult",
+      "file": "consumer/models.py",
+      "tested_by": [
+        "test_weak_replacement",
+        "test_boundary_multipass_min_wins",
+        "test_boundary_hyp_gap_done",
+        "test_boundary_tie_score",
+        "test_prop_low_never_done"
+      ]
+    },
+    {
+      "symbol": "HypothesisState",
+      "file": "consumer/models.py",
+      "tested_by": []
+    },
+    {
+      "symbol": "EvidenceUnit",
+      "file": "consumer/models.py",
+      "tested_by": [
+        "test_single_base_no_enhanced",
+        "test_one_unit_per_group",
+        "test_l2_is_second_argmax",
+        "test_eos_removed_renormalized",
+        "test_golden_characters",
+        "test_boundary_delta_agree_override",
+        "test_boundary_pair_agree_min_p1",
+        "test_prop_char_dist_valid",
+        "test_prop_monotonic_evidence"
+      ]
+    },
+    {
+      "symbol": "OcrQueueItem",
+      "file": "consumer/models.py",
+      "tested_by": []
+    },
+    {
+      "symbol": "ConfidenceBucket",
+      "file": "consumer/models.py",
+      "tested_by": [
+        "test_high_confidence_all_clear",
+        "test_confusion_blocks_high",
+        "test_med_confidence",
+        "test_low_confidence",
+        "test_confusion_does_not_block_med",
+        "test_high_requires_min_margin",
+        "test_golden_confidence",
+        "test_boundary_mean_p1_at_090",
+        "test_path_a_all_clear",
+        "test_path_a_thresholds"
+      ]
+    },
+    {
+      "symbol": "ReasonCode",
+      "file": "consumer/models.py",
+      "tested_by": [
+        "test_path_a_all_clear",
+        "test_path_b_requirements",
+        "test_interim_confusion",
+        "test_interim_ambiguous",
+        "test_always_produces_output",
+        "test_empty_input_no_prior",
+        "test_reason_precedence_done_wins",
+        "test_empty_degenerate",
+        "test_single_pass_insufficient",
+        "test_happy_unambig_abc1234"
+      ]
+    },
+    {
+      "symbol": "AggregationDebugPayload",
+      "file": "consumer/models.py",
+      "tested_by": [
+        "test_debug_payload_all_fields"
+      ]
+    },
+    {
+      "symbol": "AggregationDecision",
+      "file": "consumer/models.py",
+      "tested_by": [
+        "test_always_produces_output",
+        "test_all_low_quality_conservative",
+        "test_b8_convergence_3pass",
+        "test_persistent_confusion",
+        "test_scenario_quality_axis",
+        "test_scenario_duplicate_axis",
+        "test_scenario_length_axis",
+        "test_scenario_temporal_axis",
+        "test_mixed_ticks_no_orphan"
+      ]
+    },
+    {
+      "symbol": "order_keypoints_by_angle",
+      "file": "common/geometry.py",
+      "tested_by": [
+        "test_keypoint_ordering_round_trip",
+        "test_order_keypoints_importable_from_common",
+        "test_order_keypoints_canonicalization",
+        "test_consumer_import_backward_compat",
+        "test_consumer_function_still_works"
+      ]
+    },
+    {
+      "symbol": "angle_from_centroid",
+      "file": "common/geometry.py",
+      "tested_by": []
+    }
+  ]
+}

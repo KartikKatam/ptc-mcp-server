@@ -1,0 +1,31 @@
+{
+  "results": [
+    {
+      "url": "https://httpbin.org/ip",
+      "success": true,
+      "status_code": 200,
+      "top_level_keys": [
+        "origin"
+      ]
+    },
+    {
+      "url": "https://httpbin.org/headers",
+      "success": true,
+      "status_code": 200,
+      "top_level_keys": [
+        "headers"
+      ]
+    },
+    {
+      "url": "https://httpbin.org/user-agent",
+      "success": true,
+      "status_code": 200,
+      "top_level_keys": [
+        "user-agent"
+      ]
+    }
+  ],
+  "common_keys": [],
+  "smallest_payload_url": "https://httpbin.org/ip",
+  "total_unique_keys": 3
+}

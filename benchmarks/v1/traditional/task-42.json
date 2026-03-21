@@ -1,0 +1,1552 @@
+{
+  "raises": [
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "producer/config.py",
+      "line_number": 272,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "producer/config.py",
+      "line_number": 279,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "FileNotFoundError",
+      "exception_type": "FileNotFoundError",
+      "raised_in": "producer/ops_corner_cnn.py",
+      "line_number": 85,
+      "caught_by": [],
+      "uncaught": true
+    },
+    {
+      "exception_class": "RuntimeError",
+      "exception_type": "RuntimeError",
+      "raised_in": "producer/ops_corner_cnn.py",
+      "line_number": 101,
+      "caught_by": [],
+      "uncaught": true
+    },
+    {
+      "exception_class": "RuntimeError",
+      "exception_type": "RuntimeError",
+      "raised_in": "producer/ops_detection.py",
+      "line_number": 70,
+      "caught_by": [],
+      "uncaught": true
+    },
+    {
+      "exception_class": "FileNotFoundError",
+      "exception_type": "FileNotFoundError",
+      "raised_in": "producer/ops_detection.py",
+      "line_number": 98,
+      "caught_by": [],
+      "uncaught": true
+    },
+    {
+      "exception_class": "RuntimeError",
+      "exception_type": "RuntimeError",
+      "raised_in": "producer/ops_detection.py",
+      "line_number": 111,
+      "caught_by": [],
+      "uncaught": true
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 443,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 448,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 455,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 460,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 465,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 471,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 489,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 492,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 496,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 498,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 500,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 502,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 506,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 508,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 510,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 514,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 516,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 518,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 522,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 526,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 528,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 533,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 553,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 565,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 577,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 579,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 583,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 587,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 593,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 595,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 597,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 599,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 601,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 610,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 612,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 618,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 620,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 622,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 626,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 631,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 636,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 640,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 642,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 644,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 648,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 667,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 486,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 563,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 606,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "FileNotFoundError",
+      "exception_type": "FileNotFoundError",
+      "raised_in": "consumer/ops_parseq.py",
+      "line_number": 72,
+      "caught_by": [],
+      "uncaught": true
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "consumer/ops_parseq.py",
+      "line_number": 83,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "consumer/ops_parseq.py",
+      "line_number": 125,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "consumer/ops_parseq.py",
+      "line_number": 135,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "RuntimeError",
+      "exception_type": "RuntimeError",
+      "raised_in": "consumer/ops_parseq.py",
+      "line_number": 227,
+      "caught_by": [],
+      "uncaught": true
+    },
+    {
+      "exception_class": "FileNotFoundError",
+      "exception_type": "FileNotFoundError",
+      "raised_in": "consumer/ops_parseq.py",
+      "line_number": 236,
+      "caught_by": [],
+      "uncaught": true
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "consumer/ops_parseq.py",
+      "line_number": 272,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "consumer/ops_parseq.py",
+      "line_number": 338,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "consumer/ops_parseq.py",
+      "line_number": 344,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "consumer/ops_parseq.py",
+      "line_number": 348,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    },
+    {
+      "exception_class": "ValueError",
+      "exception_type": "ValueError",
+      "raised_in": "common/geometry.py",
+      "line_number": 22,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ],
+      "uncaught": false
+    }
+  ],
+  "exception_traces": [
+    {
+      "exception_type": "ValueError",
+      "raised_in": "producer/config.py",
+      "line_number": 272,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "producer/config.py",
+      "line_number": 279,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "FileNotFoundError",
+      "raised_in": "producer/ops_corner_cnn.py",
+      "line_number": 85,
+      "caught_by": []
+    },
+    {
+      "exception_type": "RuntimeError",
+      "raised_in": "producer/ops_corner_cnn.py",
+      "line_number": 101,
+      "caught_by": []
+    },
+    {
+      "exception_type": "RuntimeError",
+      "raised_in": "producer/ops_detection.py",
+      "line_number": 70,
+      "caught_by": []
+    },
+    {
+      "exception_type": "FileNotFoundError",
+      "raised_in": "producer/ops_detection.py",
+      "line_number": 98,
+      "caught_by": []
+    },
+    {
+      "exception_type": "RuntimeError",
+      "raised_in": "producer/ops_detection.py",
+      "line_number": 111,
+      "caught_by": []
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 443,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 448,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 455,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 460,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 465,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 471,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 489,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 492,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 496,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 498,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 500,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 502,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 506,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 508,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 510,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 514,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 516,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 518,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 522,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 526,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 528,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 533,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 553,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 565,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 577,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 579,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 583,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 587,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 593,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 595,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 597,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 599,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 601,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 610,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 612,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 618,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 620,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 622,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 626,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 631,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 636,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 640,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 642,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 644,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 648,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 667,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 486,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 563,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "consumer/config.py",
+      "line_number": 606,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "FileNotFoundError",
+      "raised_in": "consumer/ops_parseq.py",
+      "line_number": 72,
+      "caught_by": []
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "consumer/ops_parseq.py",
+      "line_number": 83,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "consumer/ops_parseq.py",
+      "line_number": 125,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "consumer/ops_parseq.py",
+      "line_number": 135,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "RuntimeError",
+      "raised_in": "consumer/ops_parseq.py",
+      "line_number": 227,
+      "caught_by": []
+    },
+    {
+      "exception_type": "FileNotFoundError",
+      "raised_in": "consumer/ops_parseq.py",
+      "line_number": 236,
+      "caught_by": []
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "consumer/ops_parseq.py",
+      "line_number": 272,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "consumer/ops_parseq.py",
+      "line_number": 338,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "consumer/ops_parseq.py",
+      "line_number": 344,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "consumer/ops_parseq.py",
+      "line_number": 348,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    },
+    {
+      "exception_type": "ValueError",
+      "raised_in": "common/geometry.py",
+      "line_number": 22,
+      "caught_by": [
+        "consumer/ops_quality_rich.py",
+        "producer/config.py",
+        "scripts/workflow-timeline.py",
+        "vendor/parseq/tools/coco_text_converter.py"
+      ]
+    }
+  ],
+  "total_raises": 67,
+  "total_handlers": 46,
+  "uncaught_count": 8,
+  "handler_summary": {
+    "Exception": 9,
+    "ValueError": 4,
+    "queue.Full": 2,
+    "queue.Empty": 1,
+    "ImportError": 16,
+    "json.JSONDecodeError": 1,
+    "AssertionError": 1,
+    "OSError": 7,
+    "TypeError": 2,
+    "IOError": 2,
+    "KeyError": 1
+  },
+  "propagation_summary": "Found 67 raises, 8 uncaught, across 6 files",
+  "analysis_notes": "Traced exception propagation via raise/except pattern matching"
+}

@@ -1,0 +1,15 @@
+{
+  "cold_start_ms": [
+    9698,
+    10099,
+    13023,
+    9489,
+    12651
+  ],
+  "mean": 10992,
+  "median": 10099,
+  "std": 1703.5,
+  "min": 9489,
+  "max": 13023,
+  "note": "Docker image layer cache warm. First-ever cold start ~57s (image pull)."
+}

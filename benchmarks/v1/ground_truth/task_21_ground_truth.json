@@ -1,0 +1,166 @@
+{
+  "functions": [
+    {
+      "name": "bbox_to_position",
+      "line": 21,
+      "param_count": 1,
+      "body_lines": 13,
+      "branch_count": 0
+    },
+    {
+      "name": "position_to_bbox",
+      "line": 36,
+      "param_count": 1,
+      "body_lines": 13,
+      "branch_count": 0
+    },
+    {
+      "name": "compute_iou",
+      "line": 51,
+      "param_count": 2,
+      "body_lines": 33,
+      "branch_count": 2
+    },
+    {
+      "name": "compute_aspect_ratio",
+      "line": 86,
+      "param_count": 1,
+      "body_lines": 8,
+      "branch_count": 1
+    },
+    {
+      "name": "estimate_camera_motion",
+      "line": 99,
+      "param_count": 3,
+      "body_lines": 64,
+      "branch_count": 3
+    },
+    {
+      "name": "predict_track_alpha_beta",
+      "line": 165,
+      "param_count": 3,
+      "body_lines": 29,
+      "branch_count": 0
+    },
+    {
+      "name": "filter_detections_geometric",
+      "line": 196,
+      "param_count": 2,
+      "body_lines": 36,
+      "branch_count": 3
+    },
+    {
+      "name": "compute_iou_matrix",
+      "line": 234,
+      "param_count": 2,
+      "body_lines": 26,
+      "branch_count": 3
+    },
+    {
+      "name": "match_tracks_to_detections",
+      "line": 262,
+      "param_count": 4,
+      "body_lines": 74,
+      "branch_count": 6
+    },
+    {
+      "name": "check_velocity_consistency",
+      "line": 338,
+      "param_count": 3,
+      "body_lines": 39,
+      "branch_count": 1
+    },
+    {
+      "name": "update_track_state_alpha_beta",
+      "line": 379,
+      "param_count": 5,
+      "body_lines": 57,
+      "branch_count": 1
+    },
+    {
+      "name": "initialize_new_track",
+      "line": 438,
+      "param_count": 2,
+      "body_lines": 30,
+      "branch_count": 0
+    },
+    {
+      "name": "cleanup_lost_tracks",
+      "line": 470,
+      "param_count": 2,
+      "body_lines": 17,
+      "branch_count": 0
+    },
+    {
+      "name": "track_detections",
+      "line": 723,
+      "param_count": 4,
+      "body_lines": 25,
+      "branch_count": 0
+    },
+    {
+      "name": "__init__",
+      "line": 500,
+      "param_count": 3,
+      "body_lines": 17,
+      "branch_count": 0
+    },
+    {
+      "name": "update",
+      "line": 518,
+      "param_count": 4,
+      "body_lines": 200,
+      "branch_count": 20
+    },
+    {
+      "name": "_get_curr_gray",
+      "line": 539,
+      "param_count": 0,
+      "body_lines": 9,
+      "branch_count": 2
+    }
+  ],
+  "top_10_complex": [
+    {
+      "name": "update",
+      "complexity": 20
+    },
+    {
+      "name": "match_tracks_to_detections",
+      "complexity": 6
+    },
+    {
+      "name": "estimate_camera_motion",
+      "complexity": 3
+    },
+    {
+      "name": "filter_detections_geometric",
+      "complexity": 3
+    },
+    {
+      "name": "compute_iou_matrix",
+      "complexity": 3
+    },
+    {
+      "name": "compute_iou",
+      "complexity": 2
+    },
+    {
+      "name": "_get_curr_gray",
+      "complexity": 2
+    },
+    {
+      "name": "compute_aspect_ratio",
+      "complexity": 1
+    },
+    {
+      "name": "check_velocity_consistency",
+      "complexity": 1
+    },
+    {
+      "name": "update_track_state_alpha_beta",
+      "complexity": 1
+    }
+  ],
+  "total_functions": 17
+}

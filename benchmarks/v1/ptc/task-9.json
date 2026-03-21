@@ -1,0 +1,41 @@
+{
+  "files": [
+    {
+      "file": "producer/pipeline.py",
+      "line_count": 858
+    },
+    {
+      "file": "producer/ops_tracking.py",
+      "line_count": 747
+    },
+    {
+      "file": "producer/models.py",
+      "line_count": 558
+    },
+    {
+      "file": "producer/buffer.py",
+      "line_count": 404
+    },
+    {
+      "file": "producer/ops_detection.py",
+      "line_count": 384
+    },
+    {
+      "file": "producer/ops_quality_fast.py",
+      "line_count": 357
+    },
+    {
+      "file": "producer/ops_corner_cnn.py",
+      "line_count": 349
+    },
+    {
+      "file": "producer/config.py",
+      "line_count": 294
+    },
+    {
+      "file": "producer/ops_cropping.py",
+      "line_count": 282
+    }
+  ],
+  "total_files": 9
+}

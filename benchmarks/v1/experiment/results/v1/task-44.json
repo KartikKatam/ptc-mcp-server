@@ -1,0 +1,906 @@
+{
+  "validation_rules": [
+    {
+      "field": "len",
+      "validation_rule": "len(keypoints) != 4",
+      "error_message": "'Expected exactly 4 keypoints'",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "common/geometry.py",
+      "line": 21
+    },
+    {
+      "field": "sigma",
+      "validation_rule": "sigma <= 0",
+      "error_message": "f'sigma must be positive, got {sigma}'",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "training/dataset.py",
+      "line": 139
+    },
+    {
+      "field": "not",
+      "validation_rule": "not img_path.exists()",
+      "error_message": "f'Image not found: {img_path}'",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "training/dataset.py",
+      "line": 317
+    },
+    {
+      "field": "img",
+      "validation_rule": "img is None",
+      "error_message": "f'Failed to read image: {img_path}'",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "training/dataset.py",
+      "line": 321
+    },
+    {
+      "field": "heatmap_head",
+      "validation_rule": "self.heatmap_head.bias is not None",
+      "error_message": "",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "training/model.py",
+      "line": 136
+    },
+    {
+      "field": "offset_head",
+      "validation_rule": "self.offset_head.bias is not None",
+      "error_message": "",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "training/model.py",
+      "line": 141
+    },
+    {
+      "field": "cfg",
+      "validation_rule": "cfg.total_epochs <= 0",
+      "error_message": "msg",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "training/train.py",
+      "line": 509
+    },
+    {
+      "field": "heatmap_head",
+      "validation_rule": "self.heatmap_head.bias is not None",
+      "error_message": "",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "training/efficientnet_b3/model.py",
+      "line": 99
+    },
+    {
+      "field": "offset_head",
+      "validation_rule": "self.offset_head.bias is not None",
+      "error_message": "",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "training/efficientnet_b3/model.py",
+      "line": 104
+    },
+    {
+      "field": "cfg",
+      "validation_rule": "cfg.total_epochs <= 0",
+      "error_message": "msg",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "training/efficientnet_b3/train.py",
+      "line": 509
+    },
+    {
+      "field": "not",
+      "validation_rule": "not img_path.exists()",
+      "error_message": "f'Image not found: {img_path}'",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "training/regression/dataset.py",
+      "line": 140
+    },
+    {
+      "field": "img",
+      "validation_rule": "img is None",
+      "error_message": "f'Failed to read image: {img_path}'",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "training/regression/dataset.py",
+      "line": 144
+    },
+    {
+      "field": "attention_head",
+      "validation_rule": "self.attention_head.bias is not None",
+      "error_message": "",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "training/regression/model.py",
+      "line": 123
+    },
+    {
+      "field": "cfg",
+      "validation_rule": "cfg.total_epochs <= 0",
+      "error_message": "msg",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "training/regression/train_ema.py",
+      "line": 467
+    },
+    {
+      "field": "cfg",
+      "validation_rule": "cfg.total_epochs <= 0",
+      "error_message": "msg",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "training/regression/train_progressive.py",
+      "line": 180
+    },
+    {
+      "field": "cfg",
+      "validation_rule": "cfg.total_epochs <= 0",
+      "error_message": "msg",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "training/regression/train.py",
+      "line": 451
+    },
+    {
+      "field": "attention_head",
+      "validation_rule": "self.attention_head.bias is not None",
+      "error_message": "",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "training/regression/variance/model.py",
+      "line": 118
+    },
+    {
+      "field": "variance_head",
+      "validation_rule": "self.variance_head.bias is not None",
+      "error_message": "",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "training/regression/variance/model.py",
+      "line": 123
+    },
+    {
+      "field": "cfg",
+      "validation_rule": "cfg.total_epochs <= 0",
+      "error_message": "msg",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "training/regression/variance/train.py",
+      "line": 405
+    },
+    {
+      "field": "attention_head",
+      "validation_rule": "self.attention_head.bias is not None",
+      "error_message": "",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "training/regression/production/model.py",
+      "line": 147
+    },
+    {
+      "field": "variance_head",
+      "validation_rule": "self.variance_head.bias is not None",
+      "error_message": "",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "training/regression/production/model.py",
+      "line": 152
+    },
+    {
+      "field": "is",
+      "validation_rule": "s0 is not None",
+      "error_message": "",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "training/regression/production/model.py",
+      "line": 177
+    },
+    {
+      "field": "img",
+      "validation_rule": "img is None",
+      "error_message": "f'Failed to read image: {img_path}'",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "training/regression/production/train.py",
+      "line": 181
+    },
+    {
+      "field": "cfg",
+      "validation_rule": "cfg.total_epochs <= 0",
+      "error_message": "msg",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "training/regression/production/train.py",
+      "line": 608
+    },
+    {
+      "field": "attention_head",
+      "validation_rule": "self.attention_head.bias is not None",
+      "error_message": "",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "training/regression/stride2/model.py",
+      "line": 134
+    },
+    {
+      "field": "cfg",
+      "validation_rule": "cfg.total_epochs <= 0",
+      "error_message": "msg",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "training/regression/stride2/run.py",
+      "line": 77
+    },
+    {
+      "field": "not",
+      "validation_rule": "not weights_path.exists()",
+      "error_message": "f'Weights file not found: {weights_path}'",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "training/yolo/export.py",
+      "line": 165
+    },
+    {
+      "field": "len",
+      "validation_rule": "len(names) == 1",
+      "error_message": "f'Expected 1 class, got {len(names)}: {names}'",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "training/yolo/setup_checkpoint.py",
+      "line": 58
+    },
+    {
+      "field": "license",
+      "validation_rule": "'license' in class_name or 'plate' in class_name",
+      "error_message": "f\"Expected class name containing 'license' or 'plate', got '{names[0]}'\"",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "training/yolo/setup_checkpoint.py",
+      "line": 61
+    },
+    {
+      "field": "not",
+      "validation_rule": "not checkpoint.exists()",
+      "error_message": "1",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "training/yolo/train.py",
+      "line": 83
+    },
+    {
+      "field": "real_crops_dir",
+      "validation_rule": "real_crops_dir.exists()",
+      "error_message": "f'Real crops not found: {real_crops_dir}'",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "tools/synthetic_data/create_combined_dataset.py",
+      "line": 32
+    },
+    {
+      "field": "real_annotations_path",
+      "validation_rule": "real_annotations_path.exists()",
+      "error_message": "f'Real annotations not found: {real_annotations_path}'",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "tools/synthetic_data/create_combined_dataset.py",
+      "line": 33
+    },
+    {
+      "field": "real_split_path",
+      "validation_rule": "real_split_path.exists()",
+      "error_message": "f'Real split not found: {real_split_path}'",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "tools/synthetic_data/create_combined_dataset.py",
+      "line": 34
+    },
+    {
+      "field": "synth_crops_dir",
+      "validation_rule": "synth_crops_dir.exists()",
+      "error_message": "f'Synthetic crops not found: {synth_crops_dir}'",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "tools/synthetic_data/create_combined_dataset.py",
+      "line": 35
+    },
+    {
+      "field": "synth_annotations_path",
+      "validation_rule": "synth_annotations_path.exists()",
+      "error_message": "f'Synthetic annotations not found: {synth_annotations_path}'",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "tools/synthetic_data/create_combined_dataset.py",
+      "line": 36
+    },
+    {
+      "field": "source_id",
+      "validation_rule": "source_id in val_set",
+      "error_message": "f\"Data leakage: source '{source_id}' used in synthetic data is in the validation split!\"",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "tools/synthetic_data/validate_synthetic.py",
+      "line": 42
+    },
+    {
+      "field": "errors",
+      "validation_rule": "errors > 0",
+      "error_message": "f'Annotation format check failed with {errors} errors.'",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "tools/synthetic_data/validate_synthetic.py",
+      "line": 95
+    },
+    {
+      "field": "plate_id",
+      "validation_rule": "plate_id in val_set",
+      "error_message": "f\"Data leakage: train plate '{plate_id}' found in val split!\"",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "tools/synthetic_data/generate_composites.py",
+      "line": 657
+    },
+    {
+      "field": "geom_result",
+      "validation_rule": "geom_result is not None",
+      "error_message": "",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "scripts/sweep_photometric_parseq.py",
+      "line": 174
+    },
+    {
+      "field": "planner_result",
+      "validation_rule": "planner_result is not None",
+      "error_message": "",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "scripts/sweep_photometric_parseq.py",
+      "line": 229
+    },
+    {
+      "field": "result",
+      "validation_rule": "result is not None",
+      "error_message": "",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "scripts/run_golden_comparison_grid.py",
+      "line": 262
+    },
+    {
+      "field": "not",
+      "validation_rule": "not checkpoint.exists()",
+      "error_message": "f'Checkpoint not found: {checkpoint_path}\\nRun: bash scripts/setup_parseq.sh'",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "scripts/export_parseq_trt.py",
+      "line": 44
+    },
+    {
+      "field": "vocab",
+      "validation_rule": "vocab[0] not in ('[E]', '<eos>')",
+      "error_message": "f\"Expected EOS token '[E]' or '<eos>' at index 0, got '{vocab[0]}'. Tokenizer layout may have changed.\"",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "scripts/export_parseq_trt.py",
+      "line": 121
+    },
+    {
+      "field": "len",
+      "validation_rule": "len(vocab) != 95",
+      "error_message": "f'Expected 95 vocab entries (charset + EOS), got {len(vocab)}. Full _itos length: {len(full_itos)}'",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "scripts/export_parseq_trt.py",
+      "line": 126
+    },
+    {
+      "field": "not",
+      "validation_rule": "not parser.parse(f.read())",
+      "error_message": "f'Failed to parse ONNX model: {onnx_path}'",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "scripts/export_parseq_trt.py",
+      "line": 212
+    },
+    {
+      "field": "serialized",
+      "validation_rule": "serialized is None",
+      "error_message": "'TRT engine build failed (build_serialized_network returned None)'",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "scripts/export_parseq_trt.py",
+      "line": 245
+    },
+    {
+      "field": "engine",
+      "validation_rule": "engine is None",
+      "error_message": "f'Failed to deserialize TRT engine: {engine_path}'",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "scripts/export_parseq_trt.py",
+      "line": 285
+    },
+    {
+      "field": "out_vocab",
+      "validation_rule": "out_vocab != vocab_size",
+      "error_message": "f'Vocab size mismatch: engine outputs {out_vocab} classes, vocab file has {vocab_size} entries'",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "scripts/export_parseq_trt.py",
+      "line": 324
+    },
+    {
+      "field": "np",
+      "validation_rule": "np.isnan(output_1).any()",
+      "error_message": "'Engine output contains NaN (batch=1)'",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "scripts/export_parseq_trt.py",
+      "line": 332
+    },
+    {
+      "field": "np",
+      "validation_rule": "np.isinf(output_1).any()",
+      "error_message": "'Engine output contains Inf (batch=1)'",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "scripts/export_parseq_trt.py",
+      "line": 334
+    },
+    {
+      "field": "np",
+      "validation_rule": "np.isnan(output_12).any()",
+      "error_message": "'Engine output contains NaN (batch=12)'",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "scripts/export_parseq_trt.py",
+      "line": 343
+    },
+    {
+      "field": "np",
+      "validation_rule": "np.isinf(output_12).any()",
+      "error_message": "'Engine output contains Inf (batch=12)'",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "scripts/export_parseq_trt.py",
+      "line": 345
+    },
+    {
+      "field": "max_diff",
+      "validation_rule": "max_diff < 0.0001",
+      "error_message": "f'Engine appears to ignore input: zeros vs random max_diff={max_diff:.2e}. This usually means FP16 LayerNorm overflow \u2014 re-export with opset >= 17.'",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "scripts/export_parseq_trt.py",
+      "line": 354
+    },
+    {
+      "field": "canonical_crop_width",
+      "validation_rule": "self.canonical_crop_width % 8 != 0",
+      "error_message": "f'canonical_crop_width must be divisible by 8 (for 4\u00d78 local contrast grid), got {self.canonical_crop_width}'",
+      "default_value": "256",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 442
+    },
+    {
+      "field": "canonical_crop_height",
+      "validation_rule": "self.canonical_crop_height % 4 != 0",
+      "error_message": "f'canonical_crop_height must be divisible by 4 (for 4\u00d78 local contrast grid), got {self.canonical_crop_height}'",
+      "default_value": "128",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 447
+    },
+    {
+      "field": "flat_region_var_threshold",
+      "validation_rule": "self.flat_region_var_threshold < 0.0",
+      "error_message": "f'flat_region_var_threshold must be >= 0.0, got {self.flat_region_var_threshold}'",
+      "default_value": "100.0",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 454
+    },
+    {
+      "field": "flat_region_min_pixels",
+      "validation_rule": "self.flat_region_min_pixels < 0",
+      "error_message": "f'flat_region_min_pixels must be >= 0, got {self.flat_region_min_pixels}'",
+      "default_value": "100",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 459
+    },
+    {
+      "field": "luminance_black_threshold",
+      "validation_rule": "not 0 <= self.luminance_black_threshold < self.luminance_white_threshold <= 255",
+      "error_message": "f'luminance thresholds must satisfy 0 <= black < white <= 255, got black={self.luminance_black_threshold}, white={self.luminance_white_threshold}'",
+      "default_value": "5",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 464
+    },
+    {
+      "field": "tenengrad_floor",
+      "validation_rule": "not self.tenengrad_floor <= self.tenengrad_good",
+      "error_message": "f'tenengrad_floor must be <= tenengrad_good, got floor={self.tenengrad_floor}, good={self.tenengrad_good}'",
+      "default_value": "500.0",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 470
+    },
+    {
+      "field": "getattr",
+      "validation_rule": "getattr(self, weight_name) < 0",
+      "error_message": "f'{weight_name} must be >= 0, got {getattr(self, weight_name)}'",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 485
+    },
+    {
+      "field": "plate_height_ideal",
+      "validation_rule": "self.plate_height_ideal <= 0",
+      "error_message": "f'plate_height_ideal must be > 0, got {self.plate_height_ideal}'",
+      "default_value": "100",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 488
+    },
+    {
+      "field": "tenengrad_ideal",
+      "validation_rule": "self.tenengrad_ideal <= 0",
+      "error_message": "f'tenengrad_ideal must be > 0, got {self.tenengrad_ideal}'",
+      "default_value": "5000.0",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 491
+    },
+    {
+      "field": "commit_margin",
+      "validation_rule": "self.commit_margin < 0",
+      "error_message": "f'commit_margin must be >= 0, got {self.commit_margin}'",
+      "default_value": "0.04",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 495
+    },
+    {
+      "field": "max_staleness_ms",
+      "validation_rule": "self.max_staleness_ms <= 0",
+      "error_message": "f'max_staleness_ms must be > 0, got {self.max_staleness_ms}'",
+      "default_value": "1200",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 497
+    },
+    {
+      "field": "stale_min_score",
+      "validation_rule": "not 0.0 <= self.stale_min_score <= 1.0",
+      "error_message": "f'stale_min_score must be in [0.0, 1.0], got {self.stale_min_score}'",
+      "default_value": "0.55",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 499
+    },
+    {
+      "field": "in_flight_timeout_ms",
+      "validation_rule": "self.in_flight_timeout_ms <= 0",
+      "error_message": "f'in_flight_timeout_ms must be > 0, got {self.in_flight_timeout_ms}'",
+      "default_value": "30000",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 501
+    },
+    {
+      "field": "parseq_temperature",
+      "validation_rule": "self.parseq_temperature <= 0",
+      "error_message": "f'parseq_temperature must be > 0, got {self.parseq_temperature}'",
+      "default_value": "1.2",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 505
+    },
+    {
+      "field": "parseq_warmup_runs",
+      "validation_rule": "self.parseq_warmup_runs < 0",
+      "error_message": "f'parseq_warmup_runs must be >= 0, got {self.parseq_warmup_runs}'",
+      "default_value": "3",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 507
+    },
+    {
+      "field": "parseq_max_batch_size",
+      "validation_rule": "self.parseq_max_batch_size < 1",
+      "error_message": "f'parseq_max_batch_size must be >= 1, got {self.parseq_max_batch_size}'",
+      "default_value": "12",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 509
+    },
+    {
+      "field": "parseq_allowed_chars",
+      "validation_rule": "not self.parseq_allowed_chars",
+      "error_message": "'parseq_allowed_chars must be non-empty'",
+      "default_value": "'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 513
+    },
+    {
+      "field": "parseq_vocab_path",
+      "validation_rule": "not self.parseq_vocab_path",
+      "error_message": "'parseq_vocab_path must be non-empty'",
+      "default_value": "'models/parseq_vocab.txt'",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 515
+    },
+    {
+      "field": "parseq_norm_mean",
+      "validation_rule": "len(self.parseq_norm_mean) != 3",
+      "error_message": "f'parseq_norm_mean must have 3 elements, got {len(self.parseq_norm_mean)}'",
+      "default_value": "(0.485, 0.456, 0.406)",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 517
+    },
+    {
+      "field": "parseq_norm_std",
+      "validation_rule": "len(self.parseq_norm_std) != 3",
+      "error_message": "f'parseq_norm_std must have 3 elements, got {len(self.parseq_norm_std)}'",
+      "default_value": "(0.229, 0.224, 0.225)",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 521
+    },
+    {
+      "field": "parseq_norm_std",
+      "validation_rule": "any((s <= 0 for s in self.parseq_norm_std))",
+      "error_message": "f'parseq_norm_std elements must be > 0, got {self.parseq_norm_std}'",
+      "default_value": "(0.229, 0.224, 0.225)",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 525
+    },
+    {
+      "field": "parseq_max_plate_chars",
+      "validation_rule": "self.parseq_max_plate_chars < 1",
+      "error_message": "f'parseq_max_plate_chars must be >= 1, got {self.parseq_max_plate_chars}'",
+      "default_value": "8",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 527
+    },
+    {
+      "field": "parseq_max_plate_chars",
+      "validation_rule": "self.parseq_max_plate_chars + 1 != self.agg_max_positions",
+      "error_message": "f'parseq_max_plate_chars + 1 must equal agg_max_positions: {self.parseq_max_plate_chars} + 1 = {self.parseq_max_plate_chars + 1} != {self.agg_max_positions}'",
+      "default_value": "8",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 532
+    },
+    {
+      "field": "max_enhance_duplicates",
+      "validation_rule": "self.max_enhance_duplicates < 0",
+      "error_message": "f'max_enhance_duplicates must be >= 0, got {self.max_enhance_duplicates}'",
+      "default_value": "4",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 552
+    },
+    {
+      "field": "getattr",
+      "validation_rule": "getattr(self, weight_name) < 0",
+      "error_message": "f'{weight_name} must be >= 0, got {getattr(self, weight_name)}'",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 562
+    },
+    {
+      "field": "enhance_excellence_threshold",
+      "validation_rule": "not 0 <= self.enhance_excellence_threshold <= 1",
+      "error_message": "f'enhance_excellence_threshold must be in [0, 1], got {self.enhance_excellence_threshold}'",
+      "default_value": "0.85",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 564
+    },
+    {
+      "field": "diversity_weight_sum",
+      "validation_rule": "diversity_weight_sum <= 0",
+      "error_message": "f'Sum of diversity weights must be > 0, got {diversity_weight_sum}'",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 576
+    },
+    {
+      "field": "diversity_min_distance",
+      "validation_rule": "self.diversity_min_distance < 0",
+      "error_message": "f'diversity_min_distance must be >= 0, got {self.diversity_min_distance}'",
+      "default_value": "0.15",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 578
+    },
+    {
+      "field": "diversity_quad_jitter_threshold",
+      "validation_rule": "self.diversity_quad_jitter_threshold < 0",
+      "error_message": "f'diversity_quad_jitter_threshold must be >= 0, got {self.diversity_quad_jitter_threshold}'",
+      "default_value": "0.05",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 582
+    },
+    {
+      "field": "anchor_min_pose_distance",
+      "validation_rule": "self.anchor_min_pose_distance < 0",
+      "error_message": "f'anchor_min_pose_distance must be >= 0, got {self.anchor_min_pose_distance}'",
+      "default_value": "0.07",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 586
+    },
+    {
+      "field": "target_luma",
+      "validation_rule": "not 0.0 <= self.target_luma <= 255.0",
+      "error_message": "f'target_luma must be in [0, 255], got {self.target_luma}'",
+      "default_value": "128.0",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 592
+    },
+    {
+      "field": "target_contrast",
+      "validation_rule": "self.target_contrast < 0.0",
+      "error_message": "f'target_contrast must be >= 0, got {self.target_contrast}'",
+      "default_value": "60.0",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 594
+    },
+    {
+      "field": "target_sharpness",
+      "validation_rule": "self.target_sharpness < 0.0",
+      "error_message": "f'target_sharpness must be >= 0, got {self.target_sharpness}'",
+      "default_value": "3000.0",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 596
+    },
+    {
+      "field": "target_noise_max",
+      "validation_rule": "self.target_noise_max < 0.0",
+      "error_message": "f'target_noise_max must be >= 0, got {self.target_noise_max}'",
+      "default_value": "12.0",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 598
+    },
+    {
+      "field": "luma_range",
+      "validation_rule": "self.luma_range <= 0.0",
+      "error_message": "f'luma_range must be > 0, got {self.luma_range}'",
+      "default_value": "255.0",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 600
+    },
+    {
+      "field": "getattr",
+      "validation_rule": "getattr(self, gain_name) < 0.0",
+      "error_message": "f'{gain_name} must be >= 0, got {getattr(self, gain_name)}'",
+      "default_value": "unknown",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 605
+    },
+    {
+      "field": "gain_min",
+      "validation_rule": "self.gain_min > self.gain_max",
+      "error_message": "f'gain_min must be <= gain_max, got {self.gain_min} > {self.gain_max}'",
+      "default_value": "0.75",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 609
+    },
+    {
+      "field": "gamma_min",
+      "validation_rule": "self.gamma_min > self.gamma_max",
+      "error_message": "f'gamma_min must be <= gamma_max, got {self.gamma_min} > {self.gamma_max}'",
+      "default_value": "0.7",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 611
+    },
+    {
+      "field": "contrast_max",
+      "validation_rule": "self.contrast_max < 0.0",
+      "error_message": "f'contrast_max must be >= 0, got {self.contrast_max}'",
+      "default_value": "0.4",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 617
+    },
+    {
+      "field": "denoise_max",
+      "validation_rule": "self.denoise_max < 0.0",
+      "error_message": "f'denoise_max must be >= 0, got {self.denoise_max}'",
+      "default_value": "0.4",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 619
+    },
+    {
+      "field": "sharpen_max",
+      "validation_rule": "self.sharpen_max < 0.0",
+      "error_message": "f'sharpen_max must be >= 0, got {self.sharpen_max}'",
+      "default_value": "0.35",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 621
+    },
+    {
+      "field": "clahe_clip_min",
+      "validation_rule": "self.clahe_clip_min > self.clahe_clip_max",
+      "error_message": "f'clahe_clip_min must be <= clahe_clip_max, got {self.clahe_clip_min} > {self.clahe_clip_max}'",
+      "default_value": "1.5",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 625
+    },
+    {
+      "field": "clahe_tiles_min",
+      "validation_rule": "self.clahe_tiles_min > self.clahe_tiles_max",
+      "error_message": "f'clahe_tiles_min must be <= clahe_tiles_max, got {self.clahe_tiles_min} > {self.clahe_tiles_max}'",
+      "default_value": "6",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 630
+    },
+    {
+      "field": "clahe_blend_max",
+      "validation_rule": "self.clahe_blend_max < 0.0",
+      "error_message": "f'clahe_blend_max must be >= 0, got {self.clahe_blend_max}'",
+      "default_value": "1.0",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 635
+    },
+    {
+      "field": "warp_margin",
+      "validation_rule": "not 0.0 <= self.warp_margin <= 0.5",
+      "error_message": "f'warp_margin must be in [0.0, 0.5], got {self.warp_margin}'",
+      "default_value": "0.04",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 639
+    },
+    {
+      "field": "recipe_output_width",
+      "validation_rule": "self.recipe_output_width <= 0",
+      "error_message": "f'recipe_output_width must be > 0, got {self.recipe_output_width}'",
+      "default_value": "128",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 641
+    },
+    {
+      "field": "recipe_output_height",
+      "validation_rule": "self.recipe_output_height <= 0",
+      "error_message": "f'recipe_output_height must be > 0, got {self.recipe_output_height}'",
+      "default_value": "32",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 643
+    }
+  ],
+  "total_rules": 100,
+  "fields_with_validation": 71
+}

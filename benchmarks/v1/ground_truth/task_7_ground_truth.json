@@ -1,0 +1,144 @@
+{
+  "per_module": {
+    "common": {
+      "files": 2,
+      "total_loc": 43,
+      "classes": 0,
+      "functions": 2,
+      "dataclasses": 0
+    },
+    "consumer": {
+      "files": 12,
+      "total_loc": 6225,
+      "classes": 28,
+      "functions": 104,
+      "dataclasses": 22
+    },
+    "ocr": {
+      "files": 1,
+      "total_loc": 3,
+      "classes": 0,
+      "functions": 0,
+      "dataclasses": 0
+    },
+    "producer": {
+      "files": 10,
+      "total_loc": 4304,
+      "classes": 26,
+      "functions": 111,
+      "dataclasses": 17
+    },
+    "scripts": {
+      "files": 9,
+      "total_loc": 2759,
+      "classes": 0,
+      "functions": 63,
+      "dataclasses": 0
+    },
+    "tests": {
+      "files": 41,
+      "total_loc": 29326,
+      "classes": 337,
+      "functions": 1514,
+      "dataclasses": 0
+    },
+    "tools": {
+      "files": 11,
+      "total_loc": 2306,
+      "classes": 1,
+      "functions": 51,
+      "dataclasses": 0
+    },
+    "training": {
+      "files": 52,
+      "total_loc": 11823,
+      "classes": 22,
+      "functions": 307,
+      "dataclasses": 5
+    },
+    "vendor": {
+      "files": 19,
+      "total_loc": 1457,
+      "classes": 4,
+      "functions": 44,
+      "dataclasses": 1
+    }
+  },
+  "top_10_largest": [
+    {
+      "file": "tests/test_ocr_aggregator.py",
+      "loc": 4992
+    },
+    {
+      "file": "tests/test_batch_select.py",
+      "loc": 2917
+    },
+    {
+      "file": "tests/test_ocr_queue.py",
+      "loc": 2911
+    },
+    {
+      "file": "tests/test_preprocess.py",
+      "loc": 1448
+    },
+    {
+      "file": "tests/test_parseq.py",
+      "loc": 1424
+    },
+    {
+      "file": "consumer/ops_ocr_aggregator.py",
+      "loc": 1349
+    },
+    {
+      "file": "tests/test_synthetic_data.py",
+      "loc": 1190
+    },
+    {
+      "file": "consumer/ops_quality_rich.py",
+      "loc": 1074
+    },
+    {
+      "file": "tests/test_recipe.py",
+      "loc": 992
+    },
+    {
+      "file": "tests/test_yolo_integration.py",
+      "loc": 927
+    }
+  ],
+  "external_dependencies": [
+    "PIL",
+    "albumentations",
+    "cv2",
+    "fire",
+    "fvcore",
+    "huggingface_hub",
+    "hydra",
+    "hypothesis",
+    "kornia",
+    "lmdb",
+    "mmcv",
+    "mmocr",
+    "numpy",
+    "omegaconf",
+    "onnxruntime",
+    "pytest",
+    "pytorch_lightning",
+    "ray",
+    "roboflow",
+    "setuptools",
+    "skimage",
+    "strhub",
+    "tensorrt",
+    "torch",
+    "torchvision",
+    "tqdm",
+    "ultralytics",
+    "wandb",
+    "yaml"
+  ],
+  "total_files": 157,
+  "total_loc": 58246,
+  "mean_file_loc": 371.0,
+  "median_file_loc": 223
+}

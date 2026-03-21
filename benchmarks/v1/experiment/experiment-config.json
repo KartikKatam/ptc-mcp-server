@@ -1,0 +1,16 @@
+{
+  "experiment_name": "ptc-interleave-skill-factors",
+  "created": "2026-03-09",
+  "tasks": [37, 38, 39, 40, 41, 42, 43, 44, 45],
+  "control_tasks": [37, 38, 39],
+  "cot_tasks": [40, 41, 42, 43, 44, 45],
+  "variants": {
+    "v0": {"factors": [], "description": "Baseline - current bulk PTC behavior"},
+    "v1": {"factors": ["IT"], "description": "Interleave Trigger only"},
+    "v2": {"factors": ["BR"], "description": "Between-Call Reasoning only"},
+    "v3": {"factors": ["SP"], "description": "Structured Print-Back only"},
+    "v4": {"factors": ["NC"], "description": "Namespace Continuity only"},
+    "v5": {"factors": ["IT", "BR", "SP", "NC"], "description": "All factors combined"}
+  },
+  "metrics": ["accuracy", "tool_calls", "interleave_observed", "reasoning_quality"]
+}

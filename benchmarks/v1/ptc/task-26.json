@@ -1,0 +1,27 @@
+{
+  "total_classes": 416,
+  "avg_methods_per_class": 3.7,
+  "total_functions": 1038,
+  "avg_params_per_function": 1.78,
+  "deepest_inheritance": {
+    "class_name": "",
+    "base_count": 0,
+    "file": ""
+  },
+  "most_imports_file": {
+    "file": "",
+    "import_count": 0
+  },
+  "most_common_decorator": {
+    "patch": 83,
+    "given": 45,
+    "settings": 45,
+    "property": 34,
+    "fixture": 28,
+    "parametrize": 13,
+    "staticmethod": 11,
+    "real_data": 10,
+    "slow": 8,
+    "composite": 5
+  }
+}

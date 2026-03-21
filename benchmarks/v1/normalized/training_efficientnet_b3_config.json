@@ -1,0 +1,395 @@
+{
+  "class_name": "TrainingConfig",
+  "fields": [
+    {
+      "name": "annotations_path",
+      "type": "str",
+      "has_default": true
+    },
+    {
+      "name": "aug_brightness_prob",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "aug_brightness_range",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "aug_contrast_prob",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "aug_contrast_range",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "aug_delay_after_unfreeze",
+      "type": "int",
+      "has_default": true
+    },
+    {
+      "name": "aug_gamma_range",
+      "type": "tuple[float, float]",
+      "has_default": true
+    },
+    {
+      "name": "aug_gaussian_blur_prob",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "aug_gaussian_blur_sigma",
+      "type": "tuple[float, float]",
+      "has_default": true
+    },
+    {
+      "name": "aug_heavy_brightness_prob",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "aug_heavy_brightness_range",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "aug_heavy_noise_prob",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "aug_heavy_noise_sigma",
+      "type": "tuple[float, float]",
+      "has_default": true
+    },
+    {
+      "name": "aug_hflip_prob",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "aug_jpeg_prob",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "aug_jpeg_quality_range",
+      "type": "tuple[int, int]",
+      "has_default": true
+    },
+    {
+      "name": "aug_motion_blur_prob",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "aug_motion_blur_range",
+      "type": "tuple[int, int]",
+      "has_default": true
+    },
+    {
+      "name": "aug_night_brightness",
+      "type": "tuple[float, float]",
+      "has_default": true
+    },
+    {
+      "name": "aug_night_gamma",
+      "type": "tuple[float, float]",
+      "has_default": true
+    },
+    {
+      "name": "aug_night_noise_sigma",
+      "type": "tuple[float, float]",
+      "has_default": true
+    },
+    {
+      "name": "aug_night_prob",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "aug_noise_prob_p2",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "aug_noise_sigma_p2",
+      "type": "tuple[float, float]",
+      "has_default": true
+    },
+    {
+      "name": "aug_occlusion_area_range",
+      "type": "tuple[float, float]",
+      "has_default": true
+    },
+    {
+      "name": "aug_occlusion_prob",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "aug_perspective_prob",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "aug_perspective_range",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "aug_ramp_epochs",
+      "type": "int",
+      "has_default": true
+    },
+    {
+      "name": "aug_rotation_prob_p2",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "aug_rotation_prob_p3",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "aug_rotation_range_p2",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "aug_rotation_range_p3",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "aug_saturation_prob",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "aug_saturation_range",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "aug_scale_prob_p2",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "aug_scale_prob_p3",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "aug_scale_range_p2",
+      "type": "tuple[float, float]",
+      "has_default": true
+    },
+    {
+      "name": "aug_scale_range_p3",
+      "type": "tuple[float, float]",
+      "has_default": true
+    },
+    {
+      "name": "base_lr",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "batch_size",
+      "type": "int",
+      "has_default": true
+    },
+    {
+      "name": "checkpoint_dir",
+      "type": "str",
+      "has_default": true
+    },
+    {
+      "name": "checkpoint_interval",
+      "type": "int",
+      "has_default": true
+    },
+    {
+      "name": "confidence_threshold",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "config_override_path",
+      "type": "str",
+      "has_default": true
+    },
+    {
+      "name": "config_poll_interval",
+      "type": "int",
+      "has_default": true
+    },
+    {
+      "name": "data_dir",
+      "type": "str",
+      "has_default": true
+    },
+    {
+      "name": "device",
+      "type": "str",
+      "has_default": true
+    },
+    {
+      "name": "early_stopping_patience",
+      "type": "int",
+      "has_default": true
+    },
+    {
+      "name": "encoder_lr_mult",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "focal_alpha",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "focal_beta",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "freeze_max_epochs",
+      "type": "int",
+      "has_default": true
+    },
+    {
+      "name": "freeze_min_epochs",
+      "type": "int",
+      "has_default": true
+    },
+    {
+      "name": "gaussian_floor",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "gaussian_sigma",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "grad_clip_max_norm",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "hem_weight_ceiling",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "hem_weight_floor",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "input_h",
+      "type": "int",
+      "has_default": true
+    },
+    {
+      "name": "input_w",
+      "type": "int",
+      "has_default": true
+    },
+    {
+      "name": "lambda_offset",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "lighting_labels_path",
+      "type": "str",
+      "has_default": true
+    },
+    {
+      "name": "pad_color",
+      "type": "tuple[int, int, int]",
+      "has_default": true
+    },
+    {
+      "name": "phase3_pck_threshold",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "phase3_sustain_epochs",
+      "type": "int",
+      "has_default": true
+    },
+    {
+      "name": "sigma_schedule",
+      "type": "list[tuple[int, float]] | None",
+      "has_default": true
+    },
+    {
+      "name": "split_path",
+      "type": "str",
+      "has_default": true
+    },
+    {
+      "name": "stagnation_threshold",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "stagnation_window",
+      "type": "int",
+      "has_default": true
+    },
+    {
+      "name": "stride",
+      "type": "int",
+      "has_default": true
+    },
+    {
+      "name": "total_epochs",
+      "type": "int",
+      "has_default": true
+    },
+    {
+      "name": "vis_interval",
+      "type": "int",
+      "has_default": true
+    },
+    {
+      "name": "wandb_enabled",
+      "type": "bool",
+      "has_default": true
+    },
+    {
+      "name": "wandb_project",
+      "type": "str",
+      "has_default": true
+    },
+    {
+      "name": "warmup_epochs",
+      "type": "int",
+      "has_default": true
+    },
+    {
+      "name": "warmup_start_lr",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "weight_decay",
+      "type": "float",
+      "has_default": true
+    }
+  ]
+}

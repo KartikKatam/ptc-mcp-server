@@ -1,0 +1,143 @@
+{
+  "functions": [
+    {
+      "name": "setup_async_logging",
+      "callees": [
+        "FileHandler",
+        "Formatter",
+        "JSONLFormatter",
+        "NonBlockingQueueHandler",
+        "Queue",
+        "QueueListener",
+        "StreamHandler",
+        "addHandler",
+        "append",
+        "clear",
+        "getLogger",
+        "setFormatter",
+        "setLevel",
+        "start"
+      ]
+    },
+    {
+      "name": "build_frame_metrics",
+      "callees": []
+    },
+    {
+      "name": "enqueue",
+      "callees": [
+        "get_nowait",
+        "put_nowait"
+      ]
+    },
+    {
+      "name": "format",
+      "callees": [
+        "dumps",
+        "formatException",
+        "formatTime",
+        "getMessage",
+        "getattr",
+        "update"
+      ]
+    },
+    {
+      "name": "__init__",
+      "callees": [
+        "CornerCnnPredictor",
+        "FrameSampler",
+        "IdBufferManager",
+        "PipelineStats",
+        "PlateTracker",
+        "YoloDetector",
+        "info",
+        "set_window_size",
+        "setup_async_logging"
+      ]
+    },
+    {
+      "name": "process_frame",
+      "callees": [
+        "_build_frame_result",
+        "_check_over_budget",
+        "_maybe_log_frame_result",
+        "_maybe_log_pipeline_stats",
+        "_update_stats",
+        "crop_tracks",
+        "detect_plate_rois",
+        "error",
+        "evict_tracks",
+        "fast_quality_analyze_rois",
+        "format_exc",
+        "insert_roi",
+        "len",
+        "monotonic",
+        "predict_corners",
+        "str",
+        "sum",
+        "track_detections",
+        "type"
+      ]
+    },
+    {
+      "name": "_build_frame_result",
+      "callees": [
+        "FrameResult"
+      ]
+    },
+    {
+      "name": "_update_stats",
+      "callees": [
+        "append",
+        "max",
+        "min"
+      ]
+    },
+    {
+      "name": "_check_over_budget",
+      "callees": [
+        "warning"
+      ]
+    },
+    {
+      "name": "_maybe_log_frame_result",
+      "callees": [
+        "build_frame_metrics",
+        "handle",
+        "makeRecord"
+      ]
+    },
+    {
+      "name": "_maybe_log_pipeline_stats",
+      "callees": [
+        "info",
+        "max"
+      ]
+    },
+    {
+      "name": "get_updated_bins",
+      "callees": [
+        "get_all_updated_bins"
+      ]
+    },
+    {
+      "name": "get_buffer_stats",
+      "callees": [
+        "get_all_stats"
+      ]
+    },
+    {
+      "name": "get_pipeline_stats",
+      "callees": []
+    },
+    {
+      "name": "shutdown",
+      "callees": [
+        "info",
+        "stop"
+      ]
+    }
+  ],
+  "total_edges": 64,
+  "has_cycles": false
+}

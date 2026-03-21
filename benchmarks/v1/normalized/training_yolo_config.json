@@ -1,0 +1,325 @@
+{
+  "class_name": "YoloTrainingConfig",
+  "fields": [
+    {
+      "name": "batch_size",
+      "type": "int",
+      "has_default": true
+    },
+    {
+      "name": "checkpoint_path",
+      "type": "str",
+      "has_default": true
+    },
+    {
+      "name": "cos_lr",
+      "type": "bool",
+      "has_default": true
+    },
+    {
+      "name": "data_yaml",
+      "type": "str",
+      "has_default": true
+    },
+    {
+      "name": "device",
+      "type": "str",
+      "has_default": true
+    },
+    {
+      "name": "drone_affine_prob",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "drone_affine_rotate",
+      "type": "tuple[int, int]",
+      "has_default": true
+    },
+    {
+      "name": "drone_affine_shear_x",
+      "type": "tuple[int, int]",
+      "has_default": true
+    },
+    {
+      "name": "drone_affine_shear_y",
+      "type": "tuple[int, int]",
+      "has_default": true
+    },
+    {
+      "name": "drone_aug_enabled",
+      "type": "bool",
+      "has_default": true
+    },
+    {
+      "name": "drone_brightness_limit",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "drone_brightness_prob",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "drone_compression_prob",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "drone_compression_quality",
+      "type": "tuple[int, int]",
+      "has_default": true
+    },
+    {
+      "name": "drone_defocus_prob",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "drone_defocus_radius",
+      "type": "tuple[int, int]",
+      "has_default": true
+    },
+    {
+      "name": "drone_distortion_limit",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "drone_distortion_prob",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "drone_fog_coef",
+      "type": "tuple[float, float]",
+      "has_default": true
+    },
+    {
+      "name": "drone_fog_prob",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "drone_motion_blur_limit",
+      "type": "int",
+      "has_default": true
+    },
+    {
+      "name": "drone_motion_blur_prob",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "drone_noise_prob",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "drone_noise_var_limit",
+      "type": "tuple[float, float]",
+      "has_default": true
+    },
+    {
+      "name": "drone_occlusion_max_h_frac",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "drone_occlusion_max_holes",
+      "type": "int",
+      "has_default": true
+    },
+    {
+      "name": "drone_occlusion_max_w_frac",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "drone_occlusion_prob",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "drone_perspective_limit",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "drone_perspective_prob",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "drone_scale_limit",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "drone_scale_prob",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "epochs",
+      "type": "int",
+      "has_default": true
+    },
+    {
+      "name": "export_half",
+      "type": "bool",
+      "has_default": true
+    },
+    {
+      "name": "export_onnx",
+      "type": "bool",
+      "has_default": true
+    },
+    {
+      "name": "export_trt",
+      "type": "bool",
+      "has_default": true
+    },
+    {
+      "name": "freeze_backbone",
+      "type": "bool",
+      "has_default": true
+    },
+    {
+      "name": "freeze_epochs",
+      "type": "int",
+      "has_default": true
+    },
+    {
+      "name": "freeze_layers",
+      "type": "int",
+      "has_default": true
+    },
+    {
+      "name": "imgsz",
+      "type": "int",
+      "has_default": true
+    },
+    {
+      "name": "lr0",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "lrf",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "mining_enabled",
+      "type": "bool",
+      "has_default": true
+    },
+    {
+      "name": "mining_interval",
+      "type": "int",
+      "has_default": true
+    },
+    {
+      "name": "mining_min_epoch",
+      "type": "int",
+      "has_default": true
+    },
+    {
+      "name": "mining_oversample_factor",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "mining_top_fraction",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "optimizer",
+      "type": "str",
+      "has_default": true
+    },
+    {
+      "name": "patience",
+      "type": "int",
+      "has_default": true
+    },
+    {
+      "name": "peak_start",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "project_dir",
+      "type": "str",
+      "has_default": true
+    },
+    {
+      "name": "ramp_aug",
+      "type": "dict[str, float]",
+      "has_default": true
+    },
+    {
+      "name": "refine_aug",
+      "type": "dict[str, float]",
+      "has_default": true
+    },
+    {
+      "name": "refine_floor",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "refine_start",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "run_name",
+      "type": "str",
+      "has_default": true
+    },
+    {
+      "name": "seed",
+      "type": "int",
+      "has_default": true
+    },
+    {
+      "name": "wandb_enabled",
+      "type": "bool",
+      "has_default": true
+    },
+    {
+      "name": "wandb_project",
+      "type": "str",
+      "has_default": true
+    },
+    {
+      "name": "warm_aug",
+      "type": "dict[str, float]",
+      "has_default": true
+    },
+    {
+      "name": "warm_end",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "warmup_epochs",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "weight_decay",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "workers",
+      "type": "int",
+      "has_default": true
+    }
+  ]
+}

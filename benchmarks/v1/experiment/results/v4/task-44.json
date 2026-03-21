@@ -1,0 +1,465 @@
+{
+  "validation_rules": [
+    {
+      "field": "unknown",
+      "validation_rule": "raise ValueError(f'Unknown config parameter: {key}')",
+      "error_message": "f'Unknown config parameter: {key}'",
+      "default_value": "no default",
+      "passes_default": true,
+      "file": "producer/config.py",
+      "line": 272
+    },
+    {
+      "field": "pipeline_logging_mode",
+      "validation_rule": "raise ValueError(f\"Invalid pipeline_logging_mode: '{cfg.pipeline_logging_mode}'. Must be one of: {[m.value for m in LoggingMode]}\")",
+      "error_message": "f\"Invalid pipeline_logging_mode: '{cfg.pipeline_logging_mode}'. Must be one of: {[m.value for m in LoggingMode]}\"",
+      "default_value": "LoggingMode.PRODUCTION",
+      "passes_default": true,
+      "file": "producer/config.py",
+      "line": 279
+    },
+    {
+      "field": "canonical_crop_width",
+      "validation_rule": "raise ValueError(f'canonical_crop_width must be divisible by 8 (for 4\u00d78 local contrast grid), got {self.canonical_crop_width}')",
+      "error_message": "f'canonical_crop_width must be divisible by 8 (for 4\u00d78 local contrast grid), got {self.canonical_crop_width}'",
+      "default_value": "256",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 443
+    },
+    {
+      "field": "canonical_crop_width",
+      "validation_rule": "raise ValueError(f'canonical_crop_height must be divisible by 4 (for 4\u00d78 local contrast grid), got {self.canonical_crop_height}')",
+      "error_message": "f'canonical_crop_height must be divisible by 4 (for 4\u00d78 local contrast grid), got {self.canonical_crop_height}'",
+      "default_value": "256",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 448
+    },
+    {
+      "field": "flat_region_var_threshold",
+      "validation_rule": "raise ValueError(f'flat_region_var_threshold must be >= 0.0, got {self.flat_region_var_threshold}')",
+      "error_message": "f'flat_region_var_threshold must be >= 0.0, got {self.flat_region_var_threshold}'",
+      "default_value": "100.0",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 455
+    },
+    {
+      "field": "flat_region_var_threshold",
+      "validation_rule": "raise ValueError(f'flat_region_min_pixels must be >= 0, got {self.flat_region_min_pixels}')",
+      "error_message": "f'flat_region_min_pixels must be >= 0, got {self.flat_region_min_pixels}'",
+      "default_value": "100.0",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 460
+    },
+    {
+      "field": "luminance_black_threshold",
+      "validation_rule": "raise ValueError(f'luminance thresholds must satisfy 0 <= black < white <= 255, got black={self.luminance_black_threshold}, white={self.luminance_white_threshold}')",
+      "error_message": "f'luminance thresholds must satisfy 0 <= black < white <= 255, got black={self.luminance_black_threshold}, white={self.luminance_white_threshold}'",
+      "default_value": "5",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 465
+    },
+    {
+      "field": "luminance_black_threshold",
+      "validation_rule": "raise ValueError(f'tenengrad_floor must be <= tenengrad_good, got floor={self.tenengrad_floor}, good={self.tenengrad_good}')",
+      "error_message": "f'tenengrad_floor must be <= tenengrad_good, got floor={self.tenengrad_floor}, good={self.tenengrad_good}'",
+      "default_value": "5",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 471
+    },
+    {
+      "field": "plate_height_ideal",
+      "validation_rule": "raise ValueError(f'plate_height_ideal must be > 0, got {self.plate_height_ideal}')",
+      "error_message": "f'plate_height_ideal must be > 0, got {self.plate_height_ideal}'",
+      "default_value": "100",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 489
+    },
+    {
+      "field": "plate_height_ideal",
+      "validation_rule": "raise ValueError(f'tenengrad_ideal must be > 0, got {self.tenengrad_ideal}')",
+      "error_message": "f'tenengrad_ideal must be > 0, got {self.tenengrad_ideal}'",
+      "default_value": "100",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 492
+    },
+    {
+      "field": "tenengrad_ideal",
+      "validation_rule": "raise ValueError(f'commit_margin must be >= 0, got {self.commit_margin}')",
+      "error_message": "f'commit_margin must be >= 0, got {self.commit_margin}'",
+      "default_value": "5000.0",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 496
+    },
+    {
+      "field": "commit_margin",
+      "validation_rule": "raise ValueError(f'max_staleness_ms must be > 0, got {self.max_staleness_ms}')",
+      "error_message": "f'max_staleness_ms must be > 0, got {self.max_staleness_ms}'",
+      "default_value": "0.04",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 498
+    },
+    {
+      "field": "commit_margin",
+      "validation_rule": "raise ValueError(f'stale_min_score must be in [0.0, 1.0], got {self.stale_min_score}')",
+      "error_message": "f'stale_min_score must be in [0.0, 1.0], got {self.stale_min_score}'",
+      "default_value": "0.04",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 500
+    },
+    {
+      "field": "max_staleness_ms",
+      "validation_rule": "raise ValueError(f'in_flight_timeout_ms must be > 0, got {self.in_flight_timeout_ms}')",
+      "error_message": "f'in_flight_timeout_ms must be > 0, got {self.in_flight_timeout_ms}'",
+      "default_value": "1200",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 502
+    },
+    {
+      "field": "in_flight_timeout_ms",
+      "validation_rule": "raise ValueError(f'parseq_temperature must be > 0, got {self.parseq_temperature}')",
+      "error_message": "f'parseq_temperature must be > 0, got {self.parseq_temperature}'",
+      "default_value": "30000",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 506
+    },
+    {
+      "field": "max_batch_size",
+      "validation_rule": "raise ValueError(f'parseq_warmup_runs must be >= 0, got {self.parseq_warmup_runs}')",
+      "error_message": "f'parseq_warmup_runs must be >= 0, got {self.parseq_warmup_runs}'",
+      "default_value": "8",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 508
+    },
+    {
+      "field": "max_batch_size",
+      "validation_rule": "raise ValueError(f'parseq_max_batch_size must be >= 1, got {self.parseq_max_batch_size}')",
+      "error_message": "f'parseq_max_batch_size must be >= 1, got {self.parseq_max_batch_size}'",
+      "default_value": "8",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 510
+    },
+    {
+      "field": "max_batch_size",
+      "validation_rule": "raise ValueError('parseq_allowed_chars must be non-empty')",
+      "error_message": "'parseq_allowed_chars must be non-empty'",
+      "default_value": "8",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 514
+    },
+    {
+      "field": "parseq_allowed_chars",
+      "validation_rule": "raise ValueError('parseq_vocab_path must be non-empty')",
+      "error_message": "'parseq_vocab_path must be non-empty'",
+      "default_value": "'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 516
+    },
+    {
+      "field": "parseq_allowed_chars",
+      "validation_rule": "raise ValueError(f'parseq_norm_mean must have 3 elements, got {len(self.parseq_norm_mean)}')",
+      "error_message": "f'parseq_norm_mean must have 3 elements, got {len(self.parseq_norm_mean)}'",
+      "default_value": "'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 518
+    },
+    {
+      "field": "parseq_norm_mean",
+      "validation_rule": "raise ValueError(f'parseq_norm_std must have 3 elements, got {len(self.parseq_norm_std)}')",
+      "error_message": "f'parseq_norm_std must have 3 elements, got {len(self.parseq_norm_std)}'",
+      "default_value": "(0.485, 0.456, 0.406)",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 522
+    },
+    {
+      "field": "parseq_norm_std",
+      "validation_rule": "raise ValueError(f'parseq_norm_std elements must be > 0, got {self.parseq_norm_std}')",
+      "error_message": "f'parseq_norm_std elements must be > 0, got {self.parseq_norm_std}'",
+      "default_value": "(0.229, 0.224, 0.225)",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 526
+    },
+    {
+      "field": "parseq_norm_std",
+      "validation_rule": "raise ValueError(f'parseq_max_plate_chars must be >= 1, got {self.parseq_max_plate_chars}')",
+      "error_message": "f'parseq_max_plate_chars must be >= 1, got {self.parseq_max_plate_chars}'",
+      "default_value": "(0.229, 0.224, 0.225)",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 528
+    },
+    {
+      "field": "agg_max_positions",
+      "validation_rule": "raise ValueError(f'parseq_max_plate_chars + 1 must equal agg_max_positions: {self.parseq_max_plate_chars} + 1 = {self.parseq_max_plate_chars + 1} != {self.agg_max_positions}')",
+      "error_message": "f'parseq_max_plate_chars + 1 must equal agg_max_positions: {self.parseq_max_plate_chars} + 1 = {self.parseq_max_plate_chars + 1} != {self.agg_max_positions}'",
+      "default_value": "9",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 533
+    },
+    {
+      "field": "max_enhance_duplicates",
+      "validation_rule": "raise ValueError(f'max_enhance_duplicates must be >= 0, got {self.max_enhance_duplicates}')",
+      "error_message": "f'max_enhance_duplicates must be >= 0, got {self.max_enhance_duplicates}'",
+      "default_value": "4",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 553
+    },
+    {
+      "field": "enhance_excellence_threshold",
+      "validation_rule": "raise ValueError(f'enhance_excellence_threshold must be in [0, 1], got {self.enhance_excellence_threshold}')",
+      "error_message": "f'enhance_excellence_threshold must be in [0, 1], got {self.enhance_excellence_threshold}'",
+      "default_value": "0.85",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 565
+    },
+    {
+      "field": "diversity_weight_persp",
+      "validation_rule": "raise ValueError(f'Sum of diversity weights must be > 0, got {diversity_weight_sum}')",
+      "error_message": "f'Sum of diversity weights must be > 0, got {diversity_weight_sum}'",
+      "default_value": "0.1",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 577
+    },
+    {
+      "field": "diversity_min_distance",
+      "validation_rule": "raise ValueError(f'diversity_min_distance must be >= 0, got {self.diversity_min_distance}')",
+      "error_message": "f'diversity_min_distance must be >= 0, got {self.diversity_min_distance}'",
+      "default_value": "0.15",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 579
+    },
+    {
+      "field": "diversity_min_distance",
+      "validation_rule": "raise ValueError(f'diversity_quad_jitter_threshold must be >= 0, got {self.diversity_quad_jitter_threshold}')",
+      "error_message": "f'diversity_quad_jitter_threshold must be >= 0, got {self.diversity_quad_jitter_threshold}'",
+      "default_value": "0.15",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 583
+    },
+    {
+      "field": "diversity_quad_jitter_threshold",
+      "validation_rule": "raise ValueError(f'anchor_min_pose_distance must be >= 0, got {self.anchor_min_pose_distance}')",
+      "error_message": "f'anchor_min_pose_distance must be >= 0, got {self.anchor_min_pose_distance}'",
+      "default_value": "0.05",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 587
+    },
+    {
+      "field": "target_luma",
+      "validation_rule": "raise ValueError(f'target_luma must be in [0, 255], got {self.target_luma}')",
+      "error_message": "f'target_luma must be in [0, 255], got {self.target_luma}'",
+      "default_value": "128.0",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 593
+    },
+    {
+      "field": "target_luma",
+      "validation_rule": "raise ValueError(f'target_contrast must be >= 0, got {self.target_contrast}')",
+      "error_message": "f'target_contrast must be >= 0, got {self.target_contrast}'",
+      "default_value": "128.0",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 595
+    },
+    {
+      "field": "target_luma",
+      "validation_rule": "raise ValueError(f'target_sharpness must be >= 0, got {self.target_sharpness}')",
+      "error_message": "f'target_sharpness must be >= 0, got {self.target_sharpness}'",
+      "default_value": "128.0",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 597
+    },
+    {
+      "field": "target_contrast",
+      "validation_rule": "raise ValueError(f'target_noise_max must be >= 0, got {self.target_noise_max}')",
+      "error_message": "f'target_noise_max must be >= 0, got {self.target_noise_max}'",
+      "default_value": "60.0",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 599
+    },
+    {
+      "field": "target_sharpness",
+      "validation_rule": "raise ValueError(f'luma_range must be > 0, got {self.luma_range}')",
+      "error_message": "f'luma_range must be > 0, got {self.luma_range}'",
+      "default_value": "3000.0",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 601
+    },
+    {
+      "field": "gain_min",
+      "validation_rule": "raise ValueError(f'gain_min must be <= gain_max, got {self.gain_min} > {self.gain_max}')",
+      "error_message": "f'gain_min must be <= gain_max, got {self.gain_min} > {self.gain_max}'",
+      "default_value": "0.75",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 610
+    },
+    {
+      "field": "gain_min",
+      "validation_rule": "raise ValueError(f'gamma_min must be <= gamma_max, got {self.gamma_min} > {self.gamma_max}')",
+      "error_message": "f'gamma_min must be <= gamma_max, got {self.gamma_min} > {self.gamma_max}'",
+      "default_value": "0.75",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 612
+    },
+    {
+      "field": "contrast_max",
+      "validation_rule": "raise ValueError(f'contrast_max must be >= 0, got {self.contrast_max}')",
+      "error_message": "f'contrast_max must be >= 0, got {self.contrast_max}'",
+      "default_value": "0.4",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 618
+    },
+    {
+      "field": "contrast_max",
+      "validation_rule": "raise ValueError(f'denoise_max must be >= 0, got {self.denoise_max}')",
+      "error_message": "f'denoise_max must be >= 0, got {self.denoise_max}'",
+      "default_value": "0.4",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 620
+    },
+    {
+      "field": "contrast_max",
+      "validation_rule": "raise ValueError(f'sharpen_max must be >= 0, got {self.sharpen_max}')",
+      "error_message": "f'sharpen_max must be >= 0, got {self.sharpen_max}'",
+      "default_value": "0.4",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 622
+    },
+    {
+      "field": "sharpen_max",
+      "validation_rule": "raise ValueError(f'clahe_clip_min must be <= clahe_clip_max, got {self.clahe_clip_min} > {self.clahe_clip_max}')",
+      "error_message": "f'clahe_clip_min must be <= clahe_clip_max, got {self.clahe_clip_min} > {self.clahe_clip_max}'",
+      "default_value": "0.35",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 626
+    },
+    {
+      "field": "clahe_clip_min",
+      "validation_rule": "raise ValueError(f'clahe_tiles_min must be <= clahe_tiles_max, got {self.clahe_tiles_min} > {self.clahe_tiles_max}')",
+      "error_message": "f'clahe_tiles_min must be <= clahe_tiles_max, got {self.clahe_tiles_min} > {self.clahe_tiles_max}'",
+      "default_value": "1.5",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 631
+    },
+    {
+      "field": "clahe_blend_max",
+      "validation_rule": "raise ValueError(f'clahe_blend_max must be >= 0, got {self.clahe_blend_max}')",
+      "error_message": "f'clahe_blend_max must be >= 0, got {self.clahe_blend_max}'",
+      "default_value": "1.0",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 636
+    },
+    {
+      "field": "clahe_blend_max",
+      "validation_rule": "raise ValueError(f'warp_margin must be in [0.0, 0.5], got {self.warp_margin}')",
+      "error_message": "f'warp_margin must be in [0.0, 0.5], got {self.warp_margin}'",
+      "default_value": "1.0",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 640
+    },
+    {
+      "field": "warp_margin",
+      "validation_rule": "raise ValueError(f'recipe_output_width must be > 0, got {self.recipe_output_width}')",
+      "error_message": "f'recipe_output_width must be > 0, got {self.recipe_output_width}'",
+      "default_value": "0.04",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 642
+    },
+    {
+      "field": "warp_margin",
+      "validation_rule": "raise ValueError(f'recipe_output_height must be > 0, got {self.recipe_output_height}')",
+      "error_message": "f'recipe_output_height must be > 0, got {self.recipe_output_height}'",
+      "default_value": "0.04",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 644
+    },
+    {
+      "field": "recipe_output_height",
+      "validation_rule": "raise ValueError(f'contrast_steepness must be > 0, got {self.contrast_steepness}')",
+      "error_message": "f'contrast_steepness must be > 0, got {self.contrast_steepness}'",
+      "default_value": "32",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 648
+    },
+    {
+      "field": "unknown",
+      "validation_rule": "raise ValueError(f'Unknown config parameter: {key}')",
+      "error_message": "f'Unknown config parameter: {key}'",
+      "default_value": "no default",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 667
+    },
+    {
+      "field": "ocr_score_weight_noise",
+      "validation_rule": "raise ValueError(f'{weight_name} must be >= 0, got {getattr(self, weight_name)}')",
+      "error_message": "f'{weight_name} must be >= 0, got {getattr(self, weight_name)}'",
+      "default_value": "0.05",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 486
+    },
+    {
+      "field": "enhance_upside_weight_sharpness",
+      "validation_rule": "raise ValueError(f'{weight_name} must be >= 0, got {getattr(self, weight_name)}')",
+      "error_message": "f'{weight_name} must be >= 0, got {getattr(self, weight_name)}'",
+      "default_value": "0.2",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 563
+    },
+    {
+      "field": "k_gain",
+      "validation_rule": "raise ValueError(f'{gain_name} must be >= 0, got {getattr(self, gain_name)}')",
+      "error_message": "f'{gain_name} must be >= 0, got {getattr(self, gain_name)}'",
+      "default_value": "1.0",
+      "passes_default": true,
+      "file": "consumer/config.py",
+      "line": 606
+    }
+  ],
+  "total_rules": 51,
+  "fields_with_validation": 32
+}

@@ -1,0 +1,30 @@
+{
+  "class_name": "ProductionConfig",
+  "fields": [
+    {
+      "name": "ema_decay",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "ema_enabled",
+      "type": "bool",
+      "has_default": true
+    },
+    {
+      "name": "synthetic_annotations_path",
+      "type": "str",
+      "has_default": true
+    },
+    {
+      "name": "synthetic_data_dir",
+      "type": "str",
+      "has_default": true
+    },
+    {
+      "name": "synthetic_ratio",
+      "type": "float",
+      "has_default": true
+    }
+  ]
+}

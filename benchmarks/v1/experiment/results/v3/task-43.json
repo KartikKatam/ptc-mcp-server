@@ -1,0 +1,4139 @@
+{
+  "classes": {
+    "ConsumerConfig": {
+      "defined_in": "consumer/config.py",
+      "bases": [],
+      "line_number": 7,
+      "field_annotations": [
+        "int",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "int",
+        "float",
+        "float",
+        "bool",
+        "int",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "bool",
+        "float",
+        "bool",
+        "int",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "bool",
+        "int",
+        "int",
+        "int",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "int",
+        "int",
+        "float",
+        "float",
+        "int",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "int",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "int",
+        "int",
+        "float",
+        "float",
+        "float",
+        "int",
+        "int",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "int",
+        "float",
+        "float",
+        "str",
+        "float",
+        "float",
+        "int",
+        "float",
+        "tuple[tuple[str, str], ...]",
+        "tuple[tuple[str, str], ...]",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "int",
+        "float",
+        "float",
+        "bool",
+        "int",
+        "int",
+        "int",
+        "str",
+        "int",
+        "int",
+        "str",
+        "str",
+        "str",
+        "float",
+        "bool",
+        "tuple[float, float, float]",
+        "tuple[float, float, float]",
+        "int"
+      ],
+      "imported_in": [
+        "consumer/__init__.py",
+        "consumer/ops_batch_select.py",
+        "consumer/ops_ocr_aggregator.py",
+        "consumer/ops_ocr_queue.py",
+        "consumer/ops_parseq.py",
+        "consumer/ops_preprocess_gpu.py",
+        "consumer/ops_quality_rich.py",
+        "consumer/ops_recipe.py",
+        "consumer/ops_scheduler.py",
+        "consumer/queue.py",
+        "scripts/build_golden_fixtures.py",
+        "scripts/run_golden_comparison_grid.py",
+        "scripts/run_golden_ocr_pipeline.py",
+        "scripts/run_golden_parseq.py",
+        "scripts/sweep_photometric_parseq.py",
+        "scripts/view_golden_crops.py",
+        "tests/test_batch_select.py",
+        "tests/test_ocr_aggregator.py",
+        "tests/test_ocr_queue.py",
+        "tests/test_parseq.py",
+        "tests/test_preprocess.py",
+        "tests/test_recipe.py"
+      ]
+    },
+    "RichQualityMetrics": {
+      "defined_in": "consumer/models.py",
+      "bases": [],
+      "line_number": 16,
+      "field_annotations": [
+        "TrackId",
+        "int",
+        "int",
+        "int",
+        "float",
+        "float",
+        "float",
+        "float",
+        "list[tuple[float, float]] | None",
+        "list[float] | None",
+        "float | None",
+        "float | None",
+        "float | None",
+        "float | None",
+        "float | None",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "bool",
+        "bool",
+        "bool",
+        "bool",
+        "bool",
+        "bool",
+        "bool",
+        "bool",
+        "bool",
+        "bool",
+        "bool",
+        "bool",
+        "float",
+        "float",
+        "np.ndarray",
+        "float | None",
+        "float | None"
+      ],
+      "imported_in": [
+        "consumer/__init__.py",
+        "consumer/ops_preprocess_gpu.py",
+        "consumer/ops_quality_rich.py",
+        "consumer/ops_recipe.py",
+        "scripts/golden_crops_generator.py",
+        "scripts/run_golden_comparison_grid.py",
+        "scripts/run_golden_ocr_pipeline.py",
+        "scripts/run_golden_parseq.py",
+        "scripts/sweep_photometric_parseq.py",
+        "tests/test_batch_select.py",
+        "tests/test_preprocess.py",
+        "tests/test_recipe.py"
+      ]
+    },
+    "RoiRichQuality": {
+      "defined_in": "consumer/models.py",
+      "bases": [],
+      "line_number": 132,
+      "field_annotations": [
+        "RoiFastQuality",
+        "RichQualityMetrics"
+      ],
+      "imported_in": [
+        "consumer/__init__.py",
+        "consumer/ops_batch_select.py",
+        "consumer/ops_quality_rich.py",
+        "consumer/ops_recipe.py",
+        "scripts/run_golden_comparison_grid.py",
+        "scripts/run_golden_ocr_pipeline.py",
+        "scripts/run_golden_parseq.py",
+        "scripts/sweep_photometric_parseq.py",
+        "tests/test_batch_select.py",
+        "tests/test_ocr_queue.py",
+        "tests/test_parseq.py",
+        "tests/test_preprocess.py",
+        "tests/test_recipe.py"
+      ]
+    },
+    "EnhancedBatchSelection": {
+      "defined_in": "consumer/models.py",
+      "bases": [],
+      "line_number": 142,
+      "field_annotations": [
+        "TrackId",
+        "int",
+        "list[RoiRichQuality]",
+        "list[RoiRichQuality]",
+        "dict[str, list[int]]"
+      ],
+      "imported_in": [
+        "consumer/__init__.py",
+        "consumer/ops_batch_select.py",
+        "consumer/ops_ocr_queue.py",
+        "consumer/ops_preprocess_gpu.py",
+        "consumer/ops_recipe.py",
+        "scripts/run_golden_comparison_grid.py",
+        "scripts/run_golden_ocr_pipeline.py",
+        "scripts/run_golden_parseq.py",
+        "scripts/sweep_photometric_parseq.py",
+        "tests/test_batch_select.py",
+        "tests/test_ocr_queue.py",
+        "tests/test_parseq.py",
+        "tests/test_preprocess.py",
+        "tests/test_recipe.py"
+      ]
+    },
+    "RecipeRow": {
+      "defined_in": "consumer/models.py",
+      "bases": [],
+      "line_number": 158,
+      "field_annotations": [
+        "float",
+        "float",
+        "float",
+        "float",
+        "list[str]",
+        "list[str]",
+        "list[str]",
+        "str"
+      ],
+      "imported_in": [
+        "consumer/__init__.py",
+        "consumer/ops_recipe.py",
+        "tests/test_recipe.py"
+      ]
+    },
+    "PostProcessingMeta": {
+      "defined_in": "consumer/models.py",
+      "bases": [],
+      "line_number": 172,
+      "field_annotations": [
+        "float",
+        "float",
+        "float",
+        "float"
+      ],
+      "imported_in": [
+        "consumer/__init__.py",
+        "consumer/ops_preprocess_gpu.py",
+        "tests/test_parseq.py",
+        "tests/test_preprocess.py",
+        "tests/test_recipe.py"
+      ]
+    },
+    "ProcessorOutput": {
+      "defined_in": "consumer/models.py",
+      "bases": [],
+      "line_number": 182,
+      "field_annotations": [
+        "torch.Tensor",
+        "np.ndarray",
+        "list[PostProcessingMeta]"
+      ],
+      "imported_in": [
+        "consumer/__init__.py",
+        "consumer/ops_ocr_queue.py",
+        "consumer/ops_preprocess_gpu.py",
+        "tests/test_ocr_queue.py",
+        "tests/test_parseq.py",
+        "tests/test_recipe.py"
+      ]
+    },
+    "TrackMetrics": {
+      "defined_in": "consumer/models.py",
+      "bases": [],
+      "line_number": 191,
+      "field_annotations": [
+        "int",
+        "int",
+        "int",
+        "int",
+        "int"
+      ],
+      "imported_in": [
+        "consumer/ops_ocr_queue.py",
+        "tests/test_ocr_queue.py"
+      ]
+    },
+    "CommitRecord": {
+      "defined_in": "consumer/models.py",
+      "bases": [],
+      "line_number": 205,
+      "field_annotations": [
+        "int",
+        "int",
+        "float",
+        "torch.Tensor",
+        "np.ndarray",
+        "list[float]",
+        "int",
+        "dict[str, list[int]]",
+        "list[float]"
+      ],
+      "imported_in": [
+        "consumer/ops_ocr_queue.py",
+        "tests/test_ocr_queue.py"
+      ]
+    },
+    "InFlightRecord": {
+      "defined_in": "consumer/models.py",
+      "bases": [],
+      "line_number": 223,
+      "field_annotations": [
+        "int",
+        "int",
+        "str"
+      ],
+      "imported_in": [
+        "consumer/ops_ocr_queue.py",
+        "tests/test_ocr_queue.py"
+      ]
+    },
+    "TrackState": {
+      "defined_in": "consumer/models.py",
+      "bases": [],
+      "line_number": 235,
+      "field_annotations": [
+        "TrackId",
+        "TrackMetrics",
+        "CommitRecord | None",
+        "InFlightRecord | None",
+        "int",
+        "bool",
+        "int | None"
+      ],
+      "imported_in": [
+        "consumer/ops_ocr_queue.py",
+        "tests/test_ocr_queue.py"
+      ]
+    },
+    "OcrWorkItem": {
+      "defined_in": "consumer/models.py",
+      "bases": [],
+      "line_number": 251,
+      "field_annotations": [
+        "TrackId",
+        "int",
+        "int",
+        "torch.Tensor",
+        "np.ndarray",
+        "dict[str, list[int]]",
+        "list[float]"
+      ],
+      "imported_in": [
+        "consumer/ops_ocr_queue.py",
+        "consumer/ops_parseq.py",
+        "tests/test_ocr_queue.py"
+      ]
+    },
+    "CandidateResult": {
+      "defined_in": "consumer/models.py",
+      "bases": [],
+      "line_number": 268,
+      "field_annotations": [
+        "str",
+        "float",
+        "np.ndarray",
+        "np.ndarray",
+        "int",
+        "tuple[int, ...]"
+      ],
+      "imported_in": [
+        "consumer/ops_ocr_aggregator.py",
+        "tests/test_ocr_aggregator.py"
+      ]
+    },
+    "HypothesisState": {
+      "defined_in": "consumer/models.py",
+      "bases": [],
+      "line_number": 284,
+      "field_annotations": [
+        "str",
+        "np.ndarray",
+        "np.ndarray",
+        "int",
+        "int",
+        "float",
+        "int"
+      ],
+      "imported_in": [
+        "consumer/ops_ocr_aggregator.py",
+        "tests/test_ocr_aggregator.py"
+      ]
+    },
+    "EvidenceUnit": {
+      "defined_in": "consumer/models.py",
+      "bases": [],
+      "line_number": 301,
+      "field_annotations": [
+        "np.ndarray",
+        "float",
+        "np.ndarray",
+        "np.ndarray",
+        "np.ndarray",
+        "bool",
+        "str"
+      ],
+      "imported_in": [
+        "consumer/ops_ocr_aggregator.py",
+        "tests/test_ocr_aggregator.py"
+      ]
+    },
+    "OcrQueueItem": {
+      "defined_in": "consumer/models.py",
+      "bases": [],
+      "line_number": 320,
+      "field_annotations": [
+        "TrackId",
+        "int",
+        "np.ndarray",
+        "list[RoiRichQuality]",
+        "np.ndarray"
+      ],
+      "imported_in": [
+        "consumer/__init__.py",
+        "consumer/queue.py"
+      ]
+    },
+    "ConfidenceBucket": {
+      "defined_in": "consumer/models.py",
+      "bases": [
+        "enum.Enum"
+      ],
+      "line_number": 332,
+      "field_annotations": [],
+      "imported_in": [
+        "consumer/ops_ocr_aggregator.py",
+        "tests/test_ocr_aggregator.py",
+        "tests/test_parseq.py"
+      ]
+    },
+    "ReasonCode": {
+      "defined_in": "consumer/models.py",
+      "bases": [
+        "enum.Enum"
+      ],
+      "line_number": 340,
+      "field_annotations": [],
+      "imported_in": [
+        "consumer/ops_ocr_aggregator.py",
+        "tests/test_ocr_aggregator.py",
+        "tests/test_parseq.py"
+      ]
+    },
+    "AggregationDebugPayload": {
+      "defined_in": "consumer/models.py",
+      "bases": [],
+      "line_number": 355,
+      "field_annotations": [
+        "list[str]",
+        "list[float]",
+        "list[bool]",
+        "list[str]",
+        "list[float]",
+        "list[float]",
+        "list[float]",
+        "list[list[str]]",
+        "tuple[int, int]",
+        "tuple[float, float]",
+        "list[float]",
+        "list[int]",
+        "bool",
+        "bool",
+        "int",
+        "int | None"
+      ],
+      "imported_in": [
+        "consumer/ops_ocr_aggregator.py",
+        "tests/test_ocr_aggregator.py"
+      ]
+    },
+    "AggregationDecision": {
+      "defined_in": "consumer/models.py",
+      "bases": [],
+      "line_number": 380,
+      "field_annotations": [
+        "str",
+        "ConfidenceBucket",
+        "bool",
+        "ReasonCode",
+        "str",
+        "str | None",
+        "int",
+        "AggregationDebugPayload | None"
+      ],
+      "imported_in": [
+        "consumer/ops_ocr_aggregator.py",
+        "consumer/ops_parseq.py",
+        "tests/test_ocr_aggregator.py",
+        "tests/test_parseq.py"
+      ]
+    },
+    "OcrAggregator": {
+      "defined_in": "consumer/ops_ocr_aggregator.py",
+      "bases": [],
+      "line_number": 521,
+      "field_annotations": [],
+      "imported_in": [
+        "consumer/ops_parseq.py",
+        "tests/test_ocr_aggregator.py"
+      ]
+    },
+    "OcrReadyQueue": {
+      "defined_in": "consumer/ops_ocr_queue.py",
+      "bases": [],
+      "line_number": 118,
+      "field_annotations": [],
+      "imported_in": [
+        "consumer/ops_parseq.py",
+        "tests/test_ocr_queue.py",
+        "tests/test_parseq.py"
+      ]
+    },
+    "ParseqInferenceResult": {
+      "defined_in": "consumer/ops_parseq.py",
+      "bases": [],
+      "line_number": 36,
+      "field_annotations": [
+        "np.ndarray",
+        "tuple[str, ...]",
+        "int",
+        "int",
+        "float"
+      ],
+      "imported_in": [
+        "tests/test_parseq.py"
+      ]
+    },
+    "ParseqEngine": {
+      "defined_in": "consumer/ops_parseq.py",
+      "bases": [],
+      "line_number": 166,
+      "field_annotations": [],
+      "imported_in": [
+        "scripts/run_golden_comparison_grid.py",
+        "scripts/run_golden_parseq.py",
+        "scripts/sweep_photometric_parseq.py",
+        "tests/test_parseq.py"
+      ]
+    },
+    "OcrWorkerTickResult": {
+      "defined_in": "consumer/ops_parseq.py",
+      "bases": [],
+      "line_number": 413,
+      "field_annotations": [
+        "TrackId",
+        "int",
+        "ParseqInferenceResult",
+        "AggregationDecision",
+        "float"
+      ],
+      "imported_in": [
+        "tests/test_parseq.py"
+      ]
+    },
+    "IdPoolState": {
+      "defined_in": "consumer/ops_scheduler.py",
+      "bases": [],
+      "line_number": 13,
+      "field_annotations": [
+        "dict[TrackId, int]"
+      ],
+      "imported_in": []
+    },
+    "OcrQueueStats": {
+      "defined_in": "consumer/queue.py",
+      "bases": [],
+      "line_number": 11,
+      "field_annotations": [
+        "int",
+        "int"
+      ],
+      "imported_in": []
+    },
+    "OcrQueue": {
+      "defined_in": "consumer/queue.py",
+      "bases": [],
+      "line_number": 20,
+      "field_annotations": [],
+      "imported_in": [
+        "consumer/__init__.py"
+      ]
+    },
+    "IdBufferManager": {
+      "defined_in": "producer/buffer.py",
+      "bases": [],
+      "line_number": 23,
+      "field_annotations": [],
+      "imported_in": [
+        "consumer/ops_scheduler.py",
+        "producer/__init__.py",
+        "producer/pipeline.py",
+        "tests/test_producer_buffer.py"
+      ]
+    },
+    "ProducerConfig": {
+      "defined_in": "producer/config.py",
+      "bases": [],
+      "line_number": 10,
+      "field_annotations": [
+        "str",
+        "int",
+        "tuple[int, int]",
+        "float",
+        "float",
+        "str",
+        "int",
+        "int",
+        "bool",
+        "str",
+        "int",
+        "int",
+        "float",
+        "str",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "int",
+        "int",
+        "int",
+        "int",
+        "float",
+        "float",
+        "float",
+        "float",
+        "bool",
+        "int",
+        "float",
+        "int",
+        "tuple[int, int]",
+        "int",
+        "int",
+        "int",
+        "float",
+        "int",
+        "int",
+        "int",
+        "int",
+        "bool",
+        "int",
+        "int",
+        "int",
+        "int",
+        "int",
+        "int",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "int",
+        "int",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "bool",
+        "bool",
+        "LoggingMode",
+        "int",
+        "int",
+        "str",
+        "str",
+        "str",
+        "int",
+        "int",
+        "int",
+        "int",
+        "bool",
+        "bool",
+        "bool",
+        "int",
+        "int"
+      ],
+      "imported_in": [
+        "producer/__init__.py",
+        "producer/buffer.py",
+        "producer/ops_corner_cnn.py",
+        "producer/ops_cropping.py",
+        "producer/ops_detection.py",
+        "producer/ops_quality_fast.py",
+        "producer/ops_tracking.py",
+        "producer/pipeline.py",
+        "scripts/build_golden_fixtures.py",
+        "tests/conftest_producer.py",
+        "tests/test_corner_cnn.py",
+        "tests/test_producer_buffer.py",
+        "tests/test_producer_pipeline.py",
+        "tests/test_producer_types.py"
+      ]
+    },
+    "LoggingMode": {
+      "defined_in": "producer/models.py",
+      "bases": [
+        "Enum"
+      ],
+      "line_number": 13,
+      "field_annotations": [],
+      "imported_in": [
+        "producer/__init__.py",
+        "producer/config.py",
+        "producer/pipeline.py",
+        "tests/test_producer_pipeline.py",
+        "tests/test_producer_types.py"
+      ]
+    },
+    "Detection": {
+      "defined_in": "producer/models.py",
+      "bases": [],
+      "line_number": 28,
+      "field_annotations": [
+        "list[float]",
+        "float",
+        "int",
+        "int",
+        "list[tuple[float, float]] | None",
+        "list[float] | None"
+      ],
+      "imported_in": [
+        "producer/__init__.py",
+        "producer/ops_detection.py",
+        "producer/ops_tracking.py",
+        "tests/conftest_producer.py",
+        "tests/test_producer_pipeline.py"
+      ]
+    },
+    "DetectionTimings": {
+      "defined_in": "producer/models.py",
+      "bases": [],
+      "line_number": 40,
+      "field_annotations": [
+        "float",
+        "float",
+        "float",
+        "float"
+      ],
+      "imported_in": [
+        "producer/__init__.py",
+        "producer/ops_detection.py",
+        "tests/test_producer_pipeline.py"
+      ]
+    },
+    "DetectorOutput": {
+      "defined_in": "producer/models.py",
+      "bases": [],
+      "line_number": 50,
+      "field_annotations": [
+        "list[Detection]",
+        "list[Detection]",
+        "dict[int, str]",
+        "DetectionTimings",
+        "bool"
+      ],
+      "imported_in": [
+        "producer/__init__.py",
+        "producer/ops_detection.py",
+        "tests/test_producer_pipeline.py",
+        "tests/test_producer_types.py"
+      ]
+    },
+    "Track": {
+      "defined_in": "producer/models.py",
+      "bases": [],
+      "line_number": 65,
+      "field_annotations": [
+        "TrackId",
+        "float",
+        "list[float]",
+        "list[float]",
+        "list[tuple[float, float]] | None",
+        "list[float] | None",
+        "int",
+        "int",
+        "int",
+        "int"
+      ],
+      "imported_in": [
+        "producer/__init__.py",
+        "producer/ops_cropping.py",
+        "producer/ops_tracking.py",
+        "tests/conftest_producer.py",
+        "tests/test_producer_pipeline.py",
+        "tests/test_producer_types.py"
+      ]
+    },
+    "TrackingTimings": {
+      "defined_in": "producer/models.py",
+      "bases": [],
+      "line_number": 108,
+      "field_annotations": [
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float"
+      ],
+      "imported_in": [
+        "producer/__init__.py",
+        "producer/ops_tracking.py",
+        "tests/test_producer_pipeline.py"
+      ]
+    },
+    "TrackerOutput": {
+      "defined_in": "producer/models.py",
+      "bases": [],
+      "line_number": 120,
+      "field_annotations": [
+        "list[Track]",
+        "list[Track]",
+        "tuple[float, float]",
+        "TrackingTimings",
+        "list[TrackId]",
+        "int",
+        "int",
+        "int"
+      ],
+      "imported_in": [
+        "producer/__init__.py",
+        "producer/ops_tracking.py",
+        "tests/test_producer_pipeline.py",
+        "tests/test_producer_types.py"
+      ]
+    },
+    "RoiImage": {
+      "defined_in": "producer/models.py",
+      "bases": [],
+      "line_number": 136,
+      "field_annotations": [
+        "TrackId",
+        "np.ndarray",
+        "list[float]",
+        "list[float]",
+        "int",
+        "float",
+        "int",
+        "int",
+        "list[tuple[float, float]] | None",
+        "list[float] | None",
+        "bool",
+        "float",
+        "int",
+        "int"
+      ],
+      "imported_in": [
+        "consumer/ops_quality_rich.py",
+        "producer/__init__.py",
+        "producer/ops_corner_cnn.py",
+        "producer/ops_cropping.py",
+        "producer/ops_quality_fast.py",
+        "scripts/build_golden_fixtures.py",
+        "scripts/golden_crops_generator.py",
+        "scripts/run_golden_comparison_grid.py",
+        "scripts/run_golden_ocr_pipeline.py",
+        "scripts/run_golden_parseq.py",
+        "scripts/sweep_photometric_parseq.py",
+        "tests/conftest_producer.py",
+        "tests/test_batch_select.py",
+        "tests/test_corner_cnn.py",
+        "tests/test_preprocess.py",
+        "tests/test_recipe.py"
+      ]
+    },
+    "FastQualityMetrics": {
+      "defined_in": "producer/models.py",
+      "bases": [],
+      "line_number": 161,
+      "field_annotations": [
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "np.ndarray"
+      ],
+      "imported_in": [
+        "producer/__init__.py",
+        "producer/ops_quality_fast.py",
+        "scripts/golden_crops_generator.py",
+        "scripts/run_golden_comparison_grid.py",
+        "scripts/run_golden_ocr_pipeline.py",
+        "scripts/run_golden_parseq.py",
+        "scripts/sweep_photometric_parseq.py",
+        "tests/conftest_producer.py",
+        "tests/test_batch_select.py",
+        "tests/test_preprocess.py",
+        "tests/test_recipe.py"
+      ]
+    },
+    "RoiFastQuality": {
+      "defined_in": "producer/models.py",
+      "bases": [],
+      "line_number": 176,
+      "field_annotations": [
+        "RoiImage",
+        "FastQualityMetrics",
+        "float",
+        "bool",
+        "np.ndarray"
+      ],
+      "imported_in": [
+        "consumer/models.py",
+        "consumer/ops_quality_rich.py",
+        "producer/__init__.py",
+        "producer/buffer.py",
+        "producer/ops_quality_fast.py",
+        "scripts/golden_crops_generator.py",
+        "scripts/run_golden_comparison_grid.py",
+        "scripts/run_golden_ocr_pipeline.py",
+        "scripts/run_golden_parseq.py",
+        "scripts/sweep_photometric_parseq.py",
+        "tests/conftest_producer.py",
+        "tests/test_batch_select.py",
+        "tests/test_preprocess.py",
+        "tests/test_producer_buffer.py",
+        "tests/test_recipe.py"
+      ]
+    },
+    "IdBin": {
+      "defined_in": "producer/models.py",
+      "bases": [],
+      "line_number": 191,
+      "field_annotations": [
+        "TrackId",
+        "list[RoiFastQuality]",
+        "int",
+        "int",
+        "int",
+        "int"
+      ],
+      "imported_in": [
+        "producer/__init__.py",
+        "producer/buffer.py",
+        "tests/conftest_producer.py"
+      ]
+    },
+    "BinSnapshot": {
+      "defined_in": "producer/models.py",
+      "bases": [],
+      "line_number": 212,
+      "field_annotations": [
+        "TrackId",
+        "int",
+        "list[RoiFastQuality]",
+        "int"
+      ],
+      "imported_in": [
+        "consumer/ops_quality_rich.py",
+        "consumer/ops_scheduler.py",
+        "producer/__init__.py",
+        "producer/buffer.py",
+        "producer/pipeline.py",
+        "tests/conftest_producer.py"
+      ]
+    },
+    "BufferStats": {
+      "defined_in": "producer/models.py",
+      "bases": [],
+      "line_number": 231,
+      "field_annotations": [
+        "TrackId",
+        "int",
+        "int",
+        "int",
+        "int",
+        "int",
+        "int",
+        "int",
+        "int"
+      ],
+      "imported_in": [
+        "producer/__init__.py",
+        "producer/buffer.py",
+        "producer/pipeline.py",
+        "tests/conftest_producer.py",
+        "tests/test_producer_buffer.py"
+      ]
+    },
+    "PercentileWindow": {
+      "defined_in": "producer/models.py",
+      "bases": [],
+      "line_number": 251,
+      "field_annotations": [
+        "int",
+        "deque[float]"
+      ],
+      "imported_in": [
+        "tests/test_producer_types.py"
+      ]
+    },
+    "FrameResult": {
+      "defined_in": "producer/models.py",
+      "bases": [],
+      "line_number": 301,
+      "field_annotations": [
+        "int",
+        "int | None",
+        "int",
+        "int",
+        "int",
+        "int",
+        "int",
+        "int",
+        "int",
+        "int",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "bool",
+        "float",
+        "str | None"
+      ],
+      "imported_in": [
+        "producer/__init__.py",
+        "producer/pipeline.py",
+        "tests/conftest_producer.py",
+        "tests/test_corner_cnn.py",
+        "tests/test_producer_pipeline.py"
+      ]
+    },
+    "PipelineStats": {
+      "defined_in": "producer/models.py",
+      "bases": [],
+      "line_number": 337,
+      "field_annotations": [
+        "int",
+        "int",
+        "int",
+        "int",
+        "int",
+        "int",
+        "int",
+        "int",
+        "int",
+        "int",
+        "int",
+        "int",
+        "int",
+        "int",
+        "int",
+        "int",
+        "int",
+        "float",
+        "float",
+        "float",
+        "int",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "int",
+        "int",
+        "str | None",
+        "int",
+        "dict[str, PercentileWindow]",
+        "int"
+      ],
+      "imported_in": [
+        "producer/__init__.py",
+        "producer/pipeline.py",
+        "tests/test_corner_cnn.py",
+        "tests/test_producer_types.py"
+      ]
+    },
+    "CornerCnnOutput": {
+      "defined_in": "producer/ops_corner_cnn.py",
+      "bases": [],
+      "line_number": 43,
+      "field_annotations": [
+        "list[tuple[float, float]] | None",
+        "list[float] | None"
+      ],
+      "imported_in": [
+        "tests/test_corner_cnn.py"
+      ]
+    },
+    "CornerCnnPredictor": {
+      "defined_in": "producer/ops_corner_cnn.py",
+      "bases": [],
+      "line_number": 56,
+      "field_annotations": [],
+      "imported_in": [
+        "producer/pipeline.py",
+        "tests/test_corner_cnn.py"
+      ]
+    },
+    "FrameSampler": {
+      "defined_in": "producer/ops_detection.py",
+      "bases": [],
+      "line_number": 26,
+      "field_annotations": [],
+      "imported_in": [
+        "producer/__init__.py",
+        "producer/pipeline.py",
+        "tests/test_producer_pipeline.py"
+      ]
+    },
+    "YoloDetector": {
+      "defined_in": "producer/ops_detection.py",
+      "bases": [],
+      "line_number": 41,
+      "field_annotations": [],
+      "imported_in": [
+        "producer/__init__.py",
+        "producer/pipeline.py"
+      ]
+    },
+    "PlateTracker": {
+      "defined_in": "producer/ops_tracking.py",
+      "bases": [],
+      "line_number": 492,
+      "field_annotations": [],
+      "imported_in": [
+        "producer/__init__.py",
+        "producer/pipeline.py",
+        "tests/test_producer_tracking.py"
+      ]
+    },
+    "NonBlockingQueueHandler": {
+      "defined_in": "producer/pipeline.py",
+      "bases": [
+        "logging.handlers.QueueHandler"
+      ],
+      "line_number": 34,
+      "field_annotations": [],
+      "imported_in": [
+        "tests/test_producer_pipeline.py"
+      ]
+    },
+    "JSONLFormatter": {
+      "defined_in": "producer/pipeline.py",
+      "bases": [
+        "logging.Formatter"
+      ],
+      "line_number": 63,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "ProducerPipeline": {
+      "defined_in": "producer/pipeline.py",
+      "bases": [],
+      "line_number": 266,
+      "field_annotations": [],
+      "imported_in": [
+        "producer/__init__.py",
+        "tests/test_producer_pipeline.py"
+      ]
+    },
+    "TestJsonIO": {
+      "defined_in": "tests/test_annotation_tool.py",
+      "bases": [],
+      "line_number": 64,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestCornerDataStructure": {
+      "defined_in": "tests/test_annotation_tool.py",
+      "bases": [],
+      "line_number": 111,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestListImages": {
+      "defined_in": "tests/test_annotation_tool.py",
+      "bases": [],
+      "line_number": 136,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestResumeLogic": {
+      "defined_in": "tests/test_annotation_tool.py",
+      "bases": [],
+      "line_number": 163,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestAnnotationState": {
+      "defined_in": "tests/test_annotation_tool.py",
+      "bases": [],
+      "line_number": 205,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestSplitGeneration": {
+      "defined_in": "tests/test_annotation_tool.py",
+      "bases": [],
+      "line_number": 275,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestCLIParsing": {
+      "defined_in": "tests/test_annotation_tool.py",
+      "bases": [],
+      "line_number": 413,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestNormalizeMetric": {
+      "defined_in": "tests/test_batch_select.py",
+      "bases": [],
+      "line_number": 231,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestEligibilityGate": {
+      "defined_in": "tests/test_batch_select.py",
+      "bases": [],
+      "line_number": 268,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestOcrLikelihoodScore": {
+      "defined_in": "tests/test_batch_select.py",
+      "bases": [],
+      "line_number": 315,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestChunk01ConfigValidation": {
+      "defined_in": "tests/test_batch_select.py",
+      "bases": [],
+      "line_number": 400,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestAnchorSelection": {
+      "defined_in": "tests/test_batch_select.py",
+      "bases": [],
+      "line_number": 482,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestPoseDistance": {
+      "defined_in": "tests/test_batch_select.py",
+      "bases": [],
+      "line_number": 554,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestDiversityFill": {
+      "defined_in": "tests/test_batch_select.py",
+      "bases": [],
+      "line_number": 647,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestChunk02ConfigValidation": {
+      "defined_in": "tests/test_batch_select.py",
+      "bases": [],
+      "line_number": 775,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestUpsideScore": {
+      "defined_in": "tests/test_batch_select.py",
+      "bases": [],
+      "line_number": 912,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestEnhancementSelection": {
+      "defined_in": "tests/test_batch_select.py",
+      "bases": [],
+      "line_number": 966,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestChunk03ConfigValidation": {
+      "defined_in": "tests/test_batch_select.py",
+      "bases": [],
+      "line_number": 1031,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestPackaging": {
+      "defined_in": "tests/test_batch_select.py",
+      "bases": [],
+      "line_number": 1127,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestLogging": {
+      "defined_in": "tests/test_batch_select.py",
+      "bases": [],
+      "line_number": 1244,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestE2E": {
+      "defined_in": "tests/test_batch_select.py",
+      "bases": [],
+      "line_number": 1415,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestExportsAndCleanup": {
+      "defined_in": "tests/test_batch_select.py",
+      "bases": [],
+      "line_number": 1642,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestE2EInvariants": {
+      "defined_in": "tests/test_batch_select.py",
+      "bases": [],
+      "line_number": 1663,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestPassBIntegration": {
+      "defined_in": "tests/test_batch_select.py",
+      "bases": [],
+      "line_number": 1724,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestPassBErrorRecovery": {
+      "defined_in": "tests/test_batch_select.py",
+      "bases": [],
+      "line_number": 2001,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestPassBEdgeCases": {
+      "defined_in": "tests/test_batch_select.py",
+      "bases": [],
+      "line_number": 2047,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestPassBPerformance": {
+      "defined_in": "tests/test_batch_select.py",
+      "bases": [],
+      "line_number": 2243,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestConfigSensitivityL1": {
+      "defined_in": "tests/test_batch_select.py",
+      "bases": [],
+      "line_number": 2391,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestConfigSensitivityL2": {
+      "defined_in": "tests/test_batch_select.py",
+      "bases": [],
+      "line_number": 2558,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestConfigSensitivityL3": {
+      "defined_in": "tests/test_batch_select.py",
+      "bases": [],
+      "line_number": 2696,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestConfigCornerCnn": {
+      "defined_in": "tests/test_corner_cnn.py",
+      "bases": [],
+      "line_number": 99,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestCornerCnnOutput": {
+      "defined_in": "tests/test_corner_cnn.py",
+      "bases": [],
+      "line_number": 119,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestLetterbox": {
+      "defined_in": "tests/test_corner_cnn.py",
+      "bases": [],
+      "line_number": 140,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestExtractCorners": {
+      "defined_in": "tests/test_corner_cnn.py",
+      "bases": [],
+      "line_number": 230,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestDenormalize": {
+      "defined_in": "tests/test_corner_cnn.py",
+      "bases": [],
+      "line_number": 305,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestConfidenceGate": {
+      "defined_in": "tests/test_corner_cnn.py",
+      "bases": [],
+      "line_number": 375,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestPredictCorners": {
+      "defined_in": "tests/test_corner_cnn.py",
+      "bases": [],
+      "line_number": 431,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestModelFields": {
+      "defined_in": "tests/test_corner_cnn.py",
+      "bases": [],
+      "line_number": 556,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestHardeningImageIntegrity": {
+      "defined_in": "tests/test_corner_cnn.py",
+      "bases": [],
+      "line_number": 584,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestHardeningCnnFailure": {
+      "defined_in": "tests/test_corner_cnn.py",
+      "bases": [],
+      "line_number": 604,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestHardeningCnnDisabled": {
+      "defined_in": "tests/test_corner_cnn.py",
+      "bases": [],
+      "line_number": 644,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestHardeningZeroCrops": {
+      "defined_in": "tests/test_corner_cnn.py",
+      "bases": [],
+      "line_number": 673,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestHardeningLetterboxRoundTrip": {
+      "defined_in": "tests/test_corner_cnn.py",
+      "bases": [],
+      "line_number": 687,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestHardeningE2E": {
+      "defined_in": "tests/test_corner_cnn.py",
+      "bases": [],
+      "line_number": 754,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestCornerHeatmapNetOutputShape": {
+      "defined_in": "tests/test_efficientnet_model.py",
+      "bases": [],
+      "line_number": 6,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestCornerHeatmapNetActivations": {
+      "defined_in": "tests/test_efficientnet_model.py",
+      "bases": [],
+      "line_number": 36,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestCornerHeatmapNetWeightInit": {
+      "defined_in": "tests/test_efficientnet_model.py",
+      "bases": [],
+      "line_number": 55,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestCornerHeatmapNetParamGroups": {
+      "defined_in": "tests/test_efficientnet_model.py",
+      "bases": [],
+      "line_number": 112,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestGetDevice": {
+      "defined_in": "tests/test_efficientnet_train.py",
+      "bases": [],
+      "line_number": 52,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestBuildOptimizer": {
+      "defined_in": "tests/test_efficientnet_train.py",
+      "bases": [],
+      "line_number": 74,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestFreezeUnfreeze": {
+      "defined_in": "tests/test_efficientnet_train.py",
+      "bases": [],
+      "line_number": 96,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestBuildScheduler": {
+      "defined_in": "tests/test_efficientnet_train.py",
+      "bases": [],
+      "line_number": 116,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestCheckUnfreeze": {
+      "defined_in": "tests/test_efficientnet_train.py",
+      "bases": [],
+      "line_number": 162,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestBuildHemSampler": {
+      "defined_in": "tests/test_efficientnet_train.py",
+      "bases": [],
+      "line_number": 209,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestCheckPhaseAdvance": {
+      "defined_in": "tests/test_efficientnet_train.py",
+      "bases": [],
+      "line_number": 235,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestCheckpoint": {
+      "defined_in": "tests/test_efficientnet_train.py",
+      "bases": [],
+      "line_number": 270,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestPollConfig": {
+      "defined_in": "tests/test_efficientnet_train.py",
+      "bases": [],
+      "line_number": 335,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestEvidenceFormation": {
+      "defined_in": "tests/test_ocr_aggregator.py",
+      "bases": [],
+      "line_number": 90,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestQualityWeights": {
+      "defined_in": "tests/test_ocr_aggregator.py",
+      "bases": [],
+      "line_number": 286,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestEosHazard": {
+      "defined_in": "tests/test_ocr_aggregator.py",
+      "bases": [],
+      "line_number": 452,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestLengthAggregation": {
+      "defined_in": "tests/test_ocr_aggregator.py",
+      "bases": [],
+      "line_number": 584,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestCharAggregation": {
+      "defined_in": "tests/test_ocr_aggregator.py",
+      "bases": [],
+      "line_number": 806,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestDuplicateOverride": {
+      "defined_in": "tests/test_ocr_aggregator.py",
+      "bases": [],
+      "line_number": 1054,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestScoring": {
+      "defined_in": "tests/test_ocr_aggregator.py",
+      "bases": [],
+      "line_number": 1413,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestHypothesisBank": {
+      "defined_in": "tests/test_ocr_aggregator.py",
+      "bases": [],
+      "line_number": 1599,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestConfidence": {
+      "defined_in": "tests/test_ocr_aggregator.py",
+      "bases": [],
+      "line_number": 1999,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestDone": {
+      "defined_in": "tests/test_ocr_aggregator.py",
+      "bases": [],
+      "line_number": 2136,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestCaTiebreak": {
+      "defined_in": "tests/test_ocr_aggregator.py",
+      "bases": [],
+      "line_number": 2459,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestPipeline": {
+      "defined_in": "tests/test_ocr_aggregator.py",
+      "bases": [],
+      "line_number": 2649,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestGoldenExamples": {
+      "defined_in": "tests/test_ocr_aggregator.py",
+      "bases": [],
+      "line_number": 3012,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestThresholdBoundaries": {
+      "defined_in": "tests/test_ocr_aggregator.py",
+      "bases": [],
+      "line_number": 3526,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestProperties": {
+      "defined_in": "tests/test_ocr_aggregator.py",
+      "bases": [],
+      "line_number": 4069,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestScenarioMatrix": {
+      "defined_in": "tests/test_ocr_aggregator.py",
+      "bases": [],
+      "line_number": 4348,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestFailureLogging": {
+      "defined_in": "tests/test_ocr_aggregator.py",
+      "bases": [],
+      "line_number": 4873,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestComputeCommitScore": {
+      "defined_in": "tests/test_ocr_queue.py",
+      "bases": [],
+      "line_number": 93,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestEvaluateCommitGate": {
+      "defined_in": "tests/test_ocr_queue.py",
+      "bases": [],
+      "line_number": 187,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestSubmitCandidate": {
+      "defined_in": "tests/test_ocr_queue.py",
+      "bases": [],
+      "line_number": 337,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestPullNext": {
+      "defined_in": "tests/test_ocr_queue.py",
+      "bases": [],
+      "line_number": 526,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestFinishCommit": {
+      "defined_in": "tests/test_ocr_queue.py",
+      "bases": [],
+      "line_number": 692,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestMarkDone": {
+      "defined_in": "tests/test_ocr_queue.py",
+      "bases": [],
+      "line_number": 796,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestLifecycle": {
+      "defined_in": "tests/test_ocr_queue.py",
+      "bases": [],
+      "line_number": 890,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestGetMetrics": {
+      "defined_in": "tests/test_ocr_queue.py",
+      "bases": [],
+      "line_number": 1106,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestEdgeCasesChunk04": {
+      "defined_in": "tests/test_ocr_queue.py",
+      "bases": [],
+      "line_number": 1152,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestMetricsIntegrity": {
+      "defined_in": "tests/test_ocr_queue.py",
+      "bases": [],
+      "line_number": 1227,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestMultiTrackIntegration": {
+      "defined_in": "tests/test_ocr_queue.py",
+      "bases": [],
+      "line_number": 1338,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestConfigSensitivity": {
+      "defined_in": "tests/test_ocr_queue.py",
+      "bases": [],
+      "line_number": 1476,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestErrorRecovery": {
+      "defined_in": "tests/test_ocr_queue.py",
+      "bases": [],
+      "line_number": 1602,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestNanInfGuard": {
+      "defined_in": "tests/test_ocr_queue.py",
+      "bases": [],
+      "line_number": 1776,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestEvictionMechanics": {
+      "defined_in": "tests/test_ocr_queue.py",
+      "bases": [],
+      "line_number": 1827,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestIdempotency": {
+      "defined_in": "tests/test_ocr_queue.py",
+      "bases": [],
+      "line_number": 1988,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestDocstring": {
+      "defined_in": "tests/test_ocr_queue.py",
+      "bases": [],
+      "line_number": 2024,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestNanLifecycleIntegration": {
+      "defined_in": "tests/test_ocr_queue.py",
+      "bases": [],
+      "line_number": 2038,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestEvictionDuringLifecycle": {
+      "defined_in": "tests/test_ocr_queue.py",
+      "bases": [],
+      "line_number": 2127,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestFullIntegrationChunk05": {
+      "defined_in": "tests/test_ocr_queue.py",
+      "bases": [],
+      "line_number": 2218,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestMaxDoneMetricsSensitivity": {
+      "defined_in": "tests/test_ocr_queue.py",
+      "bases": [],
+      "line_number": 2315,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestRegressionChunk05": {
+      "defined_in": "tests/test_ocr_queue.py",
+      "bases": [],
+      "line_number": 2349,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestStressChunk05": {
+      "defined_in": "tests/test_ocr_queue.py",
+      "bases": [],
+      "line_number": 2372,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestBoundaryConditionsChunk05": {
+      "defined_in": "tests/test_ocr_queue.py",
+      "bases": [],
+      "line_number": 2436,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestCommitRecordExtensions": {
+      "defined_in": "tests/test_ocr_queue.py",
+      "bases": [],
+      "line_number": 2487,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestOcrWorkItemExtensions": {
+      "defined_in": "tests/test_ocr_queue.py",
+      "bases": [],
+      "line_number": 2545,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestDuplicateGroupsFlow": {
+      "defined_in": "tests/test_ocr_queue.py",
+      "bases": [],
+      "line_number": 2600,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestPerRoiQualityFlow": {
+      "defined_in": "tests/test_ocr_queue.py",
+      "bases": [],
+      "line_number": 2658,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestFailCommit": {
+      "defined_in": "tests/test_ocr_queue.py",
+      "bases": [],
+      "line_number": 2713,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestInFlightTimeout": {
+      "defined_in": "tests/test_ocr_queue.py",
+      "bases": [],
+      "line_number": 2822,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestNanGuardProperty": {
+      "defined_in": "tests/test_ocr_queue.py",
+      "bases": [],
+      "line_number": 2888,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestParseqConfigDefaults": {
+      "defined_in": "tests/test_parseq.py",
+      "bases": [],
+      "line_number": 107,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestParseqConfigValidation": {
+      "defined_in": "tests/test_parseq.py",
+      "bases": [],
+      "line_number": 133,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestLoadVocab": {
+      "defined_in": "tests/test_parseq.py",
+      "bases": [],
+      "line_number": 168,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestBuildAllowedIndices": {
+      "defined_in": "tests/test_parseq.py",
+      "bases": [],
+      "line_number": 231,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestParseqInferenceResult": {
+      "defined_in": "tests/test_parseq.py",
+      "bases": [],
+      "line_number": 294,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestFactoryFunctions": {
+      "defined_in": "tests/test_parseq.py",
+      "bases": [],
+      "line_number": 334,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestParseqNormalization": {
+      "defined_in": "tests/test_parseq.py",
+      "bases": [],
+      "line_number": 389,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestParseqBgrToRgb": {
+      "defined_in": "tests/test_parseq.py",
+      "bases": [],
+      "line_number": 427,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestParseqVocabFilter": {
+      "defined_in": "tests/test_parseq.py",
+      "bases": [],
+      "line_number": 444,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestParseqTemperature": {
+      "defined_in": "tests/test_parseq.py",
+      "bases": [],
+      "line_number": 467,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestParseqSoftmax": {
+      "defined_in": "tests/test_parseq.py",
+      "bases": [],
+      "line_number": 519,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestParseqTruncation": {
+      "defined_in": "tests/test_parseq.py",
+      "bases": [],
+      "line_number": 540,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestParseqNanInfDetection": {
+      "defined_in": "tests/test_parseq.py",
+      "bases": [],
+      "line_number": 552,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestParseqMissingEngine": {
+      "defined_in": "tests/test_parseq.py",
+      "bases": [],
+      "line_number": 572,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestParseqEngineGpu": {
+      "defined_in": "tests/test_parseq.py",
+      "bases": [],
+      "line_number": 600,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestOcrWorkerTickResult": {
+      "defined_in": "tests/test_parseq.py",
+      "bases": [],
+      "line_number": 777,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestIngestAndInfer": {
+      "defined_in": "tests/test_parseq.py",
+      "bases": [],
+      "line_number": 813,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestOcrWorkerTick": {
+      "defined_in": "tests/test_parseq.py",
+      "bases": [],
+      "line_number": 877,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestNoOrphan": {
+      "defined_in": "tests/test_parseq.py",
+      "bases": [],
+      "line_number": 995,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestIngestionLogging": {
+      "defined_in": "tests/test_parseq.py",
+      "bases": [],
+      "line_number": 1073,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestFullSystemIntegration": {
+      "defined_in": "tests/test_parseq.py",
+      "bases": [],
+      "line_number": 1149,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestBufferInit": {
+      "defined_in": "tests/test_producer_buffer.py",
+      "bases": [],
+      "line_number": 84,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestBufferInsertGates": {
+      "defined_in": "tests/test_producer_buffer.py",
+      "bases": [],
+      "line_number": 105,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestBufferQualityGate": {
+      "defined_in": "tests/test_producer_buffer.py",
+      "bases": [],
+      "line_number": 147,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestBufferInsertCases": {
+      "defined_in": "tests/test_producer_buffer.py",
+      "bases": [],
+      "line_number": 243,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestBufferPostInsert": {
+      "defined_in": "tests/test_producer_buffer.py",
+      "bases": [],
+      "line_number": 334,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestBufferProperties": {
+      "defined_in": "tests/test_producer_buffer.py",
+      "bases": [],
+      "line_number": 404,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestBufferSnapshot": {
+      "defined_in": "tests/test_producer_buffer.py",
+      "bases": [],
+      "line_number": 534,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestBufferBatchRetrieval": {
+      "defined_in": "tests/test_producer_buffer.py",
+      "bases": [],
+      "line_number": 607,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestBufferEviction": {
+      "defined_in": "tests/test_producer_buffer.py",
+      "bases": [],
+      "line_number": 669,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestBufferQueries": {
+      "defined_in": "tests/test_producer_buffer.py",
+      "bases": [],
+      "line_number": 735,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestComputePaddedBbox": {
+      "defined_in": "tests/test_producer_cropping.py",
+      "bases": [],
+      "line_number": 49,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestExtractCropFromBbox": {
+      "defined_in": "tests/test_producer_cropping.py",
+      "bases": [],
+      "line_number": 254,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestAdaptiveResizeCrop": {
+      "defined_in": "tests/test_producer_cropping.py",
+      "bases": [],
+      "line_number": 344,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestValidateCropDimensions": {
+      "defined_in": "tests/test_producer_cropping.py",
+      "bases": [],
+      "line_number": 459,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestCropTrackRoi": {
+      "defined_in": "tests/test_producer_cropping.py",
+      "bases": [],
+      "line_number": 496,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestCropTracks": {
+      "defined_in": "tests/test_producer_cropping.py",
+      "bases": [],
+      "line_number": 646,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestBboxToPosition": {
+      "defined_in": "tests/test_producer_geometry.py",
+      "bases": [],
+      "line_number": 30,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestPositionToBbox": {
+      "defined_in": "tests/test_producer_geometry.py",
+      "bases": [],
+      "line_number": 62,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestRoundtrip": {
+      "defined_in": "tests/test_producer_geometry.py",
+      "bases": [],
+      "line_number": 71,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestComputeIou": {
+      "defined_in": "tests/test_producer_geometry.py",
+      "bases": [],
+      "line_number": 94,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestComputeAspectRatio": {
+      "defined_in": "tests/test_producer_geometry.py",
+      "bases": [],
+      "line_number": 155,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestComputeIouMatrix": {
+      "defined_in": "tests/test_producer_geometry.py",
+      "bases": [],
+      "line_number": 179,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestFilterGeometricTracking": {
+      "defined_in": "tests/test_producer_geometry.py",
+      "bases": [],
+      "line_number": 226,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestFilterGeometricDetection": {
+      "defined_in": "tests/test_producer_geometry.py",
+      "bases": [],
+      "line_number": 321,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestFrameSampler": {
+      "defined_in": "tests/test_producer_pipeline.py",
+      "bases": [],
+      "line_number": 108,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestNonBlockingQueueHandler": {
+      "defined_in": "tests/test_producer_pipeline.py",
+      "bases": [],
+      "line_number": 191,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestDetectPlateRois": {
+      "defined_in": "tests/test_producer_pipeline.py",
+      "bases": [],
+      "line_number": 232,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestProducerPipeline": {
+      "defined_in": "tests/test_producer_pipeline.py",
+      "bases": [],
+      "line_number": 316,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestCornerCnnPath": {
+      "defined_in": "tests/test_producer_pipeline.py",
+      "bases": [],
+      "line_number": 463,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestErrorAndLifecycle": {
+      "defined_in": "tests/test_producer_pipeline.py",
+      "bases": [],
+      "line_number": 538,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestAnalyzeRoisBatch": {
+      "defined_in": "tests/test_producer_quality.py",
+      "bases": [],
+      "line_number": 87,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestFocusMetric": {
+      "defined_in": "tests/test_producer_quality.py",
+      "bases": [],
+      "line_number": 140,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestBrightnessMetric": {
+      "defined_in": "tests/test_producer_quality.py",
+      "bases": [],
+      "line_number": 168,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestContrastMetric": {
+      "defined_in": "tests/test_producer_quality.py",
+      "bases": [],
+      "line_number": 193,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestOverExposedMetric": {
+      "defined_in": "tests/test_producer_quality.py",
+      "bases": [],
+      "line_number": 213,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestUnderExposedMetric": {
+      "defined_in": "tests/test_producer_quality.py",
+      "bases": [],
+      "line_number": 238,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestBandEdgeMetric": {
+      "defined_in": "tests/test_producer_quality.py",
+      "bases": [],
+      "line_number": 257,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestGradientHistogram": {
+      "defined_in": "tests/test_producer_quality.py",
+      "bases": [],
+      "line_number": 277,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestQualityScore": {
+      "defined_in": "tests/test_producer_quality.py",
+      "bases": [],
+      "line_number": 331,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestHardGate": {
+      "defined_in": "tests/test_producer_quality.py",
+      "bases": [],
+      "line_number": 373,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestThumbnail": {
+      "defined_in": "tests/test_producer_quality.py",
+      "bases": [],
+      "line_number": 458,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestEstimateCameraMotion": {
+      "defined_in": "tests/test_producer_tracking.py",
+      "bases": [],
+      "line_number": 63,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestPredictTrackAlphaBeta": {
+      "defined_in": "tests/test_producer_tracking.py",
+      "bases": [],
+      "line_number": 104,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestCheckVelocityConsistency": {
+      "defined_in": "tests/test_producer_tracking.py",
+      "bases": [],
+      "line_number": 163,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestUpdateTrackState": {
+      "defined_in": "tests/test_producer_tracking.py",
+      "bases": [],
+      "line_number": 225,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestInitializeNewTrack": {
+      "defined_in": "tests/test_producer_tracking.py",
+      "bases": [],
+      "line_number": 354,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestCleanupLostTracks": {
+      "defined_in": "tests/test_producer_tracking.py",
+      "bases": [],
+      "line_number": 400,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestPlateTrackerIntegration": {
+      "defined_in": "tests/test_producer_tracking.py",
+      "bases": [],
+      "line_number": 445,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestTrackId": {
+      "defined_in": "tests/test_producer_types.py",
+      "bases": [],
+      "line_number": 46,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestLoggingMode": {
+      "defined_in": "tests/test_producer_types.py",
+      "bases": [],
+      "line_number": 63,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestDetection": {
+      "defined_in": "tests/test_producer_types.py",
+      "bases": [],
+      "line_number": 88,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestTrack": {
+      "defined_in": "tests/test_producer_types.py",
+      "bases": [],
+      "line_number": 120,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestDetectorOutput": {
+      "defined_in": "tests/test_producer_types.py",
+      "bases": [],
+      "line_number": 178,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestTrackerOutput": {
+      "defined_in": "tests/test_producer_types.py",
+      "bases": [],
+      "line_number": 199,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestRoiImage": {
+      "defined_in": "tests/test_producer_types.py",
+      "bases": [],
+      "line_number": 221,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestFastQualityMetrics": {
+      "defined_in": "tests/test_producer_types.py",
+      "bases": [],
+      "line_number": 241,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestRoiFastQuality": {
+      "defined_in": "tests/test_producer_types.py",
+      "bases": [],
+      "line_number": 256,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestIdBin": {
+      "defined_in": "tests/test_producer_types.py",
+      "bases": [],
+      "line_number": 277,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestBinSnapshot": {
+      "defined_in": "tests/test_producer_types.py",
+      "bases": [],
+      "line_number": 300,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestBufferStats": {
+      "defined_in": "tests/test_producer_types.py",
+      "bases": [],
+      "line_number": 322,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestPercentileWindow": {
+      "defined_in": "tests/test_producer_types.py",
+      "bases": [],
+      "line_number": 376,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestPipelineStats": {
+      "defined_in": "tests/test_producer_types.py",
+      "bases": [],
+      "line_number": 463,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestFrameResult": {
+      "defined_in": "tests/test_producer_types.py",
+      "bases": [],
+      "line_number": 542,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestProducerConfig": {
+      "defined_in": "tests/test_producer_types.py",
+      "bases": [],
+      "line_number": 562,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestLoadProducerConfig": {
+      "defined_in": "tests/test_producer_types.py",
+      "bases": [],
+      "line_number": 599,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestModelOutputs": {
+      "defined_in": "tests/test_production_training.py",
+      "bases": [],
+      "line_number": 174,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestProductionLoss": {
+      "defined_in": "tests/test_production_training.py",
+      "bases": [],
+      "line_number": 250,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestEMA": {
+      "defined_in": "tests/test_production_training.py",
+      "bases": [],
+      "line_number": 307,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestDataPipeline": {
+      "defined_in": "tests/test_production_training.py",
+      "bases": [],
+      "line_number": 404,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestAugmentationIntegration": {
+      "defined_in": "tests/test_production_training.py",
+      "bases": [],
+      "line_number": 499,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestEndToEnd": {
+      "defined_in": "tests/test_production_training.py",
+      "bases": [],
+      "line_number": 620,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestSamplerVerification": {
+      "defined_in": "tests/test_production_training.py",
+      "bases": [],
+      "line_number": 709,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestRecipeConfig": {
+      "defined_in": "tests/test_recipe.py",
+      "bases": [],
+      "line_number": 145,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestRecipeConfigValidation": {
+      "defined_in": "tests/test_recipe.py",
+      "bases": [],
+      "line_number": 220,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestRecipeDataclasses": {
+      "defined_in": "tests/test_recipe.py",
+      "bases": [],
+      "line_number": 285,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestRecipeSchema": {
+      "defined_in": "tests/test_recipe.py",
+      "bases": [],
+      "line_number": 357,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestPlanGeometry": {
+      "defined_in": "tests/test_recipe.py",
+      "bases": [],
+      "line_number": 428,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestPlanExposure": {
+      "defined_in": "tests/test_recipe.py",
+      "bases": [],
+      "line_number": 459,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestPlanContrast": {
+      "defined_in": "tests/test_recipe.py",
+      "bases": [],
+      "line_number": 535,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestPlanDenoiseSharpen": {
+      "defined_in": "tests/test_recipe.py",
+      "bases": [],
+      "line_number": 575,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestPlanClahe": {
+      "defined_in": "tests/test_recipe.py",
+      "bases": [],
+      "line_number": 680,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestGenerateRecipeTensor": {
+      "defined_in": "tests/test_recipe.py",
+      "bases": [],
+      "line_number": 839,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestShadowOverlay": {
+      "defined_in": "tests/test_synthetic_data.py",
+      "bases": [],
+      "line_number": 167,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestGlareSpecular": {
+      "defined_in": "tests/test_synthetic_data.py",
+      "bases": [],
+      "line_number": 198,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestColorTemperature": {
+      "defined_in": "tests/test_synthetic_data.py",
+      "bases": [],
+      "line_number": 221,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestDirectionalMotionBlur": {
+      "defined_in": "tests/test_synthetic_data.py",
+      "bases": [],
+      "line_number": 242,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestPoissonNoise": {
+      "defined_in": "tests/test_synthetic_data.py",
+      "bases": [],
+      "line_number": 263,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestSensorBanding": {
+      "defined_in": "tests/test_synthetic_data.py",
+      "bases": [],
+      "line_number": 286,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestDefocusBlur": {
+      "defined_in": "tests/test_synthetic_data.py",
+      "bases": [],
+      "line_number": 313,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestNewAugmentationsInPipeline": {
+      "defined_in": "tests/test_synthetic_data.py",
+      "bases": [],
+      "line_number": 335,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestCompositeOnVehicleRear": {
+      "defined_in": "tests/test_synthetic_data.py",
+      "bases": [],
+      "line_number": 426,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestCompositeOnScenePatch": {
+      "defined_in": "tests/test_synthetic_data.py",
+      "bases": [],
+      "line_number": 516,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestValidateComposite": {
+      "defined_in": "tests/test_synthetic_data.py",
+      "bases": [],
+      "line_number": 577,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestDataLeakage": {
+      "defined_in": "tests/test_synthetic_data.py",
+      "bases": [],
+      "line_number": 630,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestAnnotationFormat": {
+      "defined_in": "tests/test_synthetic_data.py",
+      "bases": [],
+      "line_number": 683,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestVisualVerification": {
+      "defined_in": "tests/test_synthetic_data.py",
+      "bases": [],
+      "line_number": 822,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestGaussianFeathering": {
+      "defined_in": "tests/test_synthetic_data.py",
+      "bases": [],
+      "line_number": 1051,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestLightingMatching": {
+      "defined_in": "tests/test_synthetic_data.py",
+      "bases": [],
+      "line_number": 1083,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestPostCompositeDegradation": {
+      "defined_in": "tests/test_synthetic_data.py",
+      "bases": [],
+      "line_number": 1127,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestSizeNormalization": {
+      "defined_in": "tests/test_synthetic_data.py",
+      "bases": [],
+      "line_number": 1152,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestPhaseNone": {
+      "defined_in": "tests/test_training_augmentations.py",
+      "bases": [],
+      "line_number": 39,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestHorizontalFlip": {
+      "defined_in": "tests/test_training_augmentations.py",
+      "bases": [],
+      "line_number": 54,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestBoundsCheck": {
+      "defined_in": "tests/test_training_augmentations.py",
+      "bases": [],
+      "line_number": 105,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestRotation": {
+      "defined_in": "tests/test_training_augmentations.py",
+      "bases": [],
+      "line_number": 151,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestNightSimulation": {
+      "defined_in": "tests/test_training_augmentations.py",
+      "bases": [],
+      "line_number": 179,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestPerspective": {
+      "defined_in": "tests/test_training_augmentations.py",
+      "bases": [],
+      "line_number": 262,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestExcludedAugmentations": {
+      "defined_in": "tests/test_training_augmentations.py",
+      "bases": [],
+      "line_number": 293,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestCornerOrderPreservation": {
+      "defined_in": "tests/test_training_augmentations.py",
+      "bases": [],
+      "line_number": 320,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestComposedTransformCornerTracking": {
+      "defined_in": "tests/test_training_augmentations.py",
+      "bases": [],
+      "line_number": 346,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestTrainingConfigDefaults": {
+      "defined_in": "tests/test_training_config.py",
+      "bases": [],
+      "line_number": 6,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestAugmentationPhase": {
+      "defined_in": "tests/test_training_config.py",
+      "bases": [],
+      "line_number": 37,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestTrainingConfigAugFields": {
+      "defined_in": "tests/test_training_config.py",
+      "bases": [],
+      "line_number": 56,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestOrderKeypointsByAngle": {
+      "defined_in": "tests/test_training_config.py",
+      "bases": [],
+      "line_number": 113,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestConsumerBackwardCompat": {
+      "defined_in": "tests/test_training_config.py",
+      "bases": [],
+      "line_number": 135,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestLetterboxCrop": {
+      "defined_in": "tests/test_training_dataset.py",
+      "bases": [],
+      "line_number": 74,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestCornersToLetterbox": {
+      "defined_in": "tests/test_training_dataset.py",
+      "bases": [],
+      "line_number": 130,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestGenerateHeatmapTarget": {
+      "defined_in": "tests/test_training_dataset.py",
+      "bases": [],
+      "line_number": 156,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestGenerateOffsetTarget": {
+      "defined_in": "tests/test_training_dataset.py",
+      "bases": [],
+      "line_number": 230,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestPlateCornerDataset": {
+      "defined_in": "tests/test_training_dataset.py",
+      "bases": [],
+      "line_number": 310,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestComputeCPE": {
+      "defined_in": "tests/test_training_evaluate.py",
+      "bases": [],
+      "line_number": 62,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestComputePCK": {
+      "defined_in": "tests/test_training_evaluate.py",
+      "bases": [],
+      "line_number": 93,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestExtractCornersFromHeatmap": {
+      "defined_in": "tests/test_training_evaluate.py",
+      "bases": [],
+      "line_number": 118,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestExtractGTCornersRoundtrip": {
+      "defined_in": "tests/test_training_evaluate.py",
+      "bases": [],
+      "line_number": 195,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestEvaluateBatch": {
+      "defined_in": "tests/test_training_evaluate.py",
+      "bases": [],
+      "line_number": 218,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestVisualization": {
+      "defined_in": "tests/test_training_evaluate.py",
+      "bases": [],
+      "line_number": 267,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "DummyModel": {
+      "defined_in": "tests/test_training_evaluate.py",
+      "bases": [
+        "torch.nn.Module"
+      ],
+      "line_number": 226,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestConftestFactories": {
+      "defined_in": "tests/test_training_loop.py",
+      "bases": [],
+      "line_number": 30,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestDataLoaderConstruction": {
+      "defined_in": "tests/test_training_loop.py",
+      "bases": [],
+      "line_number": 69,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestTrainNoWandb": {
+      "defined_in": "tests/test_training_loop.py",
+      "bases": [],
+      "line_number": 100,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestMiniTrainLoop": {
+      "defined_in": "tests/test_training_loop.py",
+      "bases": [],
+      "line_number": 121,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestPhaseAdvanceInTraining": {
+      "defined_in": "tests/test_training_loop.py",
+      "bases": [],
+      "line_number": 144,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestBestCheckpointSaved": {
+      "defined_in": "tests/test_training_loop.py",
+      "bases": [],
+      "line_number": 168,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestPeriodicCheckpointSaved": {
+      "defined_in": "tests/test_training_loop.py",
+      "bases": [],
+      "line_number": 190,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestTrainLossSanity": {
+      "defined_in": "tests/test_training_loop.py",
+      "bases": [],
+      "line_number": 212,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestWeightUpdates": {
+      "defined_in": "tests/test_training_loop.py",
+      "bases": [],
+      "line_number": 235,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestResumeFromCheckpoint": {
+      "defined_in": "tests/test_training_loop.py",
+      "bases": [],
+      "line_number": 274,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestPauseResume": {
+      "defined_in": "tests/test_training_loop.py",
+      "bases": [],
+      "line_number": 346,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestTrainRejectsZeroEpochs": {
+      "defined_in": "tests/test_training_loop.py",
+      "bases": [],
+      "line_number": 397,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestFocalLossHeatmap": {
+      "defined_in": "tests/test_training_losses.py",
+      "bases": [],
+      "line_number": 15,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestOffsetLoss": {
+      "defined_in": "tests/test_training_losses.py",
+      "bases": [],
+      "line_number": 72,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestCombinedLoss": {
+      "defined_in": "tests/test_training_losses.py",
+      "bases": [],
+      "line_number": 103,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestNumericalStability": {
+      "defined_in": "tests/test_training_losses.py",
+      "bases": [],
+      "line_number": 154,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestYoloTrainingConfigDefaults": {
+      "defined_in": "tests/test_yolo_config.py",
+      "bases": [],
+      "line_number": 15,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestGetPhase": {
+      "defined_in": "tests/test_yolo_config.py",
+      "bases": [],
+      "line_number": 81,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestGetPhaseAug": {
+      "defined_in": "tests/test_yolo_config.py",
+      "bases": [],
+      "line_number": 126,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestGetPhaseEdgeCases": {
+      "defined_in": "tests/test_yolo_config.py",
+      "bases": [],
+      "line_number": 153,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestGenerateDataYaml": {
+      "defined_in": "tests/test_yolo_config.py",
+      "bases": [],
+      "line_number": 183,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestSetupCheckpoint": {
+      "defined_in": "tests/test_yolo_config.py",
+      "bases": [],
+      "line_number": 265,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestMakeYoloConfig": {
+      "defined_in": "tests/test_yolo_config.py",
+      "bases": [],
+      "line_number": 328,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "_MockModelWithParams": {
+      "defined_in": "tests/test_yolo_curriculum.py",
+      "bases": [
+        "nn.Module"
+      ],
+      "line_number": 47,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "_MockModelWithBN": {
+      "defined_in": "tests/test_yolo_curriculum.py",
+      "bases": [
+        "nn.Module"
+      ],
+      "line_number": 56,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestCurriculumSchedulerInit": {
+      "defined_in": "tests/test_yolo_curriculum.py",
+      "bases": [],
+      "line_number": 77,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestOnEpochStart": {
+      "defined_in": "tests/test_yolo_curriculum.py",
+      "bases": [],
+      "line_number": 101,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestFreezeBackbone": {
+      "defined_in": "tests/test_yolo_curriculum.py",
+      "bases": [],
+      "line_number": 190,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestCurriculumLogging": {
+      "defined_in": "tests/test_yolo_curriculum.py",
+      "bases": [],
+      "line_number": 251,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestYOLOWeightedDatasetInit": {
+      "defined_in": "tests/test_yolo_dataset.py",
+      "bases": [],
+      "line_number": 23,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestUpdateSamplingProbs": {
+      "defined_in": "tests/test_yolo_dataset.py",
+      "bases": [],
+      "line_number": 70,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestApplyDroneAugmentations": {
+      "defined_in": "tests/test_yolo_dataset.py",
+      "bases": [],
+      "line_number": 109,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestDatasetWithRealData": {
+      "defined_in": "tests/test_yolo_dataset.py",
+      "bases": [],
+      "line_number": 201,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestBuildDronePipeline": {
+      "defined_in": "tests/test_yolo_drone_augmentations.py",
+      "bases": [],
+      "line_number": 21,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestDroneGeometryTransforms": {
+      "defined_in": "tests/test_yolo_drone_augmentations.py",
+      "bases": [],
+      "line_number": 93,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestDroneAugDevFixes": {
+      "defined_in": "tests/test_yolo_drone_augmentations.py",
+      "bases": [],
+      "line_number": 157,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestDroneAugOnRealImage": {
+      "defined_in": "tests/test_yolo_drone_augmentations.py",
+      "bases": [],
+      "line_number": 189,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestDroneAugOnSyntheticImage": {
+      "defined_in": "tests/test_yolo_drone_augmentations.py",
+      "bases": [],
+      "line_number": 290,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestExportModelImport": {
+      "defined_in": "tests/test_yolo_export.py",
+      "bases": [],
+      "line_number": 46,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestExportONNX": {
+      "defined_in": "tests/test_yolo_export.py",
+      "bases": [],
+      "line_number": 63,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestExportTRT": {
+      "defined_in": "tests/test_yolo_export.py",
+      "bases": [],
+      "line_number": 140,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestExportValidation": {
+      "defined_in": "tests/test_yolo_export.py",
+      "bases": [],
+      "line_number": 232,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestExportCLI": {
+      "defined_in": "tests/test_yolo_export.py",
+      "bases": [],
+      "line_number": 285,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestExportONNXReal": {
+      "defined_in": "tests/test_yolo_export.py",
+      "bases": [],
+      "line_number": 312,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestConfigToPipelineIntegration": {
+      "defined_in": "tests/test_yolo_integration.py",
+      "bases": [],
+      "line_number": 36,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestCurriculumTrainerIntegration": {
+      "defined_in": "tests/test_yolo_integration.py",
+      "bases": [],
+      "line_number": 76,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestMiningTrainerIntegration": {
+      "defined_in": "tests/test_yolo_integration.py",
+      "bases": [],
+      "line_number": 138,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestRealDataIntegration": {
+      "defined_in": "tests/test_yolo_integration.py",
+      "bases": [],
+      "line_number": 339,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestBaselineWorkflow": {
+      "defined_in": "tests/test_yolo_integration.py",
+      "bases": [],
+      "line_number": 396,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestRealDatasetStructure": {
+      "defined_in": "tests/test_yolo_integration.py",
+      "bases": [],
+      "line_number": 427,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestE2EAugmentation": {
+      "defined_in": "tests/test_yolo_integration.py",
+      "bases": [],
+      "line_number": 477,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestE2ETrainingSmoke": {
+      "defined_in": "tests/test_yolo_integration.py",
+      "bases": [],
+      "line_number": 539,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestDeterminism": {
+      "defined_in": "tests/test_yolo_integration.py",
+      "bases": [],
+      "line_number": 816,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestGPUIntegration": {
+      "defined_in": "tests/test_yolo_integration.py",
+      "bases": [],
+      "line_number": 872,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestCPUFallback": {
+      "defined_in": "tests/test_yolo_integration.py",
+      "bases": [],
+      "line_number": 905,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestComputeDifficulty": {
+      "defined_in": "tests/test_yolo_mining.py",
+      "bases": [],
+      "line_number": 53,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestMiningGuardConditions": {
+      "defined_in": "tests/test_yolo_mining.py",
+      "bases": [],
+      "line_number": 87,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestMiningWeightAssignment": {
+      "defined_in": "tests/test_yolo_mining.py",
+      "bases": [],
+      "line_number": 177,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestMiningWithRealData": {
+      "defined_in": "tests/test_yolo_mining.py",
+      "bases": [],
+      "line_number": 260,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestParseArgs": {
+      "defined_in": "tests/test_yolo_train.py",
+      "bases": [],
+      "line_number": 21,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestBuildConfig": {
+      "defined_in": "tests/test_yolo_train.py",
+      "bases": [],
+      "line_number": 98,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestCallbackWiring": {
+      "defined_in": "tests/test_yolo_train.py",
+      "bases": [],
+      "line_number": 170,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestMainExitsOnMissingCheckpoint": {
+      "defined_in": "tests/test_yolo_train.py",
+      "bases": [],
+      "line_number": 249,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestLPRDetectionTrainerInit": {
+      "defined_in": "tests/test_yolo_trainer.py",
+      "bases": [],
+      "line_number": 57,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestBuildDataset": {
+      "defined_in": "tests/test_yolo_trainer.py",
+      "bases": [],
+      "line_number": 84,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestPhaseTransition": {
+      "defined_in": "tests/test_yolo_trainer.py",
+      "bases": [],
+      "line_number": 156,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "TestUpdateSampleWeights": {
+      "defined_in": "tests/test_yolo_trainer.py",
+      "bases": [],
+      "line_number": 223,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "Args": {
+      "defined_in": "tests/test_yolo_trainer.py",
+      "bases": [],
+      "line_number": 179,
+      "field_annotations": [],
+      "imported_in": []
+    },
+    "AnnotationState": {
+      "defined_in": "tools/corner_annotator/annotate.py",
+      "bases": [],
+      "line_number": 136,
+      "field_annotations": [],
+      "imported_in": [
+        "tests/test_annotation_tool.py"
+      ]
+    },
+    "AugmentationPhase": {
+      "defined_in": "training/config.py",
+      "bases": [
+        "IntEnum"
+      ],
+      "line_number": 7,
+      "field_annotations": [],
+      "imported_in": [
+        "tests/test_efficientnet_train.py",
+        "tests/test_production_training.py",
+        "tests/test_synthetic_data.py",
+        "tests/test_training_augmentations.py",
+        "tests/test_training_config.py",
+        "tests/test_training_loop.py",
+        "tests/test_training_train.py",
+        "training/augmentations.py",
+        "training/dataset.py",
+        "training/efficientnet_b3/train.py",
+        "training/regression/dataset.py",
+        "training/regression/production/train.py",
+        "training/regression/stride2/run.py",
+        "training/regression/train.py",
+        "training/regression/train_ema.py",
+        "training/regression/train_progressive.py",
+        "training/regression/variance/train.py",
+        "training/train.py"
+      ]
+    },
+    "TrainingConfig": {
+      "defined_in": "training/config.py",
+      "bases": [],
+      "line_number": 16,
+      "field_annotations": [
+        "int",
+        "int",
+        "tuple[int, int, int]",
+        "int",
+        "float",
+        "float",
+        "list[tuple[int, float]] | None",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "int",
+        "float",
+        "int",
+        "int",
+        "float",
+        "str",
+        "int",
+        "int",
+        "int",
+        "float",
+        "int",
+        "float",
+        "int",
+        "float",
+        "float",
+        "float",
+        "int",
+        "str",
+        "int",
+        "int",
+        "str",
+        "str",
+        "str",
+        "str",
+        "str",
+        "str",
+        "bool",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "tuple[float, float]",
+        "float",
+        "tuple[float, float]",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "tuple[int, int]",
+        "float",
+        "tuple[float, float]",
+        "float",
+        "float",
+        "float",
+        "tuple[float, float]",
+        "tuple[int, int]",
+        "float",
+        "tuple[float, float]",
+        "float",
+        "tuple[float, float]",
+        "float",
+        "tuple[float, float]",
+        "float",
+        "tuple[float, float]",
+        "tuple[float, float]",
+        "tuple[float, float]",
+        "float",
+        "str",
+        "str",
+        "float",
+        "float",
+        "tuple[float, float]",
+        "float",
+        "tuple[float, float]",
+        "float",
+        "float",
+        "float",
+        "float",
+        "tuple[int, int]",
+        "float",
+        "tuple[float, float]",
+        "float",
+        "tuple[float, float]",
+        "tuple[float, float]",
+        "float",
+        "int",
+        "int"
+      ],
+      "imported_in": [
+        "tests/conftest_training.py",
+        "tests/test_efficientnet_model.py",
+        "tests/test_efficientnet_train.py",
+        "tests/test_synthetic_data.py",
+        "tests/test_training_augmentations.py",
+        "tests/test_training_config.py",
+        "tests/test_training_dataset.py",
+        "tests/test_training_evaluate.py",
+        "tests/test_training_model.py",
+        "tests/test_training_train.py",
+        "training/augmentations.py",
+        "training/dataset.py",
+        "training/efficientnet_b3/model.py",
+        "training/efficientnet_b3/train.py",
+        "training/evaluate.py",
+        "training/model.py",
+        "training/train.py"
+      ]
+    },
+    "PlateCornerDataset": {
+      "defined_in": "training/dataset.py",
+      "bases": [
+        "Dataset"
+      ],
+      "line_number": 223,
+      "field_annotations": [],
+      "imported_in": [
+        "tests/test_synthetic_data.py",
+        "tests/test_training_dataset.py",
+        "tests/test_training_loop.py",
+        "training/efficientnet_b3/train.py",
+        "training/train.py"
+      ]
+    },
+    "CornerHeatmapNet": {
+      "defined_in": "training/model.py",
+      "bases": [
+        "nn.Module"
+      ],
+      "line_number": 17,
+      "field_annotations": [],
+      "imported_in": [
+        "tests/test_efficientnet_model.py",
+        "tests/test_efficientnet_train.py",
+        "tests/test_training_loop.py",
+        "tests/test_training_model.py",
+        "tests/test_training_train.py",
+        "training/efficientnet_b3/train.py",
+        "training/train.py"
+      ]
+    },
+    "RegressionConfig": {
+      "defined_in": "training/regression/config.py",
+      "bases": [],
+      "line_number": 9,
+      "field_annotations": [
+        "int",
+        "int",
+        "tuple[int, int, int]",
+        "int",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "int",
+        "float",
+        "int",
+        "int",
+        "float",
+        "str",
+        "int",
+        "int",
+        "int",
+        "float",
+        "int",
+        "float",
+        "int",
+        "float",
+        "float",
+        "float",
+        "int",
+        "str",
+        "int",
+        "int",
+        "str",
+        "str",
+        "str",
+        "str",
+        "str",
+        "str",
+        "bool",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "tuple[float, float]",
+        "float",
+        "tuple[float, float]",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "tuple[int, int]",
+        "float",
+        "tuple[float, float]",
+        "float",
+        "float",
+        "float",
+        "tuple[float, float]",
+        "tuple[int, int]",
+        "float",
+        "tuple[float, float]",
+        "float",
+        "tuple[float, float]",
+        "float",
+        "tuple[float, float]",
+        "float",
+        "tuple[float, float]",
+        "tuple[float, float]",
+        "tuple[float, float]",
+        "float",
+        "float",
+        "tuple[float, float]",
+        "float",
+        "tuple[float, float]",
+        "float",
+        "float",
+        "float",
+        "float",
+        "tuple[float, float]",
+        "float",
+        "tuple[int, int]",
+        "float",
+        "tuple[float, float]",
+        "float",
+        "tuple[float, float]",
+        "int",
+        "int"
+      ],
+      "imported_in": [
+        "training/regression/model.py",
+        "training/regression/production/config.py",
+        "training/regression/run_wingloss_progressive.py",
+        "training/regression/run_wingloss_tight.py",
+        "training/regression/stride2/model.py",
+        "training/regression/stride2/run.py",
+        "training/regression/train.py",
+        "training/regression/train_ema.py",
+        "training/regression/train_progressive.py",
+        "training/regression/variance/model.py",
+        "training/regression/variance/report.py",
+        "training/regression/variance/train.py"
+      ]
+    },
+    "PlateCornerRegressionDataset": {
+      "defined_in": "training/regression/dataset.py",
+      "bases": [
+        "Dataset"
+      ],
+      "line_number": 83,
+      "field_annotations": [],
+      "imported_in": [
+        "training/regression/stride2/run.py",
+        "training/regression/train.py",
+        "training/regression/train_ema.py",
+        "training/regression/train_progressive.py",
+        "training/regression/variance/report.py",
+        "training/regression/variance/train.py"
+      ]
+    },
+    "ModelEMA": {
+      "defined_in": "training/regression/ema.py",
+      "bases": [],
+      "line_number": 11,
+      "field_annotations": [],
+      "imported_in": [
+        "tests/test_production_training.py",
+        "training/regression/train_ema.py"
+      ]
+    },
+    "CornerRegressionNet": {
+      "defined_in": "training/regression/model.py",
+      "bases": [
+        "nn.Module"
+      ],
+      "line_number": 26,
+      "field_annotations": [
+        "Tensor",
+        "Tensor"
+      ],
+      "imported_in": [
+        "training/regression/evaluate.py",
+        "training/regression/train.py",
+        "training/regression/train_ema.py",
+        "training/regression/train_progressive.py",
+        "training/regression/variance/report.py"
+      ]
+    },
+    "ProductionConfig": {
+      "defined_in": "training/regression/production/config.py",
+      "bases": [
+        "RegressionConfig"
+      ],
+      "line_number": 11,
+      "field_annotations": [
+        "bool",
+        "float",
+        "str",
+        "str",
+        "float"
+      ],
+      "imported_in": [
+        "scripts/run_golden_comparison_grid.py",
+        "scripts/run_golden_ocr_pipeline.py",
+        "scripts/run_golden_parseq.py",
+        "scripts/sweep_photometric_parseq.py",
+        "tests/test_production_training.py",
+        "training/regression/production/model.py",
+        "training/regression/production/run_stride2.py",
+        "training/regression/production/run_stride4.py",
+        "training/regression/production/train.py"
+      ]
+    },
+    "ProductionCornerNet": {
+      "defined_in": "training/regression/production/model.py",
+      "bases": [
+        "nn.Module"
+      ],
+      "line_number": 26,
+      "field_annotations": [
+        "Tensor",
+        "Tensor"
+      ],
+      "imported_in": [
+        "scripts/run_golden_comparison_grid.py",
+        "scripts/run_golden_ocr_pipeline.py",
+        "scripts/run_golden_parseq.py",
+        "scripts/sweep_photometric_parseq.py",
+        "tests/test_production_training.py",
+        "training/regression/production/train.py"
+      ]
+    },
+    "ProductionDataset": {
+      "defined_in": "training/regression/production/train.py",
+      "bases": [
+        "Dataset"
+      ],
+      "line_number": 93,
+      "field_annotations": [],
+      "imported_in": [
+        "tests/test_production_training.py"
+      ]
+    },
+    "CornerRegressionNetS2": {
+      "defined_in": "training/regression/stride2/model.py",
+      "bases": [
+        "nn.Module"
+      ],
+      "line_number": 32,
+      "field_annotations": [
+        "Tensor",
+        "Tensor"
+      ],
+      "imported_in": [
+        "training/regression/stride2/run.py"
+      ]
+    },
+    "CornerRegressionNetWithVariance": {
+      "defined_in": "training/regression/variance/model.py",
+      "bases": [
+        "nn.Module"
+      ],
+      "line_number": 26,
+      "field_annotations": [
+        "Tensor",
+        "Tensor"
+      ],
+      "imported_in": [
+        "training/regression/variance/evaluate.py",
+        "training/regression/variance/report.py",
+        "training/regression/variance/train.py"
+      ]
+    },
+    "YoloTrainingConfig": {
+      "defined_in": "training/yolo/config.py",
+      "bases": [],
+      "line_number": 63,
+      "field_annotations": [
+        "str",
+        "str",
+        "str",
+        "str",
+        "int",
+        "int",
+        "int",
+        "str",
+        "str",
+        "float",
+        "float",
+        "float",
+        "int",
+        "float",
+        "bool",
+        "int",
+        "int",
+        "float",
+        "float",
+        "float",
+        "float",
+        "dict[str, float]",
+        "dict[str, float]",
+        "dict[str, float]",
+        "bool",
+        "tuple[int, int]",
+        "tuple[int, int]",
+        "tuple[int, int]",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "int",
+        "float",
+        "float",
+        "float",
+        "float",
+        "float",
+        "int",
+        "float",
+        "tuple[int, int]",
+        "float",
+        "tuple[float, float]",
+        "float",
+        "tuple[int, int]",
+        "float",
+        "tuple[float, float]",
+        "float",
+        "float",
+        "float",
+        "bool",
+        "int",
+        "int",
+        "float",
+        "float",
+        "bool",
+        "int",
+        "int",
+        "bool",
+        "str",
+        "bool",
+        "bool",
+        "bool"
+      ],
+      "imported_in": [
+        "tests/conftest_training.py",
+        "tests/test_yolo_config.py",
+        "tests/test_yolo_integration.py",
+        "training/yolo/curriculum.py",
+        "training/yolo/drone_augmentations.py",
+        "training/yolo/export.py",
+        "training/yolo/run_experiments.py",
+        "training/yolo/train.py",
+        "training/yolo/trainer.py"
+      ]
+    },
+    "CurriculumScheduler": {
+      "defined_in": "training/yolo/curriculum.py",
+      "bases": [],
+      "line_number": 26,
+      "field_annotations": [],
+      "imported_in": [
+        "tests/test_yolo_curriculum.py",
+        "tests/test_yolo_integration.py",
+        "training/yolo/run_experiments.py",
+        "training/yolo/train.py"
+      ]
+    },
+    "YOLOWeightedDataset": {
+      "defined_in": "training/yolo/dataset.py",
+      "bases": [
+        "YOLODataset"
+      ],
+      "line_number": 18,
+      "field_annotations": [],
+      "imported_in": [
+        "tests/test_yolo_dataset.py",
+        "tests/test_yolo_integration.py",
+        "tests/test_yolo_trainer.py",
+        "training/yolo/trainer.py"
+      ]
+    },
+    "HardNegativeMiner": {
+      "defined_in": "training/yolo/mining.py",
+      "bases": [],
+      "line_number": 21,
+      "field_annotations": [],
+      "imported_in": [
+        "tests/test_yolo_integration.py",
+        "tests/test_yolo_mining.py",
+        "training/yolo/run_experiments.py",
+        "training/yolo/train.py"
+      ]
+    },
+    "LPRDetectionTrainer": {
+      "defined_in": "training/yolo/trainer.py",
+      "bases": [
+        "DetectionTrainer"
+      ],
+      "line_number": 27,
+      "field_annotations": [],
+      "imported_in": [
+        "tests/test_yolo_integration.py",
+        "tests/test_yolo_trainer.py",
+        "training/yolo/run_experiments.py",
+        "training/yolo/train.py"
+      ]
+    }
+  },
+  "total_classes": 393,
+  "total_modules": 5,
+  "cross_module_types": [
+    "ConsumerConfig",
+    "RichQualityMetrics",
+    "RoiRichQuality",
+    "EnhancedBatchSelection",
+    "RecipeRow",
+    "PostProcessingMeta",
+    "ProcessorOutput",
+    "TrackMetrics",
+    "CommitRecord",
+    "InFlightRecord",
+    "TrackState",
+    "OcrWorkItem",
+    "CandidateResult",
+    "HypothesisState",
+    "EvidenceUnit",
+    "OcrQueueItem",
+    "ConfidenceBucket",
+    "ReasonCode",
+    "AggregationDebugPayload",
+    "AggregationDecision",
+    "OcrAggregator",
+    "OcrReadyQueue",
+    "ParseqInferenceResult",
+    "ParseqEngine",
+    "OcrWorkerTickResult",
+    "OcrQueue",
+    "IdBufferManager",
+    "ProducerConfig",
+    "LoggingMode",
+    "Detection",
+    "DetectionTimings",
+    "DetectorOutput",
+    "Track",
+    "TrackingTimings",
+    "TrackerOutput",
+    "RoiImage",
+    "FastQualityMetrics",
+    "RoiFastQuality",
+    "IdBin",
+    "BinSnapshot",
+    "BufferStats",
+    "PercentileWindow",
+    "FrameResult",
+    "PipelineStats",
+    "CornerCnnOutput",
+    "CornerCnnPredictor",
+    "FrameSampler",
+    "YoloDetector",
+    "PlateTracker",
+    "NonBlockingQueueHandler",
+    "ProducerPipeline",
+    "AnnotationState",
+    "AugmentationPhase",
+    "TrainingConfig",
+    "PlateCornerDataset",
+    "CornerHeatmapNet",
+    "RegressionConfig",
+    "PlateCornerRegressionDataset",
+    "ModelEMA",
+    "CornerRegressionNet",
+    "ProductionConfig",
+    "ProductionCornerNet",
+    "ProductionDataset",
+    "CornerRegressionNetS2",
+    "CornerRegressionNetWithVariance",
+    "YoloTrainingConfig",
+    "CurriculumScheduler",
+    "YOLOWeightedDataset",
+    "HardNegativeMiner",
+    "LPRDetectionTrainer"
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "exit_points": [
+    {
+      "function_name": "setup_async_logging",
+      "exit_type": "return",
+      "condition": null,
+      "line_number": 188,
+      "stage": "unknown"
+    },
+    {
+      "function_name": "build_frame_metrics",
+      "exit_type": "return",
+      "condition": null,
+      "line_number": 206,
+      "stage": "unknown"
+    },
+    {
+      "function_name": "format",
+      "exit_type": "return",
+      "condition": "if record.exc_info",
+      "line_number": 99,
+      "stage": "validation"
+    },
+    {
+      "function_name": "process_frame",
+      "exit_type": "return",
+      "condition": null,
+      "line_number": 368,
+      "stage": "core-logic"
+    },
+    {
+      "function_name": "process_frame",
+      "exit_type": "return",
+      "condition": null,
+      "line_number": 422,
+      "stage": "validation"
+    },
+    {
+      "function_name": "process_frame",
+      "exit_type": "return",
+      "condition": null,
+      "line_number": 450,
+      "stage": "validation"
+    },
+    {
+      "function_name": "process_frame",
+      "exit_type": "return",
+      "condition": null,
+      "line_number": 490,
+      "stage": "validation"
+    },
+    {
+      "function_name": "process_frame",
+      "exit_type": "return",
+      "condition": null,
+      "line_number": 568,
+      "stage": "validation"
+    },
+    {
+      "function_name": "process_frame",
+      "exit_type": "return",
+      "condition": null,
+      "line_number": 593,
+      "stage": "unknown"
+    },
+    {
+      "function_name": "_build_frame_result",
+      "exit_type": "return",
+      "condition": null,
+      "line_number": 622,
+      "stage": "unknown"
+    },
+    {
+      "function_name": "_maybe_log_frame_result",
+      "exit_type": "return",
+      "condition": null,
+      "line_number": 746,
+      "stage": "unknown"
+    },
+    {
+      "function_name": "_maybe_log_pipeline_stats",
+      "exit_type": "return",
+      "condition": "elif mode == LoggingMode.DEBUG",
+      "line_number": 787,
+      "stage": "validation"
+    },
+    {
+      "function_name": "_maybe_log_pipeline_stats",
+      "exit_type": "return",
+      "condition": "if interval <= 0 or frame_idx % interval != 0",
+      "line_number": 790,
+      "stage": "validation"
+    },
+    {
+      "function_name": "get_updated_bins",
+      "exit_type": "return",
+      "condition": null,
+      "line_number": 839,
+      "stage": "core-logic"
+    },
+    {
+      "function_name": "get_buffer_stats",
+      "exit_type": "return",
+      "condition": null,
+      "line_number": 843,
+      "stage": "core-logic"
+    },
+    {
+      "function_name": "get_pipeline_stats",
+      "exit_type": "return",
+      "condition": null,
+      "line_number": 847,
+      "stage": "core-logic"
+    }
+  ],
+  "total_exit_points": 16,
+  "by_exit_type": {
+    "return": 16
+  },
+  "by_stage": {
+    "unknown": 5,
+    "validation": 7,
+    "core-logic": 4
+  }
+}

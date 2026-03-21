@@ -1,0 +1,96 @@
+{
+  "modules": {
+    "vendor": {
+      "files": 19,
+      "loc": 1457
+    },
+    "common": {
+      "files": 2,
+      "loc": 43
+    },
+    "tests": {
+      "files": 41,
+      "loc": 29326
+    },
+    "training": {
+      "files": 52,
+      "loc": 11823
+    },
+    "ocr": {
+      "files": 1,
+      "loc": 3
+    },
+    "tools": {
+      "files": 11,
+      "loc": 2306
+    },
+    "scripts": {
+      "files": 9,
+      "loc": 2759
+    },
+    "consumer": {
+      "files": 12,
+      "loc": 6225
+    },
+    "producer": {
+      "files": 10,
+      "loc": 4304
+    }
+  },
+  "total_classes": 418,
+  "total_functions": 2196,
+  "external_dependencies": [
+    "PIL",
+    "__future__",
+    "argparse",
+    "buffer",
+    "collections",
+    "config",
+    "conftest_producer",
+    "contextlib",
+    "dataclasses",
+    "datetime",
+    "enum",
+    "functools",
+    "fvcore",
+    "hubconf",
+    "huggingface_hub",
+    "hypothesis",
+    "kornia",
+    "mmocr",
+    "models",
+    "omegaconf",
+    "ops_batch_select",
+    "ops_corner_cnn",
+    "ops_cropping",
+    "ops_detection",
+    "ops_preprocess_gpu",
+    "ops_quality_fast",
+    "ops_quality_rich",
+    "ops_recipe",
+    "ops_scheduler",
+    "ops_tracking",
+    "pathlib",
+    "pipeline",
+    "pytest",
+    "pytorch_lightning",
+    "queue",
+    "ray",
+    "roboflow",
+    "setuptools",
+    "skimage",
+    "strhub",
+    "test",
+    "torch",
+    "torchvision",
+    "tqdm",
+    "typing",
+    "ultralytics",
+    "unittest"
+  ],
+  "summary": {
+    "total_modules": 9,
+    "total_files": 157,
+    "total_loc": 58246
+  }
+}

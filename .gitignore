@@ -1,3 +1,9 @@
 __pycache__/
 *.pyc
 .pytest_cache/
+.hypothesis/
+.ruff_cache/
+*.egg-info/
+.bench-venv/
+benchmark-workspace/
+.ptc_namespaces/

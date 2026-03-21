@@ -1,0 +1,147 @@
+{
+  "definition": {
+    "file": "producer/ops_detection.py",
+    "line": 342,
+    "parameters": [
+      {
+        "name": "frame_img",
+        "type": "np.ndarray"
+      },
+      {
+        "name": "frame_idx",
+        "type": "int"
+      },
+      {
+        "name": "detector",
+        "type": "YoloDetector"
+      },
+      {
+        "name": "sampler",
+        "type": "FrameSampler"
+      },
+      {
+        "name": "cfg",
+        "type": "ProducerConfig"
+      },
+      {
+        "name": "timestamp_ms",
+        "type": "int | None"
+      }
+    ],
+    "return_type": "DetectorOutput"
+  },
+  "callers": [
+    {
+      "file": "tests/test_producer_pipeline.py",
+      "line": 1
+    },
+    {
+      "file": "tests/test_producer_pipeline.py",
+      "line": 27
+    },
+    {
+      "file": "tests/test_producer_pipeline.py",
+      "line": 228
+    },
+    {
+      "file": "tests/test_producer_pipeline.py",
+      "line": 233
+    },
+    {
+      "file": "tests/test_producer_pipeline.py",
+      "line": 244
+    },
+    {
+      "file": "tests/test_producer_pipeline.py",
+      "line": 261
+    },
+    {
+      "file": "tests/test_producer_pipeline.py",
+      "line": 282
+    },
+    {
+      "file": "tests/test_producer_pipeline.py",
+      "line": 304
+    },
+    {
+      "file": "tests/test_producer_pipeline.py",
+      "line": 323
+    },
+    {
+      "file": "tests/test_producer_pipeline.py",
+      "line": 324
+    },
+    {
+      "file": "tests/test_producer_pipeline.py",
+      "line": 336
+    },
+    {
+      "file": "tests/test_producer_pipeline.py",
+      "line": 348
+    },
+    {
+      "file": "tests/test_producer_pipeline.py",
+      "line": 367
+    },
+    {
+      "file": "tests/test_producer_pipeline.py",
+      "line": 391
+    },
+    {
+      "file": "tests/test_producer_pipeline.py",
+      "line": 414
+    },
+    {
+      "file": "tests/test_producer_pipeline.py",
+      "line": 442
+    },
+    {
+      "file": "tests/test_producer_pipeline.py",
+      "line": 484
+    },
+    {
+      "file": "tests/test_producer_pipeline.py",
+      "line": 518
+    },
+    {
+      "file": "tests/test_producer_pipeline.py",
+      "line": 548
+    },
+    {
+      "file": "tests/test_producer_pipeline.py",
+      "line": 555
+    },
+    {
+      "file": "tests/test_producer_pipeline.py",
+      "line": 574
+    },
+    {
+      "file": "tests/test_producer_pipeline.py",
+      "line": 593
+    },
+    {
+      "file": "producer/__init__.py",
+      "line": 32
+    },
+    {
+      "file": "producer/__init__.py",
+      "line": 65
+    },
+    {
+      "file": "producer/ops_tracking.py",
+      "line": 640
+    },
+    {
+      "file": "producer/ops_tracking.py",
+      "line": 733
+    },
+    {
+      "file": "producer/pipeline.py",
+      "line": 29
+    },
+    {
+      "file": "producer/pipeline.py",
+      "line": 353
+    }
+  ]
+}

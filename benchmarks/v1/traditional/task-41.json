@@ -1,0 +1,58 @@
+{
+  "function": "ProducerPipeline.process_frame",
+  "file": "producer/pipeline.py",
+  "exit_paths": [
+    {
+      "exit_type": "return",
+      "type": "return",
+      "condition": null,
+      "line_number": 368,
+      "stage": "STAGE 1: DETECTION",
+      "file": "producer/pipeline.py"
+    },
+    {
+      "exit_type": "return",
+      "type": "return",
+      "condition": null,
+      "line_number": 422,
+      "stage": "STAGE 2: TRACKING",
+      "file": "producer/pipeline.py"
+    },
+    {
+      "exit_type": "return",
+      "type": "return",
+      "condition": null,
+      "line_number": 450,
+      "stage": "STAGE 2: TRACKING",
+      "file": "producer/pipeline.py"
+    },
+    {
+      "exit_type": "return",
+      "type": "return",
+      "condition": null,
+      "line_number": 490,
+      "stage": "STAGE 3: CROPPING",
+      "file": "producer/pipeline.py"
+    },
+    {
+      "exit_type": "return",
+      "type": "return",
+      "condition": null,
+      "line_number": 568,
+      "stage": "STAGE 5: BUFFER INSERTION",
+      "file": "producer/pipeline.py"
+    },
+    {
+      "exit_type": "return",
+      "type": "return",
+      "condition": null,
+      "line_number": 593,
+      "stage": "STAGE 5: BUFFER INSERTION",
+      "file": "producer/pipeline.py"
+    }
+  ],
+  "total_exits": 6,
+  "exit_count": 6,
+  "flow_summary": "process_frame exits at 6 points across pipeline stages",
+  "analysis_notes": "Traced all return statements through pipeline stages"
+}

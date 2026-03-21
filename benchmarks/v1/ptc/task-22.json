@@ -1,0 +1,190 @@
+{
+  "references": [
+    {
+      "file": "tests/conftest_producer.py",
+      "line": 17,
+      "kind": "usage",
+      "context": "BinSnapshot,"
+    },
+    {
+      "file": "tests/conftest_producer.py",
+      "line": 149,
+      "kind": "type_annotation",
+      "context": "def make_bin_snapshot(**overrides) -> BinSnapshot:"
+    },
+    {
+      "file": "tests/conftest_producer.py",
+      "line": 150,
+      "kind": "usage",
+      "context": "\"\"\"Factory for BinSnapshot.\"\"\""
+    },
+    {
+      "file": "tests/conftest_producer.py",
+      "line": 158,
+      "kind": "usage",
+      "context": "return BinSnapshot(**defaults)"
+    },
+    {
+      "file": "tests/test_producer_types.py",
+      "line": 296,
+      "kind": "usage",
+      "context": "# BinSnapshot"
+    },
+    {
+      "file": "tests/test_producer_types.py",
+      "line": 300,
+      "kind": "usage",
+      "context": "class TestBinSnapshot:"
+    },
+    {
+      "file": "tests/test_producer_types.py",
+      "line": 301,
+      "kind": "usage",
+      "context": "\"\"\"Tests for BinSnapshot dataclass.\"\"\""
+    },
+    {
+      "file": "consumer/ops_quality_rich.py",
+      "line": 7,
+      "kind": "import",
+      "context": "from producer.models import BinSnapshot, RoiFastQuality, RoiImage"
+    },
+    {
+      "file": "consumer/ops_quality_rich.py",
+      "line": 1055,
+      "kind": "type_annotation",
+      "context": "snapshot: BinSnapshot,"
+    },
+    {
+      "file": "consumer/ops_quality_rich.py",
+      "line": 1064,
+      "kind": "type_annotation",
+      "context": "snapshot: BinSnapshot with list of RoiFastQuality entries"
+    },
+    {
+      "file": "consumer/ops_scheduler.py",
+      "line": 7,
+      "kind": "import",
+      "context": "from producer.models import BinSnapshot, TrackId"
+    },
+    {
+      "file": "consumer/ops_scheduler.py",
+      "line": 24,
+      "kind": "type_annotation",
+      "context": ") -> list[BinSnapshot]:"
+    },
+    {
+      "file": "consumer/ops_scheduler.py",
+      "line": 33,
+      "kind": "usage",
+      "context": "List of updated BinSnapshot objects"
+    },
+    {
+      "file": "consumer/ops_scheduler.py",
+      "line": 39,
+      "kind": "type_annotation",
+      "context": "snapshots: Iterable[BinSnapshot],"
+    },
+    {
+      "file": "consumer/ops_scheduler.py",
+      "line": 40,
+      "kind": "type_annotation",
+      "context": ") -> BinSnapshot | None:"
+    },
+    {
+      "file": "consumer/ops_scheduler.py",
+      "line": 61,
+      "kind": "type_annotation",
+      "context": ") -> BinSnapshot | None:"
+    },
+    {
+      "file": "consumer/ops_scheduler.py",
+      "line": 71,
+      "kind": "usage",
+      "context": "Selected BinSnapshot or None if no updates are available"
+    },
+    {
+      "file": "producer/__init__.py",
+      "line": 12,
+      "kind": "usage",
+      "context": "BinSnapshot,"
+    },
+    {
+      "file": "producer/__init__.py",
+      "line": 60,
+      "kind": "usage",
+      "context": "\"BinSnapshot\","
+    },
+    {
+      "file": "producer/buffer.py",
+      "line": 20,
+      "kind": "import",
+      "context": "from .models import BinSnapshot, BufferStats, IdBin, RoiFastQuality, TrackId"
+    },
+    {
+      "file": "producer/buffer.py",
+      "line": 302,
+      "kind": "type_annotation",
+      "context": ") -> BinSnapshot | None:"
+    },
+    {
+      "file": "producer/buffer.py",
+      "line": 311,
+      "kind": "usage",
+      "context": "BinSnapshot with shallow-copied entries (shares image data), or None if unchanged/missing"
+    },
+    {
+      "file": "producer/buffer.py",
+      "line": 331,
+      "kind": "usage",
+      "context": "return BinSnapshot("
+    },
+    {
+      "file": "producer/buffer.py",
+      "line": 338,
+      "kind": "type_annotation",
+      "context": "def get_all_updated_bins(self, last_seen_versions: dict[TrackId, int]) -> list[BinSnapshot]:"
+    },
+    {
+      "file": "producer/buffer.py",
+      "line": 346,
+      "kind": "usage",
+      "context": "List of BinSnapshots for updated bins"
+    },
+    {
+      "file": "producer/models.py",
+      "line": 212,
+      "kind": "definition",
+      "context": "class BinSnapshot:"
+    },
+    {
+      "file": "producer/pipeline.py",
+      "line": 21,
+      "kind": "usage",
+      "context": "BinSnapshot,"
+    },
+    {
+      "file": "producer/pipeline.py",
+      "line": 829,
+      "kind": "type_annotation",
+      "context": "def get_updated_bins(self, last_seen_versions: dict[TrackId, int]) -> list[BinSnapshot]:"
+    },
+    {
+      "file": "producer/pipeline.py",
+      "line": 837,
+      "kind": "usage",
+      "context": "List of BinSnapshot with deep-copied entries"
+    }
+  ],
+  "files_with_references": [
+    "consumer/ops_quality_rich.py",
+    "consumer/ops_scheduler.py",
+    "producer/__init__.py",
+    "producer/buffer.py",
+    "producer/models.py",
+    "producer/pipeline.py",
+    "tests/conftest_producer.py",
+    "tests/test_producer_types.py"
+  ],
+  "total_references": 29,
+  "total_files": 8
+}

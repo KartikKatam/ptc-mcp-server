@@ -1,0 +1,39 @@
+{
+  "matches": [
+    {
+      "file": "tests/test_placeholder.py",
+      "line_number": 4,
+      "marker_type": "TODO",
+      "text": "Add actual tests for producer and consumer modules."
+    },
+    {
+      "file": "vendor/parseq/tools/coco_2_converter.py",
+      "line_number": 26,
+      "marker_type": "HACK",
+      "text": "for multi-processing"
+    },
+    {
+      "file": "vendor/parseq/tools/lsvt_converter.py",
+      "line_number": 26,
+      "marker_type": "HACK",
+      "text": "for multi-processing"
+    },
+    {
+      "file": "vendor/parseq/tools/openvino_converter.py",
+      "line_number": 27,
+      "marker_type": "HACK",
+      "text": "for multi-processing"
+    },
+    {
+      "file": "vendor/parseq/tools/textocr_converter.py",
+      "line_number": 53,
+      "marker_type": "HACK",
+      "text": "for multi-processing"
+    }
+  ],
+  "by_marker": {
+    "TODO": 1,
+    "HACK": 4
+  },
+  "total_count": 5
+}

@@ -1,0 +1,8 @@
+{
+  "producer_file_count": 10,
+  "errors_encountered": [
+    "FileNotFoundError: target-codebase/nonexistent.py does not exist",
+    "Error reading binary/pyc file from __pycache__"
+  ],
+  "recovery_successful": true
+}

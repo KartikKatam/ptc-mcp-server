@@ -1,0 +1,14 @@
+{
+  "matches": [
+    {
+      "file": "tests/test_placeholder.py",
+      "line_number": 4,
+      "marker_type": "TODO",
+      "text": "TODO: Add actual tests for producer and consumer modules."
+    }
+  ],
+  "by_marker": {
+    "TODO": 1
+  },
+  "total_count": 1
+}

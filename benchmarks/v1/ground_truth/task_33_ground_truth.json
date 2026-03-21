@@ -1,0 +1,22 @@
+{
+  "files_written": 7,
+  "files_list": [
+    "/workspace/normalized/consumer_config.json",
+    "/workspace/normalized/producer_config.json",
+    "/workspace/normalized/training_config.json",
+    "/workspace/normalized/training_efficientnet_b3_config.json",
+    "/workspace/normalized/training_regression_config.json",
+    "/workspace/normalized/training_regression_production_config.json",
+    "/workspace/normalized/training_yolo_config.json"
+  ],
+  "per_file_field_counts": {
+    "consumer_config.json": 128,
+    "producer_config.json": 98,
+    "training_config.json": 96,
+    "training_efficientnet_b3_config.json": 78,
+    "training_regression_config.json": 90,
+    "training_regression_production_config.json": 5,
+    "training_yolo_config.json": 64
+  },
+  "total_fields": 559
+}

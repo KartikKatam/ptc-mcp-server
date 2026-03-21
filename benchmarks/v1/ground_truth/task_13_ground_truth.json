@@ -1,0 +1,119 @@
+{
+  "file": "tests/test_ocr_aggregator.py",
+  "total_loc": 4992,
+  "test_function_count": 148,
+  "test_class_count": 17,
+  "test_classes": [
+    {
+      "name": "TestEvidenceFormation",
+      "method_count": 11
+    },
+    {
+      "name": "TestQualityWeights",
+      "method_count": 10
+    },
+    {
+      "name": "TestEosHazard",
+      "method_count": 8
+    },
+    {
+      "name": "TestLengthAggregation",
+      "method_count": 8
+    },
+    {
+      "name": "TestCharAggregation",
+      "method_count": 9
+    },
+    {
+      "name": "TestDuplicateOverride",
+      "method_count": 11
+    },
+    {
+      "name": "TestScoring",
+      "method_count": 5
+    },
+    {
+      "name": "TestHypothesisBank",
+      "method_count": 15
+    },
+    {
+      "name": "TestConfidence",
+      "method_count": 8
+    },
+    {
+      "name": "TestDone",
+      "method_count": 11
+    },
+    {
+      "name": "TestCaTiebreak",
+      "method_count": 9
+    },
+    {
+      "name": "TestPipeline",
+      "method_count": 7
+    },
+    {
+      "name": "TestGoldenExamples",
+      "method_count": 12
+    },
+    {
+      "name": "TestThresholdBoundaries",
+      "method_count": 15
+    },
+    {
+      "name": "TestProperties",
+      "method_count": 6
+    },
+    {
+      "name": "TestScenarioMatrix",
+      "method_count": 5
+    },
+    {
+      "name": "TestFailureLogging",
+      "method_count": 4
+    }
+  ],
+  "fixtures": [],
+  "longest_tests": [
+    {
+      "name": "test_scenario_temporal_axis",
+      "line_count": 133
+    },
+    {
+      "name": "test_scenario_length_axis",
+      "line_count": 126
+    },
+    {
+      "name": "test_scenario_quality_axis",
+      "line_count": 95
+    },
+    {
+      "name": "test_scenario_duplicate_axis",
+      "line_count": 80
+    },
+    {
+      "name": "test_dup_override_O_to_0",
+      "line_count": 75
+    },
+    {
+      "name": "test_prop_monotonic_evidence",
+      "line_count": 75
+    },
+    {
+      "name": "test_scenario_ambiguity_axis",
+      "line_count": 68
+    },
+    {
+      "name": "test_dup_blocked_pair_weak",
+      "line_count": 67
+    },
+    {
+      "name": "test_prop_low_never_done",
+      "line_count": 66
+    },
+    {
+      "name": "test_golden_characters",
+      "line_count": 62
+    }
+  ]
+}

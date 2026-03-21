@@ -1,0 +1,647 @@
+{
+  "source_file": "consumer/config.py",
+  "class_name": "ConsumerConfig",
+  "field_count": 128,
+  "fields": [
+    {
+      "name": "max_batch_size",
+      "type": "int",
+      "default": "8"
+    },
+    {
+      "name": "ocr_score_weight_sharpness",
+      "type": "float",
+      "default": "0.35"
+    },
+    {
+      "name": "ocr_score_weight_size",
+      "type": "float",
+      "default": "0.25"
+    },
+    {
+      "name": "ocr_score_weight_contrast",
+      "type": "float",
+      "default": "0.2"
+    },
+    {
+      "name": "ocr_score_weight_exposure",
+      "type": "float",
+      "default": "0.15"
+    },
+    {
+      "name": "ocr_score_weight_noise",
+      "type": "float",
+      "default": "0.05"
+    },
+    {
+      "name": "ocr_score_weight_detection",
+      "type": "float",
+      "default": "0.02"
+    },
+    {
+      "name": "plate_height_ideal",
+      "type": "int",
+      "default": "100"
+    },
+    {
+      "name": "tenengrad_ideal",
+      "type": "float",
+      "default": "5000.0"
+    },
+    {
+      "name": "batch_tenengrad_floor",
+      "type": "float",
+      "default": "0.0"
+    },
+    {
+      "name": "batch_enable_signal_floors",
+      "type": "bool",
+      "default": "False"
+    },
+    {
+      "name": "max_enhance_duplicates",
+      "type": "int",
+      "default": "4"
+    },
+    {
+      "name": "enhance_upside_weight_contrast",
+      "type": "float",
+      "default": "0.4"
+    },
+    {
+      "name": "enhance_upside_weight_exposure",
+      "type": "float",
+      "default": "0.25"
+    },
+    {
+      "name": "enhance_upside_weight_sharpness",
+      "type": "float",
+      "default": "0.2"
+    },
+    {
+      "name": "enhance_upside_weight_noise",
+      "type": "float",
+      "default": "0.15"
+    },
+    {
+      "name": "enhance_excellence_threshold",
+      "type": "float",
+      "default": "0.85"
+    },
+    {
+      "name": "enable_batch_selection_logging",
+      "type": "bool",
+      "default": "True"
+    },
+    {
+      "name": "commit_margin",
+      "type": "float",
+      "default": "0.04"
+    },
+    {
+      "name": "enable_staleness",
+      "type": "bool",
+      "default": "True"
+    },
+    {
+      "name": "max_staleness_ms",
+      "type": "int",
+      "default": "1200"
+    },
+    {
+      "name": "stale_min_score",
+      "type": "float",
+      "default": "0.55"
+    },
+    {
+      "name": "diversity_weight_skew",
+      "type": "float",
+      "default": "0.5"
+    },
+    {
+      "name": "diversity_weight_quad",
+      "type": "float",
+      "default": "0.3"
+    },
+    {
+      "name": "diversity_weight_persp",
+      "type": "float",
+      "default": "0.1"
+    },
+    {
+      "name": "diversity_weight_scale",
+      "type": "float",
+      "default": "0.1"
+    },
+    {
+      "name": "diversity_min_distance",
+      "type": "float",
+      "default": "0.15"
+    },
+    {
+      "name": "diversity_quad_jitter_threshold",
+      "type": "float",
+      "default": "0.05"
+    },
+    {
+      "name": "anchor_min_pose_distance",
+      "type": "float",
+      "default": "0.07"
+    },
+    {
+      "name": "rich_quality_enabled",
+      "type": "bool",
+      "default": "True"
+    },
+    {
+      "name": "canonical_crop_width",
+      "type": "int",
+      "default": "256"
+    },
+    {
+      "name": "canonical_crop_height",
+      "type": "int",
+      "default": "128"
+    },
+    {
+      "name": "plate_height_min_px",
+      "type": "int",
+      "default": "40"
+    },
+    {
+      "name": "crop_clip_fraction_max",
+      "type": "float",
+      "default": "0.25"
+    },
+    {
+      "name": "keypoint_confidence_min_threshold",
+      "type": "float",
+      "default": "0.5"
+    },
+    {
+      "name": "quad_area_min_px",
+      "type": "float",
+      "default": "1000.0"
+    },
+    {
+      "name": "edge_ratio_max",
+      "type": "float",
+      "default": "6.0"
+    },
+    {
+      "name": "aspect_ratio_min",
+      "type": "float",
+      "default": "1.3"
+    },
+    {
+      "name": "aspect_ratio_max",
+      "type": "float",
+      "default": "4.0"
+    },
+    {
+      "name": "luminance_mean_min",
+      "type": "float",
+      "default": "40.0"
+    },
+    {
+      "name": "luminance_mean_max",
+      "type": "float",
+      "default": "220.0"
+    },
+    {
+      "name": "black_clip_fraction_max",
+      "type": "float",
+      "default": "0.15"
+    },
+    {
+      "name": "white_clip_fraction_max",
+      "type": "float",
+      "default": "0.15"
+    },
+    {
+      "name": "white_clip_hard_max",
+      "type": "float",
+      "default": "0.3"
+    },
+    {
+      "name": "white_clip_enhance_max",
+      "type": "float",
+      "default": "0.1"
+    },
+    {
+      "name": "luminance_black_threshold",
+      "type": "int",
+      "default": "5"
+    },
+    {
+      "name": "luminance_white_threshold",
+      "type": "int",
+      "default": "250"
+    },
+    {
+      "name": "global_contrast_min",
+      "type": "float",
+      "default": "30.0"
+    },
+    {
+      "name": "local_contrast_min",
+      "type": "float",
+      "default": "8.0"
+    },
+    {
+      "name": "local_contrast_min_pixels_per_tile",
+      "type": "int",
+      "default": "10"
+    },
+    {
+      "name": "tenengrad_floor",
+      "type": "float",
+      "default": "500.0"
+    },
+    {
+      "name": "tenengrad_good",
+      "type": "float",
+      "default": "3000.0"
+    },
+    {
+      "name": "noise_std_max",
+      "type": "float",
+      "default": "12.0"
+    },
+    {
+      "name": "tenengrad_h_floor",
+      "type": "float",
+      "default": "500.0"
+    },
+    {
+      "name": "tenengrad_v_floor",
+      "type": "float",
+      "default": "50.0"
+    },
+    {
+      "name": "flat_region_var_threshold",
+      "type": "float",
+      "default": "100.0"
+    },
+    {
+      "name": "flat_region_min_pixels",
+      "type": "int",
+      "default": "100"
+    },
+    {
+      "name": "target_luma",
+      "type": "float",
+      "default": "128.0"
+    },
+    {
+      "name": "target_contrast",
+      "type": "float",
+      "default": "60.0"
+    },
+    {
+      "name": "target_sharpness",
+      "type": "float",
+      "default": "3000.0"
+    },
+    {
+      "name": "target_noise_max",
+      "type": "float",
+      "default": "12.0"
+    },
+    {
+      "name": "luma_range",
+      "type": "float",
+      "default": "255.0"
+    },
+    {
+      "name": "k_gain",
+      "type": "float",
+      "default": "1.0"
+    },
+    {
+      "name": "k_gamma",
+      "type": "float",
+      "default": "1.0"
+    },
+    {
+      "name": "k_contrast",
+      "type": "float",
+      "default": "1.0"
+    },
+    {
+      "name": "k_denoise",
+      "type": "float",
+      "default": "1.0"
+    },
+    {
+      "name": "k_sharpen",
+      "type": "float",
+      "default": "1.0"
+    },
+    {
+      "name": "gain_min",
+      "type": "float",
+      "default": "0.75"
+    },
+    {
+      "name": "gain_max",
+      "type": "float",
+      "default": "1.25"
+    },
+    {
+      "name": "gamma_min",
+      "type": "float",
+      "default": "0.7"
+    },
+    {
+      "name": "gamma_max",
+      "type": "float",
+      "default": "1.5"
+    },
+    {
+      "name": "contrast_max",
+      "type": "float",
+      "default": "0.4"
+    },
+    {
+      "name": "denoise_max",
+      "type": "float",
+      "default": "0.4"
+    },
+    {
+      "name": "sharpen_max",
+      "type": "float",
+      "default": "0.35"
+    },
+    {
+      "name": "clahe_blend_max",
+      "type": "float",
+      "default": "1.0"
+    },
+    {
+      "name": "clahe_clip_min",
+      "type": "float",
+      "default": "1.5"
+    },
+    {
+      "name": "clahe_clip_max",
+      "type": "float",
+      "default": "4.0"
+    },
+    {
+      "name": "clahe_tiles_min",
+      "type": "int",
+      "default": "6"
+    },
+    {
+      "name": "clahe_tiles_max",
+      "type": "int",
+      "default": "12"
+    },
+    {
+      "name": "clahe_max_white_clip",
+      "type": "float",
+      "default": "0.1"
+    },
+    {
+      "name": "clahe_min_sharpness",
+      "type": "float",
+      "default": "500.0"
+    },
+    {
+      "name": "warp_margin",
+      "type": "float",
+      "default": "0.04"
+    },
+    {
+      "name": "recipe_output_width",
+      "type": "int",
+      "default": "128"
+    },
+    {
+      "name": "recipe_output_height",
+      "type": "int",
+      "default": "32"
+    },
+    {
+      "name": "contrast_steepness",
+      "type": "float",
+      "default": "10.0"
+    },
+    {
+      "name": "agg_quality_q0",
+      "type": "float",
+      "default": "0.5"
+    },
+    {
+      "name": "agg_quality_k",
+      "type": "float",
+      "default": "2.0"
+    },
+    {
+      "name": "agg_quality_beta",
+      "type": "float",
+      "default": "0.2"
+    },
+    {
+      "name": "agg_quality_w_cap",
+      "type": "float",
+      "default": "1.3"
+    },
+    {
+      "name": "agg_eps",
+      "type": "float",
+      "default": "1e-10"
+    },
+    {
+      "name": "agg_lambda_len",
+      "type": "float",
+      "default": "0.25"
+    },
+    {
+      "name": "agg_max_positions",
+      "type": "int",
+      "default": "9"
+    },
+    {
+      "name": "agg_delta_agree_override",
+      "type": "float",
+      "default": "0.06"
+    },
+    {
+      "name": "agg_pair_agree_min_p1",
+      "type": "float",
+      "default": "0.6"
+    },
+    {
+      "name": "agg_allowed_chars",
+      "type": "str",
+      "default": "'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'"
+    },
+    {
+      "name": "agg_alpha_char",
+      "type": "float",
+      "default": "0.15"
+    },
+    {
+      "name": "agg_alpha_len",
+      "type": "float",
+      "default": "0.2"
+    },
+    {
+      "name": "agg_stale_passes",
+      "type": "int",
+      "default": "3"
+    },
+    {
+      "name": "agg_replace_margin",
+      "type": "float",
+      "default": "0.5"
+    },
+    {
+      "name": "agg_core_confusion_pairs",
+      "type": "tuple[tuple[str, str], ...]",
+      "default": "(('O', '0'), ('Q', '0'), ('D', '0'), ('B', '8'), ('Z', '7'), ('I', '1'), ('S', '5'), ('G', '6'))"
+    },
+    {
+      "name": "agg_extended_confusion_pairs",
+      "type": "tuple[tuple[str, str], ...]",
+      "default": "(('2', 'Z'), ('T', '7'), ('J', '1'), ('5', '2'), ('E', 'F'), ('L', 'T'), ('A', '4'), ('V', 'Y'), ('M', 'W'))"
+    },
+    {
+      "name": "agg_confusion_margin_high",
+      "type": "float",
+      "default": "0.2"
+    },
+    {
+      "name": "agg_high_mean_p1",
+      "type": "float",
+      "default": "0.9"
+    },
+    {
+      "name": "agg_high_min_margin",
+      "type": "float",
+      "default": "0.1"
+    },
+    {
+      "name": "agg_med_mean_p1",
+      "type": "float",
+      "default": "0.75"
+    },
+    {
+      "name": "agg_med_mean_margin",
+      "type": "float",
+      "default": "0.05"
+    },
+    {
+      "name": "agg_onepass_len_prob",
+      "type": "float",
+      "default": "0.7"
+    },
+    {
+      "name": "agg_onepass_min_p1",
+      "type": "float",
+      "default": "0.9"
+    },
+    {
+      "name": "agg_onepass_min_margin",
+      "type": "float",
+      "default": "0.12"
+    },
+    {
+      "name": "agg_onepass_confusion_margin",
+      "type": "float",
+      "default": "0.25"
+    },
+    {
+      "name": "agg_multipass_min_wins",
+      "type": "int",
+      "default": "2"
+    },
+    {
+      "name": "agg_hyp_gap_done",
+      "type": "float",
+      "default": "0.5"
+    },
+    {
+      "name": "agg_tie_score",
+      "type": "float",
+      "default": "0.25"
+    },
+    {
+      "name": "agg_enable_debug_payload",
+      "type": "bool",
+      "default": "False"
+    },
+    {
+      "name": "ocr_queue_capacity",
+      "type": "int",
+      "default": "64"
+    },
+    {
+      "name": "max_done_metrics",
+      "type": "int",
+      "default": "10000"
+    },
+    {
+      "name": "in_flight_timeout_ms",
+      "type": "int",
+      "default": "30000"
+    },
+    {
+      "name": "parseq_model_path",
+      "type": "str",
+      "default": "'models/parseq.pt'"
+    },
+    {
+      "name": "parseq_warmup_runs",
+      "type": "int",
+      "default": "3"
+    },
+    {
+      "name": "parseq_max_batch_size",
+      "type": "int",
+      "default": "12"
+    },
+    {
+      "name": "parseq_device",
+      "type": "str",
+      "default": "'cuda:0'"
+    },
+    {
+      "name": "parseq_allowed_chars",
+      "type": "str",
+      "default": "'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'"
+    },
+    {
+      "name": "parseq_vocab_path",
+      "type": "str",
+      "default": "'models/parseq_vocab.txt'"
+    },
+    {
+      "name": "parseq_temperature",
+      "type": "float",
+      "default": "1.2"
+    },
+    {
+      "name": "parseq_normalize_input",
+      "type": "bool",
+      "default": "True"
+    },
+    {
+      "name": "parseq_norm_mean",
+      "type": "tuple[float, float, float]",
+      "default": "(0.485, 0.456, 0.406)"
+    },
+    {
+      "name": "parseq_norm_std",
+      "type": "tuple[float, float, float]",
+      "default": "(0.229, 0.224, 0.225)"
+    },
+    {
+      "name": "parseq_max_plate_chars",
+      "type": "int",
+      "default": "8"
+    }
+  ]
+}

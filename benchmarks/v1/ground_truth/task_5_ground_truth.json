@@ -1,0 +1,91 @@
+{
+  "coverage": [
+    {
+      "ops_file": "producer/ops_corner_cnn.py",
+      "test_file": "tests/test_corner_cnn.py",
+      "test_count": 41,
+      "covered": true
+    },
+    {
+      "ops_file": "producer/ops_cropping.py",
+      "test_file": "tests/test_producer_cropping.py",
+      "test_count": 48,
+      "covered": true
+    },
+    {
+      "ops_file": "producer/ops_detection.py",
+      "test_file": "",
+      "test_count": 0,
+      "covered": false
+    },
+    {
+      "ops_file": "producer/ops_quality_fast.py",
+      "test_file": "",
+      "test_count": 0,
+      "covered": false
+    },
+    {
+      "ops_file": "producer/ops_tracking.py",
+      "test_file": "tests/test_producer_tracking.py",
+      "test_count": 51,
+      "covered": true
+    },
+    {
+      "ops_file": "consumer/ops_batch_select.py",
+      "test_file": "tests/test_batch_select.py",
+      "test_count": 94,
+      "covered": true
+    },
+    {
+      "ops_file": "consumer/ops_ocr_aggregator.py",
+      "test_file": "tests/test_ocr_aggregator.py",
+      "test_count": 148,
+      "covered": true
+    },
+    {
+      "ops_file": "consumer/ops_ocr_queue.py",
+      "test_file": "tests/test_ocr_queue.py",
+      "test_count": 138,
+      "covered": true
+    },
+    {
+      "ops_file": "consumer/ops_parseq.py",
+      "test_file": "tests/test_parseq.py",
+      "test_count": 76,
+      "covered": true
+    },
+    {
+      "ops_file": "consumer/ops_preprocess_gpu.py",
+      "test_file": "",
+      "test_count": 0,
+      "covered": false
+    },
+    {
+      "ops_file": "consumer/ops_quality_rich.py",
+      "test_file": "",
+      "test_count": 0,
+      "covered": false
+    },
+    {
+      "ops_file": "consumer/ops_recipe.py",
+      "test_file": "tests/test_recipe.py",
+      "test_count": 60,
+      "covered": true
+    },
+    {
+      "ops_file": "consumer/ops_scheduler.py",
+      "test_file": "",
+      "test_count": 0,
+      "covered": false
+    }
+  ],
+  "uncovered_modules": [
+    "producer/ops_detection.py",
+    "producer/ops_quality_fast.py",
+    "consumer/ops_preprocess_gpu.py",
+    "consumer/ops_quality_rich.py",
+    "consumer/ops_scheduler.py"
+  ],
+  "total_ops_modules": 13,
+  "total_covered": 8
+}

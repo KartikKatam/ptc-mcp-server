@@ -1,0 +1,159 @@
+{
+  "file": "producer/ops_tracking.py",
+  "functions": [
+    {
+      "name": "update",
+      "line": 518,
+      "param_count": 4,
+      "line_count": 199,
+      "cyclomatic_complexity": 23,
+      "max_nesting_depth": 4,
+      "has_return_type": true
+    },
+    {
+      "name": "match_tracks_to_detections",
+      "line": 262,
+      "param_count": 4,
+      "line_count": 73,
+      "cyclomatic_complexity": 8,
+      "max_nesting_depth": 2,
+      "has_return_type": true
+    },
+    {
+      "name": "filter_detections_geometric",
+      "line": 196,
+      "param_count": 2,
+      "line_count": 35,
+      "cyclomatic_complexity": 6,
+      "max_nesting_depth": 2,
+      "has_return_type": true
+    },
+    {
+      "name": "estimate_camera_motion",
+      "line": 99,
+      "param_count": 3,
+      "line_count": 63,
+      "cyclomatic_complexity": 5,
+      "max_nesting_depth": 1,
+      "has_return_type": true
+    },
+    {
+      "name": "compute_iou_matrix",
+      "line": 234,
+      "param_count": 2,
+      "line_count": 25,
+      "cyclomatic_complexity": 5,
+      "max_nesting_depth": 2,
+      "has_return_type": true
+    },
+    {
+      "name": "compute_iou",
+      "line": 51,
+      "param_count": 2,
+      "line_count": 32,
+      "cyclomatic_complexity": 4,
+      "max_nesting_depth": 1,
+      "has_return_type": true
+    },
+    {
+      "name": "_get_curr_gray",
+      "line": 539,
+      "param_count": 0,
+      "line_count": 8,
+      "cyclomatic_complexity": 3,
+      "max_nesting_depth": 2,
+      "has_return_type": true
+    },
+    {
+      "name": "compute_aspect_ratio",
+      "line": 86,
+      "param_count": 1,
+      "line_count": 7,
+      "cyclomatic_complexity": 2,
+      "max_nesting_depth": 1,
+      "has_return_type": true
+    },
+    {
+      "name": "check_velocity_consistency",
+      "line": 338,
+      "param_count": 3,
+      "line_count": 38,
+      "cyclomatic_complexity": 2,
+      "max_nesting_depth": 1,
+      "has_return_type": true
+    },
+    {
+      "name": "update_track_state_alpha_beta",
+      "line": 379,
+      "param_count": 5,
+      "line_count": 56,
+      "cyclomatic_complexity": 2,
+      "max_nesting_depth": 1,
+      "has_return_type": true
+    },
+    {
+      "name": "__init__",
+      "line": 500,
+      "param_count": 3,
+      "line_count": 16,
+      "cyclomatic_complexity": 2,
+      "max_nesting_depth": 0,
+      "has_return_type": false
+    },
+    {
+      "name": "bbox_to_position",
+      "line": 21,
+      "param_count": 1,
+      "line_count": 12,
+      "cyclomatic_complexity": 1,
+      "max_nesting_depth": 0,
+      "has_return_type": true
+    },
+    {
+      "name": "position_to_bbox",
+      "line": 36,
+      "param_count": 1,
+      "line_count": 12,
+      "cyclomatic_complexity": 1,
+      "max_nesting_depth": 0,
+      "has_return_type": true
+    },
+    {
+      "name": "predict_track_alpha_beta",
+      "line": 165,
+      "param_count": 3,
+      "line_count": 28,
+      "cyclomatic_complexity": 1,
+      "max_nesting_depth": 0,
+      "has_return_type": true
+    },
+    {
+      "name": "initialize_new_track",
+      "line": 438,
+      "param_count": 2,
+      "line_count": 29,
+      "cyclomatic_complexity": 1,
+      "max_nesting_depth": 0,
+      "has_return_type": true
+    },
+    {
+      "name": "cleanup_lost_tracks",
+      "line": 470,
+      "param_count": 2,
+      "line_count": 16,
+      "cyclomatic_complexity": 1,
+      "max_nesting_depth": 0,
+      "has_return_type": true
+    },
+    {
+      "name": "track_detections",
+      "line": 723,
+      "param_count": 4,
+      "line_count": 24,
+      "cyclomatic_complexity": 1,
+      "max_nesting_depth": 0,
+      "has_return_type": true
+    }
+  ],
+  "total_functions": 17
+}

@@ -1,0 +1,55 @@
+{
+  "exit_points": [
+    {
+      "function_name": "ProducerPipeline.process_frame",
+      "exit_type": "return",
+      "condition": "not detector_output.sampled",
+      "line_number": 368,
+      "stage": "validation"
+    },
+    {
+      "function_name": "ProducerPipeline.process_frame",
+      "exit_type": "return",
+      "condition": "num_filtered == 0",
+      "line_number": 422,
+      "stage": "core-logic"
+    },
+    {
+      "function_name": "ProducerPipeline.process_frame",
+      "exit_type": "return",
+      "condition": "num_confirmed == 0 and self.cfg.pipeline_skip_on_no_confirmed",
+      "line_number": 450,
+      "stage": "core-logic"
+    },
+    {
+      "function_name": "ProducerPipeline.process_frame",
+      "exit_type": "return",
+      "condition": "len(rois) == 0",
+      "line_number": 490,
+      "stage": "core-logic"
+    },
+    {
+      "function_name": "ProducerPipeline.process_frame",
+      "exit_type": "return",
+      "condition": null,
+      "line_number": 568,
+      "stage": "core-logic"
+    },
+    {
+      "function_name": "ProducerPipeline.process_frame",
+      "exit_type": "return",
+      "condition": "except Exception as exc",
+      "line_number": 593,
+      "stage": "cleanup"
+    }
+  ],
+  "total_exit_points": 6,
+  "by_exit_type": {
+    "return": 6
+  },
+  "by_stage": {
+    "validation": 1,
+    "core-logic": 4,
+    "cleanup": 1
+  }
+}

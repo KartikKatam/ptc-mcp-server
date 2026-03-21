@@ -1,0 +1,552 @@
+{
+  "public_symbols": [
+    {
+      "name": "ConsumerConfig",
+      "kind": "class",
+      "file": "consumer/config.py",
+      "line": 7
+    },
+    {
+      "name": "load_consumer_config",
+      "kind": "function",
+      "file": "consumer/config.py",
+      "line": 651
+    },
+    {
+      "name": "RichQualityMetrics",
+      "kind": "class",
+      "file": "consumer/models.py",
+      "line": 16
+    },
+    {
+      "name": "RoiRichQuality",
+      "kind": "class",
+      "file": "consumer/models.py",
+      "line": 132
+    },
+    {
+      "name": "EnhancedBatchSelection",
+      "kind": "class",
+      "file": "consumer/models.py",
+      "line": 142
+    },
+    {
+      "name": "RecipeRow",
+      "kind": "class",
+      "file": "consumer/models.py",
+      "line": 158
+    },
+    {
+      "name": "PostProcessingMeta",
+      "kind": "class",
+      "file": "consumer/models.py",
+      "line": 172
+    },
+    {
+      "name": "ProcessorOutput",
+      "kind": "class",
+      "file": "consumer/models.py",
+      "line": 182
+    },
+    {
+      "name": "TrackMetrics",
+      "kind": "class",
+      "file": "consumer/models.py",
+      "line": 191
+    },
+    {
+      "name": "CommitRecord",
+      "kind": "class",
+      "file": "consumer/models.py",
+      "line": 205
+    },
+    {
+      "name": "InFlightRecord",
+      "kind": "class",
+      "file": "consumer/models.py",
+      "line": 223
+    },
+    {
+      "name": "TrackState",
+      "kind": "class",
+      "file": "consumer/models.py",
+      "line": 235
+    },
+    {
+      "name": "OcrWorkItem",
+      "kind": "class",
+      "file": "consumer/models.py",
+      "line": 251
+    },
+    {
+      "name": "CandidateResult",
+      "kind": "class",
+      "file": "consumer/models.py",
+      "line": 268
+    },
+    {
+      "name": "HypothesisState",
+      "kind": "class",
+      "file": "consumer/models.py",
+      "line": 284
+    },
+    {
+      "name": "EvidenceUnit",
+      "kind": "class",
+      "file": "consumer/models.py",
+      "line": 301
+    },
+    {
+      "name": "OcrQueueItem",
+      "kind": "class",
+      "file": "consumer/models.py",
+      "line": 320
+    },
+    {
+      "name": "ConfidenceBucket",
+      "kind": "class",
+      "file": "consumer/models.py",
+      "line": 332
+    },
+    {
+      "name": "ReasonCode",
+      "kind": "class",
+      "file": "consumer/models.py",
+      "line": 340
+    },
+    {
+      "name": "AggregationDebugPayload",
+      "kind": "class",
+      "file": "consumer/models.py",
+      "line": 355
+    },
+    {
+      "name": "AggregationDecision",
+      "kind": "class",
+      "file": "consumer/models.py",
+      "line": 380
+    },
+    {
+      "name": "normalize_metric",
+      "kind": "function",
+      "file": "consumer/ops_batch_select.py",
+      "line": 23
+    },
+    {
+      "name": "apply_eligibility_gate",
+      "kind": "function",
+      "file": "consumer/ops_batch_select.py",
+      "line": 35
+    },
+    {
+      "name": "compute_ocr_likelihood_score",
+      "kind": "function",
+      "file": "consumer/ops_batch_select.py",
+      "line": 72
+    },
+    {
+      "name": "select_anchors",
+      "kind": "function",
+      "file": "consumer/ops_batch_select.py",
+      "line": 133
+    },
+    {
+      "name": "compute_pose_distance",
+      "kind": "function",
+      "file": "consumer/ops_batch_select.py",
+      "line": 168
+    },
+    {
+      "name": "diversity_fill",
+      "kind": "function",
+      "file": "consumer/ops_batch_select.py",
+      "line": 235
+    },
+    {
+      "name": "compute_enhancement_upside_score",
+      "kind": "function",
+      "file": "consumer/ops_batch_select.py",
+      "line": 287
+    },
+    {
+      "name": "select_enhancement_duplicates",
+      "kind": "function",
+      "file": "consumer/ops_batch_select.py",
+      "line": 339
+    },
+    {
+      "name": "package_batch_output",
+      "kind": "function",
+      "file": "consumer/ops_batch_select.py",
+      "line": 377
+    },
+    {
+      "name": "log_batch_selection_metrics",
+      "kind": "function",
+      "file": "consumer/ops_batch_select.py",
+      "line": 421
+    },
+    {
+      "name": "select_batch_with_enhancement",
+      "kind": "function",
+      "file": "consumer/ops_batch_select.py",
+      "line": 482
+    },
+    {
+      "name": "form_evidence_units",
+      "kind": "function",
+      "file": "consumer/ops_ocr_aggregator.py",
+      "line": 45
+    },
+    {
+      "name": "compute_quality_weights",
+      "kind": "function",
+      "file": "consumer/ops_ocr_aggregator.py",
+      "line": 132
+    },
+    {
+      "name": "compute_eos_hazard",
+      "kind": "function",
+      "file": "consumer/ops_ocr_aggregator.py",
+      "line": 187
+    },
+    {
+      "name": "aggregate_length_distributions",
+      "kind": "function",
+      "file": "consumer/ops_ocr_aggregator.py",
+      "line": 241
+    },
+    {
+      "name": "aggregate_characters",
+      "kind": "function",
+      "file": "consumer/ops_ocr_aggregator.py",
+      "line": 306
+    },
+    {
+      "name": "apply_duplicate_agreement_override",
+      "kind": "function",
+      "file": "consumer/ops_ocr_aggregator.py",
+      "line": 374
+    },
+    {
+      "name": "score_candidate",
+      "kind": "function",
+      "file": "consumer/ops_ocr_aggregator.py",
+      "line": 473
+    },
+    {
+      "name": "OcrAggregator",
+      "kind": "class",
+      "file": "consumer/ops_ocr_aggregator.py",
+      "line": 521
+    },
+    {
+      "name": "compute_confidence_bucket",
+      "kind": "function",
+      "file": "consumer/ops_ocr_aggregator.py",
+      "line": 960
+    },
+    {
+      "name": "evaluate_done",
+      "kind": "function",
+      "file": "consumer/ops_ocr_aggregator.py",
+      "line": 1045
+    },
+    {
+      "name": "apply_ca_tiebreak",
+      "kind": "function",
+      "file": "consumer/ops_ocr_aggregator.py",
+      "line": 1196
+    },
+    {
+      "name": "OcrReadyQueue",
+      "kind": "class",
+      "file": "consumer/ops_ocr_queue.py",
+      "line": 118
+    },
+    {
+      "name": "ParseqInferenceResult",
+      "kind": "class",
+      "file": "consumer/ops_parseq.py",
+      "line": 36
+    },
+    {
+      "name": "load_vocab",
+      "kind": "function",
+      "file": "consumer/ops_parseq.py",
+      "line": 57
+    },
+    {
+      "name": "build_allowed_indices",
+      "kind": "function",
+      "file": "consumer/ops_parseq.py",
+      "line": 89
+    },
+    {
+      "name": "ParseqEngine",
+      "kind": "class",
+      "file": "consumer/ops_parseq.py",
+      "line": 166
+    },
+    {
+      "name": "OcrWorkerTickResult",
+      "kind": "class",
+      "file": "consumer/ops_parseq.py",
+      "line": 413
+    },
+    {
+      "name": "ingest_and_infer",
+      "kind": "function",
+      "file": "consumer/ops_parseq.py",
+      "line": 429
+    },
+    {
+      "name": "ocr_worker_tick",
+      "kind": "function",
+      "file": "consumer/ops_parseq.py",
+      "line": 462
+    },
+    {
+      "name": "process_batch_gpu",
+      "kind": "function",
+      "file": "consumer/ops_preprocess_gpu.py",
+      "line": 439
+    },
+    {
+      "name": "create_canonical_crop",
+      "kind": "function",
+      "file": "consumer/ops_quality_rich.py",
+      "line": 17
+    },
+    {
+      "name": "convert_to_lab_l",
+      "kind": "function",
+      "file": "consumer/ops_quality_rich.py",
+      "line": 56
+    },
+    {
+      "name": "compute_plate_size_and_clip",
+      "kind": "function",
+      "file": "consumer/ops_quality_rich.py",
+      "line": 75
+    },
+    {
+      "name": "is_quad_convex",
+      "kind": "function",
+      "file": "consumer/ops_quality_rich.py",
+      "line": 111
+    },
+    {
+      "name": "compute_quad_area",
+      "kind": "function",
+      "file": "consumer/ops_quality_rich.py",
+      "line": 140
+    },
+    {
+      "name": "compute_edge_lengths",
+      "kind": "function",
+      "file": "consumer/ops_quality_rich.py",
+      "line": 166
+    },
+    {
+      "name": "compute_edge_ratio",
+      "kind": "function",
+      "file": "consumer/ops_quality_rich.py",
+      "line": 186
+    },
+    {
+      "name": "compute_aspect_ratio",
+      "kind": "function",
+      "file": "consumer/ops_quality_rich.py",
+      "line": 208
+    },
+    {
+      "name": "compute_skew_degrees",
+      "kind": "function",
+      "file": "consumer/ops_quality_rich.py",
+      "line": 232
+    },
+    {
+      "name": "compute_perspective_score",
+      "kind": "function",
+      "file": "consumer/ops_quality_rich.py",
+      "line": 259
+    },
+    {
+      "name": "compute_perspective_direction",
+      "kind": "function",
+      "file": "consumer/ops_quality_rich.py",
+      "line": 288
+    },
+    {
+      "name": "validate_quad_geometry",
+      "kind": "function",
+      "file": "consumer/ops_quality_rich.py",
+      "line": 315
+    },
+    {
+      "name": "compute_pose_metrics",
+      "kind": "function",
+      "file": "consumer/ops_quality_rich.py",
+      "line": 357
+    },
+    {
+      "name": "compute_exposure_metrics",
+      "kind": "function",
+      "file": "consumer/ops_quality_rich.py",
+      "line": 454
+    },
+    {
+      "name": "compute_contrast_metrics",
+      "kind": "function",
+      "file": "consumer/ops_quality_rich.py",
+      "line": 486
+    },
+    {
+      "name": "compute_sharpness_metrics",
+      "kind": "function",
+      "file": "consumer/ops_quality_rich.py",
+      "line": 552
+    },
+    {
+      "name": "compute_noise_std",
+      "kind": "function",
+      "file": "consumer/ops_quality_rich.py",
+      "line": 614
+    },
+    {
+      "name": "compute_eligibility_flags",
+      "kind": "function",
+      "file": "consumer/ops_quality_rich.py",
+      "line": 679
+    },
+    {
+      "name": "compute_diversity_signature",
+      "kind": "function",
+      "file": "consumer/ops_quality_rich.py",
+      "line": 812
+    },
+    {
+      "name": "normalize_tenengrad_for_display",
+      "kind": "function",
+      "file": "consumer/ops_quality_rich.py",
+      "line": 865
+    },
+    {
+      "name": "analyze_roi_rich",
+      "kind": "function",
+      "file": "consumer/ops_quality_rich.py",
+      "line": 894
+    },
+    {
+      "name": "rich_quality_analyze_snapshot",
+      "kind": "function",
+      "file": "consumer/ops_quality_rich.py",
+      "line": 1054
+    },
+    {
+      "name": "plan_geometry",
+      "kind": "function",
+      "file": "consumer/ops_recipe.py",
+      "line": 91
+    },
+    {
+      "name": "plan_exposure",
+      "kind": "function",
+      "file": "consumer/ops_recipe.py",
+      "line": 103
+    },
+    {
+      "name": "plan_contrast",
+      "kind": "function",
+      "file": "consumer/ops_recipe.py",
+      "line": 141
+    },
+    {
+      "name": "plan_denoise_sharpen",
+      "kind": "function",
+      "file": "consumer/ops_recipe.py",
+      "line": 157
+    },
+    {
+      "name": "plan_clahe",
+      "kind": "function",
+      "file": "consumer/ops_recipe.py",
+      "line": 188
+    },
+    {
+      "name": "generate_recipe_tensor",
+      "kind": "function",
+      "file": "consumer/ops_recipe.py",
+      "line": 263
+    },
+    {
+      "name": "IdPoolState",
+      "kind": "class",
+      "file": "consumer/ops_scheduler.py",
+      "line": 13
+    },
+    {
+      "name": "fetch_updated_snapshots",
+      "kind": "function",
+      "file": "consumer/ops_scheduler.py",
+      "line": 21
+    },
+    {
+      "name": "choose_highest_priority_bin",
+      "kind": "function",
+      "file": "consumer/ops_scheduler.py",
+      "line": 38
+    },
+    {
+      "name": "get_next_snapshot",
+      "kind": "function",
+      "file": "consumer/ops_scheduler.py",
+      "line": 57
+    },
+    {
+      "name": "OcrQueueStats",
+      "kind": "class",
+      "file": "consumer/queue.py",
+      "line": 11
+    },
+    {
+      "name": "OcrQueue",
+      "kind": "class",
+      "file": "consumer/queue.py",
+      "line": 20
+    }
+  ],
+  "exported_from_init": [
+    "ConsumerConfig",
+    "EnhancedBatchSelection",
+    "OcrQueue",
+    "OcrQueueItem",
+    "PostProcessingMeta",
+    "ProcessorOutput",
+    "RECIPE_KEYS",
+    "RecipeRow",
+    "RichQualityMetrics",
+    "RoiRichQuality",
+    "analyze_roi_rich",
+    "apply_eligibility_gate",
+    "choose_highest_priority_bin",
+    "compute_contrast_metrics",
+    "compute_exposure_metrics",
+    "compute_ocr_likelihood_score",
+    "compute_plate_size_and_clip",
+    "compute_pose_metrics",
+    "compute_sharpness_metrics",
+    "create_canonical_crop",
+    "fetch_updated_snapshots",
+    "generate_recipe_tensor",
+    "get_next_snapshot",
+    "load_consumer_config",
+    "normalize_metric",
+    "process_batch_gpu",
+    "rich_quality_analyze_snapshot",
+    "select_batch_with_enhancement"
+  ],
+  "total_public": 86,
+  "files_analyzed": 11
+}

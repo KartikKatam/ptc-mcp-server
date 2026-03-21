@@ -1,0 +1,645 @@
+{
+  "class_name": "ConsumerConfig",
+  "fields": [
+    {
+      "name": "agg_allowed_chars",
+      "type": "str",
+      "has_default": true
+    },
+    {
+      "name": "agg_alpha_char",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "agg_alpha_len",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "agg_confusion_margin_high",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "agg_core_confusion_pairs",
+      "type": "tuple[tuple[str, str], ...]",
+      "has_default": true
+    },
+    {
+      "name": "agg_delta_agree_override",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "agg_enable_debug_payload",
+      "type": "bool",
+      "has_default": true
+    },
+    {
+      "name": "agg_eps",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "agg_extended_confusion_pairs",
+      "type": "tuple[tuple[str, str], ...]",
+      "has_default": true
+    },
+    {
+      "name": "agg_high_mean_p1",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "agg_high_min_margin",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "agg_hyp_gap_done",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "agg_lambda_len",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "agg_max_positions",
+      "type": "int",
+      "has_default": true
+    },
+    {
+      "name": "agg_med_mean_margin",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "agg_med_mean_p1",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "agg_multipass_min_wins",
+      "type": "int",
+      "has_default": true
+    },
+    {
+      "name": "agg_onepass_confusion_margin",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "agg_onepass_len_prob",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "agg_onepass_min_margin",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "agg_onepass_min_p1",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "agg_pair_agree_min_p1",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "agg_quality_beta",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "agg_quality_k",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "agg_quality_q0",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "agg_quality_w_cap",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "agg_replace_margin",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "agg_stale_passes",
+      "type": "int",
+      "has_default": true
+    },
+    {
+      "name": "agg_tie_score",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "anchor_min_pose_distance",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "aspect_ratio_max",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "aspect_ratio_min",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "batch_enable_signal_floors",
+      "type": "bool",
+      "has_default": true
+    },
+    {
+      "name": "batch_tenengrad_floor",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "black_clip_fraction_max",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "canonical_crop_height",
+      "type": "int",
+      "has_default": true
+    },
+    {
+      "name": "canonical_crop_width",
+      "type": "int",
+      "has_default": true
+    },
+    {
+      "name": "clahe_blend_max",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "clahe_clip_max",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "clahe_clip_min",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "clahe_max_white_clip",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "clahe_min_sharpness",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "clahe_tiles_max",
+      "type": "int",
+      "has_default": true
+    },
+    {
+      "name": "clahe_tiles_min",
+      "type": "int",
+      "has_default": true
+    },
+    {
+      "name": "commit_margin",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "contrast_max",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "contrast_steepness",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "crop_clip_fraction_max",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "denoise_max",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "diversity_min_distance",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "diversity_quad_jitter_threshold",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "diversity_weight_persp",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "diversity_weight_quad",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "diversity_weight_scale",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "diversity_weight_skew",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "edge_ratio_max",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "enable_batch_selection_logging",
+      "type": "bool",
+      "has_default": true
+    },
+    {
+      "name": "enable_staleness",
+      "type": "bool",
+      "has_default": true
+    },
+    {
+      "name": "enhance_excellence_threshold",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "enhance_upside_weight_contrast",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "enhance_upside_weight_exposure",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "enhance_upside_weight_noise",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "enhance_upside_weight_sharpness",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "flat_region_min_pixels",
+      "type": "int",
+      "has_default": true
+    },
+    {
+      "name": "flat_region_var_threshold",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "gain_max",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "gain_min",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "gamma_max",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "gamma_min",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "global_contrast_min",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "in_flight_timeout_ms",
+      "type": "int",
+      "has_default": true
+    },
+    {
+      "name": "k_contrast",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "k_denoise",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "k_gain",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "k_gamma",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "k_sharpen",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "keypoint_confidence_min_threshold",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "local_contrast_min",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "local_contrast_min_pixels_per_tile",
+      "type": "int",
+      "has_default": true
+    },
+    {
+      "name": "luma_range",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "luminance_black_threshold",
+      "type": "int",
+      "has_default": true
+    },
+    {
+      "name": "luminance_mean_max",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "luminance_mean_min",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "luminance_white_threshold",
+      "type": "int",
+      "has_default": true
+    },
+    {
+      "name": "max_batch_size",
+      "type": "int",
+      "has_default": true
+    },
+    {
+      "name": "max_done_metrics",
+      "type": "int",
+      "has_default": true
+    },
+    {
+      "name": "max_enhance_duplicates",
+      "type": "int",
+      "has_default": true
+    },
+    {
+      "name": "max_staleness_ms",
+      "type": "int",
+      "has_default": true
+    },
+    {
+      "name": "noise_std_max",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "ocr_queue_capacity",
+      "type": "int",
+      "has_default": true
+    },
+    {
+      "name": "ocr_score_weight_contrast",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "ocr_score_weight_detection",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "ocr_score_weight_exposure",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "ocr_score_weight_noise",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "ocr_score_weight_sharpness",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "ocr_score_weight_size",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "parseq_allowed_chars",
+      "type": "str",
+      "has_default": true
+    },
+    {
+      "name": "parseq_device",
+      "type": "str",
+      "has_default": true
+    },
+    {
+      "name": "parseq_max_batch_size",
+      "type": "int",
+      "has_default": true
+    },
+    {
+      "name": "parseq_max_plate_chars",
+      "type": "int",
+      "has_default": true
+    },
+    {
+      "name": "parseq_model_path",
+      "type": "str",
+      "has_default": true
+    },
+    {
+      "name": "parseq_norm_mean",
+      "type": "tuple[float, float, float]",
+      "has_default": true
+    },
+    {
+      "name": "parseq_norm_std",
+      "type": "tuple[float, float, float]",
+      "has_default": true
+    },
+    {
+      "name": "parseq_normalize_input",
+      "type": "bool",
+      "has_default": true
+    },
+    {
+      "name": "parseq_temperature",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "parseq_vocab_path",
+      "type": "str",
+      "has_default": true
+    },
+    {
+      "name": "parseq_warmup_runs",
+      "type": "int",
+      "has_default": true
+    },
+    {
+      "name": "plate_height_ideal",
+      "type": "int",
+      "has_default": true
+    },
+    {
+      "name": "plate_height_min_px",
+      "type": "int",
+      "has_default": true
+    },
+    {
+      "name": "quad_area_min_px",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "recipe_output_height",
+      "type": "int",
+      "has_default": true
+    },
+    {
+      "name": "recipe_output_width",
+      "type": "int",
+      "has_default": true
+    },
+    {
+      "name": "rich_quality_enabled",
+      "type": "bool",
+      "has_default": true
+    },
+    {
+      "name": "sharpen_max",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "stale_min_score",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "target_contrast",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "target_luma",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "target_noise_max",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "target_sharpness",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "tenengrad_floor",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "tenengrad_good",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "tenengrad_h_floor",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "tenengrad_ideal",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "tenengrad_v_floor",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "warp_margin",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "white_clip_enhance_max",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "white_clip_fraction_max",
+      "type": "float",
+      "has_default": true
+    },
+    {
+      "name": "white_clip_hard_max",
+      "type": "float",
+      "has_default": true
+    }
+  ]
+}

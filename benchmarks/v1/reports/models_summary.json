@@ -1,0 +1,648 @@
+{
+  "source": "producer/models.py",
+  "dataclasses": [
+    {
+      "name": "Detection",
+      "field_count": 6,
+      "fields": [
+        {
+          "name": "bbox",
+          "type": "list[float]"
+        },
+        {
+          "name": "confidence",
+          "type": "float"
+        },
+        {
+          "name": "class_id",
+          "type": "int"
+        },
+        {
+          "name": "frame_idx",
+          "type": "int"
+        },
+        {
+          "name": "keypoints",
+          "type": "list[tuple[float, float]] | None"
+        },
+        {
+          "name": "keypoint_scores",
+          "type": "list[float] | None"
+        }
+      ]
+    },
+    {
+      "name": "DetectionTimings",
+      "field_count": 4,
+      "fields": [
+        {
+          "name": "prepare_ms",
+          "type": "float"
+        },
+        {
+          "name": "inference_ms",
+          "type": "float"
+        },
+        {
+          "name": "postprocess_ms",
+          "type": "float"
+        },
+        {
+          "name": "total_ms",
+          "type": "float"
+        }
+      ]
+    },
+    {
+      "name": "DetectorOutput",
+      "field_count": 5,
+      "fields": [
+        {
+          "name": "raw_detections",
+          "type": "list[Detection]"
+        },
+        {
+          "name": "filtered_detections",
+          "type": "list[Detection]"
+        },
+        {
+          "name": "filter_reasons",
+          "type": "dict[int, str]"
+        },
+        {
+          "name": "timings",
+          "type": "DetectionTimings"
+        },
+        {
+          "name": "sampled",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "name": "Track",
+      "field_count": 10,
+      "fields": [
+        {
+          "name": "track_id",
+          "type": "TrackId"
+        },
+        {
+          "name": "confidence",
+          "type": "float"
+        },
+        {
+          "name": "position",
+          "type": "list[float]"
+        },
+        {
+          "name": "velocity",
+          "type": "list[float]"
+        },
+        {
+          "name": "keypoints",
+          "type": "list[tuple[float, float]] | None"
+        },
+        {
+          "name": "keypoint_scores",
+          "type": "list[float] | None"
+        },
+        {
+          "name": "age",
+          "type": "int"
+        },
+        {
+          "name": "hits",
+          "type": "int"
+        },
+        {
+          "name": "frames_lost",
+          "type": "int"
+        },
+        {
+          "name": "last_seen_frame",
+          "type": "int"
+        }
+      ]
+    },
+    {
+      "name": "TrackingTimings",
+      "field_count": 6,
+      "fields": [
+        {
+          "name": "lk_motion_ms",
+          "type": "float"
+        },
+        {
+          "name": "prediction_ms",
+          "type": "float"
+        },
+        {
+          "name": "matching_ms",
+          "type": "float"
+        },
+        {
+          "name": "update_ms",
+          "type": "float"
+        },
+        {
+          "name": "cleanup_ms",
+          "type": "float"
+        },
+        {
+          "name": "total_ms",
+          "type": "float"
+        }
+      ]
+    },
+    {
+      "name": "TrackerOutput",
+      "field_count": 8,
+      "fields": [
+        {
+          "name": "tracks",
+          "type": "list[Track]"
+        },
+        {
+          "name": "confirmed_tracks",
+          "type": "list[Track]"
+        },
+        {
+          "name": "camera_motion",
+          "type": "tuple[float, float]"
+        },
+        {
+          "name": "timings",
+          "type": "TrackingTimings"
+        },
+        {
+          "name": "lost_track_ids",
+          "type": "list[TrackId]"
+        },
+        {
+          "name": "num_tracks_created",
+          "type": "int"
+        },
+        {
+          "name": "num_tracks_confirmed",
+          "type": "int"
+        },
+        {
+          "name": "num_tracks_lost",
+          "type": "int"
+        }
+      ]
+    },
+    {
+      "name": "RoiImage",
+      "field_count": 14,
+      "fields": [
+        {
+          "name": "track_id",
+          "type": "TrackId"
+        },
+        {
+          "name": "crop_img",
+          "type": "np.ndarray"
+        },
+        {
+          "name": "bbox",
+          "type": "list[float]"
+        },
+        {
+          "name": "padded_bbox",
+          "type": "list[float]"
+        },
+        {
+          "name": "frame_idx",
+          "type": "int"
+        },
+        {
+          "name": "confidence",
+          "type": "float"
+        },
+        {
+          "name": "frame_width",
+          "type": "int"
+        },
+        {
+          "name": "frame_height",
+          "type": "int"
+        },
+        {
+          "name": "keypoints",
+          "type": "list[tuple[float, float]] | None"
+        },
+        {
+          "name": "keypoint_scores",
+          "type": "list[float] | None"
+        },
+        {
+          "name": "was_resized",
+          "type": "bool"
+        },
+        {
+          "name": "resize_scale",
+          "type": "float"
+        },
+        {
+          "name": "crop_width",
+          "type": "int"
+        },
+        {
+          "name": "crop_height",
+          "type": "int"
+        }
+      ]
+    },
+    {
+      "name": "FastQualityMetrics",
+      "field_count": 7,
+      "fields": [
+        {
+          "name": "focus_tenengrad",
+          "type": "float"
+        },
+        {
+          "name": "brightness_mean",
+          "type": "float"
+        },
+        {
+          "name": "contrast_std",
+          "type": "float"
+        },
+        {
+          "name": "over_exposed_frac",
+          "type": "float"
+        },
+        {
+          "name": "under_exposed_frac",
+          "type": "float"
+        },
+        {
+          "name": "band_edge_mean",
+          "type": "float"
+        },
+        {
+          "name": "gradient_histogram",
+          "type": "np.ndarray"
+        }
+      ]
+    },
+    {
+      "name": "RoiFastQuality",
+      "field_count": 5,
+      "fields": [
+        {
+          "name": "roi",
+          "type": "RoiImage"
+        },
+        {
+          "name": "metrics",
+          "type": "FastQualityMetrics"
+        },
+        {
+          "name": "quality_score",
+          "type": "float"
+        },
+        {
+          "name": "passes_min_quality",
+          "type": "bool"
+        },
+        {
+          "name": "thumb_gray",
+          "type": "np.ndarray"
+        }
+      ]
+    },
+    {
+      "name": "IdBin",
+      "field_count": 6,
+      "fields": [
+        {
+          "name": "track_id",
+          "type": "TrackId"
+        },
+        {
+          "name": "entries",
+          "type": "list[RoiFastQuality]"
+        },
+        {
+          "name": "version",
+          "type": "int"
+        },
+        {
+          "name": "last_update_frame_idx",
+          "type": "int"
+        },
+        {
+          "name": "successful_insertions",
+          "type": "int"
+        },
+        {
+          "name": "attempted_insertions",
+          "type": "int"
+        }
+      ]
+    },
+    {
+      "name": "BinSnapshot",
+      "field_count": 4,
+      "fields": [
+        {
+          "name": "track_id",
+          "type": "TrackId"
+        },
+        {
+          "name": "version",
+          "type": "int"
+        },
+        {
+          "name": "entries",
+          "type": "list[RoiFastQuality]"
+        },
+        {
+          "name": "last_update_frame_idx",
+          "type": "int"
+        }
+      ]
+    },
+    {
+      "name": "BufferStats",
+      "field_count": 9,
+      "fields": [
+        {
+          "name": "track_id",
+          "type": "TrackId"
+        },
+        {
+          "name": "total_attempts",
+          "type": "int"
+        },
+        {
+          "name": "quality_gate_drops",
+          "type": "int"
+        },
+        {
+          "name": "out_of_order_drops",
+          "type": "int"
+        },
+        {
+          "name": "appends",
+          "type": "int"
+        },
+        {
+          "name": "replaces",
+          "type": "int"
+        },
+        {
+          "name": "similarity_drops",
+          "type": "int"
+        },
+        {
+          "name": "current_bin_size",
+          "type": "int"
+        },
+        {
+          "name": "current_version",
+          "type": "int"
+        }
+      ]
+    },
+    {
+      "name": "PercentileWindow",
+      "field_count": 2,
+      "fields": [
+        {
+          "name": "maxlen",
+          "type": "int"
+        },
+        {
+          "name": "values",
+          "type": "deque[float]"
+        }
+      ]
+    },
+    {
+      "name": "FrameResult",
+      "field_count": 19,
+      "fields": [
+        {
+          "name": "frame_idx",
+          "type": "int"
+        },
+        {
+          "name": "timestamp_ms",
+          "type": "int | None"
+        },
+        {
+          "name": "num_raw_detections",
+          "type": "int"
+        },
+        {
+          "name": "num_filtered_detections",
+          "type": "int"
+        },
+        {
+          "name": "num_rejected_detections",
+          "type": "int"
+        },
+        {
+          "name": "num_active_tracks",
+          "type": "int"
+        },
+        {
+          "name": "num_confirmed_tracks",
+          "type": "int"
+        },
+        {
+          "name": "num_crops",
+          "type": "int"
+        },
+        {
+          "name": "num_quality_passed",
+          "type": "int"
+        },
+        {
+          "name": "buffer_updates",
+          "type": "int"
+        },
+        {
+          "name": "detection_ms",
+          "type": "float"
+        },
+        {
+          "name": "tracking_ms",
+          "type": "float"
+        },
+        {
+          "name": "cropping_ms",
+          "type": "float"
+        },
+        {
+          "name": "quality_ms",
+          "type": "float"
+        },
+        {
+          "name": "buffer_ms",
+          "type": "float"
+        },
+        {
+          "name": "total_ms",
+          "type": "float"
+        },
+        {
+          "name": "sampled",
+          "type": "bool"
+        },
+        {
+          "name": "corner_cnn_ms",
+          "type": "float"
+        },
+        {
+          "name": "error",
+          "type": "str | None"
+        }
+      ]
+    },
+    {
+      "name": "PipelineStats",
+      "field_count": 33,
+      "fields": [
+        {
+          "name": "total_frames_received",
+          "type": "int"
+        },
+        {
+          "name": "total_frames_sampled",
+          "type": "int"
+        },
+        {
+          "name": "total_frames_skipped",
+          "type": "int"
+        },
+        {
+          "name": "total_raw_detections",
+          "type": "int"
+        },
+        {
+          "name": "total_valid_detections",
+          "type": "int"
+        },
+        {
+          "name": "total_filtered_detections",
+          "type": "int"
+        },
+        {
+          "name": "total_tracks_created",
+          "type": "int"
+        },
+        {
+          "name": "total_tracks_confirmed",
+          "type": "int"
+        },
+        {
+          "name": "total_tracks_lost",
+          "type": "int"
+        },
+        {
+          "name": "total_crop_attempts",
+          "type": "int"
+        },
+        {
+          "name": "total_crop_successes",
+          "type": "int"
+        },
+        {
+          "name": "total_crop_failures",
+          "type": "int"
+        },
+        {
+          "name": "total_quality_analyzed",
+          "type": "int"
+        },
+        {
+          "name": "total_quality_passed",
+          "type": "int"
+        },
+        {
+          "name": "total_quality_failed",
+          "type": "int"
+        },
+        {
+          "name": "total_buffer_insertions",
+          "type": "int"
+        },
+        {
+          "name": "total_buffer_drops",
+          "type": "int"
+        },
+        {
+          "name": "avg_frame_ms",
+          "type": "float"
+        },
+        {
+          "name": "max_frame_ms",
+          "type": "float"
+        },
+        {
+          "name": "min_frame_ms",
+          "type": "float"
+        },
+        {
+          "name": "frames_over_budget",
+          "type": "int"
+        },
+        {
+          "name": "avg_detection_ms",
+          "type": "float"
+        },
+        {
+          "name": "avg_tracking_ms",
+          "type": "float"
+        },
+        {
+          "name": "avg_cropping_ms",
+          "type": "float"
+        },
+        {
+          "name": "avg_quality_ms",
+          "type": "float"
+        },
+        {
+          "name": "avg_buffer_ms",
+          "type": "float"
+        },
+        {
+          "name": "avg_corner_cnn_ms",
+          "type": "float"
+        },
+        {
+          "name": "total_corner_cnn_analyzed",
+          "type": "int"
+        },
+        {
+          "name": "total_errors",
+          "type": "int"
+        },
+        {
+          "name": "last_error",
+          "type": "str | None"
+        },
+        {
+          "name": "last_error_frame",
+          "type": "int"
+        },
+        {
+          "name": "_windows",
+          "type": "dict[str, PercentileWindow]"
+        },
+        {
+          "name": "_window_size",
+          "type": "int"
+        }
+      ]
+    }
+  ],
+  "total": 15
+}

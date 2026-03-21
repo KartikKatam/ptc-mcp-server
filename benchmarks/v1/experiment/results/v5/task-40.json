@@ -1,0 +1,4851 @@
+{
+  "parameters": {
+    "yolo_model_path": {
+      "defined_in": "producer/config.py",
+      "type": "str",
+      "default": "'models/yolov11m.pt'",
+      "used_in": [
+        "producer/ops_detection.py",
+        "producer/pipeline.py"
+      ],
+      "constraints": []
+    },
+    "plate_class_id": {
+      "defined_in": "producer/config.py",
+      "type": "int",
+      "default": "0",
+      "used_in": [
+        "producer/ops_detection.py",
+        "tests/test_producer_types.py"
+      ],
+      "constraints": [
+        "assertion: assert cfg.plate_class_id == 0"
+      ]
+    },
+    "input_size": {
+      "defined_in": "producer/config.py",
+      "type": "tuple[int, int]",
+      "default": "(960, 544)",
+      "used_in": [
+        "producer/ops_detection.py"
+      ],
+      "constraints": []
+    },
+    "conf_threshold": {
+      "defined_in": "producer/config.py",
+      "type": "float",
+      "default": "0.25",
+      "used_in": [
+        "producer/ops_detection.py",
+        "producer/pipeline.py",
+        "tests/test_producer_types.py"
+      ],
+      "constraints": [
+        "assertion: assert cfg.conf_threshold == 0.25"
+      ]
+    },
+    "iou_threshold": {
+      "defined_in": "producer/config.py",
+      "type": "float",
+      "default": "0.45",
+      "used_in": [
+        "producer/ops_detection.py",
+        "producer/pipeline.py"
+      ],
+      "constraints": []
+    },
+    "device": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "str",
+      "default": "'cuda'",
+      "used_in": [
+        "consumer/ops_parseq.py",
+        "consumer/ops_preprocess_gpu.py",
+        "producer/config.py",
+        "producer/ops_corner_cnn.py",
+        "producer/ops_detection.py",
+        "producer/ops_quality_fast.py",
+        "scripts/build_golden_fixtures.py",
+        "scripts/export_parseq_trt.py",
+        "scripts/run_golden_comparison_grid.py",
+        "scripts/run_golden_ocr_pipeline.py",
+        "scripts/run_golden_parseq.py",
+        "scripts/sweep_photometric_parseq.py",
+        "scripts/view_golden_crops.py",
+        "tests/conftest_training.py",
+        "tests/test_efficientnet_train.py",
+        "tests/test_parseq.py",
+        "tests/test_preprocess.py",
+        "tests/test_producer_quality.py",
+        "tests/test_production_training.py",
+        "tests/test_training_loop.py",
+        "tests/test_training_train.py",
+        "tests/test_yolo_config.py",
+        "tests/test_yolo_integration.py",
+        "tests/test_yolo_mining.py",
+        "tests/test_yolo_train.py",
+        "training/config.py",
+        "training/efficientnet_b3/train.py",
+        "training/evaluate.py",
+        "training/losses.py",
+        "training/regression/config.py",
+        "training/regression/evaluate.py",
+        "training/regression/losses.py",
+        "training/regression/production/losses.py",
+        "training/regression/production/train.py",
+        "training/regression/stride2/run.py",
+        "training/regression/train.py",
+        "training/regression/train_ema.py",
+        "training/regression/train_progressive.py",
+        "training/regression/variance/evaluate.py",
+        "training/regression/variance/losses.py",
+        "training/regression/variance/report.py",
+        "training/regression/variance/train.py",
+        "training/train.py",
+        "training/yolo/config.py",
+        "training/yolo/export.py",
+        "training/yolo/mining.py",
+        "training/yolo/run_experiments.py",
+        "training/yolo/train.py"
+      ],
+      "constraints": [
+        "assertion: assert cfg.device == \"cpu\"",
+        "assertion: assert c.device == \"cuda\"",
+        "assertion: assert c.device == \"cpu\"",
+        "assertion: assert c.device == \"cpu\"  # Default preserved",
+        "assertion: \"\"\"All subsystems construct with device=cpu and no CUDA.\"\"\"",
+        "assertion: cfg = make_yolo_config(device=\"cpu\")",
+        "assertion: assert args.device == \"cuda\"",
+        "null_check: if device is None:",
+        "null_check: device = next(model.parameters()).device",
+        "validation_error: raise ValueError(\"Input tensor must be on CUDA device\")",
+        "null_check: device = torch.device(\"cuda\" if torch.cuda.is_available() else \"cpu\")"
+      ]
+    },
+    "max_detections": {
+      "defined_in": "producer/config.py",
+      "type": "int",
+      "default": "200",
+      "used_in": [
+        "producer/ops_detection.py"
+      ],
+      "constraints": []
+    },
+    "warmup_runs": {
+      "defined_in": "producer/config.py",
+      "type": "int",
+      "default": "1",
+      "used_in": [
+        "consumer/ops_parseq.py",
+        "producer/ops_detection.py"
+      ],
+      "constraints": [
+        "range_check: if self.warmup_runs <= 0:"
+      ]
+    },
+    "corner_cnn_enabled": {
+      "defined_in": "producer/config.py",
+      "type": "bool",
+      "default": "False",
+      "used_in": [
+        "producer/ops_corner_cnn.py",
+        "producer/pipeline.py",
+        "tests/test_corner_cnn.py"
+      ],
+      "constraints": [
+        "assertion: assert cfg.corner_cnn_enabled is False"
+      ]
+    },
+    "corner_cnn_model_path": {
+      "defined_in": "producer/config.py",
+      "type": "str",
+      "default": "'models/corner_cnn.engine'",
+      "used_in": [
+        "producer/ops_corner_cnn.py",
+        "tests/test_corner_cnn.py"
+      ],
+      "constraints": [
+        "assertion: assert cfg.corner_cnn_model_path == \"models/corner_cnn.engine\""
+      ]
+    },
+    "corner_cnn_input_h": {
+      "defined_in": "producer/config.py",
+      "type": "int",
+      "default": "80",
+      "used_in": [
+        "producer/ops_corner_cnn.py",
+        "tests/test_corner_cnn.py"
+      ],
+      "constraints": [
+        "assertion: assert cfg.corner_cnn_input_h == 80"
+      ]
+    },
+    "corner_cnn_input_w": {
+      "defined_in": "producer/config.py",
+      "type": "int",
+      "default": "256",
+      "used_in": [
+        "producer/ops_corner_cnn.py",
+        "tests/test_corner_cnn.py"
+      ],
+      "constraints": [
+        "assertion: assert cfg.corner_cnn_input_w == 256"
+      ]
+    },
+    "corner_cnn_confidence_threshold": {
+      "defined_in": "producer/config.py",
+      "type": "float",
+      "default": "0.3",
+      "used_in": [
+        "producer/ops_corner_cnn.py",
+        "tests/test_corner_cnn.py"
+      ],
+      "constraints": [
+        "assertion: assert cfg.corner_cnn_confidence_threshold == 0.3"
+      ]
+    },
+    "corner_cnn_device": {
+      "defined_in": "producer/config.py",
+      "type": "str",
+      "default": "'cuda'",
+      "used_in": [
+        "producer/ops_corner_cnn.py",
+        "tests/test_corner_cnn.py"
+      ],
+      "constraints": [
+        "assertion: assert cfg.corner_cnn_device == \"cuda\""
+      ]
+    },
+    "frame_sample_interval_ms": {
+      "defined_in": "producer/config.py",
+      "type": "float",
+      "default": "1000.0 / 15.0",
+      "used_in": [
+        "producer/ops_detection.py",
+        "producer/pipeline.py",
+        "tests/test_producer_pipeline.py"
+      ],
+      "constraints": []
+    },
+    "tracking_alpha": {
+      "defined_in": "producer/config.py",
+      "type": "float",
+      "default": "0.85",
+      "used_in": [
+        "producer/ops_tracking.py",
+        "tests/test_producer_tracking.py"
+      ],
+      "constraints": []
+    },
+    "tracking_beta": {
+      "defined_in": "producer/config.py",
+      "type": "float",
+      "default": "0.05",
+      "used_in": [
+        "producer/ops_tracking.py",
+        "tests/test_producer_tracking.py"
+      ],
+      "constraints": []
+    },
+    "iou_threshold_confirmed": {
+      "defined_in": "producer/config.py",
+      "type": "float",
+      "default": "0.25",
+      "used_in": [
+        "producer/ops_tracking.py",
+        "producer/pipeline.py",
+        "tests/test_producer_types.py"
+      ],
+      "constraints": [
+        "assertion: # iou_threshold_tentative > iou_threshold_confirmed",
+        "assertion: assert cfg.iou_threshold_tentative > cfg.iou_threshold_confirmed"
+      ]
+    },
+    "iou_threshold_tentative": {
+      "defined_in": "producer/config.py",
+      "type": "float",
+      "default": "0.4",
+      "used_in": [
+        "producer/ops_tracking.py",
+        "producer/pipeline.py",
+        "tests/test_producer_types.py"
+      ],
+      "constraints": [
+        "assertion: # iou_threshold_tentative > iou_threshold_confirmed",
+        "assertion: assert cfg.iou_threshold_tentative > cfg.iou_threshold_confirmed"
+      ]
+    },
+    "min_hits": {
+      "defined_in": "producer/config.py",
+      "type": "int",
+      "default": "3",
+      "used_in": [
+        "producer/models.py",
+        "producer/ops_tracking.py",
+        "producer/pipeline.py",
+        "tests/test_producer_tracking.py",
+        "tests/test_producer_types.py"
+      ],
+      "constraints": [
+        "assertion: assert t.is_confirmed(min_hits=3) is True",
+        "assertion: assert t.is_confirmed(min_hits=4) is False",
+        "assertion: \"\"\"min_hits=0 always True regardless of hits.\"\"\"",
+        "assertion: assert track.is_confirmed(min_hits=0) is True"
+      ]
+    },
+    "max_frames_lost": {
+      "defined_in": "producer/config.py",
+      "type": "int",
+      "default": "5",
+      "used_in": [
+        "producer/ops_tracking.py",
+        "producer/pipeline.py",
+        "tests/test_producer_tracking.py"
+      ],
+      "constraints": []
+    },
+    "min_bbox_width": {
+      "defined_in": "producer/config.py",
+      "type": "int",
+      "default": "100",
+      "used_in": [
+        "producer/ops_detection.py",
+        "producer/ops_tracking.py",
+        "producer/pipeline.py",
+        "tests/test_producer_geometry.py",
+        "tests/test_producer_pipeline.py",
+        "tests/test_producer_types.py"
+      ],
+      "constraints": [
+        "assertion: assert cfg.min_bbox_width == 100",
+        "range_comparison: \"\"\"iou thresholds ordered, min_bbox_width>=100, weights sum to 1.0.\"\"\"",
+        "assertion: # min_bbox_width >= 100",
+        "assertion: assert cfg.min_bbox_width >= 100",
+        "assertion: cfg = load_producer_config(min_bbox_width=150)",
+        "assertion: assert cfg.min_bbox_width == 150"
+      ]
+    },
+    "min_bbox_height": {
+      "defined_in": "producer/config.py",
+      "type": "int",
+      "default": "40",
+      "used_in": [
+        "producer/ops_detection.py",
+        "producer/ops_tracking.py",
+        "producer/pipeline.py",
+        "tests/test_producer_geometry.py",
+        "tests/test_producer_pipeline.py"
+      ],
+      "constraints": []
+    },
+    "min_aspect_ratio": {
+      "defined_in": "producer/config.py",
+      "type": "float",
+      "default": "1.5",
+      "used_in": [
+        "producer/ops_detection.py",
+        "producer/ops_tracking.py",
+        "producer/pipeline.py",
+        "tests/test_producer_geometry.py"
+      ],
+      "constraints": []
+    },
+    "max_aspect_ratio": {
+      "defined_in": "producer/config.py",
+      "type": "float",
+      "default": "5.0",
+      "used_in": [
+        "producer/ops_detection.py",
+        "producer/ops_tracking.py",
+        "producer/pipeline.py",
+        "tests/test_producer_geometry.py"
+      ],
+      "constraints": []
+    },
+    "max_velocity_change_ratio": {
+      "defined_in": "producer/config.py",
+      "type": "float",
+      "default": "1.0",
+      "used_in": [
+        "producer/ops_tracking.py",
+        "tests/test_producer_tracking.py"
+      ],
+      "constraints": []
+    },
+    "max_velocity_change_abs": {
+      "defined_in": "producer/config.py",
+      "type": "float",
+      "default": "50.0",
+      "used_in": [
+        "producer/ops_tracking.py",
+        "tests/test_producer_tracking.py"
+      ],
+      "constraints": []
+    },
+    "enable_lk_motion": {
+      "defined_in": "producer/config.py",
+      "type": "bool",
+      "default": "True",
+      "used_in": [
+        "producer/ops_tracking.py",
+        "tests/test_producer_tracking.py"
+      ],
+      "constraints": []
+    },
+    "lk_max_corners": {
+      "defined_in": "producer/config.py",
+      "type": "int",
+      "default": "100",
+      "used_in": [
+        "producer/ops_tracking.py"
+      ],
+      "constraints": []
+    },
+    "lk_quality_level": {
+      "defined_in": "producer/config.py",
+      "type": "float",
+      "default": "0.01",
+      "used_in": [
+        "producer/ops_tracking.py"
+      ],
+      "constraints": []
+    },
+    "lk_min_distance": {
+      "defined_in": "producer/config.py",
+      "type": "int",
+      "default": "10",
+      "used_in": [
+        "producer/ops_tracking.py"
+      ],
+      "constraints": []
+    },
+    "lk_win_size": {
+      "defined_in": "producer/config.py",
+      "type": "tuple[int, int]",
+      "default": "(21, 21)",
+      "used_in": [
+        "producer/ops_tracking.py"
+      ],
+      "constraints": []
+    },
+    "lk_max_level": {
+      "defined_in": "producer/config.py",
+      "type": "int",
+      "default": "2",
+      "used_in": [
+        "producer/ops_tracking.py"
+      ],
+      "constraints": []
+    },
+    "lk_max_frame_skip": {
+      "defined_in": "producer/config.py",
+      "type": "int",
+      "default": "2",
+      "used_in": [
+        "producer/ops_tracking.py",
+        "tests/test_producer_tracking.py"
+      ],
+      "constraints": []
+    },
+    "lk_reenable_delay_frames": {
+      "defined_in": "producer/config.py",
+      "type": "int",
+      "default": "1",
+      "used_in": [
+        "producer/ops_tracking.py",
+        "tests/test_producer_tracking.py"
+      ],
+      "constraints": []
+    },
+    "crop_padding_ratio": {
+      "defined_in": "producer/config.py",
+      "type": "float",
+      "default": "0.15",
+      "used_in": [
+        "producer/ops_cropping.py"
+      ],
+      "constraints": []
+    },
+    "crop_padding_min_px": {
+      "defined_in": "producer/config.py",
+      "type": "int",
+      "default": "12",
+      "used_in": [
+        "producer/ops_cropping.py"
+      ],
+      "constraints": []
+    },
+    "crop_adaptive_resize_threshold": {
+      "defined_in": "producer/config.py",
+      "type": "int",
+      "default": "800",
+      "used_in": [
+        "producer/ops_cropping.py",
+        "scripts/build_golden_fixtures.py",
+        "scripts/golden_crops_generator.py"
+      ],
+      "constraints": []
+    },
+    "crop_min_width": {
+      "defined_in": "producer/config.py",
+      "type": "int",
+      "default": "100",
+      "used_in": [
+        "producer/ops_cropping.py",
+        "tests/test_producer_cropping.py"
+      ],
+      "constraints": []
+    },
+    "crop_min_height": {
+      "defined_in": "producer/config.py",
+      "type": "int",
+      "default": "40",
+      "used_in": [
+        "producer/ops_cropping.py",
+        "tests/test_producer_cropping.py"
+      ],
+      "constraints": []
+    },
+    "fast_quality_gradient_histogram_bins": {
+      "defined_in": "producer/config.py",
+      "type": "int",
+      "default": "16",
+      "used_in": [
+        "producer/ops_quality_fast.py"
+      ],
+      "constraints": []
+    },
+    "fast_quality_h_metrics": {
+      "defined_in": "producer/config.py",
+      "type": "int",
+      "default": "48",
+      "used_in": [
+        "producer/ops_quality_fast.py"
+      ],
+      "constraints": []
+    },
+    "fast_quality_w_metrics": {
+      "defined_in": "producer/config.py",
+      "type": "int",
+      "default": "160",
+      "used_in": [
+        "producer/ops_quality_fast.py"
+      ],
+      "constraints": []
+    },
+    "fast_quality_h_thumb": {
+      "defined_in": "producer/config.py",
+      "type": "int",
+      "default": "48",
+      "used_in": [
+        "producer/ops_quality_fast.py",
+        "tests/test_producer_quality.py"
+      ],
+      "constraints": [
+        "assertion: assert r.thumb_gray.shape == (cfg.fast_quality_h_thumb, cfg.fast_quality_w_thumb"
+      ]
+    },
+    "fast_quality_w_thumb": {
+      "defined_in": "producer/config.py",
+      "type": "int",
+      "default": "160",
+      "used_in": [
+        "producer/ops_quality_fast.py",
+        "tests/test_producer_quality.py"
+      ],
+      "constraints": [
+        "assertion: assert r.thumb_gray.shape == (cfg.fast_quality_h_thumb, cfg.fast_quality_w_thumb"
+      ]
+    },
+    "fast_quality_focus_min": {
+      "defined_in": "producer/config.py",
+      "type": "float",
+      "default": "0.0",
+      "used_in": [
+        "producer/ops_quality_fast.py",
+        "tests/test_producer_quality.py"
+      ],
+      "constraints": []
+    },
+    "fast_quality_contrast_min": {
+      "defined_in": "producer/config.py",
+      "type": "float",
+      "default": "0.0",
+      "used_in": [
+        "producer/ops_quality_fast.py",
+        "tests/test_producer_quality.py"
+      ],
+      "constraints": []
+    },
+    "fast_quality_band_edge_min": {
+      "defined_in": "producer/config.py",
+      "type": "float",
+      "default": "0.0",
+      "used_in": [
+        "producer/ops_quality_fast.py",
+        "tests/test_producer_quality.py"
+      ],
+      "constraints": []
+    },
+    "fast_quality_bright_min": {
+      "defined_in": "producer/config.py",
+      "type": "float",
+      "default": "0.0",
+      "used_in": [
+        "producer/ops_quality_fast.py",
+        "tests/test_producer_quality.py"
+      ],
+      "constraints": []
+    },
+    "fast_quality_bright_max": {
+      "defined_in": "producer/config.py",
+      "type": "float",
+      "default": "1.0",
+      "used_in": [
+        "producer/ops_quality_fast.py",
+        "tests/test_producer_quality.py"
+      ],
+      "constraints": []
+    },
+    "fast_quality_over_exposed_max": {
+      "defined_in": "producer/config.py",
+      "type": "float",
+      "default": "1.0",
+      "used_in": [
+        "producer/ops_quality_fast.py",
+        "tests/test_producer_quality.py"
+      ],
+      "constraints": []
+    },
+    "fast_quality_under_exposed_max": {
+      "defined_in": "producer/config.py",
+      "type": "float",
+      "default": "1.0",
+      "used_in": [
+        "producer/ops_quality_fast.py",
+        "tests/test_producer_quality.py"
+      ],
+      "constraints": []
+    },
+    "fast_quality_bright_target": {
+      "defined_in": "producer/config.py",
+      "type": "float",
+      "default": "0.5",
+      "used_in": [
+        "producer/ops_quality_fast.py"
+      ],
+      "constraints": []
+    },
+    "fast_quality_bright_tol": {
+      "defined_in": "producer/config.py",
+      "type": "float",
+      "default": "0.3",
+      "used_in": [
+        "producer/ops_quality_fast.py"
+      ],
+      "constraints": []
+    },
+    "fast_quality_over_threshold": {
+      "defined_in": "producer/config.py",
+      "type": "float",
+      "default": "0.94",
+      "used_in": [
+        "producer/ops_quality_fast.py"
+      ],
+      "constraints": []
+    },
+    "fast_quality_under_threshold": {
+      "defined_in": "producer/config.py",
+      "type": "float",
+      "default": "0.06",
+      "used_in": [
+        "producer/ops_quality_fast.py"
+      ],
+      "constraints": []
+    },
+    "fast_quality_band_top_frac": {
+      "defined_in": "producer/config.py",
+      "type": "float",
+      "default": "0.3",
+      "used_in": [
+        "producer/ops_quality_fast.py"
+      ],
+      "constraints": []
+    },
+    "fast_quality_band_bottom_frac": {
+      "defined_in": "producer/config.py",
+      "type": "float",
+      "default": "0.7",
+      "used_in": [
+        "producer/ops_quality_fast.py"
+      ],
+      "constraints": []
+    },
+    "fast_quality_focus_good": {
+      "defined_in": "producer/config.py",
+      "type": "float",
+      "default": "1.0",
+      "used_in": [
+        "producer/ops_quality_fast.py"
+      ],
+      "constraints": []
+    },
+    "fast_quality_contrast_good": {
+      "defined_in": "producer/config.py",
+      "type": "float",
+      "default": "0.1",
+      "used_in": [
+        "producer/ops_quality_fast.py"
+      ],
+      "constraints": []
+    },
+    "fast_quality_band_edge_good": {
+      "defined_in": "producer/config.py",
+      "type": "float",
+      "default": "1.0",
+      "used_in": [
+        "producer/ops_quality_fast.py"
+      ],
+      "constraints": []
+    },
+    "fast_quality_w_focus": {
+      "defined_in": "producer/config.py",
+      "type": "float",
+      "default": "0.4",
+      "used_in": [
+        "producer/ops_quality_fast.py",
+        "tests/test_producer_quality.py",
+        "tests/test_producer_types.py"
+      ],
+      "constraints": []
+    },
+    "fast_quality_w_contrast": {
+      "defined_in": "producer/config.py",
+      "type": "float",
+      "default": "0.25",
+      "used_in": [
+        "producer/ops_quality_fast.py",
+        "tests/test_producer_quality.py",
+        "tests/test_producer_types.py"
+      ],
+      "constraints": []
+    },
+    "fast_quality_w_band": {
+      "defined_in": "producer/config.py",
+      "type": "float",
+      "default": "0.15",
+      "used_in": [
+        "producer/ops_quality_fast.py",
+        "tests/test_producer_quality.py",
+        "tests/test_producer_types.py"
+      ],
+      "constraints": []
+    },
+    "fast_quality_w_bright": {
+      "defined_in": "producer/config.py",
+      "type": "float",
+      "default": "0.15",
+      "used_in": [
+        "producer/ops_quality_fast.py",
+        "tests/test_producer_quality.py",
+        "tests/test_producer_types.py"
+      ],
+      "constraints": []
+    },
+    "fast_quality_w_exposure": {
+      "defined_in": "producer/config.py",
+      "type": "float",
+      "default": "0.05",
+      "used_in": [
+        "producer/ops_quality_fast.py",
+        "tests/test_producer_quality.py",
+        "tests/test_producer_types.py"
+      ],
+      "constraints": []
+    },
+    "fast_quality_over_weight": {
+      "defined_in": "producer/config.py",
+      "type": "float",
+      "default": "1.0",
+      "used_in": [
+        "producer/ops_quality_fast.py"
+      ],
+      "constraints": []
+    },
+    "fast_quality_under_weight": {
+      "defined_in": "producer/config.py",
+      "type": "float",
+      "default": "0.5",
+      "used_in": [
+        "producer/ops_quality_fast.py"
+      ],
+      "constraints": []
+    },
+    "buffer_bin_capacity": {
+      "defined_in": "producer/config.py",
+      "type": "int",
+      "default": "32",
+      "used_in": [
+        "producer/buffer.py",
+        "tests/test_producer_buffer.py"
+      ],
+      "constraints": []
+    },
+    "buffer_bootstrap_k_insertions": {
+      "defined_in": "producer/config.py",
+      "type": "int",
+      "default": "3",
+      "used_in": [
+        "producer/buffer.py",
+        "tests/test_producer_buffer.py"
+      ],
+      "constraints": []
+    },
+    "buffer_min_quality": {
+      "defined_in": "producer/config.py",
+      "type": "float",
+      "default": "0.25",
+      "used_in": [
+        "producer/buffer.py",
+        "producer/pipeline.py",
+        "tests/test_producer_buffer.py"
+      ],
+      "constraints": []
+    },
+    "buffer_bootstrap_discount": {
+      "defined_in": "producer/config.py",
+      "type": "float",
+      "default": "0.75",
+      "used_in": [
+        "producer/buffer.py",
+        "tests/test_producer_buffer.py"
+      ],
+      "constraints": []
+    },
+    "buffer_similarity_threshold": {
+      "defined_in": "producer/config.py",
+      "type": "float",
+      "default": "0.8",
+      "used_in": [
+        "producer/buffer.py",
+        "producer/pipeline.py"
+      ],
+      "constraints": []
+    },
+    "buffer_novelty_weight_pixel": {
+      "defined_in": "producer/config.py",
+      "type": "float",
+      "default": "0.6",
+      "used_in": [
+        "producer/buffer.py",
+        "tests/test_producer_types.py"
+      ],
+      "constraints": []
+    },
+    "buffer_novelty_weight_feature": {
+      "defined_in": "producer/config.py",
+      "type": "float",
+      "default": "0.4",
+      "used_in": [
+        "producer/buffer.py",
+        "tests/test_producer_types.py"
+      ],
+      "constraints": []
+    },
+    "buffer_quality_margin_similar": {
+      "defined_in": "producer/config.py",
+      "type": "float",
+      "default": "0.02",
+      "used_in": [
+        "producer/buffer.py",
+        "tests/test_producer_buffer.py"
+      ],
+      "constraints": []
+    },
+    "buffer_quality_margin_worst": {
+      "defined_in": "producer/config.py",
+      "type": "float",
+      "default": "0.05",
+      "used_in": [
+        "producer/buffer.py",
+        "tests/test_producer_buffer.py"
+      ],
+      "constraints": []
+    },
+    "buffer_band_edge_min": {
+      "defined_in": "producer/config.py",
+      "type": "float",
+      "default": "0.5",
+      "used_in": [
+        "producer/buffer.py",
+        "tests/test_producer_buffer.py"
+      ],
+      "constraints": []
+    },
+    "pipeline_frame_budget_ms": {
+      "defined_in": "producer/config.py",
+      "type": "float",
+      "default": "66.0",
+      "used_in": [
+        "producer/pipeline.py"
+      ],
+      "constraints": []
+    },
+    "pipeline_skip_on_no_confirmed": {
+      "defined_in": "producer/config.py",
+      "type": "bool",
+      "default": "True",
+      "used_in": [
+        "producer/pipeline.py",
+        "tests/test_producer_pipeline.py"
+      ],
+      "constraints": []
+    },
+    "pipeline_logging_mode": {
+      "defined_in": "producer/config.py",
+      "type": "LoggingMode",
+      "default": "LoggingMode.PRODUCTION",
+      "used_in": [
+        "producer/pipeline.py",
+        "tests/test_producer_pipeline.py",
+        "tests/test_producer_types.py"
+      ],
+      "constraints": [
+        "assertion: assert cfg.pipeline_logging_mode == LoggingMode.PRODUCTION",
+        "assertion: cfg = load_producer_config(pipeline_logging_mode=\"debug\")",
+        "assertion: assert cfg.pipeline_logging_mode == LoggingMode.DEBUG",
+        "assertion: cfg = load_producer_config(pipeline_logging_mode=\"PRODUCTION\")",
+        "assertion: cfg = load_producer_config(pipeline_logging_mode=LoggingMode.TUNING)",
+        "assertion: assert cfg.pipeline_logging_mode == LoggingMode.TUNING"
+      ]
+    },
+    "logging_queue_size": {
+      "defined_in": "producer/config.py",
+      "type": "int",
+      "default": "1000",
+      "used_in": [
+        "producer/pipeline.py"
+      ],
+      "constraints": []
+    },
+    "pipeline_percentile_window_frames": {
+      "defined_in": "producer/config.py",
+      "type": "int",
+      "default": "150",
+      "used_in": [
+        "producer/pipeline.py"
+      ],
+      "constraints": []
+    },
+    "production_log_path": {
+      "defined_in": "producer/config.py",
+      "type": "str",
+      "default": "'logs/production_metrics.jsonl'",
+      "used_in": [
+        "producer/pipeline.py",
+        "tests/test_producer_pipeline.py"
+      ],
+      "constraints": []
+    },
+    "debug_log_path": {
+      "defined_in": "producer/config.py",
+      "type": "str",
+      "default": "'logs/debug_metrics.jsonl'",
+      "used_in": [
+        "producer/pipeline.py",
+        "tests/test_producer_pipeline.py"
+      ],
+      "constraints": []
+    },
+    "tuning_log_path": {
+      "defined_in": "producer/config.py",
+      "type": "str",
+      "default": "'logs/tuning_metrics.jsonl'",
+      "used_in": [
+        "producer/pipeline.py",
+        "tests/test_producer_pipeline.py"
+      ],
+      "constraints": []
+    },
+    "production_stats_interval_frames": {
+      "defined_in": "producer/config.py",
+      "type": "int",
+      "default": "4500",
+      "used_in": [
+        "producer/pipeline.py"
+      ],
+      "constraints": []
+    },
+    "production_frame_interval": {
+      "defined_in": "producer/config.py",
+      "type": "int",
+      "default": "300",
+      "used_in": [
+        "producer/pipeline.py"
+      ],
+      "constraints": []
+    },
+    "debug_frame_interval": {
+      "defined_in": "producer/config.py",
+      "type": "int",
+      "default": "1",
+      "used_in": [
+        "producer/pipeline.py"
+      ],
+      "constraints": []
+    },
+    "debug_stats_interval_frames": {
+      "defined_in": "producer/config.py",
+      "type": "int",
+      "default": "150",
+      "used_in": [
+        "producer/pipeline.py"
+      ],
+      "constraints": []
+    },
+    "tuning_frame_interval": {
+      "defined_in": "producer/config.py",
+      "type": "int",
+      "default": "1",
+      "used_in": [
+        "producer/pipeline.py"
+      ],
+      "constraints": []
+    },
+    "max_batch_size": {
+      "defined_in": "consumer/config.py",
+      "type": "int",
+      "default": "8",
+      "used_in": [
+        "consumer/ops_batch_select.py",
+        "tests/test_batch_select.py"
+      ],
+      "constraints": []
+    },
+    "ocr_score_weight_sharpness": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "0.35",
+      "used_in": [
+        "consumer/ops_batch_select.py",
+        "tests/test_batch_select.py"
+      ],
+      "constraints": []
+    },
+    "ocr_score_weight_size": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "0.25",
+      "used_in": [
+        "consumer/ops_batch_select.py",
+        "tests/test_batch_select.py"
+      ],
+      "constraints": []
+    },
+    "ocr_score_weight_contrast": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "0.2",
+      "used_in": [
+        "consumer/ops_batch_select.py",
+        "tests/test_batch_select.py"
+      ],
+      "constraints": []
+    },
+    "ocr_score_weight_exposure": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "0.15",
+      "used_in": [
+        "consumer/ops_batch_select.py",
+        "tests/test_batch_select.py"
+      ],
+      "constraints": []
+    },
+    "ocr_score_weight_noise": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "0.05",
+      "used_in": [
+        "consumer/ops_batch_select.py",
+        "tests/test_batch_select.py"
+      ],
+      "constraints": []
+    },
+    "ocr_score_weight_detection": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "0.02",
+      "used_in": [
+        "consumer/ops_batch_select.py",
+        "tests/test_batch_select.py"
+      ],
+      "constraints": []
+    },
+    "plate_height_ideal": {
+      "defined_in": "consumer/config.py",
+      "type": "int",
+      "default": "100",
+      "used_in": [
+        "consumer/ops_batch_select.py",
+        "tests/test_batch_select.py"
+      ],
+      "constraints": [
+        "range_check: if self.plate_height_ideal <= 0:",
+        "range_check: raise ValueError(f\"plate_height_ideal must be > 0, got {self.plate_height_ideal}"
+      ]
+    },
+    "tenengrad_ideal": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "5000.0",
+      "used_in": [
+        "consumer/ops_batch_select.py"
+      ],
+      "constraints": [
+        "range_check: if self.tenengrad_ideal <= 0:",
+        "range_check: raise ValueError(f\"tenengrad_ideal must be > 0, got {self.tenengrad_ideal}\")"
+      ]
+    },
+    "batch_tenengrad_floor": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "0.0",
+      "used_in": [
+        "consumer/ops_batch_select.py",
+        "tests/test_batch_select.py"
+      ],
+      "constraints": [
+        "range_comparison: and cfg.batch_tenengrad_floor > 0",
+        "range_comparison: and m.tenengrad < cfg.batch_tenengrad_floor"
+      ]
+    },
+    "batch_enable_signal_floors": {
+      "defined_in": "consumer/config.py",
+      "type": "bool",
+      "default": "False",
+      "used_in": [
+        "consumer/ops_batch_select.py",
+        "tests/test_batch_select.py"
+      ],
+      "constraints": []
+    },
+    "max_enhance_duplicates": {
+      "defined_in": "consumer/config.py",
+      "type": "int",
+      "default": "4",
+      "used_in": [
+        "consumer/ops_batch_select.py",
+        "tests/test_batch_select.py"
+      ],
+      "constraints": [
+        "range_check: if self.max_enhance_duplicates < 0:"
+      ]
+    },
+    "enhance_upside_weight_contrast": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "0.4",
+      "used_in": [
+        "consumer/ops_batch_select.py",
+        "tests/test_batch_select.py"
+      ],
+      "constraints": []
+    },
+    "enhance_upside_weight_exposure": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "0.25",
+      "used_in": [
+        "consumer/ops_batch_select.py",
+        "tests/test_batch_select.py"
+      ],
+      "constraints": []
+    },
+    "enhance_upside_weight_sharpness": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "0.2",
+      "used_in": [
+        "consumer/ops_batch_select.py",
+        "tests/test_batch_select.py"
+      ],
+      "constraints": []
+    },
+    "enhance_upside_weight_noise": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "0.15",
+      "used_in": [
+        "consumer/ops_batch_select.py",
+        "tests/test_batch_select.py"
+      ],
+      "constraints": []
+    },
+    "enhance_excellence_threshold": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "0.85",
+      "used_in": [
+        "consumer/ops_batch_select.py",
+        "tests/test_batch_select.py"
+      ],
+      "constraints": [
+        "assertion: assert ocr_scores[id(roi)] > cfg.enhance_excellence_threshold, (",
+        "range_check: if not (0 <= self.enhance_excellence_threshold <= 1):"
+      ]
+    },
+    "enable_batch_selection_logging": {
+      "defined_in": "consumer/config.py",
+      "type": "bool",
+      "default": "True",
+      "used_in": [
+        "consumer/ops_batch_select.py",
+        "tests/test_batch_select.py"
+      ],
+      "constraints": []
+    },
+    "commit_margin": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "0.04",
+      "used_in": [
+        "consumer/ops_ocr_queue.py",
+        "tests/test_ocr_queue.py"
+      ],
+      "constraints": [
+        "range_check: if self.commit_margin < 0:",
+        "range_check: raise ValueError(f\"commit_margin must be >= 0, got {self.commit_margin}\")"
+      ]
+    },
+    "enable_staleness": {
+      "defined_in": "consumer/config.py",
+      "type": "bool",
+      "default": "True",
+      "used_in": [
+        "consumer/ops_ocr_queue.py",
+        "tests/test_ocr_queue.py"
+      ],
+      "constraints": []
+    },
+    "max_staleness_ms": {
+      "defined_in": "consumer/config.py",
+      "type": "int",
+      "default": "1200",
+      "used_in": [
+        "consumer/ops_ocr_queue.py",
+        "tests/test_ocr_queue.py"
+      ],
+      "constraints": [
+        "range_check: if self.max_staleness_ms <= 0:",
+        "range_check: raise ValueError(f\"max_staleness_ms must be > 0, got {self.max_staleness_ms",
+        "range_check: raise ValueError(f\"max_staleness_ms must be > 0, got {self.max_staleness_ms}\")"
+      ]
+    },
+    "stale_min_score": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "0.55",
+      "used_in": [
+        "consumer/ops_ocr_queue.py",
+        "tests/test_ocr_queue.py"
+      ],
+      "constraints": [
+        "range_check: if not (0.0 <= self.stale_min_score <= 1.0):",
+        "range_check: raise ValueError(f\"stale_min_score must be in [0.0, 1.0]",
+        "range_check: raise ValueError(f\"stale_min_score must be in [0.0, 1.0], got {self.stale_min_sc"
+      ]
+    },
+    "diversity_weight_skew": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "0.5",
+      "used_in": [
+        "consumer/ops_batch_select.py",
+        "tests/test_batch_select.py"
+      ],
+      "constraints": []
+    },
+    "diversity_weight_quad": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "0.3",
+      "used_in": [
+        "consumer/ops_batch_select.py",
+        "tests/test_batch_select.py"
+      ],
+      "constraints": []
+    },
+    "diversity_weight_persp": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "0.1",
+      "used_in": [
+        "consumer/ops_batch_select.py",
+        "tests/test_batch_select.py"
+      ],
+      "constraints": []
+    },
+    "diversity_weight_scale": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "0.1",
+      "used_in": [
+        "consumer/ops_batch_select.py",
+        "tests/test_batch_select.py"
+      ],
+      "constraints": []
+    },
+    "diversity_min_distance": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "0.15",
+      "used_in": [
+        "consumer/ops_batch_select.py",
+        "tests/test_batch_select.py"
+      ],
+      "constraints": [
+        "assertion: assert dist >= cfg.diversity_min_distance, (",
+        "assertion: f\"Positions {i} and {j} too close: dist={dist:.4f} < {cfg.diversity_min_distance",
+        "range_check: if self.diversity_min_distance < 0:"
+      ]
+    },
+    "diversity_quad_jitter_threshold": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "0.05",
+      "used_in": [
+        "consumer/ops_batch_select.py"
+      ],
+      "constraints": [
+        "range_check: if self.diversity_quad_jitter_threshold < 0:"
+      ]
+    },
+    "anchor_min_pose_distance": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "0.07",
+      "used_in": [
+        "consumer/ops_batch_select.py",
+        "tests/test_batch_select.py"
+      ],
+      "constraints": [
+        "range_check: if self.anchor_min_pose_distance < 0:"
+      ]
+    },
+    "rich_quality_enabled": {
+      "defined_in": "consumer/config.py",
+      "type": "bool",
+      "default": "True",
+      "used_in": [
+        "consumer/ops_quality_rich.py"
+      ],
+      "constraints": []
+    },
+    "canonical_crop_width": {
+      "defined_in": "consumer/config.py",
+      "type": "int",
+      "default": "256",
+      "used_in": [
+        "consumer/ops_quality_rich.py"
+      ],
+      "constraints": [
+        "range_check: if self.canonical_crop_width % 8 != 0:"
+      ]
+    },
+    "canonical_crop_height": {
+      "defined_in": "consumer/config.py",
+      "type": "int",
+      "default": "128",
+      "used_in": [
+        "consumer/ops_quality_rich.py"
+      ],
+      "constraints": [
+        "range_check: if self.canonical_crop_height % 4 != 0:"
+      ]
+    },
+    "plate_height_min_px": {
+      "defined_in": "consumer/config.py",
+      "type": "int",
+      "default": "40",
+      "used_in": [
+        "consumer/ops_batch_select.py",
+        "consumer/ops_quality_rich.py"
+      ],
+      "constraints": []
+    },
+    "crop_clip_fraction_max": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "0.25",
+      "used_in": [
+        "consumer/ops_quality_rich.py"
+      ],
+      "constraints": []
+    },
+    "keypoint_confidence_min_threshold": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "0.5",
+      "used_in": [
+        "consumer/ops_quality_rich.py"
+      ],
+      "constraints": []
+    },
+    "quad_area_min_px": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "1000.0",
+      "used_in": [
+        "consumer/ops_quality_rich.py"
+      ],
+      "constraints": []
+    },
+    "edge_ratio_max": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "6.0",
+      "used_in": [
+        "consumer/ops_quality_rich.py"
+      ],
+      "constraints": []
+    },
+    "aspect_ratio_min": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "1.3",
+      "used_in": [
+        "consumer/ops_quality_rich.py"
+      ],
+      "constraints": []
+    },
+    "aspect_ratio_max": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "4.0",
+      "used_in": [
+        "consumer/ops_quality_rich.py"
+      ],
+      "constraints": []
+    },
+    "luminance_mean_min": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "40.0",
+      "used_in": [
+        "consumer/ops_quality_rich.py"
+      ],
+      "constraints": []
+    },
+    "luminance_mean_max": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "220.0",
+      "used_in": [
+        "consumer/ops_quality_rich.py"
+      ],
+      "constraints": []
+    },
+    "black_clip_fraction_max": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "0.15",
+      "used_in": [
+        "consumer/ops_quality_rich.py",
+        "consumer/ops_recipe.py"
+      ],
+      "constraints": []
+    },
+    "white_clip_fraction_max": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "0.15",
+      "used_in": [
+        "consumer/ops_quality_rich.py",
+        "consumer/ops_recipe.py"
+      ],
+      "constraints": []
+    },
+    "white_clip_hard_max": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "0.3",
+      "used_in": [
+        "consumer/ops_batch_select.py",
+        "consumer/ops_quality_rich.py"
+      ],
+      "constraints": []
+    },
+    "white_clip_enhance_max": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "0.1",
+      "used_in": [
+        "consumer/ops_quality_rich.py"
+      ],
+      "constraints": []
+    },
+    "luminance_black_threshold": {
+      "defined_in": "consumer/config.py",
+      "type": "int",
+      "default": "5",
+      "used_in": [
+        "consumer/ops_quality_rich.py"
+      ],
+      "constraints": [
+        "range_check: if not (0 <= self.luminance_black_threshold < self.luminance_white_threshold <= "
+      ]
+    },
+    "luminance_white_threshold": {
+      "defined_in": "consumer/config.py",
+      "type": "int",
+      "default": "250",
+      "used_in": [
+        "consumer/ops_quality_rich.py"
+      ],
+      "constraints": [
+        "range_check: if not (0 <= self.luminance_black_threshold < self.luminance_white_threshold <= "
+      ]
+    },
+    "global_contrast_min": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "30.0",
+      "used_in": [
+        "consumer/ops_quality_rich.py"
+      ],
+      "constraints": []
+    },
+    "local_contrast_min": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "8.0",
+      "used_in": [
+        "consumer/ops_quality_rich.py"
+      ],
+      "constraints": []
+    },
+    "local_contrast_min_pixels_per_tile": {
+      "defined_in": "consumer/config.py",
+      "type": "int",
+      "default": "10",
+      "used_in": [
+        "consumer/ops_quality_rich.py"
+      ],
+      "constraints": []
+    },
+    "tenengrad_floor": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "500.0",
+      "used_in": [
+        "consumer/ops_quality_rich.py"
+      ],
+      "constraints": []
+    },
+    "tenengrad_good": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "3000.0",
+      "used_in": [
+        "consumer/ops_quality_rich.py"
+      ],
+      "constraints": []
+    },
+    "noise_std_max": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "12.0",
+      "used_in": [
+        "consumer/ops_batch_select.py",
+        "consumer/ops_quality_rich.py"
+      ],
+      "constraints": []
+    },
+    "tenengrad_h_floor": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "500.0",
+      "used_in": [
+        "consumer/ops_quality_rich.py"
+      ],
+      "constraints": []
+    },
+    "tenengrad_v_floor": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "50.0",
+      "used_in": [
+        "consumer/ops_quality_rich.py"
+      ],
+      "constraints": []
+    },
+    "flat_region_var_threshold": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "100.0",
+      "used_in": [
+        "consumer/ops_quality_rich.py"
+      ],
+      "constraints": [
+        "range_check: if self.flat_region_var_threshold < 0.0:"
+      ]
+    },
+    "flat_region_min_pixels": {
+      "defined_in": "consumer/config.py",
+      "type": "int",
+      "default": "100",
+      "used_in": [
+        "consumer/ops_quality_rich.py"
+      ],
+      "constraints": [
+        "range_check: if self.flat_region_min_pixels < 0:"
+      ]
+    },
+    "target_luma": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "128.0",
+      "used_in": [
+        "consumer/ops_preprocess_gpu.py",
+        "consumer/ops_recipe.py",
+        "tests/test_preprocess.py",
+        "tests/test_recipe.py"
+      ],
+      "constraints": [
+        "assertion: assert isinstance(cfg.target_luma, float)",
+        "assertion: assert cfg.target_luma == 128.0",
+        "range_check: if not (0.0 <= self.target_luma <= 255.0):",
+        "range_check: raise ValueError(f\"target_luma must be in [0, 255], got {self.target_luma}\")"
+      ]
+    },
+    "target_contrast": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "60.0",
+      "used_in": [
+        "consumer/ops_recipe.py",
+        "tests/test_recipe.py"
+      ],
+      "constraints": [
+        "assertion: assert isinstance(cfg.target_contrast, float)",
+        "range_check: if self.target_contrast < 0.0:",
+        "range_check: raise ValueError(f\"target_contrast must be >= 0, got {self.target_contra",
+        "range_check: raise ValueError(f\"target_contrast must be >= 0, got {self.target_contrast}\")",
+        "range_check: (cfg.target_contrast - m.global_contrast) / cfg.target_contrast",
+        "range_check: if cfg.target_contrast > 0"
+      ]
+    },
+    "target_sharpness": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "3000.0",
+      "used_in": [
+        "consumer/ops_recipe.py",
+        "tests/test_recipe.py"
+      ],
+      "constraints": [
+        "assertion: assert isinstance(cfg.target_sharpness, float)",
+        "range_check: if self.target_sharpness < 0.0:",
+        "range_check: raise ValueError(f\"target_sharpness must be >= 0, got {self.target_sha",
+        "range_check: raise ValueError(f\"target_sharpness must be >= 0, got {self.target_sharpness}\")",
+        "range_check: (cfg.target_sharpness - m.tenengrad) / cfg.target_sharpness",
+        "range_check: if cfg.target_sharpness > 0"
+      ]
+    },
+    "target_noise_max": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "12.0",
+      "used_in": [
+        "consumer/ops_recipe.py",
+        "tests/test_recipe.py"
+      ],
+      "constraints": [
+        "assertion: assert isinstance(cfg.target_noise_max, float)",
+        "range_check: if self.target_noise_max < 0.0:",
+        "range_check: raise ValueError(f\"target_noise_max must be >= 0, got {self.target_n",
+        "range_check: raise ValueError(f\"target_noise_max must be >= 0, got {self.target_noise_max}\")",
+        "range_check: (m.noise_std - cfg.target_noise_max) / cfg.target_noise_max",
+        "range_check: if cfg.target_noise_max > 0"
+      ]
+    },
+    "luma_range": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "255.0",
+      "used_in": [
+        "consumer/ops_recipe.py",
+        "tests/test_recipe.py"
+      ],
+      "constraints": [
+        "assertion: assert isinstance(cfg.luma_range, float)",
+        "range_check: if self.luma_range <= 0.0:",
+        "range_check: raise ValueError(f\"luma_range must be > 0, got {self.luma_range}\")"
+      ]
+    },
+    "k_gain": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "1.0",
+      "used_in": [
+        "consumer/ops_recipe.py",
+        "tests/test_preprocess.py",
+        "tests/test_recipe.py"
+      ],
+      "constraints": [
+        "assertion: assert isinstance(cfg.k_gain, float)",
+        "assertion: assert cfg.k_gain == 1.0"
+      ]
+    },
+    "k_gamma": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "1.0",
+      "used_in": [
+        "consumer/ops_recipe.py",
+        "tests/test_recipe.py"
+      ],
+      "constraints": [
+        "assertion: assert isinstance(cfg.k_gamma, float)"
+      ]
+    },
+    "k_contrast": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "1.0",
+      "used_in": [
+        "consumer/ops_recipe.py",
+        "tests/test_recipe.py"
+      ],
+      "constraints": [
+        "assertion: assert isinstance(cfg.k_contrast, float)"
+      ]
+    },
+    "k_denoise": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "1.0",
+      "used_in": [
+        "consumer/ops_recipe.py",
+        "tests/test_recipe.py"
+      ],
+      "constraints": [
+        "assertion: assert isinstance(cfg.k_denoise, float)"
+      ]
+    },
+    "k_sharpen": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "1.0",
+      "used_in": [
+        "consumer/ops_recipe.py",
+        "tests/test_recipe.py"
+      ],
+      "constraints": [
+        "assertion: assert isinstance(cfg.k_sharpen, float)"
+      ]
+    },
+    "gain_min": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "0.75",
+      "used_in": [
+        "consumer/ops_recipe.py",
+        "tests/test_recipe.py"
+      ],
+      "constraints": [
+        "assertion: assert isinstance(cfg.gain_min, float)",
+        "assertion: assert cfg.gain_min == 0.75",
+        "assertion: assert gain == 0.75  # clamped to gain_min",
+        "validation_error: if self.gain_min > self.gain_max:",
+        "validation_error: raise ValueError(f\"gain_min must be <= gain_max, got {self.gain_min} > {self.gai"
+      ]
+    },
+    "gain_max": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "1.25",
+      "used_in": [
+        "consumer/ops_recipe.py",
+        "tests/test_recipe.py"
+      ],
+      "constraints": [
+        "assertion: assert isinstance(cfg.gain_max, float)",
+        "assertion: assert cfg.gain_max == 1.25",
+        "validation_error: if self.gain_min > self.gain_max:",
+        "validation_error: raise ValueError(f\"gain_min must be <= gain_max, got {self.gain_min} > {self.gai"
+      ]
+    },
+    "gamma_min": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "0.7",
+      "used_in": [
+        "consumer/ops_recipe.py",
+        "tests/test_recipe.py"
+      ],
+      "constraints": [
+        "assertion: assert isinstance(cfg.gamma_min, float)"
+      ]
+    },
+    "gamma_max": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "1.5",
+      "used_in": [
+        "consumer/ops_recipe.py",
+        "tests/test_recipe.py"
+      ],
+      "constraints": [
+        "assertion: assert isinstance(cfg.gamma_max, float)"
+      ]
+    },
+    "contrast_max": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "0.4",
+      "used_in": [
+        "consumer/ops_recipe.py",
+        "tests/test_preprocess.py",
+        "tests/test_recipe.py"
+      ],
+      "constraints": [
+        "assertion: assert isinstance(cfg.contrast_max, float)",
+        "range_check: if self.contrast_max < 0.0:",
+        "range_check: raise ValueError(f\"contrast_max must be >= 0, got {self.contrast_max}\")"
+      ]
+    },
+    "denoise_max": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "0.4",
+      "used_in": [
+        "consumer/ops_recipe.py",
+        "tests/test_recipe.py"
+      ],
+      "constraints": [
+        "assertion: assert isinstance(cfg.denoise_max, float)",
+        "assertion: assert 0.0 <= denoise <= cfg.denoise_max",
+        "range_check: if self.denoise_max < 0.0:",
+        "range_check: raise ValueError(f\"denoise_max must be >= 0, got {self.denoise_max}\")"
+      ]
+    },
+    "sharpen_max": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "0.35",
+      "used_in": [
+        "consumer/ops_recipe.py",
+        "tests/test_recipe.py"
+      ],
+      "constraints": [
+        "assertion: assert isinstance(cfg.sharpen_max, float)",
+        "assertion: assert 0.0 <= sharpen <= cfg.sharpen_max",
+        "range_check: if self.sharpen_max < 0.0:",
+        "range_check: raise ValueError(f\"sharpen_max must be >= 0, got {self.sharpen_max}\")"
+      ]
+    },
+    "clahe_blend_max": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "1.0",
+      "used_in": [
+        "consumer/ops_recipe.py",
+        "tests/test_recipe.py"
+      ],
+      "constraints": [
+        "assertion: assert isinstance(cfg.clahe_blend_max, float)",
+        "range_check: if self.clahe_blend_max < 0.0:",
+        "range_check: raise ValueError(f\"clahe_blend_max must be >= 0, got {self.clahe_blend_max}\")"
+      ]
+    },
+    "clahe_clip_min": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "1.5",
+      "used_in": [
+        "consumer/ops_recipe.py",
+        "tests/test_recipe.py"
+      ],
+      "constraints": [
+        "assertion: assert isinstance(cfg.clahe_clip_min, float)"
+      ]
+    },
+    "clahe_clip_max": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "4.0",
+      "used_in": [
+        "consumer/ops_recipe.py",
+        "tests/test_recipe.py"
+      ],
+      "constraints": [
+        "assertion: assert isinstance(cfg.clahe_clip_max, float)"
+      ]
+    },
+    "clahe_tiles_min": {
+      "defined_in": "consumer/config.py",
+      "type": "int",
+      "default": "6",
+      "used_in": [
+        "consumer/ops_recipe.py",
+        "tests/test_recipe.py"
+      ],
+      "constraints": [
+        "assertion: assert isinstance(cfg.clahe_tiles_min, int)",
+        "assertion: assert cfg.clahe_tiles_min == 6"
+      ]
+    },
+    "clahe_tiles_max": {
+      "defined_in": "consumer/config.py",
+      "type": "int",
+      "default": "12",
+      "used_in": [
+        "consumer/ops_recipe.py",
+        "tests/test_recipe.py"
+      ],
+      "constraints": [
+        "assertion: assert isinstance(cfg.clahe_tiles_max, int)"
+      ]
+    },
+    "clahe_max_white_clip": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "0.1",
+      "used_in": [
+        "consumer/ops_recipe.py",
+        "tests/test_recipe.py"
+      ],
+      "constraints": [
+        "assertion: assert isinstance(cfg.clahe_max_white_clip, float)"
+      ]
+    },
+    "clahe_min_sharpness": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "500.0",
+      "used_in": [
+        "consumer/ops_recipe.py",
+        "tests/test_recipe.py"
+      ],
+      "constraints": [
+        "assertion: assert isinstance(cfg.clahe_min_sharpness, float)"
+      ]
+    },
+    "warp_margin": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "0.04",
+      "used_in": [
+        "consumer/ops_recipe.py",
+        "scripts/run_golden_comparison_grid.py",
+        "scripts/run_golden_ocr_pipeline.py",
+        "scripts/run_golden_parseq.py",
+        "scripts/sweep_photometric_parseq.py",
+        "tests/test_preprocess.py",
+        "tests/test_recipe.py"
+      ],
+      "constraints": [
+        "assertion: assert isinstance(cfg.warp_margin, float)",
+        "assertion: assert cfg.warp_margin == 0.04",
+        "assertion: assert RECIPE_KEYS[IDX_WARP_MARGIN] == \"warp_margin\"",
+        "range_check: if not (0.0 <= self.warp_margin <= 0.5):",
+        "range_check: raise ValueError(f\"warp_margin must be in [0.0, 0.5], got {self.warp_margin}\")"
+      ]
+    },
+    "recipe_output_width": {
+      "defined_in": "consumer/config.py",
+      "type": "int",
+      "default": "128",
+      "used_in": [
+        "consumer/ops_preprocess_gpu.py",
+        "tests/test_recipe.py"
+      ],
+      "constraints": [
+        "assertion: assert isinstance(cfg.recipe_output_width, int)",
+        "range_check: if self.recipe_output_width <= 0:",
+        "range_check: raise ValueError(f\"recipe_output_width must be > 0, got {self.recip",
+        "range_check: raise ValueError(f\"recipe_output_width must be > 0, got {self.recipe_output_widt"
+      ]
+    },
+    "recipe_output_height": {
+      "defined_in": "consumer/config.py",
+      "type": "int",
+      "default": "32",
+      "used_in": [
+        "consumer/ops_preprocess_gpu.py",
+        "tests/test_recipe.py"
+      ],
+      "constraints": [
+        "assertion: assert isinstance(cfg.recipe_output_height, int)",
+        "range_check: if self.recipe_output_height <= 0:",
+        "range_check: raise ValueError(f\"recipe_output_height must be > 0, got {se",
+        "range_check: raise ValueError(f\"recipe_output_height must be > 0, got {self.recipe_output_hei"
+      ]
+    },
+    "contrast_steepness": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "10.0",
+      "used_in": [
+        "consumer/ops_preprocess_gpu.py",
+        "tests/test_recipe.py"
+      ],
+      "constraints": [
+        "assertion: assert isinstance(cfg.contrast_steepness, float)",
+        "assertion: assert cfg.contrast_steepness == 10.0",
+        "range_check: if self.contrast_steepness <= 0.0:",
+        "range_check: raise ValueError(f\"contrast_steepness must be > 0, got {self.contrast_steepness}"
+      ]
+    },
+    "agg_quality_q0": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "0.5",
+      "used_in": [
+        "consumer/ops_ocr_aggregator.py"
+      ],
+      "constraints": []
+    },
+    "agg_quality_k": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "2.0",
+      "used_in": [
+        "consumer/ops_ocr_aggregator.py"
+      ],
+      "constraints": []
+    },
+    "agg_quality_beta": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "0.2",
+      "used_in": [
+        "consumer/ops_ocr_aggregator.py",
+        "tests/test_ocr_aggregator.py"
+      ],
+      "constraints": []
+    },
+    "agg_quality_w_cap": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "1.3",
+      "used_in": [
+        "consumer/ops_ocr_aggregator.py",
+        "tests/test_ocr_aggregator.py"
+      ],
+      "constraints": [
+        "assertion: assert np.all(weights <= cfg.agg_quality_w_cap + 1e-10)"
+      ]
+    },
+    "agg_eps": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "1e-10",
+      "used_in": [
+        "consumer/ops_ocr_aggregator.py",
+        "tests/test_ocr_aggregator.py"
+      ],
+      "constraints": []
+    },
+    "agg_lambda_len": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "0.25",
+      "used_in": [
+        "consumer/ops_ocr_aggregator.py"
+      ],
+      "constraints": []
+    },
+    "agg_max_positions": {
+      "defined_in": "consumer/config.py",
+      "type": "int",
+      "default": "9",
+      "used_in": [
+        "consumer/ops_ocr_aggregator.py",
+        "tests/test_ocr_aggregator.py",
+        "tests/test_parseq.py"
+      ],
+      "constraints": [
+        "assertion: assert cfg.parseq_max_plate_chars + 1 == cfg.agg_max_positions"
+      ]
+    },
+    "agg_delta_agree_override": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "0.06",
+      "used_in": [
+        "consumer/ops_ocr_aggregator.py",
+        "tests/test_ocr_aggregator.py"
+      ],
+      "constraints": []
+    },
+    "agg_pair_agree_min_p1": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "0.6",
+      "used_in": [
+        "consumer/ops_ocr_aggregator.py",
+        "tests/test_ocr_aggregator.py"
+      ],
+      "constraints": []
+    },
+    "agg_allowed_chars": {
+      "defined_in": "consumer/config.py",
+      "type": "str",
+      "default": "'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'",
+      "used_in": [
+        "consumer/ops_ocr_aggregator.py",
+        "tests/test_ocr_aggregator.py",
+        "tests/test_parseq.py"
+      ],
+      "constraints": [
+        "assertion: assert char_dists.shape == (candidate_length, len(cfg.agg_allowed_chars))"
+      ]
+    },
+    "agg_alpha_char": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "0.15",
+      "used_in": [
+        "consumer/ops_ocr_aggregator.py",
+        "tests/test_ocr_aggregator.py"
+      ],
+      "constraints": []
+    },
+    "agg_alpha_len": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "0.2",
+      "used_in": [
+        "consumer/ops_ocr_aggregator.py",
+        "tests/test_ocr_aggregator.py"
+      ],
+      "constraints": []
+    },
+    "agg_stale_passes": {
+      "defined_in": "consumer/config.py",
+      "type": "int",
+      "default": "3",
+      "used_in": [
+        "consumer/ops_ocr_aggregator.py",
+        "tests/test_ocr_aggregator.py"
+      ],
+      "constraints": []
+    },
+    "agg_replace_margin": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "0.5",
+      "used_in": [
+        "consumer/ops_ocr_aggregator.py",
+        "tests/test_ocr_aggregator.py"
+      ],
+      "constraints": []
+    },
+    "agg_core_confusion_pairs": {
+      "defined_in": "consumer/config.py",
+      "type": "tuple[tuple[str, str], ...]",
+      "default": "(('O', '0'), ('Q', '0'), ('D', '0'), ('B', '8'), ('Z', '7'), ('I', '1'), ('S', '5'), ('G', '6'))",
+      "used_in": [
+        "consumer/ops_ocr_aggregator.py",
+        "tests/test_ocr_aggregator.py"
+      ],
+      "constraints": []
+    },
+    "agg_extended_confusion_pairs": {
+      "defined_in": "consumer/config.py",
+      "type": "tuple[tuple[str, str], ...]",
+      "default": "(('2', 'Z'), ('T', '7'), ('J', '1'), ('5', '2'), ('E', 'F'), ('L', 'T'), ('A', '4'), ('V', 'Y'), ('M', 'W'))",
+      "used_in": [
+        "consumer/ops_ocr_aggregator.py"
+      ],
+      "constraints": []
+    },
+    "agg_confusion_margin_high": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "0.2",
+      "used_in": [
+        "consumer/ops_ocr_aggregator.py",
+        "tests/test_ocr_aggregator.py"
+      ],
+      "constraints": []
+    },
+    "agg_high_mean_p1": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "0.9",
+      "used_in": [
+        "consumer/ops_ocr_aggregator.py"
+      ],
+      "constraints": []
+    },
+    "agg_high_min_margin": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "0.1",
+      "used_in": [
+        "consumer/ops_ocr_aggregator.py"
+      ],
+      "constraints": []
+    },
+    "agg_med_mean_p1": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "0.75",
+      "used_in": [
+        "consumer/ops_ocr_aggregator.py"
+      ],
+      "constraints": []
+    },
+    "agg_med_mean_margin": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "0.05",
+      "used_in": [
+        "consumer/ops_ocr_aggregator.py"
+      ],
+      "constraints": []
+    },
+    "agg_onepass_len_prob": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "0.7",
+      "used_in": [
+        "consumer/ops_ocr_aggregator.py"
+      ],
+      "constraints": []
+    },
+    "agg_onepass_min_p1": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "0.9",
+      "used_in": [
+        "consumer/ops_ocr_aggregator.py"
+      ],
+      "constraints": []
+    },
+    "agg_onepass_min_margin": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "0.12",
+      "used_in": [
+        "consumer/ops_ocr_aggregator.py"
+      ],
+      "constraints": []
+    },
+    "agg_onepass_confusion_margin": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "0.25",
+      "used_in": [
+        "consumer/ops_ocr_aggregator.py"
+      ],
+      "constraints": []
+    },
+    "agg_multipass_min_wins": {
+      "defined_in": "consumer/config.py",
+      "type": "int",
+      "default": "2",
+      "used_in": [
+        "consumer/ops_ocr_aggregator.py"
+      ],
+      "constraints": []
+    },
+    "agg_hyp_gap_done": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "0.5",
+      "used_in": [
+        "consumer/ops_ocr_aggregator.py",
+        "tests/test_ocr_aggregator.py"
+      ],
+      "constraints": []
+    },
+    "agg_tie_score": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "0.25",
+      "used_in": [
+        "consumer/ops_ocr_aggregator.py",
+        "tests/test_ocr_aggregator.py"
+      ],
+      "constraints": []
+    },
+    "agg_enable_debug_payload": {
+      "defined_in": "consumer/config.py",
+      "type": "bool",
+      "default": "False",
+      "used_in": [
+        "consumer/ops_ocr_aggregator.py",
+        "tests/test_ocr_aggregator.py"
+      ],
+      "constraints": []
+    },
+    "ocr_queue_capacity": {
+      "defined_in": "consumer/config.py",
+      "type": "int",
+      "default": "64",
+      "used_in": [
+        "consumer/ops_ocr_queue.py",
+        "consumer/queue.py"
+      ],
+      "constraints": []
+    },
+    "max_done_metrics": {
+      "defined_in": "consumer/config.py",
+      "type": "int",
+      "default": "10000",
+      "used_in": [
+        "consumer/ops_ocr_queue.py",
+        "tests/test_ocr_queue.py"
+      ],
+      "constraints": [
+        "range_check: if self._cfg.max_done_metrics > 0 and len(self._done_metrics) > self._cfg.max_do"
+      ]
+    },
+    "in_flight_timeout_ms": {
+      "defined_in": "consumer/config.py",
+      "type": "int",
+      "default": "30000",
+      "used_in": [
+        "consumer/ops_ocr_queue.py",
+        "tests/test_ocr_queue.py"
+      ],
+      "constraints": [
+        "range_check: if self.in_flight_timeout_ms <= 0:",
+        "range_check: raise ValueError(f\"in_flight_timeout_ms must be > 0, got {",
+        "range_check: raise ValueError(f\"in_flight_timeout_ms must be > 0, got {self.in_flight_timeout"
+      ]
+    },
+    "parseq_model_path": {
+      "defined_in": "consumer/config.py",
+      "type": "str",
+      "default": "'models/parseq.pt'",
+      "used_in": [
+        "consumer/ops_parseq.py",
+        "scripts/run_golden_comparison_grid.py",
+        "scripts/run_golden_parseq.py",
+        "scripts/sweep_photometric_parseq.py",
+        "tests/test_parseq.py"
+      ],
+      "constraints": []
+    },
+    "parseq_warmup_runs": {
+      "defined_in": "consumer/config.py",
+      "type": "int",
+      "default": "3",
+      "used_in": [
+        "consumer/ops_parseq.py",
+        "tests/test_parseq.py"
+      ],
+      "constraints": [
+        "range_check: if self.parseq_warmup_runs < 0:",
+        "range_check: raise ValueError(f\"parseq_warmup_runs must be >= 0, got {self.par",
+        "range_check: raise ValueError(f\"parseq_warmup_runs must be >= 0, got {self.parseq_warmup_runs"
+      ]
+    },
+    "parseq_max_batch_size": {
+      "defined_in": "consumer/config.py",
+      "type": "int",
+      "default": "12",
+      "used_in": [
+        "consumer/ops_parseq.py",
+        "tests/test_parseq.py"
+      ],
+      "constraints": [
+        "assertion: assert cfg.parseq_max_batch_size == 12",
+        "range_check: if self.parseq_max_batch_size < 1:"
+      ]
+    },
+    "parseq_device": {
+      "defined_in": "consumer/config.py",
+      "type": "str",
+      "default": "'cuda:0'",
+      "used_in": [
+        "consumer/ops_parseq.py"
+      ],
+      "constraints": []
+    },
+    "parseq_allowed_chars": {
+      "defined_in": "consumer/config.py",
+      "type": "str",
+      "default": "'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'",
+      "used_in": [
+        "consumer/ops_parseq.py",
+        "tests/test_parseq.py"
+      ],
+      "constraints": [
+        "assertion: assert parseq_engine._eos_index == len(cfg.parseq_allowed_chars)",
+        "validation_error: if not self.parseq_allowed_chars:",
+        "validation_error: raise ValueError(\"parseq_allowed_chars must be non-empty\")"
+      ]
+    },
+    "parseq_vocab_path": {
+      "defined_in": "consumer/config.py",
+      "type": "str",
+      "default": "'models/parseq_vocab.txt'",
+      "used_in": [
+        "consumer/ops_parseq.py",
+        "scripts/run_golden_comparison_grid.py",
+        "scripts/run_golden_parseq.py",
+        "scripts/sweep_photometric_parseq.py",
+        "tests/test_parseq.py"
+      ],
+      "constraints": [
+        "assertion: assert cfg.parseq_vocab_path == \"models/parseq_vocab.txt\"",
+        "validation_error: if not self.parseq_vocab_path:",
+        "validation_error: raise ValueError(\"parseq_vocab_path must be non-empty\")"
+      ]
+    },
+    "parseq_temperature": {
+      "defined_in": "consumer/config.py",
+      "type": "float",
+      "default": "1.2",
+      "used_in": [
+        "consumer/ops_parseq.py",
+        "tests/test_parseq.py"
+      ],
+      "constraints": [
+        "assertion: assert cfg.parseq_temperature == 1.2",
+        "range_check: if self.parseq_temperature <= 0:",
+        "range_check: raise ValueError(f\"parseq_temperature must be > 0, got {self.parseq_temperature}"
+      ]
+    },
+    "parseq_normalize_input": {
+      "defined_in": "consumer/config.py",
+      "type": "bool",
+      "default": "True",
+      "used_in": [
+        "consumer/ops_parseq.py"
+      ],
+      "constraints": []
+    },
+    "parseq_norm_mean": {
+      "defined_in": "consumer/config.py",
+      "type": "tuple[float, float, float]",
+      "default": "(0.485, 0.456, 0.406)",
+      "used_in": [
+        "consumer/ops_parseq.py"
+      ],
+      "constraints": [
+        "range_check: if len(self.parseq_norm_mean) != 3:"
+      ]
+    },
+    "parseq_norm_std": {
+      "defined_in": "consumer/config.py",
+      "type": "tuple[float, float, float]",
+      "default": "(0.229, 0.224, 0.225)",
+      "used_in": [
+        "consumer/ops_parseq.py",
+        "tests/test_parseq.py"
+      ],
+      "constraints": [
+        "range_check: if len(self.parseq_norm_std) != 3:",
+        "validation_error: if any(s <= 0 for s in self.parseq_norm_std):",
+        "validation_error: raise ValueError(f\"parseq_norm_std elements must be > 0, got {self.parseq_norm_s"
+      ]
+    },
+    "parseq_max_plate_chars": {
+      "defined_in": "consumer/config.py",
+      "type": "int",
+      "default": "8",
+      "used_in": [
+        "consumer/ops_parseq.py",
+        "tests/test_ocr_aggregator.py",
+        "tests/test_parseq.py"
+      ],
+      "constraints": [
+        "assertion: assert cfg.parseq_max_plate_chars == 8",
+        "assertion: assert cfg.parseq_max_plate_chars + 1 == cfg.agg_max_positions",
+        "range_check: if self.parseq_max_plate_chars < 1:"
+      ]
+    },
+    "input_h": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "int",
+      "default": "80",
+      "used_in": [
+        "producer/ops_corner_cnn.py",
+        "tests/conftest_training.py",
+        "tests/test_training_config.py",
+        "tests/test_training_evaluate.py",
+        "training/config.py",
+        "training/dataset.py",
+        "training/efficientnet_b3/model.py",
+        "training/model.py",
+        "training/regression/config.py",
+        "training/regression/dataset.py",
+        "training/regression/losses.py",
+        "training/regression/model.py",
+        "training/regression/production/model.py",
+        "training/regression/production/train.py",
+        "training/regression/stride2/model.py",
+        "training/regression/train.py",
+        "training/regression/train_ema.py",
+        "training/regression/train_progressive.py",
+        "training/regression/variance/losses.py",
+        "training/regression/variance/model.py",
+        "training/regression/variance/train.py"
+      ],
+      "constraints": [
+        "assertion: assert c.input_h == 80"
+      ]
+    },
+    "input_w": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "int",
+      "default": "256",
+      "used_in": [
+        "producer/ops_corner_cnn.py",
+        "tests/conftest_training.py",
+        "tests/test_training_config.py",
+        "tests/test_training_evaluate.py",
+        "training/config.py",
+        "training/dataset.py",
+        "training/efficientnet_b3/model.py",
+        "training/model.py",
+        "training/regression/config.py",
+        "training/regression/dataset.py",
+        "training/regression/losses.py",
+        "training/regression/model.py",
+        "training/regression/production/model.py",
+        "training/regression/production/train.py",
+        "training/regression/stride2/model.py",
+        "training/regression/train.py",
+        "training/regression/train_ema.py",
+        "training/regression/train_progressive.py",
+        "training/regression/variance/losses.py",
+        "training/regression/variance/model.py",
+        "training/regression/variance/train.py"
+      ],
+      "constraints": [
+        "assertion: assert c.input_w == 256"
+      ]
+    },
+    "pad_color": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "tuple[int, int, int]",
+      "default": "(114, 114, 114)",
+      "used_in": [
+        "training/config.py",
+        "training/dataset.py",
+        "training/regression/config.py",
+        "training/regression/dataset.py",
+        "training/regression/production/train.py"
+      ],
+      "constraints": []
+    },
+    "stride": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "int",
+      "default": "4",
+      "used_in": [
+        "consumer/ops_preprocess_gpu.py",
+        "producer/ops_corner_cnn.py",
+        "scripts/run_golden_comparison_grid.py",
+        "scripts/run_golden_ocr_pipeline.py",
+        "scripts/run_golden_parseq.py",
+        "scripts/sweep_photometric_parseq.py",
+        "tests/conftest_training.py",
+        "tests/test_corner_cnn.py",
+        "tests/test_production_training.py",
+        "tests/test_training_config.py",
+        "tests/test_training_dataset.py",
+        "tests/test_training_evaluate.py",
+        "tests/test_training_loop.py",
+        "tests/test_yolo_trainer.py",
+        "training/config.py",
+        "training/dataset.py",
+        "training/efficientnet_b3/model.py",
+        "training/efficientnet_b3/train.py",
+        "training/evaluate.py",
+        "training/model.py",
+        "training/regression/config.py",
+        "training/regression/model.py",
+        "training/regression/production/model.py",
+        "training/regression/production/run_stride2.py",
+        "training/regression/production/run_stride4.py",
+        "training/regression/production/train.py",
+        "training/regression/stride2/model.py",
+        "training/regression/stride2/run.py",
+        "training/regression/variance/model.py",
+        "training/train.py",
+        "training/yolo/trainer.py"
+      ],
+      "constraints": [
+        "assertion: assert hm.ndim == 4  # (B, 4, H/stride, W/stride)",
+        "assertion: # Assert \u2014 stride is 4: x = 32*4 = 128, y = 10*4 = 40",
+        "assertion: assert c.stride == 4",
+        "range_check: if cfg.stride == 2:"
+      ]
+    },
+    "gaussian_sigma": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "float",
+      "default": "1.5",
+      "used_in": [
+        "tests/test_training_evaluate.py",
+        "training/config.py",
+        "training/dataset.py"
+      ],
+      "constraints": []
+    },
+    "gaussian_floor": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "float",
+      "default": "0.0001",
+      "used_in": [
+        "tests/test_training_evaluate.py",
+        "training/config.py",
+        "training/dataset.py"
+      ],
+      "constraints": []
+    },
+    "sigma_schedule": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "list[tuple[int, float]] | None",
+      "default": "None",
+      "used_in": [
+        "training/config.py",
+        "training/efficientnet_b3/train.py",
+        "training/train.py"
+      ],
+      "constraints": [
+        "null_check: if cfg.sigma_schedule is not None:",
+        "null_check: new_sigma = get_scheduled_sigma(epoch, cfg.sigma_schedule)"
+      ]
+    },
+    "focal_alpha": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "float",
+      "default": "2.0",
+      "used_in": [
+        "training/config.py"
+      ],
+      "constraints": []
+    },
+    "focal_beta": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "float",
+      "default": "4.0",
+      "used_in": [
+        "training/config.py"
+      ],
+      "constraints": []
+    },
+    "lambda_offset": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "float",
+      "default": "1.0",
+      "used_in": [
+        "tests/test_efficientnet_train.py",
+        "tests/test_training_losses.py",
+        "tests/test_training_train.py",
+        "training/config.py",
+        "training/efficientnet_b3/train.py",
+        "training/losses.py",
+        "training/train.py"
+      ],
+      "constraints": [
+        "assertion: assert result.lambda_offset == pytest.approx(2.0)"
+      ]
+    },
+    "base_lr": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "float",
+      "default": "0.0001",
+      "used_in": [
+        "tests/test_efficientnet_train.py",
+        "tests/test_training_config.py",
+        "tests/test_training_train.py",
+        "training/config.py",
+        "training/efficientnet_b3/train.py",
+        "training/regression/config.py",
+        "training/regression/run_wingloss_progressive.py",
+        "training/regression/run_wingloss_tight.py",
+        "training/regression/stride2/run.py",
+        "training/regression/train.py",
+        "training/regression/train_ema.py",
+        "training/regression/variance/train.py",
+        "training/train.py"
+      ],
+      "constraints": [
+        "assertion: assert c.base_lr == 5e-4",
+        "assertion: c.base_lr = 0.001",
+        "assertion: assert c.base_lr == 0.001",
+        "assertion: assert opt.param_groups[0][\"lr\"] == pytest.approx(cfg.base_lr * cfg.encoder_lr_m",
+        "assertion: assert opt.param_groups[1][\"lr\"] == pytest.approx(cfg.base_lr)",
+        "assertion: assert opt.param_groups[2][\"lr\"] == pytest.approx(cfg.base_lr)",
+        "assertion: assert decoder_lr == pytest.approx(cfg.base_lr, rel=0.05)",
+        "assertion: assert result.base_lr == original_lr",
+        "assertion: assert result.base_lr == pytest.approx(5e-4)",
+        "assertion: assert result.base_lr == cfg.base_lr"
+      ]
+    },
+    "encoder_lr_mult": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "float",
+      "default": "0.05",
+      "used_in": [
+        "tests/test_efficientnet_train.py",
+        "tests/test_training_train.py",
+        "training/config.py",
+        "training/efficientnet_b3/train.py",
+        "training/regression/config.py",
+        "training/regression/run_wingloss_progressive.py",
+        "training/regression/run_wingloss_tight.py",
+        "training/regression/stride2/run.py",
+        "training/regression/train.py",
+        "training/regression/train_ema.py",
+        "training/regression/variance/train.py",
+        "training/train.py"
+      ],
+      "constraints": [
+        "assertion: assert opt.param_groups[0][\"lr\"] == pytest.approx(cfg.base_lr * cfg.encoder_lr_m"
+      ]
+    },
+    "weight_decay": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "float",
+      "default": "0.0005",
+      "used_in": [
+        "training/config.py",
+        "training/efficientnet_b3/train.py",
+        "training/regression/config.py",
+        "training/regression/train.py",
+        "training/regression/train_ema.py",
+        "training/regression/variance/train.py",
+        "training/train.py",
+        "training/yolo/config.py",
+        "training/yolo/run_experiments.py",
+        "training/yolo/train.py"
+      ],
+      "constraints": []
+    },
+    "warmup_epochs": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "int",
+      "default": "5",
+      "used_in": [
+        "tests/conftest_training.py",
+        "tests/test_efficientnet_train.py",
+        "tests/test_training_train.py",
+        "training/config.py",
+        "training/efficientnet_b3/train.py",
+        "training/regression/config.py",
+        "training/regression/train.py",
+        "training/regression/train_ema.py",
+        "training/regression/variance/train.py",
+        "training/train.py",
+        "training/yolo/config.py",
+        "training/yolo/run_experiments.py",
+        "training/yolo/train.py"
+      ],
+      "constraints": []
+    },
+    "warmup_start_lr": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "float",
+      "default": "1e-06",
+      "used_in": [
+        "tests/test_efficientnet_train.py",
+        "tests/test_training_train.py",
+        "training/config.py",
+        "training/efficientnet_b3/train.py",
+        "training/regression/config.py",
+        "training/regression/train.py",
+        "training/regression/train_ema.py",
+        "training/regression/variance/train.py",
+        "training/train.py"
+      ],
+      "constraints": []
+    },
+    "batch_size": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "int",
+      "default": "16",
+      "used_in": [
+        "tests/conftest_training.py",
+        "tests/test_parseq.py",
+        "tests/test_production_training.py",
+        "tests/test_training_config.py",
+        "tests/test_training_loop.py",
+        "tests/test_yolo_integration.py",
+        "training/config.py",
+        "training/efficientnet_b3/train.py",
+        "training/regression/config.py",
+        "training/regression/production/train.py",
+        "training/regression/run_wingloss_progressive.py",
+        "training/regression/run_wingloss_tight.py",
+        "training/regression/stride2/run.py",
+        "training/regression/train.py",
+        "training/regression/train_ema.py",
+        "training/regression/train_progressive.py",
+        "training/regression/variance/report.py",
+        "training/regression/variance/train.py",
+        "training/train.py",
+        "training/yolo/config.py",
+        "training/yolo/run_experiments.py",
+        "training/yolo/train.py",
+        "training/yolo/trainer.py"
+      ],
+      "constraints": [
+        "assertion: assert cfg.batch_size == 2",
+        "assertion: assert cfg.batch_size == 4",
+        "assertion: c = TrainingConfig(batch_size=8, base_lr=5e-4)",
+        "assertion: assert c.batch_size == 8"
+      ]
+    },
+    "total_epochs": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "int",
+      "default": "300",
+      "used_in": [
+        "tests/conftest_training.py",
+        "tests/test_efficientnet_train.py",
+        "tests/test_production_training.py",
+        "tests/test_training_loop.py",
+        "tests/test_training_train.py",
+        "training/config.py",
+        "training/efficientnet_b3/train.py",
+        "training/regression/config.py",
+        "training/regression/losses_progressive.py",
+        "training/regression/production/run_stride2.py",
+        "training/regression/production/run_stride4.py",
+        "training/regression/production/train.py",
+        "training/regression/run_wingloss_progressive.py",
+        "training/regression/run_wingloss_tight.py",
+        "training/regression/stride2/run.py",
+        "training/regression/train.py",
+        "training/regression/train_ema.py",
+        "training/regression/train_progressive.py",
+        "training/regression/variance/train.py",
+        "training/train.py"
+      ],
+      "constraints": [
+        "assertion: assert cfg.total_epochs == 2",
+        "assertion: cfg = make_training_config(total_epochs=10, batch_size=4)",
+        "assertion: assert cfg.total_epochs == 10",
+        "assertion: assert result.total_epochs == original_total",
+        "range_check: if cfg.total_epochs <= 0:",
+        "range_check: msg = f\"total_epochs must be > 0, got {cfg.total_epochs} epochs\""
+      ]
+    },
+    "grad_clip_max_norm": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "float",
+      "default": "10.0",
+      "used_in": [
+        "training/config.py",
+        "training/efficientnet_b3/train.py",
+        "training/regression/config.py",
+        "training/regression/production/train.py",
+        "training/regression/train.py",
+        "training/regression/train_ema.py",
+        "training/regression/train_progressive.py",
+        "training/regression/variance/train.py",
+        "training/train.py"
+      ],
+      "constraints": []
+    },
+    "freeze_min_epochs": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "int",
+      "default": "20",
+      "used_in": [
+        "tests/conftest_training.py",
+        "tests/test_efficientnet_train.py",
+        "tests/test_training_train.py",
+        "training/config.py",
+        "training/efficientnet_b3/train.py",
+        "training/regression/config.py",
+        "training/regression/run_wingloss_progressive.py",
+        "training/regression/run_wingloss_tight.py",
+        "training/regression/stride2/run.py",
+        "training/regression/train.py",
+        "training/regression/train_ema.py",
+        "training/regression/variance/train.py",
+        "training/train.py"
+      ],
+      "constraints": []
+    },
+    "freeze_max_epochs": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "int",
+      "default": "80",
+      "used_in": [
+        "tests/conftest_training.py",
+        "tests/test_efficientnet_train.py",
+        "tests/test_training_loop.py",
+        "tests/test_training_train.py",
+        "training/config.py",
+        "training/efficientnet_b3/train.py",
+        "training/regression/config.py",
+        "training/regression/run_wingloss_progressive.py",
+        "training/regression/run_wingloss_tight.py",
+        "training/regression/stride2/run.py",
+        "training/regression/train.py",
+        "training/regression/train_ema.py",
+        "training/regression/variance/train.py",
+        "training/train.py"
+      ],
+      "constraints": []
+    },
+    "stagnation_window": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "int",
+      "default": "15",
+      "used_in": [
+        "tests/test_efficientnet_train.py",
+        "tests/test_training_train.py",
+        "training/config.py",
+        "training/efficientnet_b3/train.py",
+        "training/regression/config.py",
+        "training/regression/train.py",
+        "training/regression/train_ema.py",
+        "training/regression/variance/train.py",
+        "training/train.py"
+      ],
+      "constraints": []
+    },
+    "stagnation_threshold": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "float",
+      "default": "0.01",
+      "used_in": [
+        "tests/test_efficientnet_train.py",
+        "tests/test_training_train.py",
+        "training/config.py",
+        "training/efficientnet_b3/train.py",
+        "training/regression/config.py",
+        "training/regression/train.py",
+        "training/regression/train_ema.py",
+        "training/regression/variance/train.py",
+        "training/train.py"
+      ],
+      "constraints": []
+    },
+    "early_stopping_patience": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "int",
+      "default": "0",
+      "used_in": [
+        "training/config.py",
+        "training/efficientnet_b3/train.py",
+        "training/regression/config.py",
+        "training/regression/production/train.py",
+        "training/regression/stride2/run.py",
+        "training/regression/train.py",
+        "training/regression/train_ema.py",
+        "training/regression/train_progressive.py",
+        "training/regression/variance/train.py",
+        "training/train.py"
+      ],
+      "constraints": [
+        "range_check: if cfg.early_stopping_patience > 0 and epochs_since_improvement >= cfg.early_sto",
+        "range_comparison: cfg.early_stopping_patience > 0",
+        "range_comparison: and epochs_since_improvement >= cfg.early_stopping_patience"
+      ]
+    },
+    "phase3_pck_threshold": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "float",
+      "default": "0.3",
+      "used_in": [
+        "tests/test_efficientnet_train.py",
+        "tests/test_training_train.py",
+        "training/config.py",
+        "training/efficientnet_b3/train.py",
+        "training/regression/config.py",
+        "training/regression/train.py",
+        "training/regression/train_ema.py",
+        "training/regression/variance/train.py",
+        "training/train.py"
+      ],
+      "constraints": []
+    },
+    "phase3_sustain_epochs": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "int",
+      "default": "5",
+      "used_in": [
+        "tests/test_efficientnet_train.py",
+        "tests/test_training_train.py",
+        "training/config.py",
+        "training/efficientnet_b3/train.py",
+        "training/regression/config.py",
+        "training/regression/train.py",
+        "training/regression/train_ema.py",
+        "training/regression/variance/train.py",
+        "training/train.py"
+      ],
+      "constraints": []
+    },
+    "hem_weight_floor": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "float",
+      "default": "0.5",
+      "used_in": [
+        "tests/test_efficientnet_train.py",
+        "tests/test_training_train.py",
+        "training/config.py",
+        "training/efficientnet_b3/train.py",
+        "training/regression/config.py",
+        "training/regression/production/train.py",
+        "training/regression/train.py",
+        "training/regression/train_ema.py",
+        "training/regression/variance/train.py",
+        "training/train.py"
+      ],
+      "constraints": [
+        "assertion: assert all(cfg.hem_weight_floor <= w <= cfg.hem_weight_ceiling for w in weights)",
+        "assertion: assert all(w == pytest.approx(cfg.hem_weight_floor) for w in weights)"
+      ]
+    },
+    "hem_weight_ceiling": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "float",
+      "default": "3.0",
+      "used_in": [
+        "tests/test_efficientnet_train.py",
+        "tests/test_training_train.py",
+        "training/config.py",
+        "training/efficientnet_b3/train.py",
+        "training/regression/config.py",
+        "training/regression/production/train.py",
+        "training/regression/train.py",
+        "training/regression/train_ema.py",
+        "training/regression/variance/train.py",
+        "training/train.py"
+      ],
+      "constraints": [
+        "assertion: assert all(cfg.hem_weight_floor <= w <= cfg.hem_weight_ceiling for w in weights)"
+      ]
+    },
+    "confidence_threshold": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "float",
+      "default": "0.3",
+      "used_in": [
+        "training/config.py",
+        "training/regression/config.py"
+      ],
+      "constraints": []
+    },
+    "checkpoint_interval": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "int",
+      "default": "10",
+      "used_in": [
+        "tests/conftest_training.py",
+        "tests/test_production_training.py",
+        "tests/test_training_loop.py",
+        "training/config.py",
+        "training/efficientnet_b3/train.py",
+        "training/regression/config.py",
+        "training/regression/production/train.py",
+        "training/regression/run_wingloss_progressive.py",
+        "training/regression/run_wingloss_tight.py",
+        "training/regression/stride2/run.py",
+        "training/regression/train.py",
+        "training/regression/train_ema.py",
+        "training/regression/train_progressive.py",
+        "training/regression/variance/train.py",
+        "training/train.py"
+      ],
+      "constraints": [
+        "range_check: if epoch % cfg.checkpoint_interval == 0:"
+      ]
+    },
+    "checkpoint_dir": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "str",
+      "default": "'checkpoints'",
+      "used_in": [
+        "tests/test_production_training.py",
+        "tests/test_training_loop.py",
+        "training/config.py",
+        "training/efficientnet_b3/train.py",
+        "training/regression/config.py",
+        "training/regression/production/run_stride2.py",
+        "training/regression/production/run_stride4.py",
+        "training/regression/production/train.py",
+        "training/regression/run_wingloss_progressive.py",
+        "training/regression/run_wingloss_tight.py",
+        "training/regression/stride2/run.py",
+        "training/regression/train.py",
+        "training/regression/train_ema.py",
+        "training/regression/train_progressive.py",
+        "training/regression/variance/train.py",
+        "training/train.py"
+      ],
+      "constraints": []
+    },
+    "vis_interval": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "int",
+      "default": "10",
+      "used_in": [
+        "training/config.py",
+        "training/efficientnet_b3/train.py",
+        "training/regression/config.py",
+        "training/regression/run_wingloss_progressive.py",
+        "training/regression/run_wingloss_tight.py",
+        "training/regression/stride2/run.py",
+        "training/regression/train.py",
+        "training/regression/train_ema.py",
+        "training/train.py"
+      ],
+      "constraints": [
+        "range_check: \"\"\"Log visualization grids to W&B at vis_interval epochs.\"\"\"",
+        "range_check: if run is None or epoch % cfg.vis_interval != 0:"
+      ]
+    },
+    "config_poll_interval": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "int",
+      "default": "30",
+      "used_in": [
+        "tests/test_training_loop.py",
+        "training/config.py",
+        "training/efficientnet_b3/train.py",
+        "training/regression/config.py",
+        "training/regression/production/train.py",
+        "training/regression/stride2/run.py",
+        "training/regression/train.py",
+        "training/regression/train_ema.py",
+        "training/regression/train_progressive.py",
+        "training/regression/variance/train.py",
+        "training/train.py"
+      ],
+      "constraints": []
+    },
+    "config_override_path": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "str",
+      "default": "'training_config.json'",
+      "used_in": [
+        "tests/test_training_loop.py",
+        "training/config.py",
+        "training/efficientnet_b3/train.py",
+        "training/regression/config.py",
+        "training/regression/production/train.py",
+        "training/regression/stride2/run.py",
+        "training/regression/train.py",
+        "training/regression/train_ema.py",
+        "training/regression/train_progressive.py",
+        "training/regression/variance/train.py",
+        "training/train.py"
+      ],
+      "constraints": []
+    },
+    "data_dir": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "str",
+      "default": "'data/crops'",
+      "used_in": [
+        "tests/conftest_training.py",
+        "tests/test_production_training.py",
+        "tests/test_synthetic_data.py",
+        "tests/test_training_dataset.py",
+        "tests/test_training_loop.py",
+        "tools/synthetic_data/create_combined_dataset.py",
+        "training/config.py",
+        "training/dataset.py",
+        "training/regression/config.py",
+        "training/regression/dataset.py",
+        "training/regression/production/train.py"
+      ],
+      "constraints": [
+        "assertion: data_dir, ann_path, split_path = make_synthetic_dataset(5, tmp_path=tmp_path)",
+        "assertion: assert data_dir.exists()"
+      ]
+    },
+    "annotations_path": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "str",
+      "default": "'data/annotations.json'",
+      "used_in": [
+        "tests/conftest_training.py",
+        "tests/test_production_training.py",
+        "tests/test_synthetic_data.py",
+        "tests/test_training_dataset.py",
+        "tests/test_training_loop.py",
+        "tools/corner_annotator/annotate.py",
+        "tools/synthetic_data/create_combined_dataset.py",
+        "tools/synthetic_data/generate_composites.py",
+        "training/config.py",
+        "training/dataset.py",
+        "training/regression/config.py",
+        "training/regression/dataset.py",
+        "training/regression/production/train.py"
+      ],
+      "constraints": []
+    },
+    "split_path": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "str",
+      "default": "'data/split.json'",
+      "used_in": [
+        "tests/conftest_training.py",
+        "tests/test_annotation_tool.py",
+        "tests/test_production_training.py",
+        "tests/test_synthetic_data.py",
+        "tests/test_training_dataset.py",
+        "tests/test_training_loop.py",
+        "tools/corner_annotator/annotate.py",
+        "tools/synthetic_data/create_combined_dataset.py",
+        "tools/synthetic_data/generate_composites.py",
+        "tools/synthetic_data/validate_synthetic.py",
+        "training/config.py",
+        "training/dataset.py",
+        "training/regression/config.py",
+        "training/regression/dataset.py",
+        "training/regression/production/train.py"
+      ],
+      "constraints": [
+        "assertion: assert split_path.exists()",
+        "assertion: split_path = tmp_path / \"split.json\"",
+        "assertion: generate_split(annotations_file, split_path, seed=42)",
+        "assertion: with open(split_path) as f:"
+      ]
+    },
+    "lighting_labels_path": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "str",
+      "default": "''",
+      "used_in": [
+        "training/config.py",
+        "training/dataset.py",
+        "training/regression/config.py",
+        "training/regression/dataset.py",
+        "training/regression/production/train.py"
+      ],
+      "constraints": []
+    },
+    "wandb_project": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "str",
+      "default": "'corner-cnn-training'",
+      "used_in": [
+        "training/config.py",
+        "training/efficientnet_b3/train.py",
+        "training/regression/config.py",
+        "training/regression/production/run_stride2.py",
+        "training/regression/production/run_stride4.py",
+        "training/regression/production/train.py",
+        "training/regression/run_wingloss_progressive.py",
+        "training/regression/run_wingloss_tight.py",
+        "training/regression/stride2/run.py",
+        "training/regression/train.py",
+        "training/regression/train_ema.py",
+        "training/regression/variance/train.py",
+        "training/train.py",
+        "training/yolo/config.py",
+        "training/yolo/run_experiments.py",
+        "training/yolo/train.py"
+      ],
+      "constraints": []
+    },
+    "wandb_enabled": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "bool",
+      "default": "True",
+      "used_in": [
+        "tests/conftest_training.py",
+        "tests/test_production_training.py",
+        "tests/test_training_loop.py",
+        "tests/test_yolo_config.py",
+        "tests/test_yolo_integration.py",
+        "tests/test_yolo_train.py",
+        "training/config.py",
+        "training/efficientnet_b3/train.py",
+        "training/regression/config.py",
+        "training/regression/production/run_stride2.py",
+        "training/regression/production/run_stride4.py",
+        "training/regression/production/train.py",
+        "training/regression/run_wingloss_progressive.py",
+        "training/regression/run_wingloss_tight.py",
+        "training/regression/stride2/run.py",
+        "training/regression/train.py",
+        "training/regression/train_ema.py",
+        "training/regression/variance/train.py",
+        "training/train.py",
+        "training/yolo/config.py",
+        "training/yolo/run_experiments.py",
+        "training/yolo/train.py"
+      ],
+      "constraints": [
+        "assertion: assert cfg.wandb_enabled is False",
+        "assertion: assert c.wandb_enabled is False",
+        "assertion: assert cfg.wandb_enabled is True"
+      ]
+    },
+    "aug_hflip_prob": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "float",
+      "default": "0.5",
+      "used_in": [
+        "tests/test_synthetic_data.py",
+        "tests/test_training_augmentations.py",
+        "tests/test_training_config.py",
+        "training/augmentations.py",
+        "training/config.py",
+        "training/regression/config.py"
+      ],
+      "constraints": []
+    },
+    "aug_brightness_range": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "float",
+      "default": "0.3",
+      "used_in": [
+        "tests/test_training_config.py",
+        "training/augmentations.py",
+        "training/config.py",
+        "training/regression/config.py"
+      ],
+      "constraints": []
+    },
+    "aug_brightness_prob": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "float",
+      "default": "0.8",
+      "used_in": [
+        "tests/test_synthetic_data.py",
+        "tests/test_training_augmentations.py",
+        "tests/test_training_config.py",
+        "training/augmentations.py",
+        "training/config.py",
+        "training/regression/config.py"
+      ],
+      "constraints": []
+    },
+    "aug_contrast_range": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "float",
+      "default": "0.2",
+      "used_in": [
+        "tests/test_training_config.py",
+        "training/augmentations.py",
+        "training/config.py",
+        "training/regression/config.py"
+      ],
+      "constraints": []
+    },
+    "aug_contrast_prob": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "float",
+      "default": "0.8",
+      "used_in": [
+        "tests/test_synthetic_data.py",
+        "tests/test_training_augmentations.py",
+        "tests/test_training_config.py",
+        "training/augmentations.py",
+        "training/config.py",
+        "training/regression/config.py"
+      ],
+      "constraints": []
+    },
+    "aug_saturation_range": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "float",
+      "default": "0.2",
+      "used_in": [
+        "tests/test_training_config.py",
+        "training/augmentations.py",
+        "training/config.py",
+        "training/regression/config.py"
+      ],
+      "constraints": []
+    },
+    "aug_saturation_prob": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "float",
+      "default": "0.5",
+      "used_in": [
+        "tests/test_synthetic_data.py",
+        "tests/test_training_augmentations.py",
+        "tests/test_training_config.py",
+        "training/augmentations.py",
+        "training/config.py",
+        "training/regression/config.py"
+      ],
+      "constraints": []
+    },
+    "aug_rotation_range_p2": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "float",
+      "default": "5.0",
+      "used_in": [
+        "tests/test_training_augmentations.py",
+        "tests/test_training_config.py",
+        "training/augmentations.py",
+        "training/config.py",
+        "training/regression/config.py"
+      ],
+      "constraints": [
+        "assertion: assert cfg.aug_rotation_range_p2 <= 20.0"
+      ]
+    },
+    "aug_rotation_prob_p2": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "float",
+      "default": "0.5",
+      "used_in": [
+        "tests/test_training_config.py",
+        "training/augmentations.py",
+        "training/config.py",
+        "training/regression/config.py"
+      ],
+      "constraints": []
+    },
+    "aug_scale_range_p2": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "tuple[float, float]",
+      "default": "(0.9, 1.1)",
+      "used_in": [
+        "tests/test_training_config.py",
+        "training/augmentations.py",
+        "training/config.py",
+        "training/regression/config.py"
+      ],
+      "constraints": []
+    },
+    "aug_scale_prob_p2": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "float",
+      "default": "0.5",
+      "used_in": [
+        "tests/test_training_config.py",
+        "training/augmentations.py",
+        "training/config.py",
+        "training/regression/config.py"
+      ],
+      "constraints": []
+    },
+    "aug_noise_sigma_p2": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "tuple[float, float]",
+      "default": "(5.0, 10.0)",
+      "used_in": [
+        "tests/test_training_config.py",
+        "training/augmentations.py",
+        "training/config.py",
+        "training/regression/config.py"
+      ],
+      "constraints": []
+    },
+    "aug_noise_prob_p2": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "float",
+      "default": "0.3",
+      "used_in": [
+        "tests/test_training_augmentations.py",
+        "tests/test_training_config.py",
+        "training/augmentations.py",
+        "training/config.py",
+        "training/regression/config.py"
+      ],
+      "constraints": []
+    },
+    "aug_rotation_range_p3": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "float",
+      "default": "15.0",
+      "used_in": [
+        "tests/test_training_augmentations.py",
+        "tests/test_training_config.py",
+        "training/augmentations.py",
+        "training/config.py",
+        "training/regression/config.py"
+      ],
+      "constraints": [
+        "assertion: assert cfg.aug_rotation_range_p3 <= 20.0"
+      ]
+    },
+    "aug_rotation_prob_p3": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "float",
+      "default": "0.5",
+      "used_in": [
+        "tests/test_synthetic_data.py",
+        "tests/test_training_augmentations.py",
+        "tests/test_training_config.py",
+        "training/augmentations.py",
+        "training/config.py",
+        "training/regression/config.py"
+      ],
+      "constraints": []
+    },
+    "aug_perspective_range": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "float",
+      "default": "15.0",
+      "used_in": [
+        "tests/test_training_config.py",
+        "training/augmentations.py",
+        "training/config.py",
+        "training/regression/config.py"
+      ],
+      "constraints": []
+    },
+    "aug_perspective_prob": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "float",
+      "default": "0.4",
+      "used_in": [
+        "tests/test_synthetic_data.py",
+        "tests/test_training_augmentations.py",
+        "tests/test_training_config.py",
+        "training/augmentations.py",
+        "training/config.py",
+        "training/regression/config.py"
+      ],
+      "constraints": []
+    },
+    "aug_motion_blur_range": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "tuple[int, int]",
+      "default": "(3, 7)",
+      "used_in": [
+        "tests/test_training_config.py",
+        "training/augmentations.py",
+        "training/config.py",
+        "training/regression/config.py"
+      ],
+      "constraints": []
+    },
+    "aug_motion_blur_prob": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "float",
+      "default": "0.3",
+      "used_in": [
+        "tests/test_synthetic_data.py",
+        "tests/test_training_augmentations.py",
+        "tests/test_training_config.py",
+        "training/augmentations.py",
+        "training/config.py",
+        "training/regression/config.py"
+      ],
+      "constraints": []
+    },
+    "aug_gaussian_blur_sigma": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "tuple[float, float]",
+      "default": "(0.5, 1.5)",
+      "used_in": [
+        "tests/test_training_config.py",
+        "training/augmentations.py",
+        "training/config.py",
+        "training/regression/config.py"
+      ],
+      "constraints": []
+    },
+    "aug_gaussian_blur_prob": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "float",
+      "default": "0.3",
+      "used_in": [
+        "tests/test_synthetic_data.py",
+        "tests/test_training_augmentations.py",
+        "tests/test_training_config.py",
+        "training/augmentations.py",
+        "training/config.py",
+        "training/regression/config.py"
+      ],
+      "constraints": []
+    },
+    "aug_heavy_brightness_range": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "float",
+      "default": "0.5",
+      "used_in": [
+        "tests/test_training_config.py",
+        "training/config.py",
+        "training/regression/config.py"
+      ],
+      "constraints": []
+    },
+    "aug_heavy_brightness_prob": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "float",
+      "default": "0.4",
+      "used_in": [
+        "tests/test_synthetic_data.py",
+        "tests/test_training_augmentations.py",
+        "tests/test_training_config.py",
+        "training/augmentations.py",
+        "training/config.py",
+        "training/regression/config.py"
+      ],
+      "constraints": []
+    },
+    "aug_gamma_range": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "tuple[float, float]",
+      "default": "(0.5, 1.5)",
+      "used_in": [
+        "tests/test_training_config.py",
+        "training/augmentations.py",
+        "training/config.py",
+        "training/regression/config.py"
+      ],
+      "constraints": []
+    },
+    "aug_jpeg_quality_range": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "tuple[int, int]",
+      "default": "(30, 70)",
+      "used_in": [
+        "tests/test_training_config.py",
+        "training/augmentations.py",
+        "training/config.py",
+        "training/regression/config.py"
+      ],
+      "constraints": []
+    },
+    "aug_jpeg_prob": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "float",
+      "default": "0.4",
+      "used_in": [
+        "tests/test_synthetic_data.py",
+        "tests/test_training_augmentations.py",
+        "tests/test_training_config.py",
+        "training/augmentations.py",
+        "training/config.py",
+        "training/regression/config.py"
+      ],
+      "constraints": []
+    },
+    "aug_heavy_noise_sigma": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "tuple[float, float]",
+      "default": "(10.0, 25.0)",
+      "used_in": [
+        "tests/test_training_config.py",
+        "training/augmentations.py",
+        "training/config.py",
+        "training/regression/config.py"
+      ],
+      "constraints": []
+    },
+    "aug_heavy_noise_prob": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "float",
+      "default": "0.2",
+      "used_in": [
+        "tests/test_synthetic_data.py",
+        "tests/test_training_augmentations.py",
+        "tests/test_training_config.py",
+        "training/augmentations.py",
+        "training/config.py",
+        "training/regression/config.py"
+      ],
+      "constraints": []
+    },
+    "aug_occlusion_area_range": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "tuple[float, float]",
+      "default": "(0.05, 0.15)",
+      "used_in": [
+        "tests/test_training_config.py",
+        "training/augmentations.py",
+        "training/config.py",
+        "training/regression/config.py"
+      ],
+      "constraints": []
+    },
+    "aug_occlusion_prob": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "float",
+      "default": "0.2",
+      "used_in": [
+        "tests/test_synthetic_data.py",
+        "tests/test_training_augmentations.py",
+        "tests/test_training_config.py",
+        "training/augmentations.py",
+        "training/config.py",
+        "training/regression/config.py"
+      ],
+      "constraints": []
+    },
+    "aug_scale_range_p3": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "tuple[float, float]",
+      "default": "(0.8, 1.2)",
+      "used_in": [
+        "tests/test_training_config.py",
+        "training/augmentations.py",
+        "training/config.py",
+        "training/regression/config.py"
+      ],
+      "constraints": []
+    },
+    "aug_scale_prob_p3": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "float",
+      "default": "0.5",
+      "used_in": [
+        "tests/test_synthetic_data.py",
+        "tests/test_training_augmentations.py",
+        "tests/test_training_config.py",
+        "training/augmentations.py",
+        "training/config.py",
+        "training/regression/config.py"
+      ],
+      "constraints": []
+    },
+    "aug_night_brightness": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "tuple[float, float]",
+      "default": "(0.2, 0.4)",
+      "used_in": [
+        "tests/test_training_config.py",
+        "training/augmentations.py",
+        "training/config.py",
+        "training/regression/config.py"
+      ],
+      "constraints": []
+    },
+    "aug_night_gamma": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "tuple[float, float]",
+      "default": "(1.5, 2.0)",
+      "used_in": [
+        "tests/test_training_config.py",
+        "training/augmentations.py",
+        "training/config.py",
+        "training/regression/config.py"
+      ],
+      "constraints": []
+    },
+    "aug_night_noise_sigma": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "tuple[float, float]",
+      "default": "(15.0, 30.0)",
+      "used_in": [
+        "tests/test_training_config.py",
+        "training/augmentations.py",
+        "training/config.py",
+        "training/regression/config.py"
+      ],
+      "constraints": []
+    },
+    "aug_night_prob": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "float",
+      "default": "0.15",
+      "used_in": [
+        "tests/test_synthetic_data.py",
+        "tests/test_training_augmentations.py",
+        "tests/test_training_config.py",
+        "training/augmentations.py",
+        "training/config.py",
+        "training/regression/config.py"
+      ],
+      "constraints": []
+    },
+    "synthetic_data_dir": {
+      "defined_in": "training/regression/production/config.py",
+      "type": "str",
+      "default": "'data/synthetic_crops'",
+      "used_in": [
+        "tests/test_production_training.py",
+        "tests/test_synthetic_data.py",
+        "training/config.py",
+        "training/dataset.py",
+        "training/regression/production/train.py"
+      ],
+      "constraints": []
+    },
+    "synthetic_annotations_path": {
+      "defined_in": "training/regression/production/config.py",
+      "type": "str",
+      "default": "'data/synthetic_annotations.json'",
+      "used_in": [
+        "tests/test_production_training.py",
+        "tests/test_synthetic_data.py",
+        "training/config.py",
+        "training/dataset.py",
+        "training/regression/production/train.py"
+      ],
+      "constraints": []
+    },
+    "synthetic_ratio": {
+      "defined_in": "training/regression/production/config.py",
+      "type": "float",
+      "default": "0.5",
+      "used_in": [
+        "tests/test_production_training.py",
+        "training/config.py",
+        "training/dataset.py",
+        "training/regression/production/train.py"
+      ],
+      "constraints": [
+        "assertion: assert abs(actual_ratio - cfg.synthetic_ratio) < 0.15, (",
+        "assertion: f\"Synthetic ratio {actual_ratio:.3f} too far from target {cfg.synthetic_ratio}\"",
+        "assertion: f\"Actual ratio {actual_ratio:.3f} too far from {cfg.synthetic_ratio}\""
+      ]
+    },
+    "aug_shadow_prob": {
+      "defined_in": "training/regression/config.py",
+      "type": "float",
+      "default": "0.15",
+      "used_in": [
+        "tests/test_synthetic_data.py",
+        "tests/test_training_augmentations.py",
+        "training/augmentations.py",
+        "training/config.py"
+      ],
+      "constraints": []
+    },
+    "aug_shadow_alpha_range": {
+      "defined_in": "training/regression/config.py",
+      "type": "tuple[float, float]",
+      "default": "(0.3, 0.6)",
+      "used_in": [
+        "training/augmentations.py",
+        "training/config.py"
+      ],
+      "constraints": []
+    },
+    "aug_glare_prob": {
+      "defined_in": "training/regression/config.py",
+      "type": "float",
+      "default": "0.15",
+      "used_in": [
+        "tests/test_synthetic_data.py",
+        "tests/test_training_augmentations.py",
+        "training/augmentations.py",
+        "training/config.py"
+      ],
+      "constraints": []
+    },
+    "aug_glare_alpha_range": {
+      "defined_in": "training/regression/config.py",
+      "type": "tuple[float, float]",
+      "default": "(0.3, 0.6)",
+      "used_in": [
+        "training/augmentations.py",
+        "training/config.py"
+      ],
+      "constraints": []
+    },
+    "aug_color_temp_prob": {
+      "defined_in": "training/regression/config.py",
+      "type": "float",
+      "default": "0.2",
+      "used_in": [
+        "tests/test_synthetic_data.py",
+        "tests/test_training_augmentations.py",
+        "training/augmentations.py",
+        "training/config.py"
+      ],
+      "constraints": []
+    },
+    "aug_color_temp_a_range": {
+      "defined_in": "training/regression/config.py",
+      "type": "float",
+      "default": "10.0",
+      "used_in": [
+        "training/augmentations.py",
+        "training/config.py"
+      ],
+      "constraints": []
+    },
+    "aug_color_temp_b_range": {
+      "defined_in": "training/regression/config.py",
+      "type": "float",
+      "default": "15.0",
+      "used_in": [
+        "training/augmentations.py",
+        "training/config.py"
+      ],
+      "constraints": []
+    },
+    "aug_directional_blur_prob": {
+      "defined_in": "training/regression/config.py",
+      "type": "float",
+      "default": "0.2",
+      "used_in": [
+        "tests/test_synthetic_data.py",
+        "tests/test_training_augmentations.py",
+        "training/augmentations.py",
+        "training/config.py"
+      ],
+      "constraints": []
+    },
+    "aug_directional_blur_kernel": {
+      "defined_in": "training/regression/config.py",
+      "type": "tuple[int, int]",
+      "default": "(5, 11)",
+      "used_in": [
+        "training/augmentations.py",
+        "training/config.py"
+      ],
+      "constraints": []
+    },
+    "aug_poisson_prob": {
+      "defined_in": "training/regression/config.py",
+      "type": "float",
+      "default": "0.15",
+      "used_in": [
+        "tests/test_synthetic_data.py",
+        "tests/test_training_augmentations.py",
+        "training/augmentations.py",
+        "training/config.py"
+      ],
+      "constraints": []
+    },
+    "aug_poisson_peak_range": {
+      "defined_in": "training/regression/config.py",
+      "type": "tuple[float, float]",
+      "default": "(30.0, 60.0)",
+      "used_in": [
+        "training/augmentations.py",
+        "training/config.py"
+      ],
+      "constraints": []
+    },
+    "aug_sensor_banding_prob": {
+      "defined_in": "training/regression/config.py",
+      "type": "float",
+      "default": "0.1",
+      "used_in": [
+        "tests/test_synthetic_data.py",
+        "tests/test_training_augmentations.py",
+        "training/augmentations.py",
+        "training/config.py"
+      ],
+      "constraints": []
+    },
+    "aug_sensor_banding_intensity": {
+      "defined_in": "training/regression/config.py",
+      "type": "tuple[float, float]",
+      "default": "(5.0, 15.0)",
+      "used_in": [
+        "training/augmentations.py",
+        "training/config.py"
+      ],
+      "constraints": []
+    },
+    "aug_defocus_sigma": {
+      "defined_in": "training/regression/config.py",
+      "type": "tuple[float, float]",
+      "default": "(1.0, 3.0)",
+      "used_in": [
+        "training/augmentations.py",
+        "training/config.py"
+      ],
+      "constraints": []
+    },
+    "aug_defocus_prob": {
+      "defined_in": "training/regression/config.py",
+      "type": "float",
+      "default": "0.2",
+      "used_in": [
+        "tests/test_synthetic_data.py",
+        "tests/test_training_augmentations.py",
+        "training/augmentations.py",
+        "training/config.py"
+      ],
+      "constraints": []
+    },
+    "aug_delay_after_unfreeze": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "int",
+      "default": "0",
+      "used_in": [
+        "training/config.py",
+        "training/efficientnet_b3/train.py",
+        "training/regression/config.py",
+        "training/regression/production/train.py",
+        "training/regression/stride2/run.py",
+        "training/regression/train.py",
+        "training/regression/train_ema.py",
+        "training/regression/train_progressive.py",
+        "training/regression/variance/train.py",
+        "training/train.py"
+      ],
+      "constraints": []
+    },
+    "aug_ramp_epochs": {
+      "defined_in": "training/efficientnet_b3/config.py",
+      "type": "int",
+      "default": "0",
+      "used_in": [
+        "training/config.py",
+        "training/efficientnet_b3/train.py",
+        "training/regression/config.py",
+        "training/regression/production/train.py",
+        "training/regression/stride2/run.py",
+        "training/regression/train.py",
+        "training/regression/train_ema.py",
+        "training/regression/train_progressive.py",
+        "training/regression/variance/train.py",
+        "training/train.py"
+      ],
+      "constraints": [
+        "range_check: if unfreeze_epoch is not None and cfg.aug_ramp_epochs > 0:"
+      ]
+    },
+    "data_yaml": {
+      "defined_in": "training/yolo/config.py",
+      "type": "str",
+      "default": "'training/yolo/data.yaml'",
+      "used_in": [
+        "tests/test_synthetic_data.py",
+        "tests/test_yolo_integration.py",
+        "tools/synthetic_data/generate_composites.py",
+        "training/yolo/run_experiments.py",
+        "training/yolo/setup_checkpoint.py",
+        "training/yolo/train.py"
+      ],
+      "constraints": []
+    },
+    "checkpoint_path": {
+      "defined_in": "training/yolo/config.py",
+      "type": "str",
+      "default": "'models/yolov11m-lpr-base.pt'",
+      "used_in": [
+        "scripts/export_parseq_trt.py",
+        "training/yolo/run_experiments.py",
+        "training/yolo/setup_checkpoint.py",
+        "training/yolo/train.py"
+      ],
+      "constraints": []
+    },
+    "project_dir": {
+      "defined_in": "training/yolo/config.py",
+      "type": "str",
+      "default": "'runs/yolo-lpr'",
+      "used_in": [
+        "training/yolo/run_experiments.py",
+        "training/yolo/train.py"
+      ],
+      "constraints": []
+    },
+    "run_name": {
+      "defined_in": "training/yolo/config.py",
+      "type": "str",
+      "default": "'lpr-finetune'",
+      "used_in": [
+        "tests/test_yolo_train.py",
+        "training/yolo/run_experiments.py",
+        "training/yolo/train.py"
+      ],
+      "constraints": []
+    },
+    "epochs": {
+      "defined_in": "training/yolo/config.py",
+      "type": "int",
+      "default": "100",
+      "used_in": [
+        "tests/conftest_training.py",
+        "tests/test_efficientnet_train.py",
+        "tests/test_production_training.py",
+        "tests/test_training_loop.py",
+        "tests/test_training_train.py",
+        "tests/test_yolo_config.py",
+        "tests/test_yolo_curriculum.py",
+        "tests/test_yolo_integration.py",
+        "tests/test_yolo_train.py",
+        "tests/test_yolo_trainer.py",
+        "training/config.py",
+        "training/efficientnet_b3/config.py",
+        "training/efficientnet_b3/train.py",
+        "training/regression/losses_progressive.py",
+        "training/regression/production/run_stride2.py",
+        "training/regression/production/run_stride4.py",
+        "training/regression/production/train.py",
+        "training/regression/stride2/run.py",
+        "training/regression/train.py",
+        "training/regression/train_ema.py",
+        "training/regression/train_progressive.py",
+        "training/regression/variance/train.py",
+        "training/train.py",
+        "training/yolo/mining.py",
+        "training/yolo/run_experiments.py",
+        "training/yolo/train.py"
+      ],
+      "constraints": [
+        "assertion: assert c.epochs == 100",
+        "assertion: c = YoloTrainingConfig(epochs=50, device=\"cpu\")",
+        "assertion: assert c.epochs == 50",
+        "assertion: assert c.epochs == 10",
+        "assertion: c = make_yolo_config(epochs=5, mining_enabled=True)",
+        "assertion: assert c.epochs == 5",
+        "assertion: assert epoch1 != epoch2, \"Two consecutive epochs should not produce identical or",
+        "assertion: assert callback_log[\"on_train_epoch_start\"] == 3, \"3 epochs = 3 epoch_start call",
+        "assertion: assert callback_log[\"on_train_epoch_end\"] == 3, \"3 epochs = 3 epoch_end calls\"",
+        "assertion: assert args.epochs == 100",
+        "assertion: assert args.epochs == 50",
+        "assertion: assert args.epochs == 5",
+        "assertion: assert cfg.epochs == 5",
+        "assertion: assert cfg.epochs == 100",
+        "range_check: progress = epoch / self.epochs if self.epochs > 0 else 0.0"
+      ]
+    },
+    "imgsz": {
+      "defined_in": "training/yolo/config.py",
+      "type": "int",
+      "default": "640",
+      "used_in": [
+        "producer/ops_detection.py",
+        "tests/conftest_training.py",
+        "tests/test_yolo_config.py",
+        "tests/test_yolo_dataset.py",
+        "tests/test_yolo_export.py",
+        "tests/test_yolo_integration.py",
+        "tests/test_yolo_train.py",
+        "tests/test_yolo_trainer.py",
+        "training/yolo/export.py",
+        "training/yolo/mining.py",
+        "training/yolo/run_experiments.py",
+        "training/yolo/train.py",
+        "training/yolo/trainer.py"
+      ],
+      "constraints": [
+        "assertion: assert c.imgsz == 64",
+        "assertion: assert trainer.args.imgsz == 64"
+      ]
+    },
+    "optimizer": {
+      "defined_in": "training/yolo/config.py",
+      "type": "str",
+      "default": "'AdamW'",
+      "used_in": [
+        "tests/test_efficientnet_train.py",
+        "tests/test_production_training.py",
+        "tests/test_training_loop.py",
+        "tests/test_training_train.py",
+        "tests/test_yolo_config.py",
+        "training/efficientnet_b3/train.py",
+        "training/regression/ema.py",
+        "training/regression/production/train.py",
+        "training/regression/stride2/run.py",
+        "training/regression/train.py",
+        "training/regression/train_ema.py",
+        "training/regression/train_progressive.py",
+        "training/regression/variance/train.py",
+        "training/train.py",
+        "training/yolo/run_experiments.py",
+        "training/yolo/train.py"
+      ],
+      "constraints": [
+        "assertion: assert len(optimizer.state) > 0",
+        "assertion: assert c.optimizer == \"AdamW\"",
+        "null_check: if optimizer is not None and \"optimizer_state_dict\" in checkpoint:",
+        "null_check: optimizer.load_state_dict(checkpoint[\"optimizer_state_dict\"])"
+      ]
+    },
+    "lr0": {
+      "defined_in": "training/yolo/config.py",
+      "type": "float",
+      "default": "0.001",
+      "used_in": [
+        "tests/test_efficientnet_train.py",
+        "tests/test_training_train.py",
+        "tests/test_yolo_config.py",
+        "training/yolo/run_experiments.py",
+        "training/yolo/train.py"
+      ],
+      "constraints": [
+        "assertion: assert c.lr0 == 0.001",
+        "assertion: assert lr0 == pytest.approx(expected, rel=0.05)"
+      ]
+    },
+    "lrf": {
+      "defined_in": "training/yolo/config.py",
+      "type": "float",
+      "default": "0.01",
+      "used_in": [
+        "tests/test_yolo_config.py",
+        "training/yolo/run_experiments.py",
+        "training/yolo/train.py"
+      ],
+      "constraints": [
+        "assertion: assert c.lrf == 0.01"
+      ]
+    },
+    "patience": {
+      "defined_in": "training/yolo/config.py",
+      "type": "int",
+      "default": "30",
+      "used_in": [
+        "tests/test_yolo_config.py",
+        "tests/test_yolo_integration.py",
+        "training/yolo/run_experiments.py",
+        "training/yolo/train.py"
+      ],
+      "constraints": [
+        "assertion: assert c.patience == 30"
+      ]
+    },
+    "cos_lr": {
+      "defined_in": "training/yolo/config.py",
+      "type": "bool",
+      "default": "True",
+      "used_in": [
+        "tests/test_yolo_config.py",
+        "training/yolo/run_experiments.py",
+        "training/yolo/train.py"
+      ],
+      "constraints": [
+        "assertion: assert c.cos_lr is True"
+      ]
+    },
+    "seed": {
+      "defined_in": "training/yolo/config.py",
+      "type": "int",
+      "default": "42",
+      "used_in": [
+        "tests/test_annotation_tool.py",
+        "tests/test_ocr_aggregator.py",
+        "tests/test_parseq.py",
+        "tests/test_producer_buffer.py",
+        "tests/test_producer_tracking.py",
+        "tests/test_production_training.py",
+        "tests/test_synthetic_data.py",
+        "tests/test_training_augmentations.py",
+        "tests/test_training_loop.py",
+        "tests/test_yolo_dataset.py",
+        "tests/test_yolo_integration.py",
+        "tools/corner_annotator/annotate.py",
+        "tools/synthetic_data/generate_composites.py",
+        "tools/synthetic_data/generate_samples.py",
+        "training/yolo/run_experiments.py",
+        "training/yolo/train.py"
+      ],
+      "constraints": [
+        "assertion: assert 0 <= cx < w, f\"seed={seed} corner[{i}] x={cx} out of [0,{w})\"",
+        "assertion: assert 0 <= cy < h, f\"seed={seed} corner[{i}] y=",
+        "assertion: assert 0 <= cy < h, f\"seed={seed} corner[{i}] y={cy} out of [0,{h})\"",
+        "assertion: assert r.done is True, f\"unambig_high/seed={seed}: expected done=True\"",
+        "assertion: assert r2.done is False, f\"unambig_low/seed={seed}: expected done=False\"",
+        "assertion: assert r4.done is False, f\"ambig_low/seed={seed}: expected done=False\"",
+        "assertion: assert r2.best_string, f\"mixed/seed={seed}: expected non-empty best_string\"",
+        "assertion: assert r3.done is False, f\"all_low/seed={seed}: expected done=False\"",
+        "assertion: assert r.best_string, f\"no_dups/seed={seed}: expected non-empty best_string\"",
+        "assertion: assert r3.done is False, f\"three_way/seed={seed}: expected done=False with 3-way",
+        "assertion: assert r4.best_string, f\"early_eos_bias/seed={seed}: expected non-empty best_str",
+        "assertion: assert r4.done is False, f\"early_eos_bias/seed={seed}: expected done=False\"",
+        "assertion: r = agg.aggregate_pass(f\"temp_s1_{seed}\", dists, groups, quals, eos)",
+        "assertion: assert r.confidence_bucket == ConfidenceBucket.HIGH, f\"1_pass/seed={seed}: expec",
+        "assertion: assert r.done is True, f\"1_pass/seed={seed}: expected done=True\"",
+        "assertion: assert r3.done is True, f\"3_converge/seed={seed}: expected done=True after 3 pas",
+        "assertion: assert r5.done is False, f\"stays_ambiguous/seed={seed}: expected done=False\"",
+        "assertion: msg = f\"unambig_high/seed={seed}: expected HIGH, got {result.confidence_bucket.n",
+        "assertion: assert str(seed) in msg, \"seed not",
+        "assertion: assert str(seed) in msg, \"seed not in assertion message\"",
+        "assertion: assert \"seed=\" in msg, \"assertion message",
+        "assertion: assert \"seed=\" in msg, \"assertion message missing 'seed=' prefix\"",
+        "assertion: assert str(seed) in str(e), f\"AssertionError message missing seed: {e}\"",
+        "assertion: assert not np.array_equal(d1, d2), \"seed=1 and seed=2 produced identical dists\"",
+        "assertion: assert q1 != q2, \"seed=1 an",
+        "assertion: assert q1 != q2, \"seed=1 and seed=2 produced identical qualities\"",
+        "assertion: assert args.seed == 42"
+      ]
+    },
+    "workers": {
+      "defined_in": "training/yolo/config.py",
+      "type": "int",
+      "default": "8",
+      "used_in": [
+        "tests/test_yolo_integration.py",
+        "training/yolo/run_experiments.py",
+        "training/yolo/train.py"
+      ],
+      "constraints": []
+    },
+    "warm_end": {
+      "defined_in": "training/yolo/config.py",
+      "type": "float",
+      "default": "0.15",
+      "used_in": [
+        "tests/test_yolo_config.py",
+        "tests/test_yolo_integration.py",
+        "training/yolo/run_experiments.py",
+        "training/yolo/train.py"
+      ],
+      "constraints": [
+        "assertion: assert c.warm_end == 0.15",
+        "assertion: assert cfg.get_phase(15) == \"RAMP\"  # 15/100=0.15 >= warm_end"
+      ]
+    },
+    "peak_start": {
+      "defined_in": "training/yolo/config.py",
+      "type": "float",
+      "default": "0.4",
+      "used_in": [
+        "training/yolo/run_experiments.py"
+      ],
+      "constraints": []
+    },
+    "refine_start": {
+      "defined_in": "training/yolo/config.py",
+      "type": "float",
+      "default": "0.75",
+      "used_in": [
+        "tests/test_yolo_config.py",
+        "training/yolo/run_experiments.py",
+        "training/yolo/train.py"
+      ],
+      "constraints": [
+        "assertion: assert c.refine_start == 0.75",
+        "assertion: assert cfg.get_phase(75) == \"REFINE\"  # 75/100=0.75 >= refine_start"
+      ]
+    },
+    "refine_floor": {
+      "defined_in": "training/yolo/config.py",
+      "type": "float",
+      "default": "0.5",
+      "used_in": [
+        "training/yolo/run_experiments.py"
+      ],
+      "constraints": []
+    },
+    "warm_aug": {
+      "defined_in": "training/yolo/config.py",
+      "type": "dict[str, float]",
+      "default": "field(default_factory=_default_warm_aug)",
+      "used_in": [
+        "tests/test_yolo_config.py",
+        "tests/test_yolo_integration.py",
+        "training/yolo/run_experiments.py",
+        "training/yolo/train.py",
+        "training/yolo/trainer.py"
+      ],
+      "constraints": [
+        "assertion: assert isinstance(c.warm_aug, dict)",
+        "assertion: assert \"mosaic\" in c.warm_aug",
+        "assertion: assert cfg.get_phase_aug(0) == cfg.warm_aug",
+        "assertion: assert cfg.warm_aug[\"mosaic\"] < cfg.ramp_aug[\"mosaic\"]"
+      ]
+    },
+    "ramp_aug": {
+      "defined_in": "training/yolo/config.py",
+      "type": "dict[str, float]",
+      "default": "field(default_factory=_default_ramp_aug)",
+      "used_in": [
+        "tests/test_yolo_config.py",
+        "tests/test_yolo_trainer.py",
+        "training/yolo/trainer.py"
+      ],
+      "constraints": [
+        "assertion: assert trainer.args.mosaic == cfg.ramp_aug[\"mosaic\"]  # type: ignore[attr-define",
+        "assertion: assert trainer.args.mixup == cfg.ramp_aug[\"mixup\"]  # type: ignore[attr-defined]",
+        "assertion: assert trainer.args.degrees == cfg.ramp_aug[\"degrees\"]  # type: ignore[attr-defi",
+        "assertion: assert isinstance(c.ramp_aug, dict)",
+        "assertion: assert \"mosaic\" in c.ramp_aug",
+        "assertion: assert cfg.get_phase_aug(50) == cfg.ramp_aug",
+        "assertion: assert cfg.warm_aug[\"mosaic\"] < cfg.ramp_aug[\"mosaic\"]"
+      ]
+    },
+    "refine_aug": {
+      "defined_in": "training/yolo/config.py",
+      "type": "dict[str, float]",
+      "default": "field(default_factory=_default_refine_aug)",
+      "used_in": [
+        "tests/test_yolo_config.py"
+      ],
+      "constraints": [
+        "assertion: assert isinstance(c.refine_aug, dict)",
+        "assertion: assert \"mosaic\" in c.refine_aug",
+        "assertion: assert cfg.get_phase_aug(80) == cfg.refine_aug"
+      ]
+    },
+    "drone_aug_enabled": {
+      "defined_in": "training/yolo/config.py",
+      "type": "bool",
+      "default": "True",
+      "used_in": [
+        "tests/conftest_training.py",
+        "tests/test_yolo_config.py",
+        "tests/test_yolo_drone_augmentations.py",
+        "tests/test_yolo_integration.py",
+        "tests/test_yolo_train.py",
+        "tests/test_yolo_trainer.py",
+        "training/yolo/curriculum.py",
+        "training/yolo/drone_augmentations.py",
+        "training/yolo/run_experiments.py",
+        "training/yolo/train.py"
+      ],
+      "constraints": [
+        "assertion: assert c.drone_aug_enabled is True",
+        "assertion: assert cfg.drone_aug_enabled is True",
+        "range_check: if not cfg.drone_aug_enabled or intensity <= 0.0:"
+      ]
+    },
+    "drone_affine_shear_x": {
+      "defined_in": "training/yolo/config.py",
+      "type": "tuple[int, int]",
+      "default": "(-15, 15)",
+      "used_in": [
+        "training/yolo/drone_augmentations.py",
+        "training/yolo/run_experiments.py"
+      ],
+      "constraints": []
+    },
+    "drone_affine_shear_y": {
+      "defined_in": "training/yolo/config.py",
+      "type": "tuple[int, int]",
+      "default": "(-25, 25)",
+      "used_in": [
+        "training/yolo/drone_augmentations.py",
+        "training/yolo/run_experiments.py"
+      ],
+      "constraints": []
+    },
+    "drone_affine_rotate": {
+      "defined_in": "training/yolo/config.py",
+      "type": "tuple[int, int]",
+      "default": "(-15, 15)",
+      "used_in": [
+        "training/yolo/drone_augmentations.py"
+      ],
+      "constraints": []
+    },
+    "drone_affine_prob": {
+      "defined_in": "training/yolo/config.py",
+      "type": "float",
+      "default": "0.7",
+      "used_in": [
+        "training/yolo/drone_augmentations.py",
+        "training/yolo/run_experiments.py"
+      ],
+      "constraints": []
+    },
+    "drone_perspective_limit": {
+      "defined_in": "training/yolo/config.py",
+      "type": "float",
+      "default": "0.2",
+      "used_in": [
+        "tests/test_yolo_config.py",
+        "training/yolo/drone_augmentations.py",
+        "training/yolo/run_experiments.py"
+      ],
+      "constraints": [
+        "assertion: assert c.drone_perspective_limit > 0"
+      ]
+    },
+    "drone_perspective_prob": {
+      "defined_in": "training/yolo/config.py",
+      "type": "float",
+      "default": "0.5",
+      "used_in": [
+        "training/yolo/drone_augmentations.py"
+      ],
+      "constraints": []
+    },
+    "drone_scale_limit": {
+      "defined_in": "training/yolo/config.py",
+      "type": "float",
+      "default": "0.4",
+      "used_in": [
+        "training/yolo/drone_augmentations.py",
+        "training/yolo/run_experiments.py"
+      ],
+      "constraints": []
+    },
+    "drone_scale_prob": {
+      "defined_in": "training/yolo/config.py",
+      "type": "float",
+      "default": "0.4",
+      "used_in": [
+        "training/yolo/drone_augmentations.py"
+      ],
+      "constraints": []
+    },
+    "drone_occlusion_max_holes": {
+      "defined_in": "training/yolo/config.py",
+      "type": "int",
+      "default": "2",
+      "used_in": [
+        "training/yolo/drone_augmentations.py"
+      ],
+      "constraints": []
+    },
+    "drone_occlusion_max_h_frac": {
+      "defined_in": "training/yolo/config.py",
+      "type": "float",
+      "default": "0.15",
+      "used_in": [
+        "training/yolo/drone_augmentations.py"
+      ],
+      "constraints": []
+    },
+    "drone_occlusion_max_w_frac": {
+      "defined_in": "training/yolo/config.py",
+      "type": "float",
+      "default": "0.25",
+      "used_in": [
+        "training/yolo/drone_augmentations.py"
+      ],
+      "constraints": []
+    },
+    "drone_occlusion_prob": {
+      "defined_in": "training/yolo/config.py",
+      "type": "float",
+      "default": "0.25",
+      "used_in": [
+        "training/yolo/drone_augmentations.py",
+        "training/yolo/run_experiments.py"
+      ],
+      "constraints": []
+    },
+    "drone_distortion_limit": {
+      "defined_in": "training/yolo/config.py",
+      "type": "float",
+      "default": "0.3",
+      "used_in": [
+        "training/yolo/drone_augmentations.py"
+      ],
+      "constraints": []
+    },
+    "drone_distortion_prob": {
+      "defined_in": "training/yolo/config.py",
+      "type": "float",
+      "default": "0.3",
+      "used_in": [
+        "training/yolo/drone_augmentations.py"
+      ],
+      "constraints": []
+    },
+    "drone_motion_blur_limit": {
+      "defined_in": "training/yolo/config.py",
+      "type": "int",
+      "default": "7",
+      "used_in": [
+        "training/yolo/drone_augmentations.py",
+        "training/yolo/run_experiments.py"
+      ],
+      "constraints": []
+    },
+    "drone_motion_blur_prob": {
+      "defined_in": "training/yolo/config.py",
+      "type": "float",
+      "default": "0.3",
+      "used_in": [
+        "tests/test_yolo_config.py",
+        "training/yolo/drone_augmentations.py"
+      ],
+      "constraints": [
+        "assertion: assert 0 < c.drone_motion_blur_prob <= 1.0"
+      ]
+    },
+    "drone_defocus_radius": {
+      "defined_in": "training/yolo/config.py",
+      "type": "tuple[int, int]",
+      "default": "(3, 7)",
+      "used_in": [
+        "training/yolo/drone_augmentations.py"
+      ],
+      "constraints": []
+    },
+    "drone_defocus_prob": {
+      "defined_in": "training/yolo/config.py",
+      "type": "float",
+      "default": "0.2",
+      "used_in": [
+        "training/yolo/drone_augmentations.py"
+      ],
+      "constraints": []
+    },
+    "drone_noise_var_limit": {
+      "defined_in": "training/yolo/config.py",
+      "type": "tuple[float, float]",
+      "default": "(10.0, 50.0)",
+      "used_in": [
+        "training/yolo/drone_augmentations.py",
+        "training/yolo/run_experiments.py"
+      ],
+      "constraints": []
+    },
+    "drone_noise_prob": {
+      "defined_in": "training/yolo/config.py",
+      "type": "float",
+      "default": "0.3",
+      "used_in": [
+        "training/yolo/drone_augmentations.py"
+      ],
+      "constraints": []
+    },
+    "drone_compression_quality": {
+      "defined_in": "training/yolo/config.py",
+      "type": "tuple[int, int]",
+      "default": "(40, 85)",
+      "used_in": [
+        "training/yolo/drone_augmentations.py"
+      ],
+      "constraints": []
+    },
+    "drone_compression_prob": {
+      "defined_in": "training/yolo/config.py",
+      "type": "float",
+      "default": "0.4",
+      "used_in": [
+        "training/yolo/drone_augmentations.py"
+      ],
+      "constraints": []
+    },
+    "drone_fog_coef": {
+      "defined_in": "training/yolo/config.py",
+      "type": "tuple[float, float]",
+      "default": "(0.1, 0.3)",
+      "used_in": [
+        "training/yolo/drone_augmentations.py"
+      ],
+      "constraints": []
+    },
+    "drone_fog_prob": {
+      "defined_in": "training/yolo/config.py",
+      "type": "float",
+      "default": "0.15",
+      "used_in": [
+        "training/yolo/drone_augmentations.py"
+      ],
+      "constraints": []
+    },
+    "drone_brightness_limit": {
+      "defined_in": "training/yolo/config.py",
+      "type": "float",
+      "default": "0.3",
+      "used_in": [
+        "training/yolo/drone_augmentations.py"
+      ],
+      "constraints": []
+    },
+    "drone_brightness_prob": {
+      "defined_in": "training/yolo/config.py",
+      "type": "float",
+      "default": "0.4",
+      "used_in": [
+        "training/yolo/drone_augmentations.py"
+      ],
+      "constraints": []
+    },
+    "mining_enabled": {
+      "defined_in": "training/yolo/config.py",
+      "type": "bool",
+      "default": "True",
+      "used_in": [
+        "tests/conftest_training.py",
+        "tests/test_yolo_config.py",
+        "tests/test_yolo_integration.py",
+        "tests/test_yolo_mining.py",
+        "tests/test_yolo_train.py",
+        "training/yolo/mining.py",
+        "training/yolo/run_experiments.py",
+        "training/yolo/train.py"
+      ],
+      "constraints": [
+        "assertion: assert c.mining_enabled is False",
+        "assertion: assert c.mining_enabled is True",
+        "assertion: assert cfg.mining_enabled is False",
+        "assertion: assert cfg.mining_enabled is True"
+      ]
+    },
+    "mining_min_epoch": {
+      "defined_in": "training/yolo/config.py",
+      "type": "int",
+      "default": "15",
+      "used_in": [
+        "tests/test_yolo_config.py",
+        "tests/test_yolo_integration.py",
+        "tests/test_yolo_mining.py",
+        "training/yolo/mining.py"
+      ],
+      "constraints": [
+        "assertion: assert c.mining_min_epoch == 15",
+        "assertion: assert cfg.mining_min_epoch >= warm_end_epoch"
+      ]
+    },
+    "mining_interval": {
+      "defined_in": "training/yolo/config.py",
+      "type": "int",
+      "default": "5",
+      "used_in": [
+        "tests/test_yolo_config.py",
+        "tests/test_yolo_integration.py",
+        "tests/test_yolo_mining.py",
+        "training/yolo/mining.py"
+      ],
+      "constraints": [
+        "assertion: assert c.mining_interval == 5",
+        "range_check: if epoch % self.cfg.mining_interval != 0:  # type: ignore[attr-defined]"
+      ]
+    },
+    "mining_top_fraction": {
+      "defined_in": "training/yolo/config.py",
+      "type": "float",
+      "default": "0.1",
+      "used_in": [
+        "tests/test_yolo_config.py",
+        "tests/test_yolo_mining.py",
+        "training/yolo/mining.py"
+      ],
+      "constraints": [
+        "assertion: assert c.mining_top_fraction == 0.10"
+      ]
+    },
+    "mining_oversample_factor": {
+      "defined_in": "training/yolo/config.py",
+      "type": "float",
+      "default": "3.0",
+      "used_in": [
+        "tests/test_yolo_config.py",
+        "tests/test_yolo_mining.py",
+        "training/yolo/mining.py"
+      ],
+      "constraints": [
+        "assertion: assert c.mining_oversample_factor == 3.0"
+      ]
+    },
+    "freeze_backbone": {
+      "defined_in": "training/yolo/config.py",
+      "type": "bool",
+      "default": "True",
+      "used_in": [
+        "tests/conftest_training.py",
+        "tests/test_yolo_curriculum.py",
+        "tests/test_yolo_integration.py",
+        "training/yolo/curriculum.py",
+        "training/yolo/run_experiments.py",
+        "training/yolo/train.py"
+      ],
+      "constraints": []
+    },
+    "freeze_layers": {
+      "defined_in": "training/yolo/config.py",
+      "type": "int",
+      "default": "10",
+      "used_in": [
+        "tests/test_yolo_curriculum.py",
+        "tests/test_yolo_integration.py",
+        "training/yolo/curriculum.py"
+      ],
+      "constraints": []
+    },
+    "freeze_epochs": {
+      "defined_in": "training/yolo/config.py",
+      "type": "int",
+      "default": "15",
+      "used_in": [
+        "tests/test_yolo_curriculum.py",
+        "tests/test_yolo_integration.py",
+        "training/yolo/curriculum.py"
+      ],
+      "constraints": []
+    },
+    "export_onnx": {
+      "defined_in": "training/yolo/config.py",
+      "type": "bool",
+      "default": "True",
+      "used_in": [
+        "tests/test_yolo_export.py",
+        "training/yolo/export.py",
+        "training/yolo/train.py"
+      ],
+      "constraints": []
+    },
+    "export_trt": {
+      "defined_in": "training/yolo/config.py",
+      "type": "bool",
+      "default": "True",
+      "used_in": [
+        "tests/test_yolo_export.py",
+        "tests/test_yolo_integration.py",
+        "training/yolo/export.py",
+        "training/yolo/train.py"
+      ],
+      "constraints": [
+        "assertion: # Config with export_trt=False (TRT needs GPU)",
+        "assertion: cfg_no_trt = make_yolo_config(device=\"cpu\", export_trt=False)",
+        "assertion: assert cfg_no_trt.export_trt is False"
+      ]
+    },
+    "export_half": {
+      "defined_in": "training/yolo/config.py",
+      "type": "bool",
+      "default": "True",
+      "used_in": [
+        "tests/test_yolo_export.py",
+        "training/yolo/export.py"
+      ],
+      "constraints": []
+    },
+    "wing_w": {
+      "defined_in": "training/regression/config.py",
+      "type": "float",
+      "default": "10.0",
+      "used_in": [
+        "training/regression/production/losses.py",
+        "training/regression/production/train.py",
+        "training/regression/run_wingloss_progressive.py",
+        "training/regression/run_wingloss_tight.py",
+        "training/regression/stride2/run.py",
+        "training/regression/train.py",
+        "training/regression/train_ema.py",
+        "training/regression/train_progressive.py"
+      ],
+      "constraints": []
+    },
+    "wing_epsilon": {
+      "defined_in": "training/regression/config.py",
+      "type": "float",
+      "default": "2.0",
+      "used_in": [
+        "training/regression/production/train.py",
+        "training/regression/run_wingloss_progressive.py",
+        "training/regression/run_wingloss_tight.py",
+        "training/regression/stride2/run.py",
+        "training/regression/train.py",
+        "training/regression/train_ema.py",
+        "training/regression/train_progressive.py"
+      ],
+      "constraints": []
+    },
+    "attention_temperature": {
+      "defined_in": "training/regression/config.py",
+      "type": "float",
+      "default": "1.0",
+      "used_in": [
+        "training/regression/model.py",
+        "training/regression/production/model.py",
+        "training/regression/run_wingloss_progressive.py",
+        "training/regression/run_wingloss_tight.py",
+        "training/regression/stride2/model.py",
+        "training/regression/stride2/run.py",
+        "training/regression/variance/model.py"
+      ],
+      "constraints": []
+    },
+    "ema_enabled": {
+      "defined_in": "training/regression/production/config.py",
+      "type": "bool",
+      "default": "True",
+      "used_in": [
+        "training/regression/production/train.py"
+      ],
+      "constraints": []
+    },
+    "ema_decay": {
+      "defined_in": "training/regression/production/config.py",
+      "type": "float",
+      "default": "0.9999",
+      "used_in": [
+        "tests/test_production_training.py",
+        "training/regression/production/run_stride2.py",
+        "training/regression/production/run_stride4.py",
+        "training/regression/production/train.py"
+      ],
+      "constraints": []
+    }
+  }
+}

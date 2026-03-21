@@ -1,0 +1,7 @@
+{
+  "status_code": 200,
+  "top_level_keys": ["slideshow"],
+  "slideshow_title": "Sample Slide Show",
+  "slide_count": 2,
+  "fetch_success": true
+}

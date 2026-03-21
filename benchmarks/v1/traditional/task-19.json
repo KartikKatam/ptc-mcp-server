@@ -1,0 +1,980 @@
+{
+  "consumer_api": [
+    {
+      "file": "consumer/config.py",
+      "classes": [
+        {
+          "name": "ConsumerConfig",
+          "methods": [],
+          "line": 7
+        }
+      ],
+      "functions": [
+        {
+          "name": "load_consumer_config",
+          "params": [],
+          "return_type": "ConsumerConfig",
+          "line": 651
+        }
+      ],
+      "constants": []
+    },
+    {
+      "file": "consumer/models.py",
+      "classes": [
+        {
+          "name": "RichQualityMetrics",
+          "methods": [],
+          "line": 16
+        },
+        {
+          "name": "RoiRichQuality",
+          "methods": [],
+          "line": 132
+        },
+        {
+          "name": "EnhancedBatchSelection",
+          "methods": [],
+          "line": 142
+        },
+        {
+          "name": "RecipeRow",
+          "methods": [],
+          "line": 158
+        },
+        {
+          "name": "PostProcessingMeta",
+          "methods": [],
+          "line": 172
+        },
+        {
+          "name": "ProcessorOutput",
+          "methods": [],
+          "line": 182
+        },
+        {
+          "name": "TrackMetrics",
+          "methods": [],
+          "line": 191
+        },
+        {
+          "name": "CommitRecord",
+          "methods": [],
+          "line": 205
+        },
+        {
+          "name": "InFlightRecord",
+          "methods": [],
+          "line": 223
+        },
+        {
+          "name": "TrackState",
+          "methods": [],
+          "line": 235
+        },
+        {
+          "name": "OcrWorkItem",
+          "methods": [],
+          "line": 251
+        },
+        {
+          "name": "CandidateResult",
+          "methods": [],
+          "line": 268
+        },
+        {
+          "name": "HypothesisState",
+          "methods": [],
+          "line": 284
+        },
+        {
+          "name": "EvidenceUnit",
+          "methods": [],
+          "line": 301
+        },
+        {
+          "name": "OcrQueueItem",
+          "methods": [],
+          "line": 320
+        },
+        {
+          "name": "ConfidenceBucket",
+          "methods": [],
+          "line": 332
+        },
+        {
+          "name": "ReasonCode",
+          "methods": [],
+          "line": 340
+        },
+        {
+          "name": "AggregationDebugPayload",
+          "methods": [],
+          "line": 355
+        },
+        {
+          "name": "AggregationDecision",
+          "methods": [],
+          "line": 380
+        }
+      ],
+      "functions": [],
+      "constants": []
+    },
+    {
+      "file": "consumer/ops_batch_select.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "normalize_metric",
+          "params": [
+            "value",
+            "low",
+            "high"
+          ],
+          "return_type": "float",
+          "line": 23
+        },
+        {
+          "name": "apply_eligibility_gate",
+          "params": [
+            "candidates",
+            "cfg"
+          ],
+          "return_type": "list[RoiRichQuality]",
+          "line": 35
+        },
+        {
+          "name": "compute_ocr_likelihood_score",
+          "params": [
+            "roi",
+            "eligible_list",
+            "cfg"
+          ],
+          "return_type": "float",
+          "line": 72
+        },
+        {
+          "name": "select_anchors",
+          "params": [
+            "eligible",
+            "ocr_scores",
+            "cfg"
+          ],
+          "return_type": "list[RoiRichQuality]",
+          "line": 133
+        },
+        {
+          "name": "compute_pose_distance",
+          "params": [
+            "a",
+            "b",
+            "cfg"
+          ],
+          "return_type": "float",
+          "line": 168
+        },
+        {
+          "name": "diversity_fill",
+          "params": [
+            "anchors",
+            "remaining",
+            "ocr_scores",
+            "cfg"
+          ],
+          "return_type": "list[RoiRichQuality]",
+          "line": 235
+        },
+        {
+          "name": "compute_enhancement_upside_score",
+          "params": [
+            "roi",
+            "ocr_score",
+            "cfg"
+          ],
+          "return_type": "float",
+          "line": 287
+        },
+        {
+          "name": "select_enhancement_duplicates",
+          "params": [
+            "base_batch",
+            "ocr_scores",
+            "cfg"
+          ],
+          "return_type": "list[RoiRichQuality]",
+          "line": 339
+        },
+        {
+          "name": "package_batch_output",
+          "params": [
+            "track_id",
+            "version",
+            "base_rois",
+            "enhance_rois"
+          ],
+          "return_type": "EnhancedBatchSelection",
+          "line": 377
+        },
+        {
+          "name": "log_batch_selection_metrics",
+          "params": [],
+          "return_type": "None",
+          "line": 421
+        },
+        {
+          "name": "select_batch_with_enhancement",
+          "params": [
+            "track_id",
+            "version",
+            "candidates",
+            "cfg"
+          ],
+          "return_type": "EnhancedBatchSelection",
+          "line": 482
+        }
+      ],
+      "constants": []
+    },
+    {
+      "file": "consumer/ops_ocr_aggregator.py",
+      "classes": [
+        {
+          "name": "OcrAggregator",
+          "methods": [
+            {
+              "name": "update_hypotheses",
+              "params": [
+                "track_id",
+                "candidates",
+                "pass_num"
+              ],
+              "return_type": "tuple[HypothesisState | None, HypothesisState | None]"
+            },
+            {
+              "name": "get_hypotheses",
+              "params": [
+                "track_id"
+              ],
+              "return_type": "tuple[HypothesisState | None, HypothesisState | None]"
+            },
+            {
+              "name": "clear_track",
+              "params": [
+                "track_id"
+              ],
+              "return_type": "None"
+            },
+            {
+              "name": "aggregate_pass",
+              "params": [
+                "track_id",
+                "distributions",
+                "duplicate_groups",
+                "quality_scores",
+                "eos_index"
+              ],
+              "return_type": "AggregationDecision"
+            }
+          ],
+          "line": 521
+        }
+      ],
+      "functions": [
+        {
+          "name": "form_evidence_units",
+          "params": [
+            "distributions",
+            "duplicate_groups",
+            "quality_scores"
+          ],
+          "return_type": "list[EvidenceUnit]",
+          "line": 45
+        },
+        {
+          "name": "compute_quality_weights",
+          "params": [
+            "units",
+            "cfg"
+          ],
+          "return_type": "np.ndarray",
+          "line": 132
+        },
+        {
+          "name": "compute_eos_hazard",
+          "params": [
+            "distribution",
+            "eos_index",
+            "max_T",
+            "eps"
+          ],
+          "return_type": "np.ndarray",
+          "line": 187
+        },
+        {
+          "name": "aggregate_length_distributions",
+          "params": [
+            "units",
+            "weights",
+            "eos_index",
+            "cfg"
+          ],
+          "return_type": "tuple[np.ndarray, int, int]",
+          "line": 241
+        },
+        {
+          "name": "aggregate_characters",
+          "params": [
+            "units",
+            "weights",
+            "candidate_length",
+            "eos_index",
+            "allowed_chars",
+            "eps"
+          ],
+          "return_type": "tuple[np.ndarray, list[int]]",
+          "line": 306
+        },
+        {
+          "name": "apply_duplicate_agreement_override",
+          "params": [
+            "char_dists",
+            "decoded_chars",
+            "units",
+            "eos_index",
+            "allowed_chars",
+            "cfg"
+          ],
+          "return_type": "tuple[list[int], list[int]]",
+          "line": 374
+        },
+        {
+          "name": "score_candidate",
+          "params": [
+            "char_dists",
+            "decoded_chars",
+            "len_dist",
+            "candidate_length",
+            "lambda_len",
+            "eps"
+          ],
+          "return_type": "float",
+          "line": 473
+        },
+        {
+          "name": "compute_confidence_bucket",
+          "params": [
+            "char_dists",
+            "decoded_chars",
+            "allowed_chars",
+            "core_confusion_sets",
+            "cfg"
+          ],
+          "return_type": "ConfidenceBucket",
+          "line": 960
+        },
+        {
+          "name": "evaluate_done",
+          "params": [
+            "h1",
+            "h2",
+            "pass_c1",
+            "core_confusion_sets",
+            "allowed_chars",
+            "pass_len_dist",
+            "h1_bucket",
+            "pass_num",
+            "cfg"
+          ],
+          "return_type": "tuple[bool, ReasonCode]",
+          "line": 1045
+        },
+        {
+          "name": "apply_ca_tiebreak",
+          "params": [
+            "c1",
+            "c2",
+            "c1_char_dists",
+            "pass_len_dist",
+            "allowed_chars",
+            "core_confusion_sets",
+            "cfg"
+          ],
+          "return_type": "tuple[int, bool]",
+          "line": 1196
+        }
+      ],
+      "constants": [
+        {
+          "name": "_CA_PATTERN_1",
+          "line": 956
+        },
+        {
+          "name": "_CA_PATTERN_2",
+          "line": 957
+        }
+      ]
+    },
+    {
+      "file": "consumer/ops_ocr_queue.py",
+      "classes": [
+        {
+          "name": "OcrReadyQueue",
+          "methods": [
+            {
+              "name": "submit_candidate",
+              "params": [
+                "candidate",
+                "processed",
+                "src_bin_version",
+                "timestamp_ms"
+              ],
+              "return_type": "bool"
+            },
+            {
+              "name": "pull_next",
+              "params": [
+                "worker_id",
+                "timestamp_ms"
+              ],
+              "return_type": "OcrWorkItem | None"
+            },
+            {
+              "name": "finish_commit",
+              "params": [
+                "track_id",
+                "commit_version",
+                "ocr_result"
+              ],
+              "return_type": "bool"
+            },
+            {
+              "name": "fail_commit",
+              "params": [
+                "track_id",
+                "commit_version",
+                "reason"
+              ],
+              "return_type": "bool"
+            },
+            {
+              "name": "mark_done",
+              "params": [
+                "track_id",
+                "reason",
+                "timestamp_ms"
+              ],
+              "return_type": "bool"
+            },
+            {
+              "name": "get_metrics",
+              "params": [
+                "track_id"
+              ],
+              "return_type": "TrackMetrics | None"
+            }
+          ],
+          "line": 118
+        }
+      ],
+      "functions": [],
+      "constants": []
+    },
+    {
+      "file": "consumer/ops_parseq.py",
+      "classes": [
+        {
+          "name": "ParseqInferenceResult",
+          "methods": [],
+          "line": 36
+        },
+        {
+          "name": "ParseqEngine",
+          "methods": [
+            {
+              "name": "normalize",
+              "params": [
+                "batch",
+                "mean",
+                "std"
+              ],
+              "return_type": "torch.Tensor"
+            },
+            {
+              "name": "bgr_to_rgb",
+              "params": [
+                "batch"
+              ],
+              "return_type": "torch.Tensor"
+            },
+            {
+              "name": "vocab_filter",
+              "params": [
+                "logits",
+                "allowed_indices"
+              ],
+              "return_type": "torch.Tensor"
+            },
+            {
+              "name": "temperature_scale_and_softmax",
+              "params": [
+                "logits",
+                "temperature"
+              ],
+              "return_type": "torch.Tensor"
+            },
+            {
+              "name": "truncate",
+              "params": [
+                "distributions",
+                "max_seq_len"
+              ],
+              "return_type": "torch.Tensor"
+            },
+            {
+              "name": "has_nan_inf",
+              "params": [
+                "tensor"
+              ],
+              "return_type": "bool"
+            },
+            {
+              "name": "run",
+              "params": [
+                "batch_tensor"
+              ],
+              "return_type": "ParseqInferenceResult | None"
+            }
+          ],
+          "line": 166
+        },
+        {
+          "name": "OcrWorkerTickResult",
+          "methods": [],
+          "line": 413
+        }
+      ],
+      "functions": [
+        {
+          "name": "load_vocab",
+          "params": [
+            "vocab_path"
+          ],
+          "return_type": "list[str]",
+          "line": 57
+        },
+        {
+          "name": "build_allowed_indices",
+          "params": [
+            "full_vocab",
+            "allowed_chars"
+          ],
+          "return_type": "tuple[torch.Tensor, tuple[str, ...], int]",
+          "line": 89
+        },
+        {
+          "name": "ingest_and_infer",
+          "params": [
+            "engine",
+            "queue",
+            "worker_id",
+            "timestamp_ms"
+          ],
+          "return_type": "tuple[OcrWorkItem, ParseqInferenceResult] | None",
+          "line": 429
+        },
+        {
+          "name": "ocr_worker_tick",
+          "params": [
+            "engine",
+            "queue",
+            "aggregator",
+            "worker_id",
+            "timestamp_ms"
+          ],
+          "return_type": "OcrWorkerTickResult | None",
+          "line": 462
+        }
+      ],
+      "constants": [
+        {
+          "name": "_EOS_TOKENS",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "file": "consumer/ops_preprocess_gpu.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "process_batch_gpu",
+          "params": [
+            "batch",
+            "recipe_tensor",
+            "is_enhanced",
+            "cfg",
+            "device"
+          ],
+          "return_type": "ProcessorOutput",
+          "line": 439
+        }
+      ],
+      "constants": []
+    },
+    {
+      "file": "consumer/ops_quality_rich.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "create_canonical_crop",
+          "params": [
+            "crop_bgr",
+            "target_w",
+            "target_h"
+          ],
+          "return_type": "tuple[np.ndarray, np.ndarray]",
+          "line": 17
+        },
+        {
+          "name": "convert_to_lab_l",
+          "params": [
+            "crop_bgr"
+          ],
+          "return_type": "np.ndarray",
+          "line": 56
+        },
+        {
+          "name": "compute_plate_size_and_clip",
+          "params": [
+            "roi",
+            "cfg"
+          ],
+          "return_type": "tuple[float, float, float]",
+          "line": 75
+        },
+        {
+          "name": "is_quad_convex",
+          "params": [
+            "quad"
+          ],
+          "return_type": "bool",
+          "line": 111
+        },
+        {
+          "name": "compute_quad_area",
+          "params": [
+            "quad"
+          ],
+          "return_type": "float",
+          "line": 140
+        },
+        {
+          "name": "compute_edge_lengths",
+          "params": [
+            "quad"
+          ],
+          "return_type": "tuple[float, float, float, float]",
+          "line": 166
+        },
+        {
+          "name": "compute_edge_ratio",
+          "params": [
+            "edge_lengths"
+          ],
+          "return_type": "float",
+          "line": 186
+        },
+        {
+          "name": "compute_aspect_ratio",
+          "params": [
+            "edge_lengths"
+          ],
+          "return_type": "float",
+          "line": 208
+        },
+        {
+          "name": "compute_skew_degrees",
+          "params": [
+            "edge_lengths",
+            "quad"
+          ],
+          "return_type": "float",
+          "line": 232
+        },
+        {
+          "name": "compute_perspective_score",
+          "params": [
+            "edge_lengths"
+          ],
+          "return_type": "float",
+          "line": 259
+        },
+        {
+          "name": "compute_perspective_direction",
+          "params": [
+            "edge_lengths"
+          ],
+          "return_type": "float",
+          "line": 288
+        },
+        {
+          "name": "validate_quad_geometry",
+          "params": [
+            "quad",
+            "cfg"
+          ],
+          "return_type": "tuple[bool, float, float]",
+          "line": 315
+        },
+        {
+          "name": "compute_pose_metrics",
+          "params": [
+            "keypoints",
+            "keypoint_scores",
+            "roi",
+            "cfg"
+          ],
+          "return_type": "tuple[list[tuple[float, float]] | None, float | None, float | None, float | None, float | None, float | None, float | None, float | None, bool]",
+          "line": 357
+        },
+        {
+          "name": "compute_exposure_metrics",
+          "params": [
+            "luminance",
+            "pad_mask",
+            "cfg"
+          ],
+          "return_type": "tuple[float, float, float, float, float]",
+          "line": 454
+        },
+        {
+          "name": "compute_contrast_metrics",
+          "params": [
+            "luminance",
+            "pad_mask",
+            "cfg"
+          ],
+          "return_type": "tuple[float, float]",
+          "line": 486
+        },
+        {
+          "name": "compute_sharpness_metrics",
+          "params": [
+            "luminance",
+            "pad_mask"
+          ],
+          "return_type": "tuple[float, float, float, float]",
+          "line": 552
+        },
+        {
+          "name": "compute_noise_std",
+          "params": [
+            "luminance",
+            "pad_mask",
+            "cfg"
+          ],
+          "return_type": "tuple[float, float]",
+          "line": 614
+        },
+        {
+          "name": "compute_eligibility_flags",
+          "params": [
+            "plate_h",
+            "clip_frac",
+            "tenengrad",
+            "tenengrad_h",
+            "tenengrad_v",
+            "white_clip_frac",
+            "mean_L",
+            "black_clip_frac",
+            "global_contrast",
+            "local_contrast",
+            "noise_std",
+            "cfg"
+          ],
+          "return_type": "tuple[bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool]",
+          "line": 679
+        },
+        {
+          "name": "compute_diversity_signature",
+          "params": [
+            "skew_deg",
+            "plate_h",
+            "bbox_center_x_norm",
+            "persp_direction"
+          ],
+          "return_type": "np.ndarray",
+          "line": 812
+        },
+        {
+          "name": "normalize_tenengrad_for_display",
+          "params": [
+            "tenengrad_raw",
+            "p10",
+            "p90"
+          ],
+          "return_type": "float",
+          "line": 865
+        },
+        {
+          "name": "analyze_roi_rich",
+          "params": [
+            "roi_fq",
+            "cfg"
+          ],
+          "return_type": "RoiRichQuality",
+          "line": 894
+        },
+        {
+          "name": "rich_quality_analyze_snapshot",
+          "params": [
+            "snapshot",
+            "cfg"
+          ],
+          "return_type": "list[RoiRichQuality]",
+          "line": 1054
+        }
+      ],
+      "constants": []
+    },
+    {
+      "file": "consumer/ops_recipe.py",
+      "classes": [],
+      "functions": [
+        {
+          "name": "plan_geometry",
+          "params": [
+            "metrics",
+            "cfg"
+          ],
+          "return_type": "tuple[float, float, float]",
+          "line": 91
+        },
+        {
+          "name": "plan_exposure",
+          "params": [
+            "metrics",
+            "cfg"
+          ],
+          "return_type": "tuple[float, float]",
+          "line": 103
+        },
+        {
+          "name": "plan_contrast",
+          "params": [
+            "metrics",
+            "cfg"
+          ],
+          "return_type": "float",
+          "line": 141
+        },
+        {
+          "name": "plan_denoise_sharpen",
+          "params": [
+            "metrics",
+            "cfg"
+          ],
+          "return_type": "tuple[float, float]",
+          "line": 157
+        },
+        {
+          "name": "plan_clahe",
+          "params": [
+            "metrics",
+            "is_enhanced",
+            "cfg"
+          ],
+          "return_type": "tuple[float, float, int]",
+          "line": 188
+        },
+        {
+          "name": "generate_recipe_tensor",
+          "params": [
+            "batch",
+            "cfg"
+          ],
+          "return_type": "tuple[np.ndarray, list[str], np.ndarray, dict[str, list[int]], list[RecipeRow]]",
+          "line": 263
+        }
+      ],
+      "constants": []
+    },
+    {
+      "file": "consumer/ops_scheduler.py",
+      "classes": [
+        {
+          "name": "IdPoolState",
+          "methods": [],
+          "line": 13
+        }
+      ],
+      "functions": [
+        {
+          "name": "fetch_updated_snapshots",
+          "params": [
+            "buffer_mgr",
+            "state"
+          ],
+          "return_type": "list[BinSnapshot]",
+          "line": 21
+        },
+        {
+          "name": "choose_highest_priority_bin",
+          "params": [
+            "snapshots"
+          ],
+          "return_type": "BinSnapshot | None",
+          "line": 38
+        },
+        {
+          "name": "get_next_snapshot",
+          "params": [
+            "buffer_mgr",
+            "state",
+            "cfg"
+          ],
+          "return_type": "BinSnapshot | None",
+          "line": 57
+        }
+      ],
+      "constants": []
+    },
+    {
+      "file": "consumer/queue.py",
+      "classes": [
+        {
+          "name": "OcrQueueStats",
+          "methods": [],
+          "line": 11
+        },
+        {
+          "name": "OcrQueue",
+          "methods": [
+            {
+              "name": "push",
+              "params": [
+                "item"
+              ],
+              "return_type": "bool"
+            },
+            {
+              "name": "pop",
+              "params": [],
+              "return_type": "OcrQueueItem | None"
+            },
+            {
+              "name": "stats",
+              "params": [],
+              "return_type": "OcrQueueStats"
+            }
+          ],
+          "line": 20
+        }
+      ],
+      "functions": [],
+      "constants": []
+    }
+  ],
+  "total_files": 11
+}

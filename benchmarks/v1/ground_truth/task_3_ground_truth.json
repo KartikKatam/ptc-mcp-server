@@ -1,0 +1,66 @@
+{
+  "consumer_imports_from_producer": [
+    {
+      "consumer_file": "consumer/models.py",
+      "producer_module": "producer.models",
+      "symbols": [
+        "RoiFastQuality",
+        "TrackId"
+      ]
+    },
+    {
+      "consumer_file": "consumer/ops_batch_select.py",
+      "producer_module": "producer.models",
+      "symbols": [
+        "TrackId"
+      ]
+    },
+    {
+      "consumer_file": "consumer/ops_ocr_aggregator.py",
+      "producer_module": "producer.models",
+      "symbols": [
+        "TrackId"
+      ]
+    },
+    {
+      "consumer_file": "consumer/ops_ocr_queue.py",
+      "producer_module": "producer.models",
+      "symbols": [
+        "TrackId"
+      ]
+    },
+    {
+      "consumer_file": "consumer/ops_parseq.py",
+      "producer_module": "producer.models",
+      "symbols": [
+        "TrackId"
+      ]
+    },
+    {
+      "consumer_file": "consumer/ops_quality_rich.py",
+      "producer_module": "producer.models",
+      "symbols": [
+        "BinSnapshot",
+        "RoiFastQuality",
+        "RoiImage"
+      ]
+    },
+    {
+      "consumer_file": "consumer/ops_scheduler.py",
+      "producer_module": "producer.buffer",
+      "symbols": [
+        "IdBufferManager"
+      ]
+    },
+    {
+      "consumer_file": "consumer/ops_scheduler.py",
+      "producer_module": "producer.models",
+      "symbols": [
+        "BinSnapshot",
+        "TrackId"
+      ]
+    }
+  ],
+  "producer_imports_from_consumer": [],
+  "is_unidirectional": true
+}

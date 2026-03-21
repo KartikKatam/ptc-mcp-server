@@ -1,0 +1,19 @@
+{
+  "total_classes": 418,
+  "avg_methods_per_class": 3.69,
+  "total_functions": 2196,
+  "avg_params_per_function": 1.76,
+  "deepest_inheritance": {
+    "class_name": "ConfidenceBucket",
+    "base_count": 1,
+    "file": "consumer/models.py"
+  },
+  "most_imports_file": {
+    "file": "tests/test_recipe.py",
+    "import_count": 70
+  },
+  "most_common_decorator": {
+    "name": "patch",
+    "count": 83
+  }
+}

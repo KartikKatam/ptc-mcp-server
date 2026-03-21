@@ -1,0 +1,497 @@
+{
+  "source_file": "producer/config.py",
+  "class_name": "ProducerConfig",
+  "field_count": 98,
+  "fields": [
+    {
+      "name": "yolo_model_path",
+      "type": "str",
+      "default": "'models/yolov11m.pt'"
+    },
+    {
+      "name": "plate_class_id",
+      "type": "int",
+      "default": "0"
+    },
+    {
+      "name": "input_size",
+      "type": "tuple[int, int]",
+      "default": "(960, 544)"
+    },
+    {
+      "name": "conf_threshold",
+      "type": "float",
+      "default": "0.25"
+    },
+    {
+      "name": "iou_threshold",
+      "type": "float",
+      "default": "0.45"
+    },
+    {
+      "name": "device",
+      "type": "str",
+      "default": "'cuda'"
+    },
+    {
+      "name": "max_detections",
+      "type": "int",
+      "default": "200"
+    },
+    {
+      "name": "warmup_runs",
+      "type": "int",
+      "default": "1"
+    },
+    {
+      "name": "corner_cnn_enabled",
+      "type": "bool",
+      "default": "False"
+    },
+    {
+      "name": "corner_cnn_model_path",
+      "type": "str",
+      "default": "'models/corner_cnn.engine'"
+    },
+    {
+      "name": "corner_cnn_input_h",
+      "type": "int",
+      "default": "80"
+    },
+    {
+      "name": "corner_cnn_input_w",
+      "type": "int",
+      "default": "256"
+    },
+    {
+      "name": "corner_cnn_confidence_threshold",
+      "type": "float",
+      "default": "0.3"
+    },
+    {
+      "name": "corner_cnn_device",
+      "type": "str",
+      "default": "'cuda'"
+    },
+    {
+      "name": "frame_sample_interval_ms",
+      "type": "float",
+      "default": "1000.0 / 15.0"
+    },
+    {
+      "name": "tracking_alpha",
+      "type": "float",
+      "default": "0.85"
+    },
+    {
+      "name": "tracking_beta",
+      "type": "float",
+      "default": "0.05"
+    },
+    {
+      "name": "iou_threshold_confirmed",
+      "type": "float",
+      "default": "0.25"
+    },
+    {
+      "name": "iou_threshold_tentative",
+      "type": "float",
+      "default": "0.4"
+    },
+    {
+      "name": "min_hits",
+      "type": "int",
+      "default": "3"
+    },
+    {
+      "name": "max_frames_lost",
+      "type": "int",
+      "default": "5"
+    },
+    {
+      "name": "min_bbox_width",
+      "type": "int",
+      "default": "100"
+    },
+    {
+      "name": "min_bbox_height",
+      "type": "int",
+      "default": "40"
+    },
+    {
+      "name": "min_aspect_ratio",
+      "type": "float",
+      "default": "1.5"
+    },
+    {
+      "name": "max_aspect_ratio",
+      "type": "float",
+      "default": "5.0"
+    },
+    {
+      "name": "max_velocity_change_ratio",
+      "type": "float",
+      "default": "1.0"
+    },
+    {
+      "name": "max_velocity_change_abs",
+      "type": "float",
+      "default": "50.0"
+    },
+    {
+      "name": "enable_lk_motion",
+      "type": "bool",
+      "default": "True"
+    },
+    {
+      "name": "lk_max_corners",
+      "type": "int",
+      "default": "100"
+    },
+    {
+      "name": "lk_quality_level",
+      "type": "float",
+      "default": "0.01"
+    },
+    {
+      "name": "lk_min_distance",
+      "type": "int",
+      "default": "10"
+    },
+    {
+      "name": "lk_win_size",
+      "type": "tuple[int, int]",
+      "default": "(21, 21)"
+    },
+    {
+      "name": "lk_max_level",
+      "type": "int",
+      "default": "2"
+    },
+    {
+      "name": "lk_max_frame_skip",
+      "type": "int",
+      "default": "2"
+    },
+    {
+      "name": "lk_reenable_delay_frames",
+      "type": "int",
+      "default": "1"
+    },
+    {
+      "name": "crop_padding_ratio",
+      "type": "float",
+      "default": "0.15"
+    },
+    {
+      "name": "crop_padding_min_px",
+      "type": "int",
+      "default": "12"
+    },
+    {
+      "name": "crop_adaptive_resize_threshold",
+      "type": "int",
+      "default": "800"
+    },
+    {
+      "name": "crop_min_width",
+      "type": "int",
+      "default": "100"
+    },
+    {
+      "name": "crop_min_height",
+      "type": "int",
+      "default": "40"
+    },
+    {
+      "name": "fast_quality_enabled",
+      "type": "bool",
+      "default": "True"
+    },
+    {
+      "name": "fast_quality_gradient_histogram_bins",
+      "type": "int",
+      "default": "16"
+    },
+    {
+      "name": "fast_quality_spatial_quadrants",
+      "type": "int",
+      "default": "9"
+    },
+    {
+      "name": "fast_quality_h_metrics",
+      "type": "int",
+      "default": "48"
+    },
+    {
+      "name": "fast_quality_w_metrics",
+      "type": "int",
+      "default": "160"
+    },
+    {
+      "name": "fast_quality_h_thumb",
+      "type": "int",
+      "default": "48"
+    },
+    {
+      "name": "fast_quality_w_thumb",
+      "type": "int",
+      "default": "160"
+    },
+    {
+      "name": "fast_quality_focus_min",
+      "type": "float",
+      "default": "0.0"
+    },
+    {
+      "name": "fast_quality_contrast_min",
+      "type": "float",
+      "default": "0.0"
+    },
+    {
+      "name": "fast_quality_band_edge_min",
+      "type": "float",
+      "default": "0.0"
+    },
+    {
+      "name": "fast_quality_bright_min",
+      "type": "float",
+      "default": "0.0"
+    },
+    {
+      "name": "fast_quality_bright_max",
+      "type": "float",
+      "default": "1.0"
+    },
+    {
+      "name": "fast_quality_over_exposed_max",
+      "type": "float",
+      "default": "1.0"
+    },
+    {
+      "name": "fast_quality_under_exposed_max",
+      "type": "float",
+      "default": "1.0"
+    },
+    {
+      "name": "fast_quality_bright_target",
+      "type": "float",
+      "default": "0.5"
+    },
+    {
+      "name": "fast_quality_bright_tol",
+      "type": "float",
+      "default": "0.3"
+    },
+    {
+      "name": "fast_quality_over_threshold",
+      "type": "float",
+      "default": "0.94"
+    },
+    {
+      "name": "fast_quality_under_threshold",
+      "type": "float",
+      "default": "0.06"
+    },
+    {
+      "name": "fast_quality_band_top_frac",
+      "type": "float",
+      "default": "0.3"
+    },
+    {
+      "name": "fast_quality_band_bottom_frac",
+      "type": "float",
+      "default": "0.7"
+    },
+    {
+      "name": "fast_quality_focus_good",
+      "type": "float",
+      "default": "1.0"
+    },
+    {
+      "name": "fast_quality_contrast_good",
+      "type": "float",
+      "default": "0.1"
+    },
+    {
+      "name": "fast_quality_band_edge_good",
+      "type": "float",
+      "default": "1.0"
+    },
+    {
+      "name": "fast_quality_w_focus",
+      "type": "float",
+      "default": "0.4"
+    },
+    {
+      "name": "fast_quality_w_contrast",
+      "type": "float",
+      "default": "0.25"
+    },
+    {
+      "name": "fast_quality_w_band",
+      "type": "float",
+      "default": "0.15"
+    },
+    {
+      "name": "fast_quality_w_bright",
+      "type": "float",
+      "default": "0.15"
+    },
+    {
+      "name": "fast_quality_w_exposure",
+      "type": "float",
+      "default": "0.05"
+    },
+    {
+      "name": "fast_quality_over_weight",
+      "type": "float",
+      "default": "1.0"
+    },
+    {
+      "name": "fast_quality_under_weight",
+      "type": "float",
+      "default": "0.5"
+    },
+    {
+      "name": "buffer_bin_capacity",
+      "type": "int",
+      "default": "32"
+    },
+    {
+      "name": "buffer_bootstrap_k_insertions",
+      "type": "int",
+      "default": "3"
+    },
+    {
+      "name": "buffer_min_quality",
+      "type": "float",
+      "default": "0.25"
+    },
+    {
+      "name": "buffer_bootstrap_discount",
+      "type": "float",
+      "default": "0.75"
+    },
+    {
+      "name": "buffer_similarity_threshold",
+      "type": "float",
+      "default": "0.8"
+    },
+    {
+      "name": "buffer_novelty_weight_pixel",
+      "type": "float",
+      "default": "0.6"
+    },
+    {
+      "name": "buffer_novelty_weight_feature",
+      "type": "float",
+      "default": "0.4"
+    },
+    {
+      "name": "buffer_quality_margin_similar",
+      "type": "float",
+      "default": "0.02"
+    },
+    {
+      "name": "buffer_quality_margin_worst",
+      "type": "float",
+      "default": "0.05"
+    },
+    {
+      "name": "buffer_band_edge_min",
+      "type": "float",
+      "default": "0.5"
+    },
+    {
+      "name": "pipeline_frame_budget_ms",
+      "type": "float",
+      "default": "66.0"
+    },
+    {
+      "name": "pipeline_skip_on_no_detections",
+      "type": "bool",
+      "default": "True"
+    },
+    {
+      "name": "pipeline_skip_on_no_confirmed",
+      "type": "bool",
+      "default": "True"
+    },
+    {
+      "name": "pipeline_logging_mode",
+      "type": "LoggingMode",
+      "default": "LoggingMode.PRODUCTION"
+    },
+    {
+      "name": "logging_queue_size",
+      "type": "int",
+      "default": "1000"
+    },
+    {
+      "name": "pipeline_percentile_window_frames",
+      "type": "int",
+      "default": "150"
+    },
+    {
+      "name": "production_log_path",
+      "type": "str",
+      "default": "'logs/production_metrics.jsonl'"
+    },
+    {
+      "name": "debug_log_path",
+      "type": "str",
+      "default": "'logs/debug_metrics.jsonl'"
+    },
+    {
+      "name": "tuning_log_path",
+      "type": "str",
+      "default": "'logs/tuning_metrics.jsonl'"
+    },
+    {
+      "name": "production_stats_interval_frames",
+      "type": "int",
+      "default": "4500"
+    },
+    {
+      "name": "production_frame_interval",
+      "type": "int",
+      "default": "300"
+    },
+    {
+      "name": "debug_frame_interval",
+      "type": "int",
+      "default": "1"
+    },
+    {
+      "name": "debug_stats_interval_frames",
+      "type": "int",
+      "default": "150"
+    },
+    {
+      "name": "debug_log_detections",
+      "type": "bool",
+      "default": "True"
+    },
+    {
+      "name": "debug_log_tracks",
+      "type": "bool",
+      "default": "True"
+    },
+    {
+      "name": "debug_log_quality",
+      "type": "bool",
+      "default": "True"
+    },
+    {
+      "name": "tuning_frame_interval",
+      "type": "int",
+      "default": "1"
+    },
+    {
+      "name": "tuning_stats_interval_frames",
+      "type": "int",
+      "default": "300"
+    }
+  ]
+}

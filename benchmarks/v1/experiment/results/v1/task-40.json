@@ -1,0 +1,2441 @@
+{
+  "params": {
+    "yolo_model_path": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "producer/config.py",
+          "line": 18,
+          "context": "# Detection\n    yolo_model_path: str = \"models/yolov11m.pt\"  # Path to .engine (preferred) or .pt\n    plate_class_id: int = 0"
+        },
+        {
+          "file": "producer/ops_detection.py",
+          "line": 57,
+          "context": ") -> None:\n        self.model_path = cfg.yolo_model_path\n        self.plate_class_id = cfg.plate_class_id"
+        },
+        {
+          "file": "producer/pipeline.py",
+          "line": 324,
+          "context": "f\"Logging mode: {cfg.pipeline_logging_mode.value}, \"\n            f\"TensorRT engine: {cfg.yolo_model_path}, \"\n            f\"Target budget: {cfg.pipeline_frame_budget_ms:.1f}ms\""
+        }
+      ],
+      "constraints": []
+    },
+    "plate_class_id": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "tests/test_producer_types.py",
+          "line": 568,
+          "context": "cfg = ProducerConfig()\n        assert cfg.plate_class_id == 0\n        assert cfg.conf_threshold == 0.25"
+        },
+        {
+          "file": "tests/test_producer_types.py",
+          "line": 607,
+          "context": "assert isinstance(cfg, ProducerConfig)\n        assert cfg.plate_class_id == 0"
+        },
+        {
+          "file": "producer/config.py",
+          "line": 19,
+          "context": "yolo_model_path: str = \"models/yolov11m.pt\"  # Path to .engine (preferred) or .pt\n    plate_class_id: int = 0\n    input_size: tuple[int, int] = (960, 544)  # (width, height)"
+        },
+        {
+          "file": "producer/ops_detection.py",
+          "line": 58,
+          "context": "self.model_path = cfg.yolo_model_path\n        self.plate_class_id = cfg.plate_class_id\n        self.input_size = cfg.input_size"
+        },
+        {
+          "file": "producer/ops_detection.py",
+          "line": 242,
+          "context": "cls_id = int(box.cls[0].item())\n            if cls_id != self.plate_class_id:\n                continue"
+        }
+      ],
+      "constraints": [
+        "assertion",
+        "range_comparison"
+      ]
+    },
+    "input_size": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "producer/config.py",
+          "line": 20,
+          "context": "plate_class_id: int = 0\n    input_size: tuple[int, int] = (960, 544)  # (width, height)\n    conf_threshold: float = 0.25"
+        },
+        {
+          "file": "producer/ops_detection.py",
+          "line": 59,
+          "context": "self.plate_class_id = cfg.plate_class_id\n        self.input_size = cfg.input_size\n        self.conf_threshold = cfg.conf_threshold"
+        },
+        {
+          "file": "producer/ops_detection.py",
+          "line": 102,
+          "context": "f\"  python scripts/build_tensorrt_engine.py --model {self.model_path} \"\n                f\"--imgsz {self.input_size[0]} {self.input_size[1]}\\n\\n\"\n                f\"This is a one-time optimization step "
+        },
+        {
+          "file": "producer/ops_detection.py",
+          "line": 131,
+          "context": "w, h = self.input_size  # Config is (width, height)\n        # Create dummy input (TensorRT handles precision internally)"
+        },
+        {
+          "file": "producer/ops_detection.py",
+          "line": 164,
+          "context": "with torch.inference_mode():\n            target_w, target_h = self.input_size\n            results = self.model("
+        }
+      ],
+      "constraints": []
+    },
+    "conf_threshold": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "tests/test_producer_types.py",
+          "line": 569,
+          "context": "assert cfg.plate_class_id == 0\n        assert cfg.conf_threshold == 0.25\n        assert cfg.min_bbox_width == 100"
+        },
+        {
+          "file": "producer/config.py",
+          "line": 21,
+          "context": "input_size: tuple[int, int] = (960, 544)  # (width, height)\n    conf_threshold: float = 0.25\n    iou_threshold: float = 0.45"
+        },
+        {
+          "file": "producer/ops_detection.py",
+          "line": 60,
+          "context": "self.input_size = cfg.input_size\n        self.conf_threshold = cfg.conf_threshold\n        self.iou_threshold = cfg.iou_threshold"
+        },
+        {
+          "file": "producer/ops_detection.py",
+          "line": 167,
+          "context": "tensor,\n                conf=self.conf_threshold,\n                iou=self.iou_threshold,"
+        },
+        {
+          "file": "producer/pipeline.py",
+          "line": 251,
+          "context": "\"cfg_frame_sample_interval_ms\": cfg.frame_sample_interval_ms,\n        \"cfg_conf_threshold\": cfg.conf_threshold,\n        \"cfg_iou_threshold\": cfg.iou_threshold,"
+        }
+      ],
+      "constraints": [
+        "assertion",
+        "range_comparison"
+      ]
+    },
+    "iou_threshold": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "producer/config.py",
+          "line": 22,
+          "context": "conf_threshold: float = 0.25\n    iou_threshold: float = 0.45\n    device: str = \"cuda\""
+        },
+        {
+          "file": "producer/ops_detection.py",
+          "line": 61,
+          "context": "self.conf_threshold = cfg.conf_threshold\n        self.iou_threshold = cfg.iou_threshold\n        self.device = cfg.device"
+        },
+        {
+          "file": "producer/ops_detection.py",
+          "line": 168,
+          "context": "conf=self.conf_threshold,\n                iou=self.iou_threshold,\n                imgsz=(target_h, target_w),"
+        },
+        {
+          "file": "producer/pipeline.py",
+          "line": 252,
+          "context": "\"cfg_conf_threshold\": cfg.conf_threshold,\n        \"cfg_iou_threshold\": cfg.iou_threshold,\n        \"cfg_min_bbox_width\": cfg.min_bbox_width,"
+        }
+      ],
+      "constraints": []
+    },
+    "device": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "tests/test_training_loop.py",
+          "line": 38,
+          "context": "assert cfg.batch_size == 2\n        assert cfg.device == \"cpu\"\n        assert cfg.wandb_enabled is False"
+        },
+        {
+          "file": "tests/test_preprocess.py",
+          "line": 246,
+          "context": "@pytest.fixture\ndef device() -> torch.device:\n    return torch.device(\"cpu\")"
+        },
+        {
+          "file": "tests/test_preprocess.py",
+          "line": 247,
+          "context": "def device() -> torch.device:\n    return torch.device(\"cpu\")"
+        },
+        {
+          "file": "tests/test_preprocess.py",
+          "line": 255,
+          "context": "def test_safe_ingest_output_dtype_and_range(device: torch.device) -> None:\n    \"\"\"make_crop(40,120,value=128) \u2192 dtype float32, all values in [0,1], 128/255 approx 0.502.\"\"\""
+        },
+        {
+          "file": "tests/test_preprocess.py",
+          "line": 258,
+          "context": "crop = make_crop(40, 120, value=128)\n    result = _safe_ingest([crop], device)"
+        }
+      ],
+      "constraints": [
+        "validation_raise",
+        "assertion",
+        "range_comparison",
+        "conditional_guard"
+      ]
+    },
+    "max_detections": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "producer/config.py",
+          "line": 24,
+          "context": "device: str = \"cuda\"\n    max_detections: int = 200\n    warmup_runs: int = 1"
+        },
+        {
+          "file": "producer/ops_detection.py",
+          "line": 63,
+          "context": "self.device = cfg.device\n        self.max_detections = cfg.max_detections\n        self.warmup_runs = cfg.warmup_runs"
+        },
+        {
+          "file": "producer/ops_detection.py",
+          "line": 287,
+          "context": "if len(detections) >= self.max_detections:\n                break"
+        }
+      ],
+      "constraints": []
+    },
+    "warmup_runs": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "consumer/ops_parseq.py",
+          "line": 302,
+          "context": "def _warmup(self, warmup_runs: int) -> None:\n        \"\"\"Opportunistic warmup: run inference with zeros tensor. Log warning on failure.\"\"\""
+        },
+        {
+          "file": "consumer/ops_parseq.py",
+          "line": 309,
+          "context": ")\n        for i in range(warmup_runs):\n            try:"
+        },
+        {
+          "file": "consumer/ops_parseq.py",
+          "line": 313,
+          "context": "except Exception:\n                self.logger.warning(\"warmup run %d/%d failed\", i + 1, warmup_runs, exc_info=True)\n        self.logger.info(\"PARSeq warmup complete (%d runs)\", warmup_runs)"
+        },
+        {
+          "file": "consumer/ops_parseq.py",
+          "line": 314,
+          "context": "self.logger.warning(\"warmup run %d/%d failed\", i + 1, warmup_runs, exc_info=True)\n        self.logger.info(\"PARSeq warmup complete (%d runs)\", warmup_runs)"
+        },
+        {
+          "file": "producer/config.py",
+          "line": 25,
+          "context": "max_detections: int = 200\n    warmup_runs: int = 1"
+        }
+      ],
+      "constraints": [
+        "range_comparison",
+        "conditional_guard"
+      ]
+    },
+    "corner_cnn_enabled": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "tests/test_corner_cnn.py",
+          "line": 32,
+          "context": "return ProducerConfig(\n        corner_cnn_enabled=True,\n        corner_cnn_model_path=\"models/corner_cnn.engine\","
+        },
+        {
+          "file": "tests/test_corner_cnn.py",
+          "line": 108,
+          "context": "# Assert\n        assert cfg.corner_cnn_enabled is False\n        assert cfg.corner_cnn_model_path == \"models/corner_cnn.engine\""
+        },
+        {
+          "file": "tests/test_corner_cnn.py",
+          "line": 573,
+          "context": "def test_cnn_disabled_pipeline_config_accepted(self) -> None:\n        \"\"\"ProducerConfig(corner_cnn_enabled=False) constructs without error.\"\"\"\n        # Act"
+        },
+        {
+          "file": "tests/test_corner_cnn.py",
+          "line": 575,
+          "context": "# Act\n        cfg = ProducerConfig(corner_cnn_enabled=False)"
+        },
+        {
+          "file": "tests/test_corner_cnn.py",
+          "line": 578,
+          "context": "# Assert\n        assert cfg.corner_cnn_enabled is False"
+        }
+      ],
+      "constraints": [
+        "assertion"
+      ]
+    },
+    "corner_cnn_model_path": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "tests/test_corner_cnn.py",
+          "line": 33,
+          "context": "corner_cnn_enabled=True,\n        corner_cnn_model_path=\"models/corner_cnn.engine\",\n        corner_cnn_input_h=80,"
+        },
+        {
+          "file": "tests/test_corner_cnn.py",
+          "line": 109,
+          "context": "assert cfg.corner_cnn_enabled is False\n        assert cfg.corner_cnn_model_path == \"models/corner_cnn.engine\"\n        assert cfg.corner_cnn_input_h == 80"
+        },
+        {
+          "file": "producer/ops_corner_cnn.py",
+          "line": 82,
+          "context": "\"\"\"\n        engine_path = Path(self.cfg.corner_cnn_model_path)"
+        },
+        {
+          "file": "producer/config.py",
+          "line": 29,
+          "context": "corner_cnn_enabled: bool = False  # Master toggle (disabled until model trained)\n    corner_cnn_model_path: str = \"models/corner_cnn.engine\"  # TensorRT engine file\n    corner_cnn_input_h: int = 80  #"
+        }
+      ],
+      "constraints": [
+        "assertion"
+      ]
+    },
+    "corner_cnn_input_h": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "tests/test_corner_cnn.py",
+          "line": 34,
+          "context": "corner_cnn_model_path=\"models/corner_cnn.engine\",\n        corner_cnn_input_h=80,\n        corner_cnn_input_w=256,"
+        },
+        {
+          "file": "tests/test_corner_cnn.py",
+          "line": 110,
+          "context": "assert cfg.corner_cnn_model_path == \"models/corner_cnn.engine\"\n        assert cfg.corner_cnn_input_h == 80\n        assert cfg.corner_cnn_input_w == 256"
+        },
+        {
+          "file": "producer/ops_corner_cnn.py",
+          "line": 71,
+          "context": "self._confidence_threshold = cfg.corner_cnn_confidence_threshold\n        self._input_h = cfg.corner_cnn_input_h\n        self._input_w = cfg.corner_cnn_input_w"
+        },
+        {
+          "file": "producer/config.py",
+          "line": 30,
+          "context": "corner_cnn_model_path: str = \"models/corner_cnn.engine\"  # TensorRT engine file\n    corner_cnn_input_h: int = 80  # CNN input height (letterbox target)\n    corner_cnn_input_w: int = 256  # CNN input w"
+        }
+      ],
+      "constraints": [
+        "assertion",
+        "range_comparison"
+      ]
+    },
+    "corner_cnn_input_w": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "tests/test_corner_cnn.py",
+          "line": 35,
+          "context": "corner_cnn_input_h=80,\n        corner_cnn_input_w=256,\n        corner_cnn_confidence_threshold=0.3,"
+        },
+        {
+          "file": "tests/test_corner_cnn.py",
+          "line": 111,
+          "context": "assert cfg.corner_cnn_input_h == 80\n        assert cfg.corner_cnn_input_w == 256\n        assert cfg.corner_cnn_confidence_threshold == 0.3"
+        },
+        {
+          "file": "producer/ops_corner_cnn.py",
+          "line": 72,
+          "context": "self._input_h = cfg.corner_cnn_input_h\n        self._input_w = cfg.corner_cnn_input_w\n        self._model: Any = self._load_model()"
+        },
+        {
+          "file": "producer/config.py",
+          "line": 31,
+          "context": "corner_cnn_input_h: int = 80  # CNN input height (letterbox target)\n    corner_cnn_input_w: int = 256  # CNN input width (letterbox target)\n    corner_cnn_confidence_threshold: float = 0.3  # Below th"
+        }
+      ],
+      "constraints": [
+        "assertion",
+        "range_comparison"
+      ]
+    },
+    "corner_cnn_confidence_threshold": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "tests/test_corner_cnn.py",
+          "line": 36,
+          "context": "corner_cnn_input_w=256,\n        corner_cnn_confidence_threshold=0.3,\n        corner_cnn_device=\"cuda\","
+        },
+        {
+          "file": "tests/test_corner_cnn.py",
+          "line": 112,
+          "context": "assert cfg.corner_cnn_input_w == 256\n        assert cfg.corner_cnn_confidence_threshold == 0.3\n        assert cfg.corner_cnn_device == \"cuda\""
+        },
+        {
+          "file": "producer/ops_corner_cnn.py",
+          "line": 70,
+          "context": "self.logger = log or logger\n        self._confidence_threshold = cfg.corner_cnn_confidence_threshold\n        self._input_h = cfg.corner_cnn_input_h"
+        },
+        {
+          "file": "producer/config.py",
+          "line": 32,
+          "context": "corner_cnn_input_w: int = 256  # CNN input width (letterbox target)\n    corner_cnn_confidence_threshold: float = 0.3  # Below this \u2192 keypoints=None\n    corner_cnn_device: str = \"cuda\"  # CUDA device f"
+        }
+      ],
+      "constraints": [
+        "assertion",
+        "range_comparison"
+      ]
+    },
+    "corner_cnn_device": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "tests/test_corner_cnn.py",
+          "line": 37,
+          "context": "corner_cnn_confidence_threshold=0.3,\n        corner_cnn_device=\"cuda\",\n    )"
+        },
+        {
+          "file": "tests/test_corner_cnn.py",
+          "line": 113,
+          "context": "assert cfg.corner_cnn_confidence_threshold == 0.3\n        assert cfg.corner_cnn_device == \"cuda\""
+        },
+        {
+          "file": "producer/ops_corner_cnn.py",
+          "line": 242,
+          "context": "device = self.cfg.corner_cnn_device\n        input_tensor = torch.from_numpy(blob).to(device)"
+        },
+        {
+          "file": "producer/config.py",
+          "line": 33,
+          "context": "corner_cnn_confidence_threshold: float = 0.3  # Below this \u2192 keypoints=None\n    corner_cnn_device: str = \"cuda\"  # CUDA device for inference"
+        }
+      ],
+      "constraints": [
+        "assertion"
+      ]
+    },
+    "frame_sample_interval_ms": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "tests/test_producer_pipeline.py",
+          "line": 113,
+          "context": "\"\"\"__init__: interval_ms stored, _last_sample_time=0.0.\"\"\"\n        cfg = make_config(frame_sample_interval_ms=100.0)\n        sampler = FrameSampler(cfg)"
+        },
+        {
+          "file": "tests/test_producer_pipeline.py",
+          "line": 125,
+          "context": "\"\"\"\n        cfg = make_config(frame_sample_interval_ms=1000.0)\n        sampler = FrameSampler(cfg)"
+        },
+        {
+          "file": "tests/test_producer_pipeline.py",
+          "line": 133,
+          "context": "\"\"\"Rapid calls within interval return False.\"\"\"\n        cfg = make_config(frame_sample_interval_ms=100.0)\n        sampler = FrameSampler(cfg)"
+        },
+        {
+          "file": "tests/test_producer_pipeline.py",
+          "line": 142,
+          "context": "\"\"\"Exact boundary: now - last == interval -> True (uses < comparison).\"\"\"\n        cfg = make_config(frame_sample_interval_ms=100.0)\n        sampler = FrameSampler(cfg)"
+        },
+        {
+          "file": "tests/test_producer_pipeline.py",
+          "line": 152,
+          "context": "\"\"\"Just below boundary: interval - epsilon -> False.\"\"\"\n        cfg = make_config(frame_sample_interval_ms=100.0)\n        sampler = FrameSampler(cfg)"
+        }
+      ],
+      "constraints": [
+        "range_comparison"
+      ]
+    },
+    "tracking_alpha": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "tests/test_producer_tracking.py",
+          "line": 241,
+          "context": "cfg = make_config(\n            tracking_alpha=alpha,\n            tracking_beta=beta,"
+        },
+        {
+          "file": "tests/test_producer_tracking.py",
+          "line": 304,
+          "context": "cfg = make_config(\n            tracking_alpha=0.85,\n            tracking_beta=0.5,  # High beta \u2192 large velocity update"
+        },
+        {
+          "file": "producer/ops_tracking.py",
+          "line": 413,
+          "context": "# Update position with alpha\n    alpha = cfg.tracking_alpha\n    new_position = [predicted_position[i] + alpha * residual[i] for i in range(4)]"
+        },
+        {
+          "file": "producer/config.py",
+          "line": 41,
+          "context": "# Alpha-Beta filter parameters (configurable for tuning)\n    tracking_alpha: float = 0.85  # Position smoothing (0-1, higher = trust measurement more)\n    tracking_beta: float = 0.05  # Velocity smoot"
+        }
+      ],
+      "constraints": [
+        "range_comparison"
+      ]
+    },
+    "tracking_beta": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "tests/test_producer_tracking.py",
+          "line": 242,
+          "context": "tracking_alpha=alpha,\n            tracking_beta=beta,\n            max_velocity_change_abs=50.0,"
+        },
+        {
+          "file": "tests/test_producer_tracking.py",
+          "line": 305,
+          "context": "tracking_alpha=0.85,\n            tracking_beta=0.5,  # High beta \u2192 large velocity update\n            max_velocity_change_abs=5.0,  # Very tight threshold"
+        },
+        {
+          "file": "tests/test_producer_tracking.py",
+          "line": 328,
+          "context": "cfg = make_config(\n            tracking_beta=1.0,\n            max_velocity_change_abs=10.0,"
+        },
+        {
+          "file": "tests/test_producer_tracking.py",
+          "line": 538,
+          "context": "enable_lk_motion=False,\n            tracking_beta=1.0,\n            max_velocity_change_abs=1.0,"
+        },
+        {
+          "file": "producer/ops_tracking.py",
+          "line": 417,
+          "context": "# Update velocity with beta\n    beta = cfg.tracking_beta\n    new_velocity = [track.velocity[i] + beta * residual[i] for i in range(4)]"
+        }
+      ],
+      "constraints": [
+        "range_comparison"
+      ]
+    },
+    "iou_threshold_confirmed": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "tests/test_producer_types.py",
+          "line": 576,
+          "context": "cfg = ProducerConfig()\n        # iou_threshold_tentative > iou_threshold_confirmed\n        assert cfg.iou_threshold_tentative > cfg.iou_threshold_confirmed"
+        },
+        {
+          "file": "tests/test_producer_types.py",
+          "line": 577,
+          "context": "# iou_threshold_tentative > iou_threshold_confirmed\n        assert cfg.iou_threshold_tentative > cfg.iou_threshold_confirmed\n        # min_bbox_width >= 100"
+        },
+        {
+          "file": "producer/ops_tracking.py",
+          "line": 320,
+          "context": "threshold = cfg.iou_threshold_confirmed if is_confirmed else cfg.iou_threshold_tentative"
+        },
+        {
+          "file": "producer/config.py",
+          "line": 45,
+          "context": "# IOU matching thresholds (two-tier system from BoT-SORT)\n    iou_threshold_confirmed: float = 0.25  # For confirmed tracks (hits >= min_hits)\n    iou_threshold_tentative: float = ("
+        },
+        {
+          "file": "producer/pipeline.py",
+          "line": 259,
+          "context": "\"cfg_max_frames_lost\": cfg.max_frames_lost,\n        \"cfg_iou_threshold_confirmed\": cfg.iou_threshold_confirmed,\n        \"cfg_iou_threshold_tentative\": cfg.iou_threshold_tentative,"
+        }
+      ],
+      "constraints": [
+        "assertion"
+      ]
+    },
+    "iou_threshold_tentative": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "tests/test_producer_types.py",
+          "line": 576,
+          "context": "cfg = ProducerConfig()\n        # iou_threshold_tentative > iou_threshold_confirmed\n        assert cfg.iou_threshold_tentative > cfg.iou_threshold_confirmed"
+        },
+        {
+          "file": "tests/test_producer_types.py",
+          "line": 577,
+          "context": "# iou_threshold_tentative > iou_threshold_confirmed\n        assert cfg.iou_threshold_tentative > cfg.iou_threshold_confirmed\n        # min_bbox_width >= 100"
+        },
+        {
+          "file": "producer/ops_tracking.py",
+          "line": 320,
+          "context": "threshold = cfg.iou_threshold_confirmed if is_confirmed else cfg.iou_threshold_tentative"
+        },
+        {
+          "file": "producer/config.py",
+          "line": 46,
+          "context": "iou_threshold_confirmed: float = 0.25  # For confirmed tracks (hits >= min_hits)\n    iou_threshold_tentative: float = (\n        0.40  # For tentative tracks (stricter to prevent false positives)"
+        },
+        {
+          "file": "producer/pipeline.py",
+          "line": 260,
+          "context": "\"cfg_iou_threshold_confirmed\": cfg.iou_threshold_confirmed,\n        \"cfg_iou_threshold_tentative\": cfg.iou_threshold_tentative,\n        \"cfg_buffer_min_quality\": cfg.buffer_min_quality,"
+        }
+      ],
+      "constraints": [
+        "assertion"
+      ]
+    },
+    "min_hits": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "tests/test_producer_tracking.py",
+          "line": 472,
+          "context": "\"\"\"Same detection \u2192 track matched, hits increase.\"\"\"\n        cfg = make_config(enable_lk_motion=False, min_hits=3)\n        tracker = PlateTracker(cfg)"
+        },
+        {
+          "file": "tests/test_producer_tracking.py",
+          "line": 500,
+          "context": "def test_tracker_confirmation(self):\n        \"\"\"hits >= min_hits \u2192 in confirmed_tracks.\"\"\"\n        cfg = make_config(enable_lk_motion=False, min_hits=2)"
+        },
+        {
+          "file": "tests/test_producer_tracking.py",
+          "line": 501,
+          "context": "\"\"\"hits >= min_hits \u2192 in confirmed_tracks.\"\"\"\n        cfg = make_config(enable_lk_motion=False, min_hits=2)\n        tracker = PlateTracker(cfg)"
+        },
+        {
+          "file": "tests/test_producer_tracking.py",
+          "line": 642,
+          "context": "\"\"\"confirmed_tracks \u2286 tracks.\"\"\"\n        cfg = make_config(enable_lk_motion=False, min_hits=2)\n        tracker = PlateTracker(cfg)"
+        },
+        {
+          "file": "tests/test_producer_types.py",
+          "line": 147,
+          "context": "def test_track_is_confirmed_boundary(self):\n        \"\"\"is_confirmed at hits==min_hits boundary.\"\"\"\n        t = make_track(hits=3)"
+        }
+      ],
+      "constraints": [
+        "assertion",
+        "range_comparison"
+      ]
+    },
+    "max_frames_lost": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "tests/test_producer_tracking.py",
+          "line": 405,
+          "context": "\"\"\"frames_lost < max \u2192 retained.\"\"\"\n        cfg = make_config(max_frames_lost=5)\n        tracks = [make_track(frames_lost=3)]"
+        },
+        {
+          "file": "tests/test_producer_tracking.py",
+          "line": 412,
+          "context": "\"\"\"frames_lost == max \u2192 removed (strict <).\"\"\"\n        cfg = make_config(max_frames_lost=5)\n        tracks = [make_track(frames_lost=5)]"
+        },
+        {
+          "file": "tests/test_producer_tracking.py",
+          "line": 419,
+          "context": "\"\"\"frames_lost == max-1 \u2192 retained.\"\"\"\n        cfg = make_config(max_frames_lost=5)\n        tracks = [make_track(frames_lost=4)]"
+        },
+        {
+          "file": "tests/test_producer_tracking.py",
+          "line": 426,
+          "context": "\"\"\"Empty input \u2192 empty output.\"\"\"\n        cfg = make_config(max_frames_lost=5)\n        result = cleanup_lost_tracks([], cfg)"
+        },
+        {
+          "file": "tests/test_producer_tracking.py",
+          "line": 432,
+          "context": "\"\"\"Preserves order of retained tracks.\"\"\"\n        cfg = make_config(max_frames_lost=5)\n        t1 = make_track(frames_lost=0)"
+        }
+      ],
+      "constraints": [
+        "range_comparison"
+      ]
+    },
+    "min_bbox_width": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "tests/test_producer_types.py",
+          "line": 570,
+          "context": "assert cfg.conf_threshold == 0.25\n        assert cfg.min_bbox_width == 100\n        assert cfg.pipeline_logging_mode == LoggingMode.PRODUCTION"
+        },
+        {
+          "file": "tests/test_producer_types.py",
+          "line": 574,
+          "context": "def test_producer_config_cross_field_invariants(self):\n        \"\"\"iou thresholds ordered, min_bbox_width>=100, weights sum to 1.0.\"\"\"\n        cfg = ProducerConfig()"
+        },
+        {
+          "file": "tests/test_producer_types.py",
+          "line": 578,
+          "context": "assert cfg.iou_threshold_tentative > cfg.iou_threshold_confirmed\n        # min_bbox_width >= 100\n        assert cfg.min_bbox_width >= 100"
+        },
+        {
+          "file": "tests/test_producer_types.py",
+          "line": 579,
+          "context": "# min_bbox_width >= 100\n        assert cfg.min_bbox_width >= 100\n        # Quality weights sum to 1.0"
+        },
+        {
+          "file": "tests/test_producer_types.py",
+          "line": 612,
+          "context": "monkeypatch.chdir(tmp_path)\n        cfg = load_producer_config(min_bbox_width=150)\n        assert cfg.min_bbox_width == 150"
+        }
+      ],
+      "constraints": [
+        "assertion",
+        "range_comparison",
+        "conditional_guard"
+      ]
+    },
+    "min_bbox_height": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "tests/test_producer_pipeline.py",
+          "line": 269,
+          "context": "\"\"\"Sampled with detections -> filtered + reasons populated.\"\"\"\n        cfg = make_config(min_bbox_width=50.0, min_bbox_height=20.0)\n        sampler = FrameSampler(cfg)"
+        },
+        {
+          "file": "tests/test_producer_pipeline.py",
+          "line": 292,
+          "context": "\"\"\"len(filtered) + len(reasons) == len(raw).\"\"\"\n        cfg = make_config(min_bbox_width=50.0, min_bbox_height=20.0)\n        sampler = FrameSampler(cfg)"
+        },
+        {
+          "file": "tests/test_producer_geometry.py",
+          "line": 237,
+          "context": "cfg = make_config(\n            min_bbox_width=50, min_bbox_height=20, min_aspect_ratio=1.0, max_aspect_ratio=10.0\n        )"
+        },
+        {
+          "file": "tests/test_producer_geometry.py",
+          "line": 250,
+          "context": "\"\"\"Core: all fail \u2192 empty.\"\"\"\n        cfg = make_config(min_bbox_width=500, min_bbox_height=500)\n        dets = ["
+        },
+        {
+          "file": "tests/test_producer_geometry.py",
+          "line": 261,
+          "context": "cfg = make_config(\n            min_bbox_width=100, min_bbox_height=40, min_aspect_ratio=0.1, max_aspect_ratio=100.0\n        )"
+        }
+      ],
+      "constraints": [
+        "range_comparison"
+      ]
+    },
+    "min_aspect_ratio": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "tests/test_producer_geometry.py",
+          "line": 237,
+          "context": "cfg = make_config(\n            min_bbox_width=50, min_bbox_height=20, min_aspect_ratio=1.0, max_aspect_ratio=10.0\n        )"
+        },
+        {
+          "file": "tests/test_producer_geometry.py",
+          "line": 261,
+          "context": "cfg = make_config(\n            min_bbox_width=100, min_bbox_height=40, min_aspect_ratio=0.1, max_aspect_ratio=100.0\n        )"
+        },
+        {
+          "file": "tests/test_producer_geometry.py",
+          "line": 270,
+          "context": "cfg = make_config(\n            min_bbox_width=100, min_bbox_height=40, min_aspect_ratio=0.1, max_aspect_ratio=100.0\n        )"
+        },
+        {
+          "file": "tests/test_producer_geometry.py",
+          "line": 279,
+          "context": "cfg = make_config(\n            min_bbox_width=10, min_bbox_height=10, min_aspect_ratio=1.5, max_aspect_ratio=5.0\n        )"
+        },
+        {
+          "file": "tests/test_producer_geometry.py",
+          "line": 305,
+          "context": "cfg = make_config(\n            min_bbox_width=50, min_bbox_height=20, min_aspect_ratio=0.1, max_aspect_ratio=100.0\n        )"
+        }
+      ],
+      "constraints": [
+        "range_comparison",
+        "conditional_guard"
+      ]
+    },
+    "max_aspect_ratio": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "tests/test_producer_geometry.py",
+          "line": 237,
+          "context": "cfg = make_config(\n            min_bbox_width=50, min_bbox_height=20, min_aspect_ratio=1.0, max_aspect_ratio=10.0\n        )"
+        },
+        {
+          "file": "tests/test_producer_geometry.py",
+          "line": 261,
+          "context": "cfg = make_config(\n            min_bbox_width=100, min_bbox_height=40, min_aspect_ratio=0.1, max_aspect_ratio=100.0\n        )"
+        },
+        {
+          "file": "tests/test_producer_geometry.py",
+          "line": 270,
+          "context": "cfg = make_config(\n            min_bbox_width=100, min_bbox_height=40, min_aspect_ratio=0.1, max_aspect_ratio=100.0\n        )"
+        },
+        {
+          "file": "tests/test_producer_geometry.py",
+          "line": 279,
+          "context": "cfg = make_config(\n            min_bbox_width=10, min_bbox_height=10, min_aspect_ratio=1.5, max_aspect_ratio=5.0\n        )"
+        },
+        {
+          "file": "tests/test_producer_geometry.py",
+          "line": 305,
+          "context": "cfg = make_config(\n            min_bbox_width=50, min_bbox_height=20, min_aspect_ratio=0.1, max_aspect_ratio=100.0\n        )"
+        }
+      ],
+      "constraints": [
+        "range_comparison"
+      ]
+    },
+    "max_velocity_change_ratio": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "tests/test_producer_tracking.py",
+          "line": 188,
+          "context": "track = make_track(hits=5, velocity=[0.0, 0.0, 0.0, 0.0])\n        cfg = make_config(max_velocity_change_abs=50.0, max_velocity_change_ratio=1.0)\n        # Change of exactly 50 should pass (dv <= max_c"
+        },
+        {
+          "file": "tests/test_producer_tracking.py",
+          "line": 197,
+          "context": "track = make_track(hits=5, velocity=[100.0, 0.0, 0.0, 0.0])\n        cfg = make_config(max_velocity_change_abs=50.0, max_velocity_change_ratio=1.0)\n        # Current speed=100, so max_change = max(100*"
+        },
+        {
+          "file": "tests/test_producer_tracking.py",
+          "line": 205,
+          "context": "track = make_track(hits=5, velocity=[10.0, 10.0, 0.0, 0.0])\n        cfg = make_config(max_velocity_change_abs=50.0, max_velocity_change_ratio=1.0)\n        # Current speed \u2248 14.14, max_change = max(14."
+        },
+        {
+          "file": "tests/test_producer_tracking.py",
+          "line": 244,
+          "context": "max_velocity_change_abs=50.0,\n            max_velocity_change_ratio=1.0,\n        )"
+        },
+        {
+          "file": "tests/test_producer_tracking.py",
+          "line": 307,
+          "context": "max_velocity_change_abs=5.0,  # Very tight threshold\n            max_velocity_change_ratio=0.1,\n        )"
+        }
+      ],
+      "constraints": [
+        "range_comparison"
+      ]
+    },
+    "max_velocity_change_abs": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "tests/test_producer_tracking.py",
+          "line": 175,
+          "context": "track = make_track(hits=2, velocity=[0.0, 0.0, 0.0, 0.0])\n        cfg = make_config(max_velocity_change_abs=50.0)\n        # Small change should pass"
+        },
+        {
+          "file": "tests/test_producer_tracking.py",
+          "line": 186,
+          "context": "def test_velocity_consistency_stationary(self):\n        \"\"\"Stationary track (speed=0) \u2192 threshold = max_velocity_change_abs.\"\"\"\n        track = make_track(hits=5, velocity=[0.0, 0.0, 0.0, 0.0])"
+        },
+        {
+          "file": "tests/test_producer_tracking.py",
+          "line": 188,
+          "context": "track = make_track(hits=5, velocity=[0.0, 0.0, 0.0, 0.0])\n        cfg = make_config(max_velocity_change_abs=50.0, max_velocity_change_ratio=1.0)\n        # Change of exactly 50 should pass (dv <= max_c"
+        },
+        {
+          "file": "tests/test_producer_tracking.py",
+          "line": 197,
+          "context": "track = make_track(hits=5, velocity=[100.0, 0.0, 0.0, 0.0])\n        cfg = make_config(max_velocity_change_abs=50.0, max_velocity_change_ratio=1.0)\n        # Current speed=100, so max_change = max(100*"
+        },
+        {
+          "file": "tests/test_producer_tracking.py",
+          "line": 205,
+          "context": "track = make_track(hits=5, velocity=[10.0, 10.0, 0.0, 0.0])\n        cfg = make_config(max_velocity_change_abs=50.0, max_velocity_change_ratio=1.0)\n        # Current speed \u2248 14.14, max_change = max(14."
+        }
+      ],
+      "constraints": [
+        "range_comparison"
+      ]
+    },
+    "enable_lk_motion": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "tests/test_producer_tracking.py",
+          "line": 69,
+          "context": "frame = _make_gray_frame()\n        cfg = make_config(enable_lk_motion=True)\n        dx, dy = estimate_camera_motion(frame, frame.copy(), cfg)"
+        },
+        {
+          "file": "tests/test_producer_tracking.py",
+          "line": 79,
+          "context": "shifted = _shift_frame(frame, shift_x, shift_y)\n        cfg = make_config(enable_lk_motion=True)\n        dx, dy = estimate_camera_motion(frame, shifted, cfg)"
+        },
+        {
+          "file": "tests/test_producer_tracking.py",
+          "line": 87,
+          "context": "frame = _uniform_frame()\n        cfg = make_config(enable_lk_motion=True)\n        dx, dy = estimate_camera_motion(frame, frame.copy(), cfg)"
+        },
+        {
+          "file": "tests/test_producer_tracking.py",
+          "line": 93,
+          "context": "def test_camera_motion_disabled(self):\n        \"\"\"enable_lk_motion=False \u2192 (0,0).\"\"\"\n        frame = _make_gray_frame()"
+        },
+        {
+          "file": "tests/test_producer_tracking.py",
+          "line": 95,
+          "context": "frame = _make_gray_frame()\n        cfg = make_config(enable_lk_motion=False)\n        dx, dy = estimate_camera_motion(frame, frame.copy(), cfg)"
+        }
+      ],
+      "constraints": []
+    },
+    "lk_max_corners": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "producer/ops_tracking.py",
+          "line": 127,
+          "context": "prev_frame,\n        maxCorners=cfg.lk_max_corners,\n        qualityLevel=cfg.lk_quality_level,"
+        },
+        {
+          "file": "producer/config.py",
+          "line": 69,
+          "context": "enable_lk_motion: bool = True  # Enable LK-based camera motion estimation\n    lk_max_corners: int = 100  # Number of feature points to track\n    lk_quality_level: float = 0.01  # Corner detection qual"
+        }
+      ],
+      "constraints": []
+    },
+    "lk_quality_level": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "producer/ops_tracking.py",
+          "line": 128,
+          "context": "maxCorners=cfg.lk_max_corners,\n        qualityLevel=cfg.lk_quality_level,\n        minDistance=cfg.lk_min_distance,"
+        },
+        {
+          "file": "producer/config.py",
+          "line": 70,
+          "context": "lk_max_corners: int = 100  # Number of feature points to track\n    lk_quality_level: float = 0.01  # Corner detection quality (0-1)\n    lk_min_distance: int = 10  # Minimum distance between corners in"
+        }
+      ],
+      "constraints": []
+    },
+    "lk_min_distance": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "producer/ops_tracking.py",
+          "line": 129,
+          "context": "qualityLevel=cfg.lk_quality_level,\n        minDistance=cfg.lk_min_distance,\n    )"
+        },
+        {
+          "file": "producer/config.py",
+          "line": 71,
+          "context": "lk_quality_level: float = 0.01  # Corner detection quality (0-1)\n    lk_min_distance: int = 10  # Minimum distance between corners in pixels\n    lk_win_size: tuple[int, int] = (21, 21)  # LK window si"
+        }
+      ],
+      "constraints": []
+    },
+    "lk_win_size": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "producer/ops_tracking.py",
+          "line": 142,
+          "context": "None,  # type: ignore[arg-type]  # OpenCV accepts None for nextPts\n        winSize=cfg.lk_win_size,\n        maxLevel=cfg.lk_max_level,"
+        },
+        {
+          "file": "producer/config.py",
+          "line": 72,
+          "context": "lk_min_distance: int = 10  # Minimum distance between corners in pixels\n    lk_win_size: tuple[int, int] = (21, 21)  # LK window size\n    lk_max_level: int = 2  # Pyramid levels for large motions"
+        }
+      ],
+      "constraints": []
+    },
+    "lk_max_level": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "producer/ops_tracking.py",
+          "line": 143,
+          "context": "winSize=cfg.lk_win_size,\n        maxLevel=cfg.lk_max_level,\n    )"
+        },
+        {
+          "file": "producer/config.py",
+          "line": 73,
+          "context": "lk_win_size: tuple[int, int] = (21, 21)  # LK window size\n    lk_max_level: int = 2  # Pyramid levels for large motions"
+        }
+      ],
+      "constraints": []
+    },
+    "lk_max_frame_skip": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "tests/test_producer_tracking.py",
+          "line": 588,
+          "context": "enable_lk_motion=True,\n            lk_max_frame_skip=2,\n            lk_reenable_delay_frames=5,"
+        },
+        {
+          "file": "tests/test_producer_tracking.py",
+          "line": 606,
+          "context": "enable_lk_motion=True,\n            lk_max_frame_skip=2,\n            lk_reenable_delay_frames=1,"
+        },
+        {
+          "file": "producer/ops_tracking.py",
+          "line": 561,
+          "context": "# Coast period over - check if frame skip is now acceptable\n                    if frame_delta <= self.cfg.lk_max_frame_skip:\n                        # Exit coast mode - re-enable LK"
+        },
+        {
+          "file": "producer/ops_tracking.py",
+          "line": 574,
+          "context": "f\"[Frame {frame_idx}] LK coast extended (delta={frame_delta} > \"\n                            f\"{self.cfg.lk_max_frame_skip}). Re-enable at frame {self.lk_coast_until_frame}\"\n                        )"
+        },
+        {
+          "file": "producer/ops_tracking.py",
+          "line": 591,
+          "context": "# CASE 2: Not coasting - check if frame skip exceeds threshold\n            elif frame_delta > self.cfg.lk_max_frame_skip:\n                # Enter coast mode"
+        }
+      ],
+      "constraints": [
+        "range_comparison"
+      ]
+    },
+    "lk_reenable_delay_frames": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "tests/test_producer_tracking.py",
+          "line": 589,
+          "context": "lk_max_frame_skip=2,\n            lk_reenable_delay_frames=5,\n        )"
+        },
+        {
+          "file": "tests/test_producer_tracking.py",
+          "line": 607,
+          "context": "lk_max_frame_skip=2,\n            lk_reenable_delay_frames=1,\n        )"
+        },
+        {
+          "file": "producer/ops_tracking.py",
+          "line": 571,
+          "context": "# Still too large a skip - extend coast period\n                        self.lk_coast_until_frame = frame_idx + self.cfg.lk_reenable_delay_frames\n                        self.logger.debug("
+        },
+        {
+          "file": "producer/ops_tracking.py",
+          "line": 594,
+          "context": "self.lk_coasting = True\n                self.lk_coast_until_frame = frame_idx + self.cfg.lk_reenable_delay_frames"
+        },
+        {
+          "file": "producer/config.py",
+          "line": 87,
+          "context": "# Value = 1 means wait for one stable sampled frame before re-attempting LK\n    lk_reenable_delay_frames: int = 1"
+        }
+      ],
+      "constraints": [
+        "range_comparison"
+      ]
+    },
+    "crop_padding_ratio": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "producer/config.py",
+          "line": 95,
+          "context": "# At 800px (oversized): 15% = 120px \u2192 1040px crop \u2192 resized to 400px (46px final padding)\n    crop_padding_ratio: float = 0.15  # Percentage padding (scales naturally with bbox size)\n    crop_padding_"
+        },
+        {
+          "file": "producer/ops_cropping.py",
+          "line": 50,
+          "context": "# Dynamic padding: 15% with minimum floor\n    pad_w = max(int(bbox_w * cfg.crop_padding_ratio), cfg.crop_padding_min_px)\n    pad_h = max(int(bbox_h * cfg.crop_padding_ratio), cfg.crop_padding_min_px)"
+        },
+        {
+          "file": "producer/ops_cropping.py",
+          "line": 51,
+          "context": "pad_w = max(int(bbox_w * cfg.crop_padding_ratio), cfg.crop_padding_min_px)\n    pad_h = max(int(bbox_h * cfg.crop_padding_ratio), cfg.crop_padding_min_px)"
+        }
+      ],
+      "constraints": []
+    },
+    "crop_padding_min_px": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "producer/config.py",
+          "line": 96,
+          "context": "crop_padding_ratio: float = 0.15  # Percentage padding (scales naturally with bbox size)\n    crop_padding_min_px: int = 12  # Minimum padding (ensures edge context at marginal quality)"
+        },
+        {
+          "file": "producer/ops_cropping.py",
+          "line": 50,
+          "context": "# Dynamic padding: 15% with minimum floor\n    pad_w = max(int(bbox_w * cfg.crop_padding_ratio), cfg.crop_padding_min_px)\n    pad_h = max(int(bbox_h * cfg.crop_padding_ratio), cfg.crop_padding_min_px)"
+        },
+        {
+          "file": "producer/ops_cropping.py",
+          "line": 51,
+          "context": "pad_w = max(int(bbox_w * cfg.crop_padding_ratio), cfg.crop_padding_min_px)\n    pad_h = max(int(bbox_h * cfg.crop_padding_ratio), cfg.crop_padding_min_px)"
+        }
+      ],
+      "constraints": []
+    },
+    "crop_adaptive_resize_threshold": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "scripts/build_golden_fixtures.py",
+          "line": 91,
+          "context": "resized_crop, was_resized, scale_factor, crop_w, crop_h = adaptive_resize_crop(\n        crop_img, producer_cfg.crop_adaptive_resize_threshold\n    )"
+        },
+        {
+          "file": "scripts/golden_crops_generator.py",
+          "line": 265,
+          "context": "resized_crop, was_resized, scale_factor, crop_w, crop_h = adaptive_resize_crop(\n                crop_img, producer_cfg.crop_adaptive_resize_threshold\n            )"
+        },
+        {
+          "file": "producer/config.py",
+          "line": 108,
+          "context": "# - Saves 55% memory vs unlimited (288MB \u2192 128MB buffer typical)\n    crop_adaptive_resize_threshold: int = 800  # Optimal for preprocessing quality + memory"
+        },
+        {
+          "file": "producer/ops_cropping.py",
+          "line": 213,
+          "context": "resized_crop, was_resized, scale_factor, crop_w, crop_h = adaptive_resize_crop(\n        crop_img, cfg.crop_adaptive_resize_threshold\n    )"
+        }
+      ],
+      "constraints": []
+    },
+    "crop_min_width": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "tests/test_producer_cropping.py",
+          "line": 465,
+          "context": "crop = np.zeros((40, 100, 3), dtype=np.uint8)\n        cfg = make_config(crop_min_width=100, crop_min_height=40)"
+        },
+        {
+          "file": "tests/test_producer_cropping.py",
+          "line": 472,
+          "context": "crop = np.zeros((40, 99, 3), dtype=np.uint8)\n        cfg = make_config(crop_min_width=100, crop_min_height=40)"
+        },
+        {
+          "file": "tests/test_producer_cropping.py",
+          "line": 479,
+          "context": "crop = np.zeros((39, 100, 3), dtype=np.uint8)\n        cfg = make_config(crop_min_width=100, crop_min_height=40)"
+        },
+        {
+          "file": "tests/test_producer_cropping.py",
+          "line": 486,
+          "context": "crop = np.zeros((39, 99, 3), dtype=np.uint8)\n        cfg = make_config(crop_min_width=100, crop_min_height=40)"
+        },
+        {
+          "file": "tests/test_producer_cropping.py",
+          "line": 594,
+          "context": "track = make_track(position=[500.0, 300.0, 20.0, 10.0])\n        cfg = make_config(crop_min_width=100, crop_min_height=40)"
+        }
+      ],
+      "constraints": [
+        "range_comparison"
+      ]
+    },
+    "crop_min_height": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "tests/test_producer_cropping.py",
+          "line": 465,
+          "context": "crop = np.zeros((40, 100, 3), dtype=np.uint8)\n        cfg = make_config(crop_min_width=100, crop_min_height=40)"
+        },
+        {
+          "file": "tests/test_producer_cropping.py",
+          "line": 472,
+          "context": "crop = np.zeros((40, 99, 3), dtype=np.uint8)\n        cfg = make_config(crop_min_width=100, crop_min_height=40)"
+        },
+        {
+          "file": "tests/test_producer_cropping.py",
+          "line": 479,
+          "context": "crop = np.zeros((39, 100, 3), dtype=np.uint8)\n        cfg = make_config(crop_min_width=100, crop_min_height=40)"
+        },
+        {
+          "file": "tests/test_producer_cropping.py",
+          "line": 486,
+          "context": "crop = np.zeros((39, 99, 3), dtype=np.uint8)\n        cfg = make_config(crop_min_width=100, crop_min_height=40)"
+        },
+        {
+          "file": "tests/test_producer_cropping.py",
+          "line": 594,
+          "context": "track = make_track(position=[500.0, 300.0, 20.0, 10.0])\n        cfg = make_config(crop_min_width=100, crop_min_height=40)"
+        }
+      ],
+      "constraints": [
+        "range_comparison"
+      ]
+    },
+    "fast_quality_enabled": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "producer/config.py",
+          "line": 117,
+          "context": "# Toggle\n    fast_quality_enabled: bool = True"
+        }
+      ],
+      "constraints": []
+    },
+    "fast_quality_gradient_histogram_bins": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "producer/config.py",
+          "line": 120,
+          "context": "# Feature vector for pose/appearance difference detection\n    fast_quality_gradient_histogram_bins: int = 16  # Orientation bins (0-180\u00b0, unsigned)\n    fast_quality_spatial_quadrants: int = ("
+        },
+        {
+          "file": "producer/ops_quality_fast.py",
+          "line": 184,
+          "context": "# Compute weighted histogram per image (bin by angle, weight by magnitude)\n    num_bins = cfg.fast_quality_gradient_histogram_bins\n    bin_edges = torch.linspace(0.0, 180.0, steps=num_bins + 1, device"
+        }
+      ],
+      "constraints": []
+    },
+    "fast_quality_spatial_quadrants": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "producer/config.py",
+          "line": 121,
+          "context": "fast_quality_gradient_histogram_bins: int = 16  # Orientation bins (0-180\u00b0, unsigned)\n    fast_quality_spatial_quadrants: int = (\n        9  # Spatial sharpness stats (3\u00d73 grid: TL,TC,TR,ML,MC,MR,BL,B"
+        }
+      ],
+      "constraints": []
+    },
+    "fast_quality_h_metrics": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "producer/config.py",
+          "line": 126,
+          "context": "# Grayscale QA downsample size for metrics (Tenengrad, brightness, etc.)\n    fast_quality_h_metrics: int = 48  # Vertical pixels\n    fast_quality_w_metrics: int = 160  # Horizontal pixels (approx plat"
+        },
+        {
+          "file": "producer/ops_quality_fast.py",
+          "line": 141,
+          "context": "# Target sizes\n    Hq = cfg.fast_quality_h_metrics\n    Wq = cfg.fast_quality_w_metrics"
+        }
+      ],
+      "constraints": []
+    },
+    "fast_quality_w_metrics": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "producer/config.py",
+          "line": 127,
+          "context": "fast_quality_h_metrics: int = 48  # Vertical pixels\n    fast_quality_w_metrics: int = 160  # Horizontal pixels (approx plate aspect)"
+        },
+        {
+          "file": "producer/ops_quality_fast.py",
+          "line": 142,
+          "context": "Hq = cfg.fast_quality_h_metrics\n    Wq = cfg.fast_quality_w_metrics\n    N = len(rois)"
+        }
+      ],
+      "constraints": []
+    },
+    "fast_quality_h_thumb": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "tests/test_producer_quality.py",
+          "line": 128,
+          "context": "# Thumbnail\n        assert r.thumb_gray.shape == (cfg.fast_quality_h_thumb, cfg.fast_quality_w_thumb)\n        assert r.thumb_gray.dtype == np.uint8"
+        },
+        {
+          "file": "tests/test_producer_quality.py",
+          "line": 465,
+          "context": "r = _analyze_one(_uniform_roi(), cfg)\n        assert r.thumb_gray.shape == (cfg.fast_quality_h_thumb, cfg.fast_quality_w_thumb)\n        assert r.thumb_gray.dtype == np.uint8"
+        },
+        {
+          "file": "producer/config.py",
+          "line": 132,
+          "context": "# want a cheaper similarity check than the QA resolution.\n    fast_quality_h_thumb: int = 48\n    fast_quality_w_thumb: int = 160"
+        },
+        {
+          "file": "producer/ops_quality_fast.py",
+          "line": 273,
+          "context": "# so similarity cost can be tuned independently.\n    Ht = cfg.fast_quality_h_thumb\n    Wt = cfg.fast_quality_w_thumb"
+        }
+      ],
+      "constraints": [
+        "assertion"
+      ]
+    },
+    "fast_quality_w_thumb": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "tests/test_producer_quality.py",
+          "line": 128,
+          "context": "# Thumbnail\n        assert r.thumb_gray.shape == (cfg.fast_quality_h_thumb, cfg.fast_quality_w_thumb)\n        assert r.thumb_gray.dtype == np.uint8"
+        },
+        {
+          "file": "tests/test_producer_quality.py",
+          "line": 465,
+          "context": "r = _analyze_one(_uniform_roi(), cfg)\n        assert r.thumb_gray.shape == (cfg.fast_quality_h_thumb, cfg.fast_quality_w_thumb)\n        assert r.thumb_gray.dtype == np.uint8"
+        },
+        {
+          "file": "producer/config.py",
+          "line": 133,
+          "context": "fast_quality_h_thumb: int = 48\n    fast_quality_w_thumb: int = 160"
+        },
+        {
+          "file": "producer/ops_quality_fast.py",
+          "line": 274,
+          "context": "Ht = cfg.fast_quality_h_thumb\n    Wt = cfg.fast_quality_w_thumb\n    if Ht == Hq and Wt == Wq:"
+        }
+      ],
+      "constraints": [
+        "assertion"
+      ]
+    },
+    "fast_quality_focus_min": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "tests/test_producer_quality.py",
+          "line": 384,
+          "context": "cfg = make_config(\n            fast_quality_focus_min=m.focus_tenengrad,\n            fast_quality_contrast_min=m.contrast_std,"
+        },
+        {
+          "file": "tests/test_producer_quality.py",
+          "line": 402,
+          "context": "cfg = make_config(\n            fast_quality_focus_min=m.focus_tenengrad + 0.01,\n            fast_quality_contrast_min=0.0,"
+        },
+        {
+          "file": "tests/test_producer_quality.py",
+          "line": 418,
+          "context": "cfg_pass = make_config(\n            fast_quality_focus_min=0.0,\n            fast_quality_contrast_min=0.0,"
+        },
+        {
+          "file": "tests/test_producer_quality.py",
+          "line": 428,
+          "context": "cfg_fail = make_config(\n            fast_quality_focus_min=999.0,\n            fast_quality_contrast_min=0.0,"
+        },
+        {
+          "file": "producer/config.py",
+          "line": 136,
+          "context": "# Hard gate thresholds (tune later with data)\n    fast_quality_focus_min: float = 0.0  # Tenengrad minimum\n    fast_quality_contrast_min: float = 0.0"
+        }
+      ],
+      "constraints": [
+        "range_comparison"
+      ]
+    },
+    "fast_quality_contrast_min": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "tests/test_producer_quality.py",
+          "line": 385,
+          "context": "fast_quality_focus_min=m.focus_tenengrad,\n            fast_quality_contrast_min=m.contrast_std,\n            fast_quality_band_edge_min=m.band_edge_mean,"
+        },
+        {
+          "file": "tests/test_producer_quality.py",
+          "line": 403,
+          "context": "fast_quality_focus_min=m.focus_tenengrad + 0.01,\n            fast_quality_contrast_min=0.0,\n            fast_quality_band_edge_min=0.0,"
+        },
+        {
+          "file": "tests/test_producer_quality.py",
+          "line": 419,
+          "context": "fast_quality_focus_min=0.0,\n            fast_quality_contrast_min=0.0,\n            fast_quality_band_edge_min=0.0,"
+        },
+        {
+          "file": "tests/test_producer_quality.py",
+          "line": 429,
+          "context": "fast_quality_focus_min=999.0,\n            fast_quality_contrast_min=0.0,\n            fast_quality_band_edge_min=0.0,"
+        },
+        {
+          "file": "producer/config.py",
+          "line": 137,
+          "context": "fast_quality_focus_min: float = 0.0  # Tenengrad minimum\n    fast_quality_contrast_min: float = 0.0\n    fast_quality_band_edge_min: float = 0.0"
+        }
+      ],
+      "constraints": [
+        "range_comparison"
+      ]
+    },
+    "fast_quality_band_edge_min": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "tests/test_producer_quality.py",
+          "line": 386,
+          "context": "fast_quality_contrast_min=m.contrast_std,\n            fast_quality_band_edge_min=m.band_edge_mean,\n            fast_quality_bright_min=m.brightness_mean,"
+        },
+        {
+          "file": "tests/test_producer_quality.py",
+          "line": 404,
+          "context": "fast_quality_contrast_min=0.0,\n            fast_quality_band_edge_min=0.0,\n            fast_quality_bright_min=0.0,"
+        },
+        {
+          "file": "tests/test_producer_quality.py",
+          "line": 420,
+          "context": "fast_quality_contrast_min=0.0,\n            fast_quality_band_edge_min=0.0,\n            fast_quality_bright_min=0.0,"
+        },
+        {
+          "file": "tests/test_producer_quality.py",
+          "line": 430,
+          "context": "fast_quality_contrast_min=0.0,\n            fast_quality_band_edge_min=0.0,\n            fast_quality_bright_min=0.0,"
+        },
+        {
+          "file": "producer/config.py",
+          "line": 138,
+          "context": "fast_quality_contrast_min: float = 0.0\n    fast_quality_band_edge_min: float = 0.0\n    fast_quality_bright_min: float = 0.0  # [0..1] mean intensity"
+        }
+      ],
+      "constraints": [
+        "range_comparison"
+      ]
+    },
+    "fast_quality_bright_min": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "tests/test_producer_quality.py",
+          "line": 387,
+          "context": "fast_quality_band_edge_min=m.band_edge_mean,\n            fast_quality_bright_min=m.brightness_mean,\n            fast_quality_bright_max=m.brightness_mean,"
+        },
+        {
+          "file": "tests/test_producer_quality.py",
+          "line": 405,
+          "context": "fast_quality_band_edge_min=0.0,\n            fast_quality_bright_min=0.0,\n            fast_quality_bright_max=1.0,"
+        },
+        {
+          "file": "tests/test_producer_quality.py",
+          "line": 421,
+          "context": "fast_quality_band_edge_min=0.0,\n            fast_quality_bright_min=0.0,\n            fast_quality_bright_max=1.0,"
+        },
+        {
+          "file": "tests/test_producer_quality.py",
+          "line": 431,
+          "context": "fast_quality_band_edge_min=0.0,\n            fast_quality_bright_min=0.0,\n            fast_quality_bright_max=1.0,"
+        },
+        {
+          "file": "tests/test_producer_quality.py",
+          "line": 447,
+          "context": "roi = _black_roi()\n        cfg = make_config(fast_quality_bright_min=0.25)\n        r = fast_quality_analyze_rois([roi], cfg, device=DEVICE)[0]"
+        }
+      ],
+      "constraints": [
+        "range_comparison"
+      ]
+    },
+    "fast_quality_bright_max": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "tests/test_producer_quality.py",
+          "line": 388,
+          "context": "fast_quality_bright_min=m.brightness_mean,\n            fast_quality_bright_max=m.brightness_mean,\n            fast_quality_over_exposed_max=m.over_exposed_frac,"
+        },
+        {
+          "file": "tests/test_producer_quality.py",
+          "line": 406,
+          "context": "fast_quality_bright_min=0.0,\n            fast_quality_bright_max=1.0,\n            fast_quality_over_exposed_max=1.0,"
+        },
+        {
+          "file": "tests/test_producer_quality.py",
+          "line": 422,
+          "context": "fast_quality_bright_min=0.0,\n            fast_quality_bright_max=1.0,\n            fast_quality_over_exposed_max=1.0,"
+        },
+        {
+          "file": "tests/test_producer_quality.py",
+          "line": 432,
+          "context": "fast_quality_bright_min=0.0,\n            fast_quality_bright_max=1.0,\n            fast_quality_over_exposed_max=1.0,"
+        },
+        {
+          "file": "producer/config.py",
+          "line": 140,
+          "context": "fast_quality_bright_min: float = 0.0  # [0..1] mean intensity\n    fast_quality_bright_max: float = 1.0\n    fast_quality_over_exposed_max: float = 1.0  # Fraction of pixels near white"
+        }
+      ],
+      "constraints": [
+        "range_comparison"
+      ]
+    },
+    "fast_quality_over_exposed_max": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "tests/test_producer_quality.py",
+          "line": 389,
+          "context": "fast_quality_bright_max=m.brightness_mean,\n            fast_quality_over_exposed_max=m.over_exposed_frac,\n            fast_quality_under_exposed_max=m.under_exposed_frac,"
+        },
+        {
+          "file": "tests/test_producer_quality.py",
+          "line": 407,
+          "context": "fast_quality_bright_max=1.0,\n            fast_quality_over_exposed_max=1.0,\n            fast_quality_under_exposed_max=1.0,"
+        },
+        {
+          "file": "tests/test_producer_quality.py",
+          "line": 423,
+          "context": "fast_quality_bright_max=1.0,\n            fast_quality_over_exposed_max=1.0,\n            fast_quality_under_exposed_max=1.0,"
+        },
+        {
+          "file": "tests/test_producer_quality.py",
+          "line": 433,
+          "context": "fast_quality_bright_max=1.0,\n            fast_quality_over_exposed_max=1.0,\n            fast_quality_under_exposed_max=1.0,"
+        },
+        {
+          "file": "producer/config.py",
+          "line": 141,
+          "context": "fast_quality_bright_max: float = 1.0\n    fast_quality_over_exposed_max: float = 1.0  # Fraction of pixels near white\n    fast_quality_under_exposed_max: float = 1.0  # Fraction near black"
+        }
+      ],
+      "constraints": [
+        "range_comparison"
+      ]
+    },
+    "fast_quality_under_exposed_max": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "tests/test_producer_quality.py",
+          "line": 390,
+          "context": "fast_quality_over_exposed_max=m.over_exposed_frac,\n            fast_quality_under_exposed_max=m.under_exposed_frac,\n        )"
+        },
+        {
+          "file": "tests/test_producer_quality.py",
+          "line": 408,
+          "context": "fast_quality_over_exposed_max=1.0,\n            fast_quality_under_exposed_max=1.0,\n        )"
+        },
+        {
+          "file": "tests/test_producer_quality.py",
+          "line": 424,
+          "context": "fast_quality_over_exposed_max=1.0,\n            fast_quality_under_exposed_max=1.0,\n        )"
+        },
+        {
+          "file": "tests/test_producer_quality.py",
+          "line": 434,
+          "context": "fast_quality_over_exposed_max=1.0,\n            fast_quality_under_exposed_max=1.0,\n        )"
+        },
+        {
+          "file": "producer/config.py",
+          "line": 142,
+          "context": "fast_quality_over_exposed_max: float = 1.0  # Fraction of pixels near white\n    fast_quality_under_exposed_max: float = 1.0  # Fraction near black"
+        }
+      ],
+      "constraints": [
+        "range_comparison"
+      ]
+    },
+    "fast_quality_bright_target": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "producer/config.py",
+          "line": 145,
+          "context": "# Brightness / exposure tuning\n    fast_quality_bright_target: float = 0.5  # Ideal mid-gray\n    fast_quality_bright_tol: float = 0.3  # How far from target is acceptable"
+        },
+        {
+          "file": "producer/ops_quality_fast.py",
+          "line": 317,
+          "context": "# Brightness score: penalize deviation from target\n        bright_err = abs(bright - cfg.fast_quality_bright_target) / max(\n            cfg.fast_quality_bright_tol, 1e-6"
+        }
+      ],
+      "constraints": []
+    },
+    "fast_quality_bright_tol": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "producer/config.py",
+          "line": 146,
+          "context": "fast_quality_bright_target: float = 0.5  # Ideal mid-gray\n    fast_quality_bright_tol: float = 0.3  # How far from target is acceptable\n    fast_quality_over_threshold: float = 0.94  # > this is \"over"
+        },
+        {
+          "file": "producer/ops_quality_fast.py",
+          "line": 318,
+          "context": "bright_err = abs(bright - cfg.fast_quality_bright_target) / max(\n            cfg.fast_quality_bright_tol, 1e-6\n        )"
+        }
+      ],
+      "constraints": []
+    },
+    "fast_quality_over_threshold": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "producer/config.py",
+          "line": 147,
+          "context": "fast_quality_bright_tol: float = 0.3  # How far from target is acceptable\n    fast_quality_over_threshold: float = 0.94  # > this is \"overexposed\"\n    fast_quality_under_threshold: float = 0.06  # < t"
+        },
+        {
+          "file": "producer/ops_quality_fast.py",
+          "line": 242,
+          "context": "# Exposure fractions\n    over_mask = gray_batch > cfg.fast_quality_over_threshold\n    under_mask = gray_batch < cfg.fast_quality_under_threshold"
+        }
+      ],
+      "constraints": []
+    },
+    "fast_quality_under_threshold": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "producer/config.py",
+          "line": 148,
+          "context": "fast_quality_over_threshold: float = 0.94  # > this is \"overexposed\"\n    fast_quality_under_threshold: float = 0.06  # < this is \"underexposed\""
+        },
+        {
+          "file": "producer/ops_quality_fast.py",
+          "line": 243,
+          "context": "over_mask = gray_batch > cfg.fast_quality_over_threshold\n    under_mask = gray_batch < cfg.fast_quality_under_threshold\n    over_exposed_frac = over_mask.float().mean(dim=(1, 2, 3))  # [N]"
+        }
+      ],
+      "constraints": []
+    },
+    "fast_quality_band_top_frac": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "producer/config.py",
+          "line": 151,
+          "context": "# Central band (character band) vertical fraction\n    fast_quality_band_top_frac: float = 0.30  # Top of band = 30% of H\n    fast_quality_band_bottom_frac: float = 0.70  # Bottom of band = 70% of H"
+        },
+        {
+          "file": "producer/ops_quality_fast.py",
+          "line": 253,
+          "context": "# This captures sharpness where it matters most (character region)\n    top = int(Hq * cfg.fast_quality_band_top_frac)\n    bot = int(Hq * cfg.fast_quality_band_bottom_frac)"
+        }
+      ],
+      "constraints": []
+    },
+    "fast_quality_band_bottom_frac": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "producer/config.py",
+          "line": 152,
+          "context": "fast_quality_band_top_frac: float = 0.30  # Top of band = 30% of H\n    fast_quality_band_bottom_frac: float = 0.70  # Bottom of band = 70% of H"
+        },
+        {
+          "file": "producer/ops_quality_fast.py",
+          "line": 254,
+          "context": "top = int(Hq * cfg.fast_quality_band_top_frac)\n    bot = int(Hq * cfg.fast_quality_band_bottom_frac)\n    band = Gmag[:, :, top:bot, :]  # [N, 1, band_h, Wq]"
+        }
+      ],
+      "constraints": []
+    },
+    "fast_quality_focus_good": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "producer/config.py",
+          "line": 155,
+          "context": "# \"Good\" values for normalization (rough, tune later)\n    fast_quality_focus_good: float = 1.0\n    fast_quality_contrast_good: float = 0.1"
+        },
+        {
+          "file": "producer/ops_quality_fast.py",
+          "line": 312,
+          "context": "# Normalized components for scalar quality_score\n        s_focus = _clamp01(focus / max(cfg.fast_quality_focus_good, 1e-6))\n        s_contrast = _clamp01(contrast / max(cfg.fast_quality_contrast_good,"
+        }
+      ],
+      "constraints": []
+    },
+    "fast_quality_contrast_good": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "producer/config.py",
+          "line": 156,
+          "context": "fast_quality_focus_good: float = 1.0\n    fast_quality_contrast_good: float = 0.1\n    fast_quality_band_edge_good: float = 1.0"
+        },
+        {
+          "file": "producer/ops_quality_fast.py",
+          "line": 313,
+          "context": "s_focus = _clamp01(focus / max(cfg.fast_quality_focus_good, 1e-6))\n        s_contrast = _clamp01(contrast / max(cfg.fast_quality_contrast_good, 1e-6))\n        s_band = _clamp01(band / max(cfg.fast_qua"
+        }
+      ],
+      "constraints": []
+    },
+    "fast_quality_band_edge_good": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "producer/config.py",
+          "line": 157,
+          "context": "fast_quality_contrast_good: float = 0.1\n    fast_quality_band_edge_good: float = 1.0"
+        },
+        {
+          "file": "producer/ops_quality_fast.py",
+          "line": 314,
+          "context": "s_contrast = _clamp01(contrast / max(cfg.fast_quality_contrast_good, 1e-6))\n        s_band = _clamp01(band / max(cfg.fast_quality_band_edge_good, 1e-6))"
+        }
+      ],
+      "constraints": []
+    },
+    "fast_quality_w_focus": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "tests/test_producer_types.py",
+          "line": 582,
+          "context": "quality_weights = (\n            cfg.fast_quality_w_focus\n            + cfg.fast_quality_w_contrast"
+        },
+        {
+          "file": "tests/test_producer_quality.py",
+          "line": 352,
+          "context": "total = (\n            cfg.fast_quality_w_focus\n            + cfg.fast_quality_w_contrast"
+        },
+        {
+          "file": "producer/config.py",
+          "line": 160,
+          "context": "# Weights for scalar quality_score\n    fast_quality_w_focus: float = 0.40\n    fast_quality_w_contrast: float = 0.25"
+        },
+        {
+          "file": "producer/ops_quality_fast.py",
+          "line": 328,
+          "context": "quality_score = (\n            cfg.fast_quality_w_focus * s_focus\n            + cfg.fast_quality_w_contrast * s_contrast"
+        }
+      ],
+      "constraints": []
+    },
+    "fast_quality_w_contrast": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "tests/test_producer_types.py",
+          "line": 583,
+          "context": "cfg.fast_quality_w_focus\n            + cfg.fast_quality_w_contrast\n            + cfg.fast_quality_w_band"
+        },
+        {
+          "file": "tests/test_producer_quality.py",
+          "line": 353,
+          "context": "cfg.fast_quality_w_focus\n            + cfg.fast_quality_w_contrast\n            + cfg.fast_quality_w_band"
+        },
+        {
+          "file": "producer/config.py",
+          "line": 161,
+          "context": "fast_quality_w_focus: float = 0.40\n    fast_quality_w_contrast: float = 0.25\n    fast_quality_w_band: float = 0.15"
+        },
+        {
+          "file": "producer/ops_quality_fast.py",
+          "line": 329,
+          "context": "cfg.fast_quality_w_focus * s_focus\n            + cfg.fast_quality_w_contrast * s_contrast\n            + cfg.fast_quality_w_band * s_band"
+        }
+      ],
+      "constraints": []
+    },
+    "fast_quality_w_band": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "tests/test_producer_types.py",
+          "line": 584,
+          "context": "+ cfg.fast_quality_w_contrast\n            + cfg.fast_quality_w_band\n            + cfg.fast_quality_w_bright"
+        },
+        {
+          "file": "tests/test_producer_quality.py",
+          "line": 354,
+          "context": "+ cfg.fast_quality_w_contrast\n            + cfg.fast_quality_w_band\n            + cfg.fast_quality_w_bright"
+        },
+        {
+          "file": "producer/config.py",
+          "line": 162,
+          "context": "fast_quality_w_contrast: float = 0.25\n    fast_quality_w_band: float = 0.15\n    fast_quality_w_bright: float = 0.15"
+        },
+        {
+          "file": "producer/ops_quality_fast.py",
+          "line": 330,
+          "context": "+ cfg.fast_quality_w_contrast * s_contrast\n            + cfg.fast_quality_w_band * s_band\n            + cfg.fast_quality_w_bright * s_bright"
+        }
+      ],
+      "constraints": []
+    },
+    "fast_quality_w_bright": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "tests/test_producer_types.py",
+          "line": 585,
+          "context": "+ cfg.fast_quality_w_band\n            + cfg.fast_quality_w_bright\n            + cfg.fast_quality_w_exposure"
+        },
+        {
+          "file": "tests/test_producer_quality.py",
+          "line": 355,
+          "context": "+ cfg.fast_quality_w_band\n            + cfg.fast_quality_w_bright\n            + cfg.fast_quality_w_exposure"
+        },
+        {
+          "file": "producer/config.py",
+          "line": 163,
+          "context": "fast_quality_w_band: float = 0.15\n    fast_quality_w_bright: float = 0.15\n    fast_quality_w_exposure: float = 0.05"
+        },
+        {
+          "file": "producer/ops_quality_fast.py",
+          "line": 331,
+          "context": "+ cfg.fast_quality_w_band * s_band\n            + cfg.fast_quality_w_bright * s_bright\n            + cfg.fast_quality_w_exposure * s_exposure"
+        }
+      ],
+      "constraints": []
+    },
+    "fast_quality_w_exposure": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "tests/test_producer_types.py",
+          "line": 586,
+          "context": "+ cfg.fast_quality_w_bright\n            + cfg.fast_quality_w_exposure\n        )"
+        },
+        {
+          "file": "tests/test_producer_quality.py",
+          "line": 356,
+          "context": "+ cfg.fast_quality_w_bright\n            + cfg.fast_quality_w_exposure\n        )"
+        },
+        {
+          "file": "producer/config.py",
+          "line": 164,
+          "context": "fast_quality_w_bright: float = 0.15\n    fast_quality_w_exposure: float = 0.05"
+        },
+        {
+          "file": "producer/ops_quality_fast.py",
+          "line": 332,
+          "context": "+ cfg.fast_quality_w_bright * s_bright\n            + cfg.fast_quality_w_exposure * s_exposure\n        )"
+        }
+      ],
+      "constraints": []
+    },
+    "fast_quality_over_weight": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "producer/config.py",
+          "line": 167,
+          "context": "# Exposure penalty weights\n    fast_quality_over_weight: float = 1.0\n    fast_quality_under_weight: float = 0.5"
+        },
+        {
+          "file": "producer/ops_quality_fast.py",
+          "line": 323,
+          "context": "# Exposure penalty\n        exp_penalty = over * cfg.fast_quality_over_weight + under * cfg.fast_quality_under_weight\n        s_exposure = 1.0 - _clamp01(exp_penalty)"
+        }
+      ],
+      "constraints": []
+    },
+    "fast_quality_under_weight": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "producer/config.py",
+          "line": 168,
+          "context": "fast_quality_over_weight: float = 1.0\n    fast_quality_under_weight: float = 0.5"
+        },
+        {
+          "file": "producer/ops_quality_fast.py",
+          "line": 323,
+          "context": "# Exposure penalty\n        exp_penalty = over * cfg.fast_quality_over_weight + under * cfg.fast_quality_under_weight\n        s_exposure = 1.0 - _clamp01(exp_penalty)"
+        }
+      ],
+      "constraints": []
+    },
+    "buffer_bin_capacity": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "tests/test_producer_buffer.py",
+          "line": 280,
+          "context": "cap = 2\n        cfg = _default_cfg(buffer_bin_capacity=cap, buffer_quality_margin_worst=0.05)\n        buf = IdBufferManager(cfg)"
+        },
+        {
+          "file": "tests/test_producer_buffer.py",
+          "line": 295,
+          "context": "cap = 2\n        cfg = _default_cfg(buffer_bin_capacity=cap, buffer_quality_margin_worst=0.05)\n        buf = IdBufferManager(cfg)"
+        },
+        {
+          "file": "tests/test_producer_buffer.py",
+          "line": 306,
+          "context": "cap = 2\n        cfg = _default_cfg(buffer_bin_capacity=cap, buffer_quality_margin_similar=0.02)\n        buf = IdBufferManager(cfg)"
+        },
+        {
+          "file": "tests/test_producer_buffer.py",
+          "line": 319,
+          "context": "cap = 2\n        cfg = _default_cfg(buffer_bin_capacity=cap, buffer_quality_margin_similar=0.02)\n        buf = IdBufferManager(cfg)"
+        },
+        {
+          "file": "tests/test_producer_buffer.py",
+          "line": 419,
+          "context": "\"\"\"total == quality_drops + ooo_drops + appends + replaces + sim_drops.\"\"\"\n        cfg = _default_cfg(buffer_bin_capacity=4)\n        buf = IdBufferManager(cfg)"
+        }
+      ],
+      "constraints": [
+        "range_comparison"
+      ]
+    },
+    "buffer_bootstrap_k_insertions": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "tests/test_producer_buffer.py",
+          "line": 150,
+          "context": "\"\"\"Quality below threshold \u2192 drop, quality_gate_drops++.\"\"\"\n        cfg = _default_cfg(buffer_min_quality=0.5, buffer_bootstrap_k_insertions=0)\n        buf = IdBufferManager(cfg)"
+        },
+        {
+          "file": "tests/test_producer_buffer.py",
+          "line": 162,
+          "context": "\"\"\"\n        cfg = _default_cfg(buffer_min_quality=0.5, buffer_bootstrap_k_insertions=0)\n        buf = IdBufferManager(cfg)"
+        },
+        {
+          "file": "tests/test_producer_buffer.py",
+          "line": 178,
+          "context": "buffer_bootstrap_discount=0.5,\n            buffer_bootstrap_k_insertions=3,\n        )"
+        },
+        {
+          "file": "tests/test_producer_buffer.py",
+          "line": 190,
+          "context": "buffer_bootstrap_discount=0.5,\n            buffer_bootstrap_k_insertions=2,\n        )"
+        },
+        {
+          "file": "tests/test_producer_buffer.py",
+          "line": 207,
+          "context": "buffer_bootstrap_discount=0.5,\n            buffer_bootstrap_k_insertions=3,\n        )"
+        }
+      ],
+      "constraints": [
+        "range_comparison"
+      ]
+    },
+    "buffer_min_quality": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "tests/test_producer_buffer.py",
+          "line": 150,
+          "context": "\"\"\"Quality below threshold \u2192 drop, quality_gate_drops++.\"\"\"\n        cfg = _default_cfg(buffer_min_quality=0.5, buffer_bootstrap_k_insertions=0)\n        buf = IdBufferManager(cfg)"
+        },
+        {
+          "file": "tests/test_producer_buffer.py",
+          "line": 162,
+          "context": "\"\"\"\n        cfg = _default_cfg(buffer_min_quality=0.5, buffer_bootstrap_k_insertions=0)\n        buf = IdBufferManager(cfg)"
+        },
+        {
+          "file": "tests/test_producer_buffer.py",
+          "line": 176,
+          "context": "cfg = _default_cfg(\n            buffer_min_quality=0.5,\n            buffer_bootstrap_discount=0.5,"
+        },
+        {
+          "file": "tests/test_producer_buffer.py",
+          "line": 188,
+          "context": "cfg = _default_cfg(\n            buffer_min_quality=0.5,\n            buffer_bootstrap_discount=0.5,"
+        },
+        {
+          "file": "tests/test_producer_buffer.py",
+          "line": 205,
+          "context": "cfg = _default_cfg(\n            buffer_min_quality=0.5,\n            buffer_bootstrap_discount=0.5,"
+        }
+      ],
+      "constraints": [
+        "range_comparison"
+      ]
+    },
+    "buffer_bootstrap_discount": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "tests/test_producer_buffer.py",
+          "line": 177,
+          "context": "buffer_min_quality=0.5,\n            buffer_bootstrap_discount=0.5,\n            buffer_bootstrap_k_insertions=3,"
+        },
+        {
+          "file": "tests/test_producer_buffer.py",
+          "line": 189,
+          "context": "buffer_min_quality=0.5,\n            buffer_bootstrap_discount=0.5,\n            buffer_bootstrap_k_insertions=2,"
+        },
+        {
+          "file": "tests/test_producer_buffer.py",
+          "line": 206,
+          "context": "buffer_min_quality=0.5,\n            buffer_bootstrap_discount=0.5,\n            buffer_bootstrap_k_insertions=3,"
+        },
+        {
+          "file": "producer/buffer.py",
+          "line": 66,
+          "context": "if bin is not None and bin.is_bootstrapping(self.cfg.buffer_bootstrap_k_insertions):\n            threshold *= self.cfg.buffer_bootstrap_discount"
+        },
+        {
+          "file": "producer/config.py",
+          "line": 178,
+          "context": "buffer_min_quality: float = 0.25  # Base quality_score threshold (0-1)\n    buffer_bootstrap_discount: float = 0.75  # Multiplier for bootstrap phase (0.25 \u00d7 0.75 = 0.1875)"
+        }
+      ],
+      "constraints": [
+        "range_comparison"
+      ]
+    },
+    "buffer_similarity_threshold": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "producer/buffer.py",
+          "line": 49,
+          "context": "f\"bootstrap_k={cfg.buffer_bootstrap_k_insertions}, \"\n            f\"similarity_threshold={cfg.buffer_similarity_threshold}\"\n        )"
+        },
+        {
+          "file": "producer/buffer.py",
+          "line": 132,
+          "context": "is_novel = most_similar_value < self.cfg.buffer_similarity_threshold"
+        },
+        {
+          "file": "producer/config.py",
+          "line": 181,
+          "context": "# Similarity & diversity (hybrid: pixel SSIM + gradient histogram cosine similarity)\n    buffer_similarity_threshold: float = (\n        0.80  # Combined similarity threshold for \"too similar\" (0-1)"
+        },
+        {
+          "file": "producer/pipeline.py",
+          "line": 262,
+          "context": "\"cfg_buffer_min_quality\": cfg.buffer_min_quality,\n        \"cfg_buffer_similarity_threshold\": cfg.buffer_similarity_threshold,\n    }"
+        }
+      ],
+      "constraints": []
+    },
+    "buffer_novelty_weight_pixel": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "tests/test_producer_types.py",
+          "line": 590,
+          "context": "# Novelty weights sum to 1.0\n        novelty_weights = cfg.buffer_novelty_weight_pixel + cfg.buffer_novelty_weight_feature\n        assert math.isclose(novelty_weights, 1.0, rel_tol=1e-9)"
+        },
+        {
+          "file": "producer/buffer.py",
+          "line": 101,
+          "context": "combined_sim = (\n            self.cfg.buffer_novelty_weight_pixel * pixel_sim\n            + self.cfg.buffer_novelty_weight_feature * feature_sim"
+        },
+        {
+          "file": "producer/config.py",
+          "line": 184,
+          "context": ")\n    buffer_novelty_weight_pixel: float = 0.6  # Weight for pixel similarity (SSIM on thumbnail)\n    buffer_novelty_weight_feature: float = 0.4  # Weight for feature similarity (gradient histogram)"
+        }
+      ],
+      "constraints": []
+    },
+    "buffer_novelty_weight_feature": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "tests/test_producer_types.py",
+          "line": 590,
+          "context": "# Novelty weights sum to 1.0\n        novelty_weights = cfg.buffer_novelty_weight_pixel + cfg.buffer_novelty_weight_feature\n        assert math.isclose(novelty_weights, 1.0, rel_tol=1e-9)"
+        },
+        {
+          "file": "producer/buffer.py",
+          "line": 102,
+          "context": "self.cfg.buffer_novelty_weight_pixel * pixel_sim\n            + self.cfg.buffer_novelty_weight_feature * feature_sim\n        )"
+        },
+        {
+          "file": "producer/config.py",
+          "line": 185,
+          "context": "buffer_novelty_weight_pixel: float = 0.6  # Weight for pixel similarity (SSIM on thumbnail)\n    buffer_novelty_weight_feature: float = 0.4  # Weight for feature similarity (gradient histogram)"
+        }
+      ],
+      "constraints": []
+    },
+    "buffer_quality_margin_similar": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "tests/test_producer_buffer.py",
+          "line": 258,
+          "context": "\"\"\"Not full + similar + quality margin met \u2192 replace.\"\"\"\n        cfg = _default_cfg(buffer_quality_margin_similar=0.02)\n        buf = IdBufferManager(cfg)"
+        },
+        {
+          "file": "tests/test_producer_buffer.py",
+          "line": 269,
+          "context": "\"\"\"Not full + similar + quality margin NOT met \u2192 similarity_drops++.\"\"\"\n        cfg = _default_cfg(buffer_quality_margin_similar=0.02)\n        buf = IdBufferManager(cfg)"
+        },
+        {
+          "file": "tests/test_producer_buffer.py",
+          "line": 306,
+          "context": "cap = 2\n        cfg = _default_cfg(buffer_bin_capacity=cap, buffer_quality_margin_similar=0.02)\n        buf = IdBufferManager(cfg)"
+        },
+        {
+          "file": "tests/test_producer_buffer.py",
+          "line": 319,
+          "context": "cap = 2\n        cfg = _default_cfg(buffer_bin_capacity=cap, buffer_quality_margin_similar=0.02)\n        buf = IdBufferManager(cfg)"
+        },
+        {
+          "file": "producer/buffer.py",
+          "line": 188,
+          "context": "qs_existing = bin.entries[most_similar_idx].quality_score\n                if qs_new > qs_existing + self.cfg.buffer_quality_margin_similar:\n                    return (\"replace\", most_similar_idx)"
+        }
+      ],
+      "constraints": [
+        "range_comparison"
+      ]
+    },
+    "buffer_quality_margin_worst": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "tests/test_producer_buffer.py",
+          "line": 280,
+          "context": "cap = 2\n        cfg = _default_cfg(buffer_bin_capacity=cap, buffer_quality_margin_worst=0.05)\n        buf = IdBufferManager(cfg)"
+        },
+        {
+          "file": "tests/test_producer_buffer.py",
+          "line": 295,
+          "context": "cap = 2\n        cfg = _default_cfg(buffer_bin_capacity=cap, buffer_quality_margin_worst=0.05)\n        buf = IdBufferManager(cfg)"
+        },
+        {
+          "file": "producer/buffer.py",
+          "line": 204,
+          "context": "if qs_new > qs_worst + self.cfg.buffer_quality_margin_worst:\n            return (\"replace\", worst_idx)"
+        },
+        {
+          "file": "producer/config.py",
+          "line": 191,
+          "context": ")\n    buffer_quality_margin_worst: float = (\n        0.05  # Quality improvement needed to replace worst entry (novel case)"
+        }
+      ],
+      "constraints": [
+        "range_comparison"
+      ]
+    },
+    "buffer_band_edge_min": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "tests/test_producer_buffer.py",
+          "line": 73,
+          "context": "def _default_cfg(**overrides) -> ProducerConfig:\n    \"\"\"ProducerConfig with buffer_band_edge_min=0.0 for simpler tests.\"\"\"\n    defaults = {\"buffer_band_edge_min\": 0.0}"
+        },
+        {
+          "file": "tests/test_producer_buffer.py",
+          "line": 74,
+          "context": "\"\"\"ProducerConfig with buffer_band_edge_min=0.0 for simpler tests.\"\"\"\n    defaults = {\"buffer_band_edge_min\": 0.0}\n    defaults.update(overrides)"
+        },
+        {
+          "file": "tests/test_producer_buffer.py",
+          "line": 220,
+          "context": "buffer_min_quality=0.1,\n            buffer_band_edge_min=0.5,\n            buffer_bootstrap_k_insertions=0,"
+        },
+        {
+          "file": "producer/buffer.py",
+          "line": 71,
+          "context": "return roi_fq.metrics.band_edge_mean >= self.cfg.buffer_band_edge_min"
+        },
+        {
+          "file": "producer/config.py",
+          "line": 196,
+          "context": "# Band edge validation (character presence check)\n    buffer_band_edge_min: float = 0.5  # Minimum band_edge_mean for valid character region"
+        }
+      ],
+      "constraints": [
+        "range_comparison"
+      ]
+    },
+    "pipeline_frame_budget_ms": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "producer/config.py",
+          "line": 200,
+          "context": "pipeline_frame_budget_ms: float = 66.0  # Target frame budget (~15 FPS)\n    pipeline_skip_on_no_detections: bool = True  # Skip downstream if no filtered detections"
+        },
+        {
+          "file": "producer/pipeline.py",
+          "line": 325,
+          "context": "f\"TensorRT engine: {cfg.yolo_model_path}, \"\n            f\"Target budget: {cfg.pipeline_frame_budget_ms:.1f}ms\"\n        )"
+        },
+        {
+          "file": "producer/pipeline.py",
+          "line": 696,
+          "context": "\"\"\"\n        if result.total_ms > self.cfg.pipeline_frame_budget_ms:\n            self.stats.frames_over_budget += 1"
+        },
+        {
+          "file": "producer/pipeline.py",
+          "line": 703,
+          "context": "f\"[Frame {result.frame_idx}] Over budget: \"\n                    f\"{result.total_ms:.1f}ms > {self.cfg.pipeline_frame_budget_ms:.1f}ms \"\n                    f\"(det={result.detection_ms:.1f}, trk={resul"
+        }
+      ],
+      "constraints": []
+    },
+    "pipeline_skip_on_no_detections": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "producer/config.py",
+          "line": 201,
+          "context": "pipeline_frame_budget_ms: float = 66.0  # Target frame budget (~15 FPS)\n    pipeline_skip_on_no_detections: bool = True  # Skip downstream if no filtered detections\n    pipeline_skip_on_no_confirmed: "
+        }
+      ],
+      "constraints": []
+    },
+    "pipeline_skip_on_no_confirmed": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "tests/test_producer_pipeline.py",
+          "line": 378,
+          "context": "\"\"\"No confirmed tracks with skip_on_no_confirmed=True -> early exit.\"\"\"\n        cfg = make_config(pipeline_skip_on_no_confirmed=True)\n        pipeline = _build_pipeline(cfg)"
+        },
+        {
+          "file": "producer/config.py",
+          "line": 202,
+          "context": "pipeline_skip_on_no_detections: bool = True  # Skip downstream if no filtered detections\n    pipeline_skip_on_no_confirmed: bool = True  # Skip crop/quality if no confirmed tracks"
+        },
+        {
+          "file": "producer/pipeline.py",
+          "line": 425,
+          "context": "# Early exit: no confirmed tracks\n            if num_confirmed == 0 and self.cfg.pipeline_skip_on_no_confirmed:\n                total_ms = (time.monotonic() - start_time) * 1000"
+        }
+      ],
+      "constraints": []
+    },
+    "pipeline_logging_mode": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "tests/test_producer_types.py",
+          "line": 571,
+          "context": "assert cfg.min_bbox_width == 100\n        assert cfg.pipeline_logging_mode == LoggingMode.PRODUCTION"
+        },
+        {
+          "file": "tests/test_producer_types.py",
+          "line": 624,
+          "context": "monkeypatch.chdir(tmp_path)\n        cfg = load_producer_config(pipeline_logging_mode=\"debug\")\n        assert cfg.pipeline_logging_mode == LoggingMode.DEBUG"
+        },
+        {
+          "file": "tests/test_producer_types.py",
+          "line": 625,
+          "context": "cfg = load_producer_config(pipeline_logging_mode=\"debug\")\n        assert cfg.pipeline_logging_mode == LoggingMode.DEBUG"
+        },
+        {
+          "file": "tests/test_producer_types.py",
+          "line": 630,
+          "context": "monkeypatch.chdir(tmp_path)\n        cfg = load_producer_config(pipeline_logging_mode=\"PRODUCTION\")\n        assert cfg.pipeline_logging_mode == LoggingMode.PRODUCTION"
+        },
+        {
+          "file": "tests/test_producer_types.py",
+          "line": 631,
+          "context": "cfg = load_producer_config(pipeline_logging_mode=\"PRODUCTION\")\n        assert cfg.pipeline_logging_mode == LoggingMode.PRODUCTION"
+        }
+      ],
+      "constraints": [
+        "assertion",
+        "conditional_guard"
+      ]
+    },
+    "logging_queue_size": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "producer/config.py",
+          "line": 207,
+          "context": "pipeline_logging_mode: LoggingMode = LoggingMode.PRODUCTION\n    logging_queue_size: int = 1000  # Max log records buffered in memory (non-blocking)"
+        },
+        {
+          "file": "producer/pipeline.py",
+          "line": 125,
+          "context": "# Create queue for async logging (bounded to prevent OOM)\n    log_queue = queue.Queue(maxsize=cfg.logging_queue_size)"
+        }
+      ],
+      "constraints": []
+    },
+    "pipeline_percentile_window_frames": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "producer/config.py",
+          "line": 212,
+          "context": "# Increase if percentiles are too noisy, decrease for faster response to issues\n    pipeline_percentile_window_frames: int = 150"
+        },
+        {
+          "file": "producer/pipeline.py",
+          "line": 302,
+          "context": "self.stats = PipelineStats()\n        self.stats.set_window_size(cfg.pipeline_percentile_window_frames)"
+        }
+      ],
+      "constraints": []
+    },
+    "production_log_path": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "tests/test_producer_pipeline.py",
+          "line": 640,
+          "context": "pipeline_logging_mode=mode,\n                production_log_path=str(tmp_path / \"prod.jsonl\"),\n                debug_log_path=str(tmp_path / \"debug.jsonl\"),"
+        },
+        {
+          "file": "producer/config.py",
+          "line": 215,
+          "context": "# Structured JSONL output paths (all modes write structured data for ML analysis)\n    production_log_path: str = \"logs/production_metrics.jsonl\"\n    debug_log_path: str = \"logs/debug_metrics.jsonl\""
+        },
+        {
+          "file": "producer/config.py",
+          "line": 286,
+          "context": "log_path_map = {\n        LoggingMode.PRODUCTION: cfg.production_log_path,\n        LoggingMode.DEBUG: cfg.debug_log_path,"
+        },
+        {
+          "file": "producer/pipeline.py",
+          "line": 132,
+          "context": "log_path_map = {\n        LoggingMode.PRODUCTION: cfg.production_log_path,\n        LoggingMode.DEBUG: cfg.debug_log_path,"
+        }
+      ],
+      "constraints": []
+    },
+    "debug_log_path": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "tests/test_producer_pipeline.py",
+          "line": 641,
+          "context": "production_log_path=str(tmp_path / \"prod.jsonl\"),\n                debug_log_path=str(tmp_path / \"debug.jsonl\"),\n                tuning_log_path=str(tmp_path / \"tuning.jsonl\"),"
+        },
+        {
+          "file": "producer/config.py",
+          "line": 216,
+          "context": "production_log_path: str = \"logs/production_metrics.jsonl\"\n    debug_log_path: str = \"logs/debug_metrics.jsonl\"\n    tuning_log_path: str = \"logs/tuning_metrics.jsonl\""
+        },
+        {
+          "file": "producer/config.py",
+          "line": 287,
+          "context": "LoggingMode.PRODUCTION: cfg.production_log_path,\n        LoggingMode.DEBUG: cfg.debug_log_path,\n        LoggingMode.TUNING: cfg.tuning_log_path,"
+        },
+        {
+          "file": "producer/pipeline.py",
+          "line": 133,
+          "context": "LoggingMode.PRODUCTION: cfg.production_log_path,\n        LoggingMode.DEBUG: cfg.debug_log_path,\n        LoggingMode.TUNING: cfg.tuning_log_path,"
+        }
+      ],
+      "constraints": []
+    },
+    "tuning_log_path": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "tests/test_producer_pipeline.py",
+          "line": 642,
+          "context": "debug_log_path=str(tmp_path / \"debug.jsonl\"),\n                tuning_log_path=str(tmp_path / \"tuning.jsonl\"),\n            )"
+        },
+        {
+          "file": "producer/config.py",
+          "line": 217,
+          "context": "debug_log_path: str = \"logs/debug_metrics.jsonl\"\n    tuning_log_path: str = \"logs/tuning_metrics.jsonl\""
+        },
+        {
+          "file": "producer/config.py",
+          "line": 288,
+          "context": "LoggingMode.DEBUG: cfg.debug_log_path,\n        LoggingMode.TUNING: cfg.tuning_log_path,\n    }"
+        },
+        {
+          "file": "producer/pipeline.py",
+          "line": 134,
+          "context": "LoggingMode.DEBUG: cfg.debug_log_path,\n        LoggingMode.TUNING: cfg.tuning_log_path,\n    }"
+        }
+      ],
+      "constraints": []
+    },
+    "production_stats_interval_frames": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "producer/config.py",
+          "line": 220,
+          "context": "# Production mode (minimal logging - errors + periodic stats)\n    production_stats_interval_frames: int = 4500  # Every 5 min @ 15fps\n    production_frame_interval: int = 300  # Log every 300 frames ("
+        },
+        {
+          "file": "producer/pipeline.py",
+          "line": 782,
+          "context": "if mode == LoggingMode.PRODUCTION:\n            interval = self.cfg.production_stats_interval_frames\n        elif mode == LoggingMode.DEBUG:"
+        }
+      ],
+      "constraints": []
+    },
+    "production_frame_interval": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "producer/config.py",
+          "line": 221,
+          "context": "production_stats_interval_frames: int = 4500  # Every 5 min @ 15fps\n    production_frame_interval: int = 300  # Log every 300 frames (~20 sec @ 15fps)"
+        },
+        {
+          "file": "producer/pipeline.py",
+          "line": 723,
+          "context": "frame_interval_map = {\n            LoggingMode.PRODUCTION: self.cfg.production_frame_interval,\n            LoggingMode.DEBUG: self.cfg.debug_frame_interval,"
+        }
+      ],
+      "constraints": []
+    },
+    "debug_frame_interval": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "producer/config.py",
+          "line": 224,
+          "context": "# Debug mode (verbose per-frame logging)\n    debug_frame_interval: int = 1  # Log every frame\n    debug_stats_interval_frames: int = 150  # Every 10 sec"
+        },
+        {
+          "file": "producer/pipeline.py",
+          "line": 724,
+          "context": "LoggingMode.PRODUCTION: self.cfg.production_frame_interval,\n            LoggingMode.DEBUG: self.cfg.debug_frame_interval,\n            LoggingMode.TUNING: self.cfg.tuning_frame_interval,"
+        }
+      ],
+      "constraints": []
+    },
+    "debug_stats_interval_frames": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "producer/config.py",
+          "line": 225,
+          "context": "debug_frame_interval: int = 1  # Log every frame\n    debug_stats_interval_frames: int = 150  # Every 10 sec\n    debug_log_detections: bool = True"
+        },
+        {
+          "file": "producer/pipeline.py",
+          "line": 784,
+          "context": "elif mode == LoggingMode.DEBUG:\n            interval = self.cfg.debug_stats_interval_frames\n        else:"
+        }
+      ],
+      "constraints": []
+    },
+    "debug_log_detections": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "producer/config.py",
+          "line": 226,
+          "context": "debug_stats_interval_frames: int = 150  # Every 10 sec\n    debug_log_detections: bool = True\n    debug_log_tracks: bool = True"
+        }
+      ],
+      "constraints": []
+    },
+    "debug_log_tracks": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "producer/config.py",
+          "line": 227,
+          "context": "debug_log_detections: bool = True\n    debug_log_tracks: bool = True\n    debug_log_quality: bool = True"
+        }
+      ],
+      "constraints": []
+    },
+    "debug_log_quality": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "producer/config.py",
+          "line": 228,
+          "context": "debug_log_tracks: bool = True\n    debug_log_quality: bool = True"
+        }
+      ],
+      "constraints": []
+    },
+    "tuning_frame_interval": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "producer/config.py",
+          "line": 231,
+          "context": "# Tuning mode (full structured JSONL for ML)\n    tuning_frame_interval: int = 1  # Log every frame\n    tuning_stats_interval_frames: int = 300  # Every 20 sec"
+        },
+        {
+          "file": "producer/pipeline.py",
+          "line": 725,
+          "context": "LoggingMode.DEBUG: self.cfg.debug_frame_interval,\n            LoggingMode.TUNING: self.cfg.tuning_frame_interval,\n        }"
+        }
+      ],
+      "constraints": []
+    },
+    "tuning_stats_interval_frames": {
+      "defined_in": "producer/config.py",
+      "used_in": [
+        {
+          "file": "producer/config.py",
+          "line": 232,
+          "context": "tuning_frame_interval: int = 1  # Log every frame\n    tuning_stats_interval_frames: int = 300  # Every 20 sec"
+        }
+      ],
+      "constraints": []
+    }
+  },
+  "total_params": 98,
+  "params_with_constraints": 44
+}

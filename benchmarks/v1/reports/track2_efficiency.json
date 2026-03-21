@@ -1,0 +1,1115 @@
+{
+  "generated_at": "2026-03-05T21:50:06.822398",
+  "ptc_scores": [
+    {
+      "task_id": 1,
+      "agent": "ptc",
+      "metrics": {
+        "total_tool_calls": 19,
+        "total_input_tokens": 4236,
+        "total_output_tokens": 8129,
+        "wall_clock_seconds": 127.29,
+        "tool_breakdown": {
+          "Bash": 1,
+          "mcp__local-ptc__ptc_execute": 15,
+          "mcp__local-ptc__ptc_status": 1,
+          "mcp__local-ptc__ptc_reset_namespace": 1,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "mcp__local-ptc__ptc_execute": 1439,
+          "mcp__local-ptc__ptc_status": 1897,
+          "mcp__local-ptc__ptc_reset_namespace": 45,
+          "Write": 8912
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 2,
+      "agent": "ptc",
+      "metrics": {
+        "total_tool_calls": 4,
+        "total_input_tokens": 2128,
+        "total_output_tokens": 3797,
+        "wall_clock_seconds": 35.84,
+        "tool_breakdown": {
+          "Bash": 1,
+          "mcp__local-ptc__ptc_execute": 2,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "mcp__local-ptc__ptc_execute": 4858,
+          "Write": 5384
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 3,
+      "agent": "ptc",
+      "metrics": {
+        "total_tool_calls": 3,
+        "total_input_tokens": 1251,
+        "total_output_tokens": 544,
+        "wall_clock_seconds": 19.94,
+        "tool_breakdown": {
+          "Bash": 1,
+          "mcp__local-ptc__ptc_execute": 1,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "mcp__local-ptc__ptc_execute": 718,
+          "Write": 1369
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.5
+      },
+      "has_result": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 4,
+      "agent": "ptc",
+      "metrics": {
+        "total_tool_calls": 3,
+        "total_input_tokens": 6116,
+        "total_output_tokens": 7662,
+        "wall_clock_seconds": 79.46,
+        "tool_breakdown": {
+          "Bash": 1,
+          "mcp__local-ptc__ptc_execute": 1,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "mcp__local-ptc__ptc_execute": 10592,
+          "Write": 19966
+        }
+      },
+      "quality_scores": {
+        "accuracy": 0.892,
+        "completeness": 0.867,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 5,
+      "agent": "ptc",
+      "metrics": {
+        "total_tool_calls": 9,
+        "total_input_tokens": 4433,
+        "total_output_tokens": 2261,
+        "wall_clock_seconds": 99.04,
+        "tool_breakdown": {
+          "Bash": 1,
+          "mcp__local-ptc__ptc_execute": 7,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "mcp__local-ptc__ptc_execute": 984,
+          "Write": 2079
+        }
+      },
+      "quality_scores": {
+        "accuracy": 0.846,
+        "completeness": 0.812,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.5
+      },
+      "has_result": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 6,
+      "agent": "ptc",
+      "metrics": {
+        "total_tool_calls": 6,
+        "total_input_tokens": 1843,
+        "total_output_tokens": 4005,
+        "wall_clock_seconds": 49.04,
+        "tool_breakdown": {
+          "Bash": 1,
+          "mcp__local-ptc__ptc_execute": 4,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "mcp__local-ptc__ptc_execute": 3487,
+          "Write": 1988
+        }
+      },
+      "quality_scores": {
+        "accuracy": 0.417,
+        "completeness": 0.343,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 7,
+      "agent": "ptc",
+      "metrics": {
+        "total_tool_calls": 7,
+        "total_input_tokens": 3901,
+        "total_output_tokens": 1980,
+        "wall_clock_seconds": 82.19,
+        "tool_breakdown": {
+          "Bash": 1,
+          "mcp__local-ptc__ptc_execute": 5,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "mcp__local-ptc__ptc_execute": 1090,
+          "Write": 2389
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.5
+      },
+      "has_result": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 8,
+      "agent": "ptc",
+      "metrics": {
+        "total_tool_calls": 3,
+        "total_input_tokens": 150,
+        "total_output_tokens": 89,
+        "wall_clock_seconds": 9.46,
+        "tool_breakdown": {
+          "Bash": 1,
+          "mcp__local-ptc__ptc_execute": 1,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "mcp__local-ptc__ptc_execute": 57,
+          "Write": 210
+        }
+      },
+      "quality_scores": {
+        "accuracy": 0.997,
+        "completeness": 0.996,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 9,
+      "agent": "ptc",
+      "metrics": {
+        "total_tool_calls": 3,
+        "total_input_tokens": 438,
+        "total_output_tokens": 311,
+        "wall_clock_seconds": 11.31,
+        "tool_breakdown": {
+          "Bash": 1,
+          "mcp__local-ptc__ptc_execute": 1,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "mcp__local-ptc__ptc_execute": 365,
+          "Write": 789
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 10,
+      "agent": "ptc",
+      "metrics": {
+        "total_tool_calls": 5,
+        "total_input_tokens": 1998,
+        "total_output_tokens": 1189,
+        "wall_clock_seconds": 40.09,
+        "tool_breakdown": {
+          "Bash": 1,
+          "mcp__local-ptc__ptc_execute": 3,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "mcp__local-ptc__ptc_execute": 771,
+          "Write": 2359
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 11,
+      "agent": "ptc",
+      "metrics": {
+        "total_tool_calls": 5,
+        "total_input_tokens": 1501,
+        "total_output_tokens": 2717,
+        "wall_clock_seconds": 49.28,
+        "tool_breakdown": {
+          "Bash": 2,
+          "mcp__local-ptc__ptc_execute": 1,
+          "Write": 1,
+          "Task": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 584,
+          "mcp__local-ptc__ptc_execute": 1393,
+          "Write": 2420,
+          "Task": 5894
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "python_escape_detected": false
+    }
+  ],
+  "traditional_scores": [
+    {
+      "task_id": 1,
+      "agent": "traditional",
+      "metrics": {
+        "total_tool_calls": 3,
+        "total_input_tokens": 2282,
+        "total_output_tokens": 5681,
+        "wall_clock_seconds": 25.99,
+        "tool_breakdown": {
+          "Bash": 1,
+          "Read": 1,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "Read": 13713,
+          "Write": 8922
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 2,
+      "agent": "traditional",
+      "metrics": {
+        "total_tool_calls": 19,
+        "total_input_tokens": 1796,
+        "total_output_tokens": 34253,
+        "wall_clock_seconds": 44.49,
+        "tool_breakdown": {
+          "Bash": 1,
+          "Grep": 3,
+          "Read": 12,
+          "Glob": 2,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "Grep": 896,
+          "Read": 10632,
+          "Glob": 639,
+          "Write": 5394
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 3,
+      "agent": "traditional",
+      "metrics": {
+        "total_tool_calls": 4,
+        "total_input_tokens": 515,
+        "total_output_tokens": 642,
+        "wall_clock_seconds": 9.25,
+        "tool_breakdown": {
+          "Bash": 1,
+          "Grep": 2,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "Grep": 440,
+          "Write": 1603
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.5
+      },
+      "has_result": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 4,
+      "agent": "traditional",
+      "metrics": {
+        "total_tool_calls": 4,
+        "total_input_tokens": 5700,
+        "total_output_tokens": 7183,
+        "wall_clock_seconds": 63.71,
+        "tool_breakdown": {
+          "Bash": 1,
+          "Grep": 2,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "Grep": 3160,
+          "Write": 22326
+        }
+      },
+      "quality_scores": {
+        "accuracy": 0.94,
+        "completeness": 0.925,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 5,
+      "agent": "traditional",
+      "metrics": {
+        "total_tool_calls": 18,
+        "total_input_tokens": 1076,
+        "total_output_tokens": 2078,
+        "wall_clock_seconds": 37.59,
+        "tool_breakdown": {
+          "Bash": 1,
+          "Glob": 3,
+          "Grep": 13,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "Glob": 1461,
+          "Grep": 137,
+          "Write": 2089
+        }
+      },
+      "quality_scores": {
+        "accuracy": 0.769,
+        "completeness": 0.722,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.5
+      },
+      "has_result": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 6,
+      "agent": "traditional",
+      "metrics": {
+        "total_tool_calls": 17,
+        "total_input_tokens": 1383,
+        "total_output_tokens": 13789,
+        "wall_clock_seconds": 40.59,
+        "tool_breakdown": {
+          "Bash": 1,
+          "Read": 8,
+          "Grep": 7,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "Read": 5825,
+          "Grep": 729,
+          "Write": 3382
+        }
+      },
+      "quality_scores": {
+        "accuracy": 0.417,
+        "completeness": 0.343,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 7,
+      "agent": "traditional",
+      "metrics": {
+        "total_tool_calls": 13,
+        "total_input_tokens": 1302,
+        "total_output_tokens": 16801,
+        "wall_clock_seconds": 51.67,
+        "tool_breakdown": {
+          "Bash": 10,
+          "Glob": 1,
+          "Grep": 1,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 1667,
+          "Glob": 8346,
+          "Grep": 39774,
+          "Write": 2446
+        }
+      },
+      "quality_scores": {
+        "accuracy": 0.931,
+        "completeness": 0.915,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.5
+      },
+      "has_result": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 8,
+      "agent": "traditional",
+      "metrics": {
+        "total_tool_calls": 3,
+        "total_input_tokens": 120,
+        "total_output_tokens": 120,
+        "wall_clock_seconds": 7.14,
+        "tool_breakdown": {
+          "Bash": 2,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 132,
+          "Write": 220
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 9,
+      "agent": "traditional",
+      "metrics": {
+        "total_tool_calls": 4,
+        "total_input_tokens": 317,
+        "total_output_tokens": 644,
+        "wall_clock_seconds": 11.63,
+        "tool_breakdown": {
+          "Bash": 2,
+          "Glob": 1,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 469,
+          "Glob": 850,
+          "Write": 799
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 10,
+      "agent": "traditional",
+      "metrics": {
+        "total_tool_calls": 4,
+        "total_input_tokens": 367,
+        "total_output_tokens": 1975,
+        "wall_clock_seconds": 11.32,
+        "tool_breakdown": {
+          "Bash": 1,
+          "Grep": 2,
+          "Write": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 95,
+          "Grep": 3390,
+          "Write": 1035
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "python_escape_detected": false
+    },
+    {
+      "task_id": 11,
+      "agent": "traditional",
+      "metrics": {
+        "total_tool_calls": 6,
+        "total_input_tokens": 1286,
+        "total_output_tokens": 2480,
+        "wall_clock_seconds": 46.39,
+        "tool_breakdown": {
+          "Bash": 4,
+          "Write": 1,
+          "Task": 1
+        },
+        "per_tool_output_sizes": {
+          "Bash": 804,
+          "Write": 2426,
+          "Task": 4284
+        }
+      },
+      "quality_scores": {
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "structural_fidelity": 1.0,
+        "synthesis_depth": 0.0
+      },
+      "has_result": true,
+      "python_escape_detected": false
+    }
+  ],
+  "comparisons": [
+    {
+      "task_id": 1,
+      "context_tokens": {
+        "ptc": 0.411,
+        "traditional": 0.589,
+        "ptc_raw": 8129,
+        "trad_raw": 5681
+      },
+      "tool_calls": {
+        "ptc": 0.136,
+        "traditional": 0.864,
+        "ptc_raw": 19,
+        "trad_raw": 3
+      },
+      "wall_clock": {
+        "ptc": 0.17,
+        "traditional": 0.83,
+        "ptc_raw": 127.29,
+        "trad_raw": 25.99
+      },
+      "accuracy": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "completeness": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "structural_fidelity": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "synthesis_depth": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "composite": {
+        "ptc": 0.633,
+        "traditional": 0.817,
+        "winner": "traditional"
+      }
+    },
+    {
+      "task_id": 2,
+      "context_tokens": {
+        "ptc": 0.9,
+        "traditional": 0.1,
+        "ptc_raw": 3797,
+        "trad_raw": 34253
+      },
+      "tool_calls": {
+        "ptc": 0.826,
+        "traditional": 0.174,
+        "ptc_raw": 4,
+        "trad_raw": 19
+      },
+      "wall_clock": {
+        "ptc": 0.554,
+        "traditional": 0.446,
+        "ptc_raw": 35.84,
+        "trad_raw": 44.49
+      },
+      "accuracy": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "completeness": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "structural_fidelity": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "synthesis_depth": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "composite": {
+        "ptc": 0.863,
+        "traditional": 0.587,
+        "winner": "ptc"
+      }
+    },
+    {
+      "task_id": 3,
+      "context_tokens": {
+        "ptc": 0.541,
+        "traditional": 0.459,
+        "ptc_raw": 544,
+        "trad_raw": 642
+      },
+      "tool_calls": {
+        "ptc": 0.571,
+        "traditional": 0.429,
+        "ptc_raw": 3,
+        "trad_raw": 4
+      },
+      "wall_clock": {
+        "ptc": 0.317,
+        "traditional": 0.683,
+        "ptc_raw": 19.94,
+        "trad_raw": 9.25
+      },
+      "accuracy": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "completeness": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "structural_fidelity": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "synthesis_depth": {
+        "ptc": 0.5,
+        "traditional": 0.5
+      },
+      "composite": {
+        "ptc": 0.749,
+        "traditional": 0.751,
+        "winner": "traditional"
+      }
+    },
+    {
+      "task_id": 4,
+      "context_tokens": {
+        "ptc": 0.484,
+        "traditional": 0.516,
+        "ptc_raw": 7662,
+        "trad_raw": 7183
+      },
+      "tool_calls": {
+        "ptc": 0.571,
+        "traditional": 0.429,
+        "ptc_raw": 3,
+        "trad_raw": 4
+      },
+      "wall_clock": {
+        "ptc": 0.445,
+        "traditional": 0.555,
+        "ptc_raw": 79.46,
+        "trad_raw": 63.71
+      },
+      "accuracy": {
+        "ptc": 0.892,
+        "traditional": 0.94
+      },
+      "completeness": {
+        "ptc": 0.867,
+        "traditional": 0.925
+      },
+      "structural_fidelity": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "synthesis_depth": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "composite": {
+        "ptc": 0.676,
+        "traditional": 0.701,
+        "winner": "traditional"
+      }
+    },
+    {
+      "task_id": 5,
+      "context_tokens": {
+        "ptc": 0.479,
+        "traditional": 0.521,
+        "ptc_raw": 2261,
+        "trad_raw": 2078
+      },
+      "tool_calls": {
+        "ptc": 0.667,
+        "traditional": 0.333,
+        "ptc_raw": 9,
+        "trad_raw": 18
+      },
+      "wall_clock": {
+        "ptc": 0.275,
+        "traditional": 0.725,
+        "ptc_raw": 99.04,
+        "trad_raw": 37.59
+      },
+      "accuracy": {
+        "ptc": 0.846,
+        "traditional": 0.769
+      },
+      "completeness": {
+        "ptc": 0.812,
+        "traditional": 0.722
+      },
+      "structural_fidelity": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "synthesis_depth": {
+        "ptc": 0.5,
+        "traditional": 0.5
+      },
+      "composite": {
+        "ptc": 0.672,
+        "traditional": 0.662,
+        "winner": "ptc"
+      }
+    },
+    {
+      "task_id": 6,
+      "context_tokens": {
+        "ptc": 0.775,
+        "traditional": 0.225,
+        "ptc_raw": 4005,
+        "trad_raw": 13789
+      },
+      "tool_calls": {
+        "ptc": 0.739,
+        "traditional": 0.261,
+        "ptc_raw": 6,
+        "trad_raw": 17
+      },
+      "wall_clock": {
+        "ptc": 0.453,
+        "traditional": 0.547,
+        "ptc_raw": 49.04,
+        "trad_raw": 40.59
+      },
+      "accuracy": {
+        "ptc": 0.417,
+        "traditional": 0.417
+      },
+      "completeness": {
+        "ptc": 0.343,
+        "traditional": 0.343
+      },
+      "structural_fidelity": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "synthesis_depth": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "composite": {
+        "ptc": 0.569,
+        "traditional": 0.393,
+        "winner": "ptc"
+      }
+    },
+    {
+      "task_id": 7,
+      "context_tokens": {
+        "ptc": 0.895,
+        "traditional": 0.105,
+        "ptc_raw": 1980,
+        "trad_raw": 16801
+      },
+      "tool_calls": {
+        "ptc": 0.65,
+        "traditional": 0.35,
+        "ptc_raw": 7,
+        "trad_raw": 13
+      },
+      "wall_clock": {
+        "ptc": 0.386,
+        "traditional": 0.614,
+        "ptc_raw": 82.19,
+        "trad_raw": 51.67
+      },
+      "accuracy": {
+        "ptc": 1.0,
+        "traditional": 0.931
+      },
+      "completeness": {
+        "ptc": 1.0,
+        "traditional": 0.915
+      },
+      "structural_fidelity": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "synthesis_depth": {
+        "ptc": 0.5,
+        "traditional": 0.5
+      },
+      "composite": {
+        "ptc": 0.852,
+        "traditional": 0.618,
+        "winner": "ptc"
+      }
+    },
+    {
+      "task_id": 8,
+      "context_tokens": {
+        "ptc": 0.574,
+        "traditional": 0.426,
+        "ptc_raw": 89,
+        "trad_raw": 120
+      },
+      "tool_calls": {
+        "ptc": 0.5,
+        "traditional": 0.5,
+        "ptc_raw": 3,
+        "trad_raw": 3
+      },
+      "wall_clock": {
+        "ptc": 0.43,
+        "traditional": 0.57,
+        "ptc_raw": 9.46,
+        "trad_raw": 7.14
+      },
+      "accuracy": {
+        "ptc": 0.997,
+        "traditional": 1.0
+      },
+      "completeness": {
+        "ptc": 0.996,
+        "traditional": 1.0
+      },
+      "structural_fidelity": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "synthesis_depth": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "composite": {
+        "ptc": 0.735,
+        "traditional": 0.714,
+        "winner": "ptc"
+      }
+    },
+    {
+      "task_id": 9,
+      "context_tokens": {
+        "ptc": 0.674,
+        "traditional": 0.326,
+        "ptc_raw": 311,
+        "trad_raw": 644
+      },
+      "tool_calls": {
+        "ptc": 0.571,
+        "traditional": 0.429,
+        "ptc_raw": 3,
+        "trad_raw": 4
+      },
+      "wall_clock": {
+        "ptc": 0.507,
+        "traditional": 0.493,
+        "ptc_raw": 11.31,
+        "trad_raw": 11.63
+      },
+      "accuracy": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "completeness": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "structural_fidelity": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "synthesis_depth": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "composite": {
+        "ptc": 0.776,
+        "traditional": 0.674,
+        "winner": "ptc"
+      }
+    },
+    {
+      "task_id": 10,
+      "context_tokens": {
+        "ptc": 0.624,
+        "traditional": 0.376,
+        "ptc_raw": 1189,
+        "trad_raw": 1975
+      },
+      "tool_calls": {
+        "ptc": 0.444,
+        "traditional": 0.556,
+        "ptc_raw": 5,
+        "trad_raw": 4
+      },
+      "wall_clock": {
+        "ptc": 0.22,
+        "traditional": 0.78,
+        "ptc_raw": 40.09,
+        "trad_raw": 11.32
+      },
+      "accuracy": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "completeness": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "structural_fidelity": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "synthesis_depth": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "composite": {
+        "ptc": 0.722,
+        "traditional": 0.728,
+        "winner": "traditional"
+      }
+    },
+    {
+      "task_id": 11,
+      "context_tokens": {
+        "ptc": 0.477,
+        "traditional": 0.523,
+        "ptc_raw": 2717,
+        "trad_raw": 2480
+      },
+      "tool_calls": {
+        "ptc": 0.545,
+        "traditional": 0.455,
+        "ptc_raw": 5,
+        "trad_raw": 6
+      },
+      "wall_clock": {
+        "ptc": 0.485,
+        "traditional": 0.515,
+        "ptc_raw": 49.28,
+        "trad_raw": 46.39
+      },
+      "accuracy": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "completeness": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "structural_fidelity": {
+        "ptc": 1.0,
+        "traditional": 1.0
+      },
+      "synthesis_depth": {
+        "ptc": 0.0,
+        "traditional": 0.0
+      },
+      "composite": {
+        "ptc": 0.722,
+        "traditional": 0.728,
+        "winner": "traditional"
+      }
+    }
+  ],
+  "diagnostics": {
+    "ptc": {
+      "context_buildup_final": 36351,
+      "filter_before_return_ratio": 0.773,
+      "error_count": 0,
+      "total_calls": 69
+    },
+    "traditional": {
+      "context_buildup_final": 89308,
+      "filter_before_return_ratio": 0.182,
+      "error_count": 0,
+      "total_calls": 97
+    }
+  }
+}

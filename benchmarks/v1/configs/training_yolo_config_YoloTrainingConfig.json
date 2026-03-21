@@ -1,0 +1,327 @@
+{
+  "source_file": "training/yolo/config.py",
+  "class_name": "YoloTrainingConfig",
+  "field_count": 64,
+  "fields": [
+    {
+      "name": "data_yaml",
+      "type": "str",
+      "default": "'training/yolo/data.yaml'"
+    },
+    {
+      "name": "checkpoint_path",
+      "type": "str",
+      "default": "'models/yolov11m-lpr-base.pt'"
+    },
+    {
+      "name": "project_dir",
+      "type": "str",
+      "default": "'runs/yolo-lpr'"
+    },
+    {
+      "name": "run_name",
+      "type": "str",
+      "default": "'lpr-finetune'"
+    },
+    {
+      "name": "epochs",
+      "type": "int",
+      "default": "100"
+    },
+    {
+      "name": "batch_size",
+      "type": "int",
+      "default": "-1"
+    },
+    {
+      "name": "imgsz",
+      "type": "int",
+      "default": "640"
+    },
+    {
+      "name": "device",
+      "type": "str",
+      "default": "'cuda'"
+    },
+    {
+      "name": "optimizer",
+      "type": "str",
+      "default": "'AdamW'"
+    },
+    {
+      "name": "lr0",
+      "type": "float",
+      "default": "0.001"
+    },
+    {
+      "name": "lrf",
+      "type": "float",
+      "default": "0.01"
+    },
+    {
+      "name": "warmup_epochs",
+      "type": "float",
+      "default": "5.0"
+    },
+    {
+      "name": "patience",
+      "type": "int",
+      "default": "30"
+    },
+    {
+      "name": "weight_decay",
+      "type": "float",
+      "default": "0.0005"
+    },
+    {
+      "name": "cos_lr",
+      "type": "bool",
+      "default": "True"
+    },
+    {
+      "name": "seed",
+      "type": "int",
+      "default": "42"
+    },
+    {
+      "name": "workers",
+      "type": "int",
+      "default": "8"
+    },
+    {
+      "name": "warm_end",
+      "type": "float",
+      "default": "0.15"
+    },
+    {
+      "name": "peak_start",
+      "type": "float",
+      "default": "0.4"
+    },
+    {
+      "name": "refine_start",
+      "type": "float",
+      "default": "0.75"
+    },
+    {
+      "name": "refine_floor",
+      "type": "float",
+      "default": "0.5"
+    },
+    {
+      "name": "warm_aug",
+      "type": "dict[str, float]",
+      "default": "field(default_factory=_default_warm_aug)"
+    },
+    {
+      "name": "ramp_aug",
+      "type": "dict[str, float]",
+      "default": "field(default_factory=_default_ramp_aug)"
+    },
+    {
+      "name": "refine_aug",
+      "type": "dict[str, float]",
+      "default": "field(default_factory=_default_refine_aug)"
+    },
+    {
+      "name": "drone_aug_enabled",
+      "type": "bool",
+      "default": "True"
+    },
+    {
+      "name": "drone_affine_shear_x",
+      "type": "tuple[int, int]",
+      "default": "(-15, 15)"
+    },
+    {
+      "name": "drone_affine_shear_y",
+      "type": "tuple[int, int]",
+      "default": "(-25, 25)"
+    },
+    {
+      "name": "drone_affine_rotate",
+      "type": "tuple[int, int]",
+      "default": "(-15, 15)"
+    },
+    {
+      "name": "drone_affine_prob",
+      "type": "float",
+      "default": "0.7"
+    },
+    {
+      "name": "drone_perspective_limit",
+      "type": "float",
+      "default": "0.2"
+    },
+    {
+      "name": "drone_perspective_prob",
+      "type": "float",
+      "default": "0.5"
+    },
+    {
+      "name": "drone_scale_limit",
+      "type": "float",
+      "default": "0.4"
+    },
+    {
+      "name": "drone_scale_prob",
+      "type": "float",
+      "default": "0.4"
+    },
+    {
+      "name": "drone_occlusion_max_holes",
+      "type": "int",
+      "default": "2"
+    },
+    {
+      "name": "drone_occlusion_max_h_frac",
+      "type": "float",
+      "default": "0.15"
+    },
+    {
+      "name": "drone_occlusion_max_w_frac",
+      "type": "float",
+      "default": "0.25"
+    },
+    {
+      "name": "drone_occlusion_prob",
+      "type": "float",
+      "default": "0.25"
+    },
+    {
+      "name": "drone_distortion_limit",
+      "type": "float",
+      "default": "0.3"
+    },
+    {
+      "name": "drone_distortion_prob",
+      "type": "float",
+      "default": "0.3"
+    },
+    {
+      "name": "drone_motion_blur_limit",
+      "type": "int",
+      "default": "7"
+    },
+    {
+      "name": "drone_motion_blur_prob",
+      "type": "float",
+      "default": "0.3"
+    },
+    {
+      "name": "drone_defocus_radius",
+      "type": "tuple[int, int]",
+      "default": "(3, 7)"
+    },
+    {
+      "name": "drone_defocus_prob",
+      "type": "float",
+      "default": "0.2"
+    },
+    {
+      "name": "drone_noise_var_limit",
+      "type": "tuple[float, float]",
+      "default": "(10.0, 50.0)"
+    },
+    {
+      "name": "drone_noise_prob",
+      "type": "float",
+      "default": "0.3"
+    },
+    {
+      "name": "drone_compression_quality",
+      "type": "tuple[int, int]",
+      "default": "(40, 85)"
+    },
+    {
+      "name": "drone_compression_prob",
+      "type": "float",
+      "default": "0.4"
+    },
+    {
+      "name": "drone_fog_coef",
+      "type": "tuple[float, float]",
+      "default": "(0.1, 0.3)"
+    },
+    {
+      "name": "drone_fog_prob",
+      "type": "float",
+      "default": "0.15"
+    },
+    {
+      "name": "drone_brightness_limit",
+      "type": "float",
+      "default": "0.3"
+    },
+    {
+      "name": "drone_brightness_prob",
+      "type": "float",
+      "default": "0.4"
+    },
+    {
+      "name": "mining_enabled",
+      "type": "bool",
+      "default": "True"
+    },
+    {
+      "name": "mining_min_epoch",
+      "type": "int",
+      "default": "15"
+    },
+    {
+      "name": "mining_interval",
+      "type": "int",
+      "default": "5"
+    },
+    {
+      "name": "mining_top_fraction",
+      "type": "float",
+      "default": "0.1"
+    },
+    {
+      "name": "mining_oversample_factor",
+      "type": "float",
+      "default": "3.0"
+    },
+    {
+      "name": "freeze_backbone",
+      "type": "bool",
+      "default": "True"
+    },
+    {
+      "name": "freeze_layers",
+      "type": "int",
+      "default": "10"
+    },
+    {
+      "name": "freeze_epochs",
+      "type": "int",
+      "default": "15"
+    },
+    {
+      "name": "wandb_enabled",
+      "type": "bool",
+      "default": "True"
+    },
+    {
+      "name": "wandb_project",
+      "type": "str",
+      "default": "'yolo-lpr-training'"
+    },
+    {
+      "name": "export_onnx",
+      "type": "bool",
+      "default": "True"
+    },
+    {
+      "name": "export_trt",
+      "type": "bool",
+      "default": "True"
+    },
+    {
+      "name": "export_half",
+      "type": "bool",
+      "default": "True"
+    }
+  ]
+}

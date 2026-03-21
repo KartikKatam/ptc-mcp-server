@@ -1,0 +1,798 @@
+{
+  "validation_rules": [
+    {
+      "file": "common/geometry.py",
+      "function": "order_keypoints_by_angle",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "'Expected exactly 4 keypoints'",
+      "line": 22
+    },
+    {
+      "file": "training/dataset.py",
+      "function": "generate_heatmap_target",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'sigma must be positive, got {sigma}'",
+      "line": 140
+    },
+    {
+      "file": "training/model.py",
+      "function": "_init_weights",
+      "condition": "self.heatmap_head.bias is not None",
+      "exception_class": "AssertionError",
+      "message": null,
+      "line": 136
+    },
+    {
+      "file": "training/model.py",
+      "function": "_init_weights",
+      "condition": "self.offset_head.bias is not None",
+      "exception_class": "AssertionError",
+      "message": null,
+      "line": 141
+    },
+    {
+      "file": "training/train.py",
+      "function": "train",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "msg",
+      "line": 511
+    },
+    {
+      "file": "training/efficientnet_b3/model.py",
+      "function": "_init_weights",
+      "condition": "self.heatmap_head.bias is not None",
+      "exception_class": "AssertionError",
+      "message": null,
+      "line": 99
+    },
+    {
+      "file": "training/efficientnet_b3/model.py",
+      "function": "_init_weights",
+      "condition": "self.offset_head.bias is not None",
+      "exception_class": "AssertionError",
+      "message": null,
+      "line": 104
+    },
+    {
+      "file": "training/efficientnet_b3/train.py",
+      "function": "train",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "msg",
+      "line": 511
+    },
+    {
+      "file": "training/regression/model.py",
+      "function": "_init_weights",
+      "condition": "self.attention_head.bias is not None",
+      "exception_class": "AssertionError",
+      "message": null,
+      "line": 123
+    },
+    {
+      "file": "training/regression/train_ema.py",
+      "function": "train",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "msg",
+      "line": 469
+    },
+    {
+      "file": "training/regression/train_progressive.py",
+      "function": "train_progressive",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "msg",
+      "line": 182
+    },
+    {
+      "file": "training/regression/train.py",
+      "function": "train",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "msg",
+      "line": 453
+    },
+    {
+      "file": "training/regression/variance/model.py",
+      "function": "_init_weights",
+      "condition": "self.attention_head.bias is not None",
+      "exception_class": "AssertionError",
+      "message": null,
+      "line": 118
+    },
+    {
+      "file": "training/regression/variance/model.py",
+      "function": "_init_weights",
+      "condition": "self.variance_head.bias is not None",
+      "exception_class": "AssertionError",
+      "message": null,
+      "line": 123
+    },
+    {
+      "file": "training/regression/variance/train.py",
+      "function": "train",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "msg",
+      "line": 407
+    },
+    {
+      "file": "training/regression/production/model.py",
+      "function": "_init_weights",
+      "condition": "self.attention_head.bias is not None",
+      "exception_class": "AssertionError",
+      "message": null,
+      "line": 147
+    },
+    {
+      "file": "training/regression/production/model.py",
+      "function": "_init_weights",
+      "condition": "self.variance_head.bias is not None",
+      "exception_class": "AssertionError",
+      "message": null,
+      "line": 152
+    },
+    {
+      "file": "training/regression/production/model.py",
+      "function": "_encode_decode",
+      "condition": "s0 is not None",
+      "exception_class": "AssertionError",
+      "message": null,
+      "line": 177
+    },
+    {
+      "file": "training/regression/production/train.py",
+      "function": "train",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "msg",
+      "line": 610
+    },
+    {
+      "file": "training/regression/stride2/model.py",
+      "function": "_init_weights",
+      "condition": "self.attention_head.bias is not None",
+      "exception_class": "AssertionError",
+      "message": null,
+      "line": 134
+    },
+    {
+      "file": "training/regression/stride2/run.py",
+      "function": "train_stride2",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "msg",
+      "line": 79
+    },
+    {
+      "file": "training/yolo/setup_checkpoint.py",
+      "function": "validate_checkpoint",
+      "condition": "len(names) == 1",
+      "exception_class": "AssertionError",
+      "message": "f'Expected 1 class, got {len(names)}: {names}'",
+      "line": 58
+    },
+    {
+      "file": "training/yolo/setup_checkpoint.py",
+      "function": "validate_checkpoint",
+      "condition": "'license' in class_name or 'plate' in class_name",
+      "exception_class": "AssertionError",
+      "message": "f\"Expected class name containing 'license' or 'plate', got '{names[0]}'\"",
+      "line": 61
+    },
+    {
+      "file": "scripts/sweep_photometric_parseq.py",
+      "function": "main",
+      "condition": "geom_result is not None",
+      "exception_class": "AssertionError",
+      "message": null,
+      "line": 174
+    },
+    {
+      "file": "scripts/sweep_photometric_parseq.py",
+      "function": "main",
+      "condition": "planner_result is not None",
+      "exception_class": "AssertionError",
+      "message": null,
+      "line": 229
+    },
+    {
+      "file": "scripts/run_golden_comparison_grid.py",
+      "function": "main",
+      "condition": "result is not None",
+      "exception_class": "AssertionError",
+      "message": null,
+      "line": 262
+    },
+    {
+      "file": "scripts/export_parseq_trt.py",
+      "function": "extract_vocab",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f\"Expected EOS token '[E]' or '<eos>' at index 0, got '{vocab[0]}'. Tokenizer layout may have changed.\"",
+      "line": 122
+    },
+    {
+      "file": "scripts/export_parseq_trt.py",
+      "function": "extract_vocab",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'Expected 95 vocab entries (charset + EOS), got {len(vocab)}. Full _itos length: {len(full_itos)}'",
+      "line": 127
+    },
+    {
+      "file": "scripts/export_parseq_trt.py",
+      "function": "verify_engine",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'Vocab size mismatch: engine outputs {out_vocab} classes, vocab file has {vocab_size} entries'",
+      "line": 325
+    },
+    {
+      "file": "scripts/export_parseq_trt.py",
+      "function": "verify_engine",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "'Engine output contains NaN (batch=1)'",
+      "line": 333
+    },
+    {
+      "file": "scripts/export_parseq_trt.py",
+      "function": "verify_engine",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "'Engine output contains Inf (batch=1)'",
+      "line": 335
+    },
+    {
+      "file": "scripts/export_parseq_trt.py",
+      "function": "verify_engine",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "'Engine output contains NaN (batch=12)'",
+      "line": 344
+    },
+    {
+      "file": "scripts/export_parseq_trt.py",
+      "function": "verify_engine",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "'Engine output contains Inf (batch=12)'",
+      "line": 346
+    },
+    {
+      "file": "scripts/export_parseq_trt.py",
+      "function": "verify_engine",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'Engine appears to ignore input: zeros vs random max_diff={max_diff:.2e}. This usually means FP16 LayerNorm overflow \u2014 re-export with opset >= 17.'",
+      "line": 355
+    },
+    {
+      "file": "consumer/config.py",
+      "function": "__post_init__",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'canonical_crop_width must be divisible by 8 (for 4\u00d78 local contrast grid), got {self.canonical_crop_width}'",
+      "line": 443
+    },
+    {
+      "file": "consumer/config.py",
+      "function": "__post_init__",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'canonical_crop_height must be divisible by 4 (for 4\u00d78 local contrast grid), got {self.canonical_crop_height}'",
+      "line": 448
+    },
+    {
+      "file": "consumer/config.py",
+      "function": "__post_init__",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'flat_region_var_threshold must be >= 0.0, got {self.flat_region_var_threshold}'",
+      "line": 455
+    },
+    {
+      "file": "consumer/config.py",
+      "function": "__post_init__",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'flat_region_min_pixels must be >= 0, got {self.flat_region_min_pixels}'",
+      "line": 460
+    },
+    {
+      "file": "consumer/config.py",
+      "function": "__post_init__",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'luminance thresholds must satisfy 0 <= black < white <= 255, got black={self.luminance_black_threshold}, white={self.luminance_white_threshold}'",
+      "line": 465
+    },
+    {
+      "file": "consumer/config.py",
+      "function": "__post_init__",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'tenengrad_floor must be <= tenengrad_good, got floor={self.tenengrad_floor}, good={self.tenengrad_good}'",
+      "line": 471
+    },
+    {
+      "file": "consumer/config.py",
+      "function": "__post_init__",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'{weight_name} must be >= 0, got {getattr(self, weight_name)}'",
+      "line": 486
+    },
+    {
+      "file": "consumer/config.py",
+      "function": "__post_init__",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'plate_height_ideal must be > 0, got {self.plate_height_ideal}'",
+      "line": 489
+    },
+    {
+      "file": "consumer/config.py",
+      "function": "__post_init__",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'tenengrad_ideal must be > 0, got {self.tenengrad_ideal}'",
+      "line": 492
+    },
+    {
+      "file": "consumer/config.py",
+      "function": "__post_init__",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'commit_margin must be >= 0, got {self.commit_margin}'",
+      "line": 496
+    },
+    {
+      "file": "consumer/config.py",
+      "function": "__post_init__",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'max_staleness_ms must be > 0, got {self.max_staleness_ms}'",
+      "line": 498
+    },
+    {
+      "file": "consumer/config.py",
+      "function": "__post_init__",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'stale_min_score must be in [0.0, 1.0], got {self.stale_min_score}'",
+      "line": 500
+    },
+    {
+      "file": "consumer/config.py",
+      "function": "__post_init__",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'in_flight_timeout_ms must be > 0, got {self.in_flight_timeout_ms}'",
+      "line": 502
+    },
+    {
+      "file": "consumer/config.py",
+      "function": "__post_init__",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'parseq_temperature must be > 0, got {self.parseq_temperature}'",
+      "line": 506
+    },
+    {
+      "file": "consumer/config.py",
+      "function": "__post_init__",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'parseq_warmup_runs must be >= 0, got {self.parseq_warmup_runs}'",
+      "line": 508
+    },
+    {
+      "file": "consumer/config.py",
+      "function": "__post_init__",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'parseq_max_batch_size must be >= 1, got {self.parseq_max_batch_size}'",
+      "line": 510
+    },
+    {
+      "file": "consumer/config.py",
+      "function": "__post_init__",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "'parseq_allowed_chars must be non-empty'",
+      "line": 514
+    },
+    {
+      "file": "consumer/config.py",
+      "function": "__post_init__",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "'parseq_vocab_path must be non-empty'",
+      "line": 516
+    },
+    {
+      "file": "consumer/config.py",
+      "function": "__post_init__",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'parseq_norm_mean must have 3 elements, got {len(self.parseq_norm_mean)}'",
+      "line": 518
+    },
+    {
+      "file": "consumer/config.py",
+      "function": "__post_init__",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'parseq_norm_std must have 3 elements, got {len(self.parseq_norm_std)}'",
+      "line": 522
+    },
+    {
+      "file": "consumer/config.py",
+      "function": "__post_init__",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'parseq_norm_std elements must be > 0, got {self.parseq_norm_std}'",
+      "line": 526
+    },
+    {
+      "file": "consumer/config.py",
+      "function": "__post_init__",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'parseq_max_plate_chars must be >= 1, got {self.parseq_max_plate_chars}'",
+      "line": 528
+    },
+    {
+      "file": "consumer/config.py",
+      "function": "__post_init__",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'parseq_max_plate_chars + 1 must equal agg_max_positions: {self.parseq_max_plate_chars} + 1 = {self.parseq_max_plate_chars + 1} != {self.agg_max_posi",
+      "line": 533
+    },
+    {
+      "file": "consumer/config.py",
+      "function": "__post_init__",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'max_enhance_duplicates must be >= 0, got {self.max_enhance_duplicates}'",
+      "line": 553
+    },
+    {
+      "file": "consumer/config.py",
+      "function": "__post_init__",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'{weight_name} must be >= 0, got {getattr(self, weight_name)}'",
+      "line": 563
+    },
+    {
+      "file": "consumer/config.py",
+      "function": "__post_init__",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'enhance_excellence_threshold must be in [0, 1], got {self.enhance_excellence_threshold}'",
+      "line": 565
+    },
+    {
+      "file": "consumer/config.py",
+      "function": "__post_init__",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'Sum of diversity weights must be > 0, got {diversity_weight_sum}'",
+      "line": 577
+    },
+    {
+      "file": "consumer/config.py",
+      "function": "__post_init__",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'diversity_min_distance must be >= 0, got {self.diversity_min_distance}'",
+      "line": 579
+    },
+    {
+      "file": "consumer/config.py",
+      "function": "__post_init__",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'diversity_quad_jitter_threshold must be >= 0, got {self.diversity_quad_jitter_threshold}'",
+      "line": 583
+    },
+    {
+      "file": "consumer/config.py",
+      "function": "__post_init__",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'anchor_min_pose_distance must be >= 0, got {self.anchor_min_pose_distance}'",
+      "line": 587
+    },
+    {
+      "file": "consumer/config.py",
+      "function": "__post_init__",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'target_luma must be in [0, 255], got {self.target_luma}'",
+      "line": 593
+    },
+    {
+      "file": "consumer/config.py",
+      "function": "__post_init__",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'target_contrast must be >= 0, got {self.target_contrast}'",
+      "line": 595
+    },
+    {
+      "file": "consumer/config.py",
+      "function": "__post_init__",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'target_sharpness must be >= 0, got {self.target_sharpness}'",
+      "line": 597
+    },
+    {
+      "file": "consumer/config.py",
+      "function": "__post_init__",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'target_noise_max must be >= 0, got {self.target_noise_max}'",
+      "line": 599
+    },
+    {
+      "file": "consumer/config.py",
+      "function": "__post_init__",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'luma_range must be > 0, got {self.luma_range}'",
+      "line": 601
+    },
+    {
+      "file": "consumer/config.py",
+      "function": "__post_init__",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'{gain_name} must be >= 0, got {getattr(self, gain_name)}'",
+      "line": 606
+    },
+    {
+      "file": "consumer/config.py",
+      "function": "__post_init__",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'gain_min must be <= gain_max, got {self.gain_min} > {self.gain_max}'",
+      "line": 610
+    },
+    {
+      "file": "consumer/config.py",
+      "function": "__post_init__",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'gamma_min must be <= gamma_max, got {self.gamma_min} > {self.gamma_max}'",
+      "line": 612
+    },
+    {
+      "file": "consumer/config.py",
+      "function": "__post_init__",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'contrast_max must be >= 0, got {self.contrast_max}'",
+      "line": 618
+    },
+    {
+      "file": "consumer/config.py",
+      "function": "__post_init__",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'denoise_max must be >= 0, got {self.denoise_max}'",
+      "line": 620
+    },
+    {
+      "file": "consumer/config.py",
+      "function": "__post_init__",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'sharpen_max must be >= 0, got {self.sharpen_max}'",
+      "line": 622
+    },
+    {
+      "file": "consumer/config.py",
+      "function": "__post_init__",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'clahe_clip_min must be <= clahe_clip_max, got {self.clahe_clip_min} > {self.clahe_clip_max}'",
+      "line": 626
+    },
+    {
+      "file": "consumer/config.py",
+      "function": "__post_init__",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'clahe_tiles_min must be <= clahe_tiles_max, got {self.clahe_tiles_min} > {self.clahe_tiles_max}'",
+      "line": 631
+    },
+    {
+      "file": "consumer/config.py",
+      "function": "__post_init__",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'clahe_blend_max must be >= 0, got {self.clahe_blend_max}'",
+      "line": 636
+    },
+    {
+      "file": "consumer/config.py",
+      "function": "__post_init__",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'warp_margin must be in [0.0, 0.5], got {self.warp_margin}'",
+      "line": 640
+    },
+    {
+      "file": "consumer/config.py",
+      "function": "__post_init__",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'recipe_output_width must be > 0, got {self.recipe_output_width}'",
+      "line": 642
+    },
+    {
+      "file": "consumer/config.py",
+      "function": "__post_init__",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'recipe_output_height must be > 0, got {self.recipe_output_height}'",
+      "line": 644
+    },
+    {
+      "file": "consumer/config.py",
+      "function": "__post_init__",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'contrast_steepness must be > 0, got {self.contrast_steepness}'",
+      "line": 648
+    },
+    {
+      "file": "consumer/config.py",
+      "function": "load_consumer_config",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'Unknown config parameter: {key}'",
+      "line": 667
+    },
+    {
+      "file": "consumer/ops_ocr_queue.py",
+      "function": "pull_next",
+      "condition": "winner.best_commit is not None",
+      "exception_class": "AssertionError",
+      "message": null,
+      "line": 324
+    },
+    {
+      "file": "consumer/ops_parseq.py",
+      "function": "load_vocab",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'Vocab file is empty: {path}'",
+      "line": 83
+    },
+    {
+      "file": "consumer/ops_parseq.py",
+      "function": "build_allowed_indices",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'EOS token not found in vocabulary. Expected one of {_EOS_TOKENS}, got tokens: {full_vocab[:5]}...'",
+      "line": 125
+    },
+    {
+      "file": "consumer/ops_parseq.py",
+      "function": "build_allowed_indices",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f\"Character '{ch}' not found in vocabulary. Vocab has {len(full_vocab)} tokens. First 10: {full_vocab[:10]}\"",
+      "line": 135
+    },
+    {
+      "file": "consumer/ops_parseq.py",
+      "function": "__init__",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'Vocab size mismatch: vocab file has {len(full_vocab)} tokens but TRT engine output has {self._full_vocab_size} classes. Re-export the engine or fix ",
+      "line": 272
+    },
+    {
+      "file": "consumer/ops_parseq.py",
+      "function": "_run_impl",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'Expected 4D tensor, got {batch_tensor.ndim}D'",
+      "line": 338
+    },
+    {
+      "file": "consumer/ops_parseq.py",
+      "function": "_run_impl",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'Expected shape (N, 3, {self._img_h}, {self._img_w}), got {tuple(batch_tensor.shape)}'",
+      "line": 344
+    },
+    {
+      "file": "consumer/ops_parseq.py",
+      "function": "_run_impl",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "'Input tensor must be on CUDA device'",
+      "line": 348
+    },
+    {
+      "file": "producer/buffer.py",
+      "function": "insert_roi",
+      "condition": "target_idx is not None",
+      "exception_class": "AssertionError",
+      "message": null,
+      "line": 284
+    },
+    {
+      "file": "producer/ops_tracking.py",
+      "function": "_get_curr_gray",
+      "condition": "curr_frame_gray is not None",
+      "exception_class": "AssertionError",
+      "message": null,
+      "line": 546
+    },
+    {
+      "file": "producer/ops_tracking.py",
+      "function": "update",
+      "condition": "curr_frame_gray is not None",
+      "exception_class": "AssertionError",
+      "message": null,
+      "line": 609
+    },
+    {
+      "file": "producer/config.py",
+      "function": "load_producer_config",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f'Unknown config parameter: {key}'",
+      "line": 272
+    },
+    {
+      "file": "producer/config.py",
+      "function": "load_producer_config",
+      "condition": null,
+      "exception_class": "ValueError",
+      "message": "f\"Invalid pipeline_logging_mode: '{cfg.pipeline_logging_mode}'. Must be one of: {[m.value for m in LoggingMode]}\"",
+      "line": 279
+    },
+    {
+      "file": "producer/models.py",
+      "function": "__post_init__",
+      "condition": "len(self.position) == 4",
+      "exception_class": "AssertionError",
+      "message": "f'position must be length 4, got {len(self.position)}'",
+      "line": 90
+    },
+    {
+      "file": "producer/models.py",
+      "function": "__post_init__",
+      "condition": "len(self.velocity) == 4",
+      "exception_class": "AssertionError",
+      "message": "f'velocity must be length 4, got {len(self.velocity)}'",
+      "line": 91
+    },
+    {
+      "file": "producer/ops_quality_fast.py",
+      "function": "_get_sobel_kernels",
+      "condition": "_SOBEL_X is not None and _SOBEL_Y is not None",
+      "exception_class": "AssertionError",
+      "message": null,
+      "line": 59
+    }
+  ],
+  "total_count": 99,
+  "files_with_validation": 28
+}
