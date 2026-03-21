@@ -1,5 +1,6 @@
 FROM ptc-sandbox:latest
 USER root
 RUN pip install --no-cache-dir \
-    hypothesis coverage pyinstrument big-o memray radon tiktoken
+    hypothesis coverage pyinstrument big-o memray radon tiktoken \
+    deepdiff
 USER ptcuser

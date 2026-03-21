@@ -4,7 +4,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 cd "$SCRIPT_DIR"
 
-ROLES=(explorer coder auditor tester researcher strategist)
+ROLES=(explorer coder auditor tester researcher strategist general)
 
 echo "=== PTC Image Builder ==="
 echo "Building base image + ${#ROLES[@]} role images"

@@ -80,16 +80,16 @@ cmd_start() {
     local pid=$!
     echo "$pid" > "$PID_FILE"
 
-    # Wait for server to be ready
+    # Wait for server to be ready (TCP probe — avoids hanging on SSE stream)
     for i in $(seq 1 20); do
-        if curl -sf "http://localhost:$port/sse" -o /dev/null --max-time 0.5 2>/dev/null; then
+        if bash -c "echo >/dev/tcp/localhost/$port" 2>/dev/null; then
             echo "PTC server ready (pid $pid, port $port)"
             return 0
         fi
         sleep 0.25
     done
 
-    # Even if curl fails, check if process is alive (SSE endpoint may not respond to simple GET)
+    # Fallback: check if process is alive even if port isn't bound yet
     if kill -0 "$pid" 2>/dev/null; then
         echo "PTC server started (pid $pid, port $port)"
         return 0

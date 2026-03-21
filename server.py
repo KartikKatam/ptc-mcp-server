@@ -129,7 +129,7 @@ async def ptc_execute(agent_id: str, role: str, code: str, timeout: int = 0) -> 
 
     Args:
         agent_id: Unique agent identifier.
-        role: Agent role (explorer, coder, tester, auditor, strategist, researcher).
+        role: Agent role (general, explorer, coder, tester, auditor, strategist, researcher). Use "general" for non-workflow sessions. Unknown roles fall back to "general".
         code: Python code to execute. Top-level await is supported.
         timeout: Optional timeout in seconds (0 = use default from config).
     """

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import importlib
 import io
 import logging
 import sys
@@ -9,6 +10,7 @@ import textwrap
 import traceback
 
 logger = logging.getLogger(__name__)
+
 
 _NAMESPACE_WARN_BYTES = 256 * 1024 * 1024  # 256MB
 _NAMESPACE_EVICT_BYTES = 512 * 1024 * 1024  # 512MB
@@ -50,6 +52,10 @@ class Executor:
                     )
                 exec(compiled, self._namespace)  # noqa: S102
 
+            # If code installed packages, invalidate import caches so
+            # subsequent imports find them without a REPL restart
+            self._maybe_invalidate_caches(code)
+
             rc = 0
         except Exception:
             traceback.print_exc()
@@ -81,6 +87,26 @@ class Executor:
         ptc_main = self._namespace.pop("_ptc_main")
         new_locals = await ptc_main()
         self._namespace.update(new_locals)
+
+    def _maybe_invalidate_caches(self, code: str) -> None:
+        """Invalidate import caches if pip install likely happened.
+
+        Without this, packages installed via pip in a running REPL are not
+        importable because Python's import machinery caches negative lookups.
+        We also clear any None entries from sys.modules (failed import attempts).
+        """
+        # Only check if code mentions pip or subprocess
+        lower = code.lower()
+        if "pip install" not in lower and "pip.main" not in lower:
+            return
+
+        logger.info("pip install detected, invalidating import caches")
+        importlib.invalidate_caches()
+
+        # Clear failed import attempts from sys.modules
+        stale = [name for name, mod in sys.modules.items() if mod is None]
+        for name in stale:
+            del sys.modules[name]
 
     def _user_keys(self) -> list[str]:
         """Return namespace keys excluding builtins and internal names."""

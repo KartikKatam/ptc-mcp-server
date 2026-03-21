@@ -1,5 +1,6 @@
 FROM ptc-sandbox:latest
 USER root
 RUN pip install --no-cache-dir \
-    networkx radon cognitive-complexity tiktoken
+    networkx radon cognitive-complexity tiktoken \
+    tabulate
 USER ptcuser

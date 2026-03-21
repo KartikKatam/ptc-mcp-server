@@ -17,6 +17,8 @@ from ipc_host import IpcHost  # type: ignore[import-not-found]
 
 logger = logging.getLogger(__name__)
 
+KNOWN_ROLES = {"explorer", "coder", "tester", "auditor", "strategist", "researcher", "general"}
+
 
 # ---------------------------------------------------------------------------
 # Dataclasses
@@ -410,13 +412,17 @@ class ContainerManager:
         docker_cfg = config["docker"]
         ipc_cfg = config["ipc"]
 
+        effective_role = role if role in KNOWN_ROLES else "general"
+        if effective_role != role:
+            logger.warning("Unknown role %r, falling back to 'general'", role)
+
         container_name = (
-            f"{docker_cfg['container_prefix']}-{role}-{uuid.uuid4().hex[:8]}"
+            f"{docker_cfg['container_prefix']}-{effective_role}-{uuid.uuid4().hex[:8]}"
         )
         socket_dir = f"{ipc_cfg['socket_dir']}/{container_name}"
         Path(socket_dir).mkdir(parents=True, exist_ok=True)
 
-        image = f"ptc-{role}:latest"
+        image = f"ptc-{effective_role}:latest"
         server_dir = str(Path(__file__).parent)
         runtime_dir = str(Path(__file__).parent / "sandbox_runtime")
 
@@ -470,14 +476,14 @@ class ContainerManager:
         now = datetime.now(timezone.utc)
         container = ContainerInfo(
             container_name=container_name,
-            role=role,
+            role=effective_role,
             created_at=now,
             last_used_at=now,
         )
         self._containers[container_name] = container
 
         self._logger.log_container_create(
-            "", container_name, role, image, limits["memory_mb"]
+            "", container_name, effective_role, image, limits["memory_mb"]
         )
         logger.info("Created container %s for role %s", container_name, role)
         self._persist_state()

@@ -1,0 +1,26 @@
+FROM ptc-sandbox:latest
+USER root
+
+# All role packages combined + scientific/CV/robotics packages
+# discovered as needed during PTC benchmark testing (March 2026)
+RUN pip install --no-cache-dir \
+    # --- Core analysis (from original) ---
+    networkx tiktoken jedi \
+    radon vulture coverage bandit cohesion \
+    pyinstrument pympler unidiff \
+    tree-sitter tree-sitter-python tree-sitter-javascript \
+    gitpython pydriller \
+    trafilatura html2text markdownify readability-lxml pypdf pdfplumber \
+    rapidfuzz hypothesis memray big-o \
+    beautifulsoup4 lxml \
+    # --- Scientific/ML (missing from original, needed for robotics-CV) ---
+    scikit-learn optuna \
+    opencv-python-headless scikit-image \
+    sympy filterpy control \
+    shapely transforms3d \
+    # --- Data processing / diffing ---
+    deepdiff orjson tabulate feedparser \
+    # --- Code quality (CLI tools) ---
+    black isort autoflake pyflakes rope astroid
+
+USER ptcuser

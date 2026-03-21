@@ -1,5 +1,7 @@
 FROM ptc-sandbox:latest
 USER root
 RUN pip install --no-cache-dir \
-    pyinstrument pympler radon coverage bandit unidiff tiktoken
+    pyinstrument pympler radon coverage bandit unidiff tiktoken \
+    black isort autoflake pyflakes \
+    deepdiff
 USER ptcuser
