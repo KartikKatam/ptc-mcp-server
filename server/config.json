@@ -1,13 +1,13 @@
 {
     "resource_limits": {
         "memory_mb": 1024,
-        "cpu_cores": 1,
+        "cpu_cores": 2,
         "timeout_seconds": 60,
         "max_containers": 20,
         "disk_mb": 512,
         "max_output_bytes": 65536,
-        "idle_timeout_seconds": 300,
-        "container_ttl_seconds": 600
+        "idle_timeout_seconds": 1800,
+        "container_ttl_seconds": 1800
     },
     "repl_pool": {
         "max_repls_per_container": 6,
@@ -15,7 +15,6 @@
     },
     "docker": {
         "image": "ptc-sandbox:latest",
-        "role_image_pattern": "ptc-{role}:latest",
         "network_mode": "bridge",
         "container_prefix": "ptc",
         "runtime": "runc"
@@ -29,7 +28,14 @@
         "result_preview_chars": 200
     },
     "mounts": {
-        "mode": "project_root",
-        "custom": []
+        "mode": "custom",
+        "custom": [
+            {"host": "/home/kartik/personal/ptc-mcp", "container": "/workspace", "access": "rw"},
+            {"host": "/home/kartik/personal/drone_slam", "container": "/workspace/benchmarks/repos/drone_slam", "access": "ro"},
+            {"host": "/home/kartik/personal/agentic_workflow", "container": "/workspace/benchmarks/repos/agentic_workflow", "access": "ro"}
+        ]
+    },
+    "environment": {
+        "S2_API_KEY": "cGSniHoLL7ubOAQZt2lW85YtiVdF2zuUZbfzfhf0"
     }
 }

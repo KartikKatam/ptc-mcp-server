@@ -31,6 +31,7 @@ import sys
 from pathlib import Path
 
 from mcp.server.fastmcp import FastMCP
+from mcp.server.session import ServerSession, InitializationState
 
 # Add server directory to path for local imports
 SERVER_DIR = Path(__file__).parent
@@ -110,6 +111,39 @@ if not _session_file.exists():
 
 
 # ---------------------------------------------------------------------------
+# Monkey-patch: auto-promote sessions that reconnect without re-initializing.
+#
+# Claude Code's MCP client reconnects the SSE stream after a server restart
+# but doesn't re-send the `initialize` request. The MCP SDK rejects all
+# subsequent requests with "Received request before initialization was
+# complete". This patch auto-promotes uninitialized sessions to Initialized
+# state instead of raising, so reconnected clients work without a new session.
+#
+# Tracking: https://github.com/anthropics/claude-code/issues/30224
+# ---------------------------------------------------------------------------
+
+_original_received_request = ServerSession._received_request
+
+
+async def _patched_received_request(self, request):
+    """Wrap _received_request to auto-promote uninitialized sessions."""
+    try:
+        return await _original_received_request(self, request)
+    except RuntimeError as e:
+        if "before initialization was complete" in str(e):
+            logger.warning(
+                "Auto-promoting uninitialized session to Initialized "
+                "(client reconnected without re-initializing)"
+            )
+            self._initialization_state = InitializationState.Initialized
+            return await _original_received_request(self, request)
+        raise
+
+
+ServerSession._received_request = _patched_received_request  # type: ignore[method-assign]
+
+
+# ---------------------------------------------------------------------------
 # MCP Tools
 # ---------------------------------------------------------------------------
 
@@ -127,9 +161,17 @@ async def ptc_execute(agent_id: str, role: str, code: str, timeout: int = 0) -> 
 
     Only print() output returns to your context. All intermediate data stays in container.
 
+    Available analysis libraries (import in your code):
+      ptc_tools.repomap      — tree-sitter + PageRank codebase mapping
+      ptc_tools.symbols      — symbol extraction and API surface analysis
+      ptc_tools.dependencies — call graphs, import cycles, change impact
+      ptc_tools.contracts    — env deps, shared state, side effect detection
+      ptc_tools.research     — HTTP fetch, content extraction, API lookup, PDF, synthesis
+      Run: from ptc_tools import catalog; print(catalog())
+
     Args:
         agent_id: Unique agent identifier.
-        role: Agent role (general, explorer, coder, tester, auditor, strategist, researcher). Use "general" for non-workflow sessions. Unknown roles fall back to "general".
+        role: Agent role label (for logging/observability only — does not affect container selection). Use "general" for non-workflow sessions.
         code: Python code to execute. Top-level await is supported.
         timeout: Optional timeout in seconds (0 = use default from config).
     """
@@ -149,6 +191,10 @@ async def ptc_execute(agent_id: str, role: str, code: str, timeout: int = 0) -> 
         namespace_lost = repl.exec_count == -1
         if namespace_lost:
             repl.exec_count = 0  # Reset the signal
+        # Also detect namespace loss from idle-reaped containers
+        if agent_id in container_manager._namespace_lost_agents:
+            namespace_lost = True
+            container_manager._namespace_lost_agents.discard(agent_id)
         result = await container_manager.execute_code_with_recovery(agent_id, code, effective_timeout)
     except Exception as e:
         logger.error("ptc_execute error for %s: %s", agent_id, e)
@@ -221,6 +267,29 @@ async def ptc_shutdown_all() -> str:
     """Shut down all PTC containers."""
     await container_manager.stop_all()
     return json.dumps({"status": "all_stopped"})
+
+
+# ---------------------------------------------------------------------------
+# Health endpoint — used by daemon for readiness probing
+# ---------------------------------------------------------------------------
+
+from starlette.requests import Request
+from starlette.responses import JSONResponse
+
+
+@mcp.custom_route("/health", methods=["GET"])
+async def health_check(request: Request) -> JSONResponse:
+    """Health endpoint for daemon readiness probing.
+
+    Returns 200 with server status. The daemon polls this instead of doing
+    a raw TCP probe, ensuring the MCP protocol stack is fully initialized.
+    """
+    return JSONResponse({
+        "status": "ok",
+        "version": "ptc-sandbox",
+        "docker": container_manager.docker_available,
+        "containers": len(container_manager._containers),
+    })
 
 
 # ---------------------------------------------------------------------------

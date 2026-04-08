@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
+import shutil
 import subprocess
 import time
 import uuid
@@ -16,9 +17,6 @@ from typing import Any
 from ipc_host import IpcHost  # type: ignore[import-not-found]
 
 logger = logging.getLogger(__name__)
-
-KNOWN_ROLES = {"explorer", "coder", "tester", "auditor", "strategist", "researcher", "general"}
-
 
 # ---------------------------------------------------------------------------
 # Dataclasses
@@ -71,6 +69,8 @@ class ContainerManager:
         self._repl_counter: int = 0
         self._container_start_locks: dict[str, asyncio.Lock] = {}
         self._routing_lock = asyncio.Lock()
+        # Track agents whose containers were reaped — ptc_execute checks and clears
+        self._namespace_lost_agents: set[str] = set()
 
     # -------------------------------------------------------------------
     # Public API
@@ -103,8 +103,14 @@ class ContainerManager:
                 repl = await self._start_repl_in_container(container, agent_id)
                 repl.exec_count = -1  # Signal to ptc_execute that namespace was lost
                 return repl
-            # Container gone too — clear stale mapping, fall through
+            # Container gone (reaped by idle cleanup or crashed) — namespace lost.
+            # Clear stale mapping, fall through to create new container.
+            logger.warning(
+                "Agent %s container %s gone (idle reap or crash) — namespace lost",
+                agent_id, container_name,
+            )
             self._agent_to_container.pop(agent_id, None)
+            self._namespace_lost_agents.add(agent_id)
 
         # Slow path: need to route and possibly create container/REPL
         async with self._routing_lock:
@@ -139,9 +145,9 @@ class ContainerManager:
             if len(container.repls) < container.max_repls:
                 return container
 
-        # 2. Idle same-role container?
+        # 2. Any idle container (role-agnostic pooling — single unified image)
         for container in self._containers.values():
-            if container.role == role and len(container.repls) == 0:
+            if len(container.repls) == 0:
                 return container
 
         # 3. Create new container
@@ -243,6 +249,12 @@ class ContainerManager:
 
         self._containers.pop(container_name, None)
         self._container_start_locks.pop(container_name, None)
+
+        # Clean up IPC socket directory to prevent /tmp/ptc-ipc/ dir leak
+        ipc_dir = Path(self._config["ipc"]["socket_dir"]) / container_name
+        if ipc_dir.is_dir():
+            shutil.rmtree(ipc_dir, ignore_errors=True)
+
         logger.info("Stopped container %s", container_name)
         self._persist_state()
 
@@ -405,6 +417,14 @@ class ContainerManager:
         paths.append("/home/ptcuser/.local/lib/python3.11/site-packages")
         return ":".join(paths)
 
+    def _build_env_args(self) -> list[str]:
+        """Build Docker -e args from config environment section."""
+        env_cfg = self._config.get("environment", {})
+        args: list[str] = []
+        for key, value in env_cfg.items():
+            args.extend(["-e", f"{key}={value}"])
+        return args
+
     async def _create_container(self, role: str) -> ContainerInfo:
         """Create Docker container with base image."""
         config = self._config
@@ -412,17 +432,13 @@ class ContainerManager:
         docker_cfg = config["docker"]
         ipc_cfg = config["ipc"]
 
-        effective_role = role if role in KNOWN_ROLES else "general"
-        if effective_role != role:
-            logger.warning("Unknown role %r, falling back to 'general'", role)
-
         container_name = (
-            f"{docker_cfg['container_prefix']}-{effective_role}-{uuid.uuid4().hex[:8]}"
+            f"{docker_cfg['container_prefix']}-{uuid.uuid4().hex[:8]}"
         )
         socket_dir = f"{ipc_cfg['socket_dir']}/{container_name}"
         Path(socket_dir).mkdir(parents=True, exist_ok=True)
 
-        image = f"ptc-{effective_role}:latest"
+        image = docker_cfg["image"]
         server_dir = str(Path(__file__).parent)
         runtime_dir = str(Path(__file__).parent / "sandbox_runtime")
 
@@ -455,6 +471,7 @@ class ContainerManager:
             f"{server_dir}:/ptc_server:ro",
             "-e",
             f"PYTHONPATH={self._build_pythonpath()}",
+            *self._build_env_args(),
             image,
             "sleep",
             "infinity",
@@ -476,14 +493,14 @@ class ContainerManager:
         now = datetime.now(timezone.utc)
         container = ContainerInfo(
             container_name=container_name,
-            role=effective_role,
+            role=role,
             created_at=now,
             last_used_at=now,
         )
         self._containers[container_name] = container
 
         self._logger.log_container_create(
-            "", container_name, effective_role, image, limits["memory_mb"]
+            "", container_name, role, image, limits["memory_mb"]
         )
         logger.info("Created container %s for role %s", container_name, role)
         self._persist_state()

@@ -1,6 +1,0 @@
-FROM ptc-sandbox:latest
-USER root
-RUN pip install --no-cache-dir \
-    radon vulture coverage bandit unidiff networkx pydriller tiktoken cohesion \
-    deepdiff tabulate
-USER ptcuser

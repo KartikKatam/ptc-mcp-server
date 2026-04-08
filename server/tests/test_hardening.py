@@ -68,7 +68,6 @@ BASE_CONFIG: dict = {
     },
     "docker": {
         "image": "ptc-sandbox:latest",
-        "role_image_pattern": "ptc-{role}:latest",
         "network_mode": "bridge",
         "container_prefix": "ptc",
     },

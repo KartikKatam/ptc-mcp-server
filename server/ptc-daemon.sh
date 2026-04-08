@@ -80,18 +80,21 @@ cmd_start() {
     local pid=$!
     echo "$pid" > "$PID_FILE"
 
-    # Wait for server to be ready (TCP probe — avoids hanging on SSE stream)
-    for i in $(seq 1 20); do
-        if bash -c "echo >/dev/tcp/localhost/$port" 2>/dev/null; then
+    # Wait for server to be fully ready (HTTP health check on /health endpoint).
+    # This ensures the MCP protocol stack is initialized, not just the TCP port.
+    # The /health endpoint only responds after FastMCP + uvicorn are fully up.
+    for i in $(seq 1 40); do
+        if curl -sf "http://localhost:$port/health" >/dev/null 2>&1; then
             echo "PTC server ready (pid $pid, port $port)"
             return 0
         fi
         sleep 0.25
     done
 
-    # Fallback: check if process is alive even if port isn't bound yet
+    # Fallback: check if process is alive even if health check isn't responding
     if kill -0 "$pid" 2>/dev/null; then
-        echo "PTC server started (pid $pid, port $port)"
+        echo "WARNING: PTC server started but health check not responding (pid $pid, port $port)"
+        echo "  MCP clients may fail until initialization completes. Check $LOG_FILE"
         return 0
     fi
 

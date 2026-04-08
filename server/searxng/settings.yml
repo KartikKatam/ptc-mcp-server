@@ -1,0 +1,83 @@
+# SearXNG settings for PTC integration
+# Enables JSON API format for programmatic access from PTC containers.
+#
+# Start with:
+#   docker run -d -p 8888:8080 \
+#       -v $(pwd)/settings.yml:/etc/searxng/settings.yml:ro \
+#       --name searxng searxng/searxng
+
+use_default_settings: true
+
+server:
+  # Disable rate limiter for local use (no public exposure)
+  limiter: false
+  # Bind to all interfaces inside container
+  bind_address: "0.0.0.0"
+  port: 8080
+  secret_key: "ptc-local-searxng-key"
+
+search:
+  # CRITICAL: Enable JSON format for API access
+  # Without this, /search?format=json returns 403
+  formats:
+    - html
+    - json
+  # Default language
+  default_lang: "en"
+  # Safe search off by default (agent-controlled)
+  safe_search: 0
+
+# Engine configuration — prioritize quality engines
+engines:
+  # Tier 1: Best quality
+  - name: google
+    engine: google
+    shortcut: g
+    disabled: false
+
+  - name: bing
+    engine: bing
+    shortcut: b
+    disabled: false
+
+  - name: duckduckgo
+    engine: duckduckgo
+    shortcut: ddg
+    disabled: false
+
+  - name: brave
+    engine: brave
+    shortcut: br
+    disabled: false
+
+  # Tier 2: Good supplementary sources
+  - name: qwant
+    engine: qwant
+    shortcut: qw
+    disabled: false
+
+  - name: mojeek
+    engine: mojeek
+    shortcut: mj
+    disabled: false
+
+  # Developer-specific engines
+  - name: github
+    engine: github
+    shortcut: gh
+    disabled: false
+
+  - name: stackoverflow
+    engine: stackoverflow
+    shortcut: st
+    disabled: false
+
+  - name: arxiv
+    engine: arxiv
+    shortcut: ax
+    disabled: false
+
+  - name: wikipedia
+    engine: wikipedia
+    shortcut: wp
+    disabled: false

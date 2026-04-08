@@ -1,7 +1,0 @@
-FROM ptc-sandbox:latest
-USER root
-RUN pip install --no-cache-dir \
-    trafilatura html2text markdownify readability-lxml pypdf pdfplumber \
-    pandas rapidfuzz tiktoken \
-    feedparser beautifulsoup4 lxml orjson
-USER ptcuser
