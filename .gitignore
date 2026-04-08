@@ -7,3 +7,8 @@ __pycache__/
 .bench-venv/
 benchmark-workspace/
 .ptc_namespaces/
+benchmarks/repos/
+
+# Vendored repos used as benchmark test corpora (not our code)
+django/
+fastapi/
