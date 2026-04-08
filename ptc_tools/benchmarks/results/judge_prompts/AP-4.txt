@@ -1,0 +1,863 @@
+# Benchmark Judge
+
+You are evaluating 3 AI agents that answered the same question with different tool access.
+Your job is to compare their outputs and score each on multiple dimensions.
+
+## Original Question
+
+Analyze scikit-learn's Pipeline and transformer API. List all pipeline-related classes, the transformer protocol (fit/transform/predict), and column transformer configuration options.
+
+## Expected Output Keys
+
+['pipeline_classes', 'transformer_protocol', 'column_transformer', 'signatures']
+
+## Ground Truth Hints
+
+These are key facts and entities a correct answer should cover (not exhaustive):
+- Facts: ['Pipeline', 'ColumnTransformer', 'fit', 'transform', 'predict', 'make_pipeline', 'preprocessor', 'estimator', 'feature engineering']
+- Key entities: ['Pipeline', 'ColumnTransformer', 'StandardScaler', 'OneHotEncoder', 'make_pipeline', 'sklearn']
+
+## Agent Outputs
+
+### VANILLA (WebSearch + Read only, no code execution)
+
+```json
+{
+  "pipeline_classes": {
+    "sklearn.pipeline": {
+      "Pipeline": "Chains a sequence of data transformers with an optional final predictor; all intermediate steps must implement fit+transform, final step must implement fit",
+      "FeatureUnion": "Concatenates results of multiple transformer objects in parallel, combining features from different transformation paths",
+      "make_pipeline": "Convenience function that constructs a Pipeline with auto-named steps from lowercase class names",
+      "make_union": "Convenience function that constructs a FeatureUnion from given transformers with auto-naming"
+    },
+    "sklearn.compose": {
+      "ColumnTransformer": "Applies different transformers to different columns of an array or DataFrame; supports heterogeneous feature preprocessing",
+      "TransformedTargetRegressor": "Meta-estimator that applies a transformation to the target variable before fitting a regressor, with automatic inverse-transform on predict",
+      "make_column_transformer": "Convenience function that constructs a ColumnTransformer without manual naming",
+      "make_column_selector": "Returns a callable for dtype- or pattern-based column selection, for use with ColumnTransformer"
+    },
+    "sklearn.base": {
+      "TransformerMixin": "Mixin class providing fit_transform and set_output to all transformer estimators",
+      "BaseEstimator": "Base class providing get_params and set_params via __init__ introspection",
+      "OneToOneFeatureMixin": "Mixin for transformers with one-to-one input/output feature correspondence (e.g. StandardScaler)",
+      "ClassNamePrefixFeaturesOutMixin": "Mixin for transformers that generate feature names with class-name prefix (e.g. PCA)"
+    }
+  },
+  "transformer_protocol": {
+    "description": "A transformer is any object that inherits from TransformerMixin and BaseEstimator and satisfies the following interface contract",
+    "required_methods": {
+      "fit": {
+        "signature": "fit(X, y=None, **kwargs) -> self",
+        "contract": "Learn parameters from training data. Must return self to enable method chaining. Must set n_features_in_ from X.shape[1]. Call validate_data(self, X, y) internally."
+      },
+      "transform": {
+        "signature": "transform(X, **kwargs) -> ndarray of shape (n_samples, n_features_new)",
+        "contract": "Apply learned transformation to X. Must never change the number of samples. Output rows must correspond to input rows in the same order. Call check_is_fitted(self) first."
+      }
+    },
+    "optional_methods": {
+      "fit_transform": {
+        "signature": "fit_transform(X, y=None, **kwargs) -> ndarray of shape (n_samples, n_features_new)",
+        "contract": "Fit and transform in one step. Provided automatically by TransformerMixin as fit(X,y).transform(X); override only when a joint implementation is more efficient."
+      },
+      "inverse_transform": {
+        "signature": "inverse_transform(X, **kwargs) -> ndarray of shape (n_samples, n_features_orig)",
+        "contract": "Reverse the transformation. Required for Pipeline.inverse_transform to work end-to-end."
+      },
+      "get_feature_names_out": {
+        "signature": "get_feature_names_out(input_features=None) -> ndarray of str",
+        "contract": "Return output feature names. Required to support set_output API (pandas/polars DataFrame output). Use OneToOneFeatureMixin or ClassNamePrefixFeaturesOutMixin helpers when applicable."
+      },
+      "set_output": {
+        "signature": "set_output(*, transform=None) -> self",
+        "contract": "Configure output container type. Provided by TransformerMixin. Values: 'default', 'pandas', 'polars'."
+      }
+    },
+    "required_attributes_post_fit": {
+      "n_features_in_": "int \u2014 number of features seen during fit; set automatically by validate_data()",
+      "feature_names_in_": "ndarray of str \u2014 set automatically by validate_data() when input is a DataFrame with string column names"
+    },
+    "naming_conventions": {
+      "estimated_attributes": "Trailing underscore suffix: coef_, mean_, components_",
+      "private_attributes": "Leading underscore prefix: _intermediate_cache",
+      "hyperparameters": "Stored verbatim in __init__ with no logic; exact parameter names must match __init__ argument names for get_params/set_params to work"
+    },
+    "design_principles": [
+      "Stateless __init__: store hyperparameters only, no validation or computation",
+      "Method chaining: fit() and set_params() return self",
+      "Separation of concerns: __init__ holds hyperparameters, fit() holds learned state",
+      "Sample preservation: transform() never changes n_samples",
+      "Immutable defaults: do not use mutable defaults (list/dict) in __init__ signatures"
+    ],
+    "base_classes": {
+      "TransformerMixin": "Provides fit_transform and set_output",
+      "BaseEstimator": "Provides get_params and set_params via __init__ introspection"
+    },
+    "validation_utilities": {
+      "validate_data": "sklearn.utils.validation.validate_data(self, X, y=None, reset=True) \u2014 validates input, sets n_features_in_ and feature_names_in_",
+      "check_is_fitted": "sklearn.utils.validation.check_is_fitted(estimator) \u2014 raises NotFittedError if no trailing-underscore attributes exist",
+      "check_estimator": "sklearn.utils.estimator_checks.check_estimator(estimator) \u2014 runs full conformance test suite"
+    },
+    "pipeline_compatibility_rules": [
+      "All non-final steps must implement both fit and transform",
+      "Final step must implement fit; transform/predict/predict_proba optional depending on use",
+      "Steps that support fit_transform get it called directly (more efficient than fit then transform)",
+      "Parameters passed to Pipeline.fit(**params) are routed to steps using 'step_name__param_name' convention"
+    ]
+  },
+  "column_transformer": {
+    "class": "sklearn.compose.ColumnTransformer",
+    "constructor_signature": "ColumnTransformer(transformers, *, remainder='drop', sparse_threshold=0.3, n_jobs=None, transformer_weights=None, verbose=False, verbose_feature_names_out=True)",
+    "parameters": {
+      "transformers": {
+        "type": "list of (name: str, transformer, columns) tuples",
+        "required": true,
+        "description": "Each tuple: name (str, unique), transformer (estimator, 'drop', or 'passthrough'), columns (int, str, array-like, slice, or boolean mask). Columns can reference by position (int/slice for arrays) or by name (str/list for DataFrames)."
+      },
+      "remainder": {
+        "type": "{'drop', 'passthrough'} or estimator",
+        "default": "'drop'",
+        "description": "How to handle columns not specified in transformers. 'drop' discards them, 'passthrough' keeps them unchanged, an estimator applies it to remainder columns."
+      },
+      "sparse_threshold": {
+        "type": "float",
+        "default": 0.3,
+        "description": "If the combined output is sparse and its density is below this threshold, output is returned as sparse matrix; otherwise dense."
+      },
+      "n_jobs": {
+        "type": "int or None",
+        "default": null,
+        "description": "Number of parallel jobs. None=1, -1=all processors."
+      },
+      "transformer_weights": {
+        "type": "dict or None",
+        "default": null,
+        "description": "Multiplicative weights for transformer outputs. Keys are transformer names, values are float weights applied to the concatenated output of that transformer."
+      },
+      "verbose": {
+        "type": "bool",
+        "default": false,
+        "description": "Print elapsed time for each transformer during fit."
+      },
+      "verbose_feature_names_out": {
+        "type": "bool, str, or Callable",
+        "default": true,
+        "description": "If True, prefix feature names with transformer name in get_feature_names_out(). If False, no prefix (raises error if names are not unique). Accepts callable for custom naming."
+      }
+    },
+    "column_specification_formats": {
+      "integer": "Single column index, e.g. 0",
+      "string": "Single column name (DataFrame only), e.g. 'age'",
+      "list_of_int": "Multiple columns by index, e.g. [0, 2, 4]",
+      "list_of_str": "Multiple columns by name (DataFrame only), e.g. ['age', 'income']",
+      "slice": "Range of columns, e.g. slice(0, 3)",
+      "boolean_mask": "Boolean array of length n_features",
+      "callable": "Function that takes X and returns any of the above; use make_column_selector for dtype/pattern-based selection"
+    },
+    "special_transformer_values": {
+      "drop": "Explicitly drop the specified columns",
+      "passthrough": "Pass columns through unchanged without any transformation"
+    },
+    "methods": {
+      "fit": "fit(X, y=None, **params) -> self",
+      "transform": "transform(X, **params) -> {array-like, sparse matrix} of shape (n_samples, sum_n_components)",
+      "fit_transform": "fit_transform(X, y=None, **params) -> {array-like, sparse matrix} of shape (n_samples, sum_n_components)",
+      "get_feature_names_out": "get_feature_names_out(input_features=None) -> ndarray of str",
+      "get_params": "get_params(deep=True) -> dict",
+      "set_params": "set_params(**kwargs) -> self",
+      "set_output": "set_output(*, transform=None) -> self \u2014 values: 'default', 'pandas', 'polars'",
+      "get_metadata_routing": "get_metadata_routing() -> MetadataRouter"
+    },
+    "fitted_attributes": {
+      "transformers_": "list of (name, fitted_transformer, column) tuples \u2014 same structure as transformers input but with fitted objects",
+      "named_transformers_": "Bunch \u2014 access fitted transformers by name, e.g. ct.named_transformers_['num']",
+      "sparse_output_": "bool \u2014 True if output is sparse",
+      "output_indices_": "dict mapping transformer name to slice of output columns",
+      "n_features_in_": "int \u2014 number of features seen during fit",
+      "feature_names_in_": "ndarray of str \u2014 column names if input was a DataFrame with string columns"
+    },
+    "make_column_transformer": {
+      "signature": "make_column_transformer(*transformers, remainder='drop', sparse_threshold=0.3, n_jobs=None, transformer_weights=None, verbose=False, verbose_feature_names_out=True) -> ColumnTransformer",
+      "description": "Shorthand constructor; takes (transformer, columns) tuples (no name required); names are auto-generated from lowercase class names"
+    },
+    "make_column_selector": {
+      "signature": "make_column_selector(pattern=None, *, dtype_include=None, dtype_exclude=None) -> callable",
+      "description": "Returns a callable usable as the columns argument in ColumnTransformer. Selects columns by regex pattern on name and/or dtype inclusion/exclusion.",
+      "parameters": {
+        "pattern": "str or None \u2014 regex pattern matched against column names",
+        "dtype_include": "dtype or list of dtypes \u2014 include only columns of these dtypes",
+        "dtype_exclude": "dtype or list of dtypes \u2014 exclude columns of these dtypes"
+      }
+    }
+  },
+  "signatures": {
+    "Pipeline.__init__": "Pipeline(steps, *, transform_input=None, memory=None, verbose=False)",
+    "Pipeline.fit": "fit(X, y=None, **params) -> self",
+    "Pipeline.transform": "transform(X, **params) -> ndarray of shape (n_samples, n_transformed_features)",
+    "Pipeline.fit_transform": "fit_transform(X, y=None, **params) -> ndarray",
+    "Pipeline.predict": "predict(X, **params) -> ndarray",
+    "Pipeline.predict_proba": "predict_proba(X, **params) -> ndarray of shape (n_samples, n_classes)",
+    "Pipeline.predict_log_proba": "predict_log_proba(X, **params) -> ndarray of shape (n_samples, n_classes)",
+    "Pipeline.fit_predict": "fit_predict(X, y=None, **params) -> ndarray",
+    "Pipeline.decision_function": "decision_function(X, **params) -> ndarray of shape (n_samples, n_classes)",
+    "Pipeline.score": "score(X, y=None, sample_weight=None, **params) -> float",
+    "Pipeline.score_samples": "score_samples(X) -> ndarray of shape (n_samples,)",
+    "Pipeline.inverse_transform": "inverse_transform(X, **params) -> ndarray of shape (n_samples, n_features)",
+    "Pipeline.get_feature_names_out": "get_feature_names_out(input_features=None) -> ndarray of str",
+    "Pipeline.get_params": "get_params(deep=True) -> dict",
+    "Pipeline.set_params": "set_params(**kwargs) -> self",
+    "Pipeline.set_output": "set_output(*, transform=None) -> self",
+    "Pipeline.set_score_request": "set_score_request(*, sample_weight=UNCHANGED) -> self",
+    "Pipeline.get_metadata_routing": "get_metadata_routing() -> MetadataRouter",
+    "Pipeline.named_steps": "property -> Bunch (dict-like access to steps by name)",
+    "FeatureUnion.__init__": "FeatureUnion(transformer_list, *, n_jobs=None, transformer_weights=None, verbose=False, verbose_feature_names_out=True)",
+    "FeatureUnion.fit": "fit(X, y=None, **fit_params) -> self",
+    "FeatureUnion.transform": "transform(X, **params) -> array-like or sparse matrix of shape (n_samples, sum_n_components)",
+    "FeatureUnion.fit_transform": "fit_transform(X, y=None, **params) -> array-like or sparse matrix of shape (n_samples, sum_n_components)",
+    "FeatureUnion.get_feature_names_out": "get_feature_names_out(input_features=None) -> ndarray of str",
+    "FeatureUnion.get_params": "get_params(deep=True) -> dict",
+    "FeatureUnion.set_params": "set_params(**kwargs) -> self",
+    "FeatureUnion.set_output": "set_output(*, transform=None) -> self",
+    "FeatureUnion.get_metadata_routing": "get_metadata_routing() -> MetadataRouter",
+    "make_pipeline": "make_pipeline(*steps, memory=None, transform_input=None, verbose=False) -> Pipeline",
+    "make_union": "make_union(*transformers, n_jobs=None, verbose=False) -> FeatureUnion",
+    "ColumnTransformer.__init__": "ColumnTransformer(transformers, *, remainder='drop', sparse_threshold=0.3, n_jobs=None, transformer_weights=None, verbose=False, verbose_feature_names_out=True)",
+    "ColumnTransformer.fit": "fit(X, y=None, **params) -> self",
+    "ColumnTransformer.transform": "transform(X, **params) -> {array-like, sparse matrix} of shape (n_samples, sum_n_components)",
+    "ColumnTransformer.fit_transform": "fit_transform(X, y=None, **params) -> {array-like, sparse matrix} of shape (n_samples, sum_n_components)",
+    "ColumnTransformer.get_feature_names_out": "get_feature_names_out(input_features=None) -> ndarray of str",
+    "ColumnTransformer.get_params": "get_params(deep=True) -> dict",
+    "ColumnTransformer.set_params": "set_params(**kwargs) -> self",
+    "ColumnTransformer.set_output": "set_output(*, transform=None) -> self",
+    "ColumnTransformer.get_metadata_routing": "get_metadata_routing() -> MetadataRouter",
+    "make_column_transformer": "make_column_transformer(*transformers, remainder='drop', sparse_threshold=0.3, n_jobs=None, transformer_weights=None, verbose=False, verbose_feature_names_out=True) -> ColumnTransformer",
+    "make_column_selector": "make_column_s
+... [truncated]
+```
+
+### TOOLS (ptc_execute with raw ptc_tools functions)
+
+```json
+{
+  "pipeline_classes": {
+    "Pipeline": {
+      "module": "sklearn.pipeline",
+      "bases": [
+        "_BaseComposition"
+      ],
+      "doc_summary": "A sequence of data transformers with an optional final predictor.",
+      "key_params": [
+        "steps",
+        "memory",
+        "verbose",
+        "transform_input"
+      ]
+    },
+    "FeatureUnion": {
+      "module": "sklearn.pipeline",
+      "bases": [
+        "TransformerMixin",
+        "_BaseComposition"
+      ],
+      "doc_summary": "Concatenates results of multiple transformer objects.",
+      "key_params": [
+        "transformer_list",
+        "n_jobs",
+        "transformer_weights",
+        "verbose",
+        "verbose_feature_names_out"
+      ]
+    },
+    "ColumnTransformer": {
+      "module": "sklearn.compose",
+      "bases": [
+        "TransformerMixin",
+        "_BaseComposition"
+      ],
+      "doc_summary": "Applies transformers to columns of an array or pandas DataFrame.",
+      "key_params": [
+        "transformers",
+        "remainder",
+        "sparse_threshold",
+        "n_jobs",
+        "transformer_weights",
+        "verbose",
+        "verbose_feature_names_out"
+      ]
+    },
+    "TransformedTargetRegressor": {
+      "module": "sklearn.compose",
+      "bases": [
+        "RegressorMixin",
+        "BaseEstimator"
+      ],
+      "doc_summary": "Meta-estimator to regress on a transformed target.",
+      "key_params": [
+        "regressor",
+        "transformer",
+        "func",
+        "inverse_func",
+        "check_inverse"
+      ]
+    },
+    "FunctionTransformer": {
+      "module": "sklearn.preprocessing",
+      "bases": [
+        "TransformerMixin",
+        "BaseEstimator"
+      ],
+      "doc_summary": "Constructs a transformer from an arbitrary callable.",
+      "key_params": [
+        "func",
+        "inverse_func",
+        "validate",
+        "accept_sparse",
+        "check_inverse",
+        "feature_names_out"
+      ]
+    },
+    "TransformerMixin": {
+      "module": "sklearn.base",
+      "bases": [
+        "_SetOutputMixin"
+      ],
+      "doc_summary": "Mixin class for all transformers in scikit-learn \u2014 provides fit_transform and set_output.",
+      "key_params": []
+    },
+    "_BaseComposition": {
+      "module": "sklearn.utils.metaestimators",
+      "bases": [
+        "BaseEstimator"
+      ],
+      "doc_summary": "Base class for estimators composed of named sub-estimators (Pipeline, FeatureUnion, ColumnTransformer).",
+      "key_params": []
+    },
+    "make_column_selector": {
+      "module": "sklearn.compose",
+      "bases": [
+        "object"
+      ],
+      "doc_summary": "Create a callable to select columns by pattern or dtype for use with ColumnTransformer.",
+      "key_params": [
+        "pattern",
+        "dtype_include",
+        "dtype_exclude"
+      ]
+    }
+  },
+  "transformer_protocol": {
+    "description": "The scikit-learn transformer protocol is duck-typed: any object implementing fit+transform qualifies.",
+    "required_methods": {
+      "fit": {
+        "signature": "(self, X, y=None, **fit_params) -> self",
+        "purpose": "Learn parameters from training data. Must return self."
+      },
+      "transform": {
+        "signature": "(self, X) -> array-like of shape (n_samples, n_features_new)",
+        "purpose": "Apply learned transformation to X."
+      }
+    },
+    "provided_by_TransformerMixin": {
+      "fit_transform": {
+        "signature": "(self, X, y=None, **fit_params)",
+        "purpose": "Calls fit(X, y, **fit_params).transform(X). Override for efficiency."
+      },
+      "set_output": {
+        "signature": "(self, *, transform=None)",
+        "purpose": "Configure output container: None (default), 'default' (ndarray), 'pandas', 'polars'."
+      }
+    },
+    "optional_methods": {
+      "inverse_transform": {
+        "signature": "(self, X) -> array-like",
+        "purpose": "Reverse the transformation. Required for Pipeline.inverse_transform()."
+      },
+      "get_feature_names_out": {
+        "signature": "(self, input_features=None) -> ndarray of str",
+        "purpose": "Return feature names for output of transform(). Used by set_output API."
+      }
+    },
+    "provided_by_BaseEstimator": {
+      "get_params": {
+        "signature": "(self, deep=True) -> dict",
+        "purpose": "Get parameters for this estimator. Introspects __init__ signature."
+      },
+      "set_params": {
+        "signature": "(self, **params) -> self",
+        "purpose": "Set parameters. Supports nested params via 'step__param' syntax."
+      }
+    },
+    "final_estimator_methods": {
+      "predict": "(self, X, **params) -> array-like",
+      "predict_proba": "(self, X, **params) -> array-like",
+      "predict_log_proba": "(self, X, **params) -> array-like",
+      "decision_function": "(self, X, **params) -> array-like",
+      "score": "(self, X, y=None, sample_weight=None) -> float"
+    },
+    "tags": {
+      "__sklearn_tags__": "classmethod returning Tags object declaring estimator capabilities (sparse support, multi-output, etc.)",
+      "set_fit_request": "metadata routing: declare which fit() params to route",
+      "set_transform_request": "metadata routing: declare which transform() params to route"
+    }
+  },
+  "column_transformer": {
+    "init_signature": "(self, transformers, *, remainder='drop', sparse_threshold=0.3, n_jobs=None, transformer_weights=None, verbose=False, verbose_feature_names_out=True, force_int_remainder_cols='deprecated')",
+    "parameters": {
+      "transformers": {
+        "type": "list of (name, transformer, columns) tuples",
+        "desc": "Each tuple: name (str), transformer ('drop'/'passthrough'/estimator), columns (int/str/list/slice/callable/bool-array)."
+      },
+      "remainder": {
+        "type": "'drop' | 'passthrough' | estimator, default='drop'",
+        "desc": "Disposition of columns not matched by any transformer. 'drop' discards them; 'passthrough' concatenates them unchanged; an estimator transforms them."
+      },
+      "sparse_threshold": {
+        "type": "float, default=0.3",
+        "desc": "Stack outputs as sparse matrix if overall density < threshold. Use 0 to always return dense."
+      },
+      "n_jobs": {
+        "type": "int, default=None",
+        "desc": "Parallelism for fitting transformers. None=1, -1=all CPUs."
+      },
+      "transformer_weights": {
+        "type": "dict {name: weight} | None, default=None",
+        "desc": "Multiplicative weights applied to each transformer's output features."
+      },
+      "verbose": {
+        "type": "bool, default=False",
+        "desc": "Print elapsed time for each transformer during fit."
+      },
+      "verbose_feature_names_out": {
+        "type": "bool | str | Callable[[str,str],str], default=True",
+        "desc": "True: prefix features with '{transformer_name}__{feature_name}'. False: no prefix (errors on duplicates). Callable: custom formatter receiving (transformer_name, feature_name)."
+      }
+    },
+    "transformer_tuple_columns_types": [
+      "int \u2014 positional column index",
+      "str \u2014 DataFrame column name",
+      "list[int] | list[str] \u2014 multiple columns",
+      "slice \u2014 range of columns",
+      "array-like of bool \u2014 boolean mask",
+      "callable \u2014 function(X) returning any of the above"
+    ],
+    "methods": {
+      "fit": "(self, X, y=None, **params)",
+      "transform": "(self, X, **params)",
+      "fit_transform": "(self, X, y=None, **params)",
+      "get_feature_names_out": "(self, input_features=None)",
+      "get_params": "(self, deep=True)",
+      "set_params": "(self, **kwargs)"
+    },
+    "fitted_attributes": {
+      "transformers_": "list of fitted (name, transformer, columns) tuples including remainder",
+      "named_transformers_": "dict-like access to fitted transformers by name",
+      "n_features_in_": "number of features seen during fit",
+      "feature_names_in_": "feature names seen during fit (if DataFrame input)"
+    },
+    "make_column_selector": {
+      "signature": "(self, pattern=None, *, dtype_include=None, dtype_exclude=None)",
+      "purpose": "Returns a callable usable as the `columns` argument in a transformer tuple.",
+      "params": {
+        "pattern": "regex str to match column names",
+        "dtype_include": "dtype or list of dtypes to include",
+        "dtype_exclude": "dtype or list of dtypes to exclude"
+      }
+    }
+  },
+  "signatures": {
+    "Pipeline.__init__": "(self, steps, *, transform_input=None, memory=None, verbose=False)",
+    "FeatureUnion.__init__": "(self, transformer_list, *, n_jobs=None, transformer_weights=None, verbose=False, verbose_feature_names_out=True)",
+    "ColumnTransformer.__init__": "(self, transformers, *, remainder='drop', sparse_threshold=0.3, n_jobs=None, transformer_weights=None, verbose=False, verbose_feature_names_out=True, force_int_remainder_cols='deprecated')",
+    "Pipeline.fit": "(self, X, y=None, **params)",
+    "Pipeline.transform": "(self, X, **params)",
+    "Pipeline.predict": "(self, X, **params)",
+    "Pipeline.fit_transform": "(self, X, y=None, **params)",
+    "Pipeline.score": "(self, X, y=None, sample_weight=None, **params)",
+    "FeatureUnion.fit": "(self, X, y=None, **fit_params)",
+    "FeatureUnion.transform": "(self, X, **params)",
+    "FeatureUnion.fit_transform": "(self, X, y=None, **params)",
+    "ColumnTransformer.fit": "(self, X, y=None, **params)",
+    "ColumnTransformer.transform": "(self, X, **params)",
+    "ColumnTransformer.fit_transform": "(self, X, y=None, **params)",
+    "ColumnTransformer.get_feature_names_out": "(self, input_features=None)",
+    "TransformerMixin.fit_transform": "(self, X, y=None, **fit_params)",
+    "TransformerMixin.set_output": "(self, *, transform=None)",
+    "BaseEstimator.get_params": "(self, deep=True)",
+    "BaseEstimator.set_params": "(self, **params)",
+    "make_pipeline": "(*steps, memory=None, transform_input=None, verbose=False)",
+    "make_union": "(*transformers, n_jobs=None, verbose=False, verbose_feature_names_out=True)",
+    "make_column_selector.__init__": "(self, pattern=None, *, dtype_include=None, dtype_exclude=None)"
+  }
+}
+```
+
+### RECIPES (ptc_execute with 2-pass discover/extract recipes)
+
+```json
+{
+  "pipeline_classes": {
+    "Pipeline": {
+      "module": "sklearn.pipeline",
+      "kind": "class",
+      "description": "A sequence of data transformers with an optional final predictor. Intermediate steps must implement fit and transform; the final estimator only needs fit.",
+      "constructor_parameters": [
+        {
+          "name": "steps",
+          "default": null,
+          "description": "List of (name, transform) tuples that are chained in the order they are given. The last object may be an estimator that does not need to implement transform."
+        },
+        {
+          "name": "transform_input",
+          "default": null,
+          "description": "If not None, apply the transform to the specified input before passing to the first step."
+        },
+        {
+          "name": "memory",
+          "default": null,
+          "description": "Used to cache the fitted transformers. Can be a joblib.Memory object or a path string."
+        },
+        {
+          "name": "verbose",
+          "default": false,
+          "description": "If True, the time elapsed while fitting each step is printed."
+        }
+      ],
+      "key_methods": {
+        "fit": "(self, X, y=None, **params)",
+        "fit_transform": "(self, X, y=None, **params)",
+        "transform": "(self, X, **params)",
+        "predict": "(self, X, **params)",
+        "predict_proba": "(self, X, **params)",
+        "predict_log_proba": "(self, X, **params)",
+        "score": "(self, X, y=None, sample_weight=None, **params)",
+        "get_params": "(self, deep=True)",
+        "set_params": "(self, **kwargs)",
+        "__getitem__": "(self, ind)",
+        "__len__": "(self)"
+      },
+      "notes": "Step params accessed via double-underscore: pipe.set_params(stepname__param=value). Supports slicing and indexing."
+    },
+    "make_pipeline": {
+      "module": "sklearn.pipeline",
+      "kind": "function",
+      "description": "Shorthand constructor for Pipeline; names steps automatically from their class names (lowercased).",
+      "signature": "(*steps, memory=None, transform_input=None, verbose=False)",
+      "notes": "Does not allow manual naming. Equivalent to Pipeline([(type(s).__name__.lower(), s) for s in steps])."
+    },
+    "FeatureUnion": {
+      "module": "sklearn.pipeline",
+      "kind": "class",
+      "description": "Concatenates outputs of multiple transformers applied in parallel to the same input data.",
+      "constructor_parameters": [
+        {
+          "name": "transformer_list",
+          "default": null,
+          "description": "List of (name, transformer) tuples to apply in parallel."
+        },
+        {
+          "name": "n_jobs",
+          "default": null,
+          "description": "Number of parallel jobs for transformers. -1 = all CPUs."
+        },
+        {
+          "name": "transformer_weights",
+          "default": null,
+          "description": "Multiplicative weights for features per transformer, dict keyed by transformer name."
+        },
+        {
+          "name": "verbose",
+          "default": false,
+          "description": "If True, prints elapsed fit time per transformer."
+        },
+        {
+          "name": "verbose_feature_names_out",
+          "default": true,
+          "description": "If True, prefixes output feature names with transformer name."
+        }
+      ],
+      "key_methods": {
+        "fit": "(self, X, y=None, **fit_params)",
+        "fit_transform": "(self, X, y=None, **params)",
+        "transform": "(self, X, **params)",
+        "get_feature_names_out": "(self, input_features=None)",
+        "get_params": "(self, deep=True)",
+        "set_params": "(self, **kwargs)"
+      }
+    },
+    "make_union": {
+      "module": "sklearn.pipeline",
+      "kind": "function",
+      "description": "Shorthand constructor for FeatureUnion; names transformers automatically.",
+      "signature": "(*transformers, n_jobs=None, verbose=False, verbose_feature_names_out=True)",
+      "notes": "Does not allow weighting (transformer_weights). Names derived from class names."
+    },
+    "TransformedTargetRegressor": {
+      "module": "sklearn.compose",
+      "kind": "class",
+      "description": "Meta-estimator that applies a transformation to the target y before fitting a regressor, and inverts on predict.",
+      "constructor_parameters": [
+        {
+          "name": "regressor",
+          "default": null,
+          "description": "Regressor object. Defaults to LinearRegression if None."
+        },
+        {
+          "name": "transformer",
+          "default": null,
+          "description": "Estimator object with fit/transform/inverse_transform. Mutually exclusive with func/inverse_func."
+        },
+        {
+          "name": "func",
+          "default": null,
+          "description": "Function to apply to y before fitting. Mutually exclusive with transformer."
+        },
+        {
+          "name": "inverse_func",
+          "default": null,
+          "description": "Inverse of func, applied at predict time."
+        },
+        {
+          "name": "check_inverse",
+          "default": true,
+          "description": "Whether to check that func and inverse_func are inverse of each other."
+        }
+      ]
+    }
+  },
+  "transformer_protocol": {
+    "description": "The scikit-learn transformer protocol is defined by the combination of BaseEstimator and TransformerMixin. Any object implementing this protocol can be used as a Pipeline step.",
+    "required_methods": {
+      "fit": {
+        "signature": "(self, X, y=None, **fit_params) -> self",
+        "description": "Fit the transformer to training data X (and optionally y). Must return self.",
+        "required": true
+      },
+      "transform": {
+        "signature": "(self, X, **params) -> array-like",
+        "description": "Apply the transformation to X. Returns transformed data.",
+        "required": true
+      }
+    },
+    "optional_methods": {
+      "fit_transform": {
+        "signature": "(self, X, y=None, **fit_params) -> array-like",
+        "description": "Fit and transform in one step. Provided for free by TransformerMixin as fit(X,y).transform(X). Can be overridden for efficiency.",
+        "provided_by": "TransformerMixin"
+      },
+      "inverse_transform": {
+        "signature": "(self, X, **params) -> array-like",
+        "description": "Reverse the transformation. Required only if inverse transform capability is needed.",
+        "required": false
+      },
+      "get_feature_names_out": {
+        "signature": "(self, input_features=None) -> ndarray of str",
+        "description": "Returns feature names for output of transform(). Required for set_output API and ColumnTransformer feature name propagation.",
+        "required": false
+      },
+      "set_output": {
+        "signature": "(self, *, transform=None) -> self",
+        "description": "Configures output container type (e.g., 'pandas' for DataFrame output). Provided by TransformerMixin.",
+        "provided_by": "TransformerMixin"
+      }
+    },
+    "base_classes": {
+      "BaseEstimator": {
+        "module": "sklearn.base",
+        "provides": [
+          "get_params(deep=True)",
+          "set_params(**params)",
+          "parameter validation",
+          "HTML repr",
+          "serialization"
+        ],
+        "description": "Base class providing get_params/set_params via introspection of __init__ signature. Required for GridSearchCV compatibility."
+      },
+      "TransformerMixin": {
+        "module": "sklearn.base",
+        "provides": [
+          "fit_transform(X, y=None, **fit_params)",
+          "set_output(*, transform=None)"
+        ],
+        "description": "Mixin that adds fit_transform (delegating to fit then transform) and set_output for container type control."
+      },
+      "ClassifierMixin": {
+        "module": "sklearn.base",
+        "provides": [
+          "score(X, y, sample_weight=None) -> accuracy"
+        ],
+        "description": "Mixin for classifiers; sets estimator_type='classifier', adds accuracy_score-based score()."
+      },
+      "RegressorMixin": {
+        "module": "sklearn.base",
+        "provides": [
+          "score(X, y, sample_weight=None) -> r2_score"
+        ],
+        "description": "Mixin for regressors; sets estimator_type='regressor', adds r2_score-based score()."
+      }
+    },
+    "predict_protocol": {
+      "description": "For the final estimator in a Pipeline (predictors), only fit() is required. Predict methods are passed through from the final step.",
+      "methods": {
+        "predict": "(self, X) -> array-like \u2014 point predictions",
+        "predict_proba": "(self, X) -> array, shape (n_samples, n_classes) \u2014 class probabilities",
+        "predict_log_proba": "(self, X) -> array \u2014 log class probabilities",
+        "decision_function": "(self, X) -> array \u2014 decision scores"
+      }
+    },
+    "custom_transformer_pattern": "class MyTransformer(BaseEstimator, TransformerMixin):\n    def fit(self, X, y=None): ...; return self\n    def transform(self, X): ...; return X_transformed"
+  },
+  "column_transformer": {
+    "class": "ColumnTransformer",
+    "module": "sklearn.compose",
+    "description": "Applies different transformers to different columns/subsets of a DataFrame or array. Concatenates outputs into a single feature matrix.",
+    "constructor_parameters": {
+      "transformers": {
+        "type": "list of (name, transformer, columns) tuples",
+        "default": null,
+        "required": true,
+        "description": "Each tuple: (str name, estimator or 'drop'/'passthrough', column selector). Columns can be int indices, str names, slice, array, boolean mask, or callable."
+      },
+      "remainder": {
+        "type": "str or estimator",
+        "default": "'drop'",
+        "options": [
+          "'drop'",
+          "'passthrough'",
+          "estimator"
+        ],
+        "description": "What to do with columns not specified in transformers. 'drop' removes them, 'passthrough' keeps as-is, an estimator transforms them."
+      },
+      "sparse_threshold": {
+        "type": "float",
+        "default": 0.3,
+        "description": "If the output of all transformers is sparse and combined density < sparse_threshold, result is sparse. Set to 0 to always return dense."
+      },
+      "n_jobs": {
+        "type": "int",
+        "default": null,
+        "description": "Number of parallel jobs. None=1, -1=all CPUs."
+      },
+      "transformer_weights": {
+        "type": "dict",
+        "default": null,
+        "description": "Multiplicative weights for features per transformer, keyed by transformer name."
+      },
+      "verbose": {
+        "type": "bool",
+        "default": false,
+        "description": "Print elapsed fit time for each transformer."
+      },
+      "verbose_feature_names_out": {
+        "type": "bool",
+        "default": true,
+        "description": "If True, prefixes output feature names with transformer name. Set False to suppress prefix."
+      }
+    },
+    "column_selectors": {
+      "integer_index": "Single int or list of ints (positional)",
+      "string_name": "Single str or list of strs (DataFrame column names)",
+      "slice": "slice(start, stop) for contiguous column ranges",
+      "boolean_mask": "array-like of bool, length = n_features",
+      "callable": "Function taking X and returning any of the above selector types",
+      "make_column_selector": "make_column_selector(pattern=None, dtype_include=None, dtype_exclude=None) \u2014 callable that selects by name regex or dtype"
+    },
+    "special_transformer_values": {
+      "'drop'": "Exclude the specified columns from output entirely",
+      "'passthrough'": "Include specified columns as-is without transformation"
+    },
+    "key_methods": {
+      "fit": "(self, X, y=None, **params)",
+      "fit_transform": "(self, X, y=None, **params)",
+      "transform": "(self, X, **params)",
+      "get_feature_names_out": "(self, input_features=None)",
+      "get_params": "(self, deep=True)",
+      "set_params": "(self, **kwargs)"
+    },
+    "make_column_transformer": {
+      "signature": "(*transformers, remainder='drop', sparse_threshold=0.3, n_jobs=None, verbose=False, verbose_feature_names_out=True, force_int_remainder_cols='deprecated')",
+      "description": "Shorthand; accepts (transformer, columns) tuples (no name). Auto-names from class names. No transformer_weights support."
+    },
+    "make_column_selector": {
+      "signature": "(pattern=None, dtype_include=None, dtype_exclude=None)",
+      "description": "Returns a callable that selects columns by regex pattern on names and/or dtype inclusion/exclusion. All specified criteria must match.",
+      "parameters": {
+        "pattern": "Regex string matched against column names (str columns only)",
+        "dtype_include": "dtype or list of dtypes to include",
+        "dtype_exclude": "dtype or list of dtypes to exclude"
+      }
+    }
+  },
+  "signatures": {
+    "Pipeline.__init__": "(self, steps, *, transform_input=None, memory=None, verbose=False)",
+    "Pipeline.fit": "(self, X, y=None, **params) -> self",
+    "Pipeline.transform": "(self, X, **params) -> array-like",
+    "Pipeline.predict": "(self, X, **params) -> array-like",
+    "Pipeline.fit_transform": "(self, X, y=None, **params) -> array-like",
+    "Pipeline.score": "(self, X, y=None, sample_weight=None, **params) -> float",
+    "Pipeline.get_params": "(self, deep=True) -> dict",
+    "Pipeline.set_params": "(self, **kwargs) -> self",
+    "make_pipeline": "(*steps, memory=None, transform_input=None, verbose=False) -> Pipeline",
+    "FeatureUnion.__init__": "(self, transformer_list, *, n_jobs=None, transformer_weights=None, verbose=False, verbose_feature_names_out=True)",
+    "FeatureUnion.fit": "(self, X, y=None, **fit_params) -> self",
+    "FeatureUnion.transform": "(self, X, **params) -> array-like",
+    "FeatureUnion.fit_transform": "(self, X, y=None, **params) -> array-like",
+    "FeatureUnion.get_feature_names_out": "(self, input_features=None) -> ndarray",
+    "make_union": "(*transformers, n_jobs=None, verbose=False, verbose_feature_names_out=True) -> FeatureUnion",
+    "ColumnTransformer.__init__": "(self, transformers, *, remainder='drop', sparse_threshold=0.3, n_jobs=None, transformer_weights=None, verbose=False, verbose_feature_names_out=True)",
+    "ColumnTransformer.fit": "(self, X, y=None, **params) -> self",
+    "ColumnTransformer.transform": "(self, X, **params) -> array-like",
+    "ColumnTransformer.fit_transform": "(self, X, y=None, **params) -> array-like",
+    "ColumnTransformer.get_feature_names_out": "(self, input_features=None) -> ndarray",
+    "make_column_transformer": "(*transformers, remainder='drop', sparse_threshold=0.3, n_jobs=None, verbose=False, verbose_feature_names_out=True) -> ColumnTransformer",
+    "make_column_selector": "(pattern=None, dtype_include=None, dtype_exclude=None) -> callable",
+    "TransformedTargetRegressor.__init__": "(self, regressor=None, *, transformer=None, func=None, inverse_func=No
+... [truncated]
+```
+
+## Scoring Instructions
+
+For each agent, score 1-10 on these dimensions:
+
+1. **Correctness** (1-10): Are the stated facts accurate? Are there hallucinations or fabricated information? Penalize heavily for wrong information presented as fact.
+
+2. **Completeness** (1-10): Does the output address all aspects of the question? Does it cover the key facts and entities listed above? Missing important aspects = lower score.
+
+3. **Precision** (1-10): Is the output focused on what was asked? Is irrelevant padding excluded? Higher = more signal, less noise. An answer that is correct but includes large amounts of tangential information should score lower than one that is correct and focused.
+
+4. **Actionability** (1-10): Could a developer/researcher use this output directly for decision-making without further research? Does the structure support programmatic consumption? Higher = more immediately useful.
+
+5. **Depth** (1-10): Does the answer demonstrate genuine understanding of the system/topic, or is it surface-level? Does it explain mechanisms, not just list names? Does it identify non-obvious connections?
+
+## Haiku Suitability
+
+Also assess: would the Haiku model (fast, cheap, weaker at multi-step reasoning) produce adequate results for this specific task? Consider whether the task requires:
+- Multi-step tool orchestration (Haiku struggles)
+- Deep reasoning about results (Haiku struggles)
+- Simple lookups or well-known facts (Haiku adequate)
+
+## Output Format
+
+Respond with a single JSON object:
+
+```json
+{
+  "rankings": {"vanilla": 1, "tools": 2, "recipes": 3},
+  "scores": {
+    "vanilla": {"correctness": 8, "completeness": 7, "precision": 6, "actionability": 7, "depth": 6},
+    "tools": {"correctness": 9, "completeness": 8, "precision": 8, "actionability": 8, "depth": 7},
+    "recipes": {"correctness": 9, "completeness": 9, "precision": 9, "actionability": 9, "depth": 8}
+  },
+  "notes": {
+    "vanilla": "Brief qualitative assessment of this agent's output",
+    "tools": "Brief qualitative assessment",
+    "recipes": "Brief qualitative assessment"
+  },
+  "best_agent": "recipes",
+  "reasoning": "2-3 sentence explanation of why the best agent won and where others fell short",
+  "haiku_suitable": false,
+  "haiku_rationale": "This task requires multi-step codebase analysis that Haiku would struggle with"
+}
+```
+
+Rankings: 1=best, 3=worst. Ties allowed (give same rank).
+Output raw JSON only, no markdown fences.

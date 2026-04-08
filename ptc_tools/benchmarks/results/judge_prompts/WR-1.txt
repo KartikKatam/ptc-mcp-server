@@ -1,0 +1,680 @@
+# Benchmark Judge
+
+You are evaluating 3 AI agents that answered the same question with different tool access.
+Your job is to compare their outputs and score each on multiple dimensions.
+
+## Original Question
+
+Compare FastAPI, Django, and Flask for async performance in 2026. Include benchmark numbers, key architectural differences for async, and when to choose each framework.
+
+## Expected Output Keys
+
+['frameworks', 'benchmarks', 'architectural_comparison', 'recommendations']
+
+## Ground Truth Hints
+
+These are key facts and entities a correct answer should cover (not exhaustive):
+- Facts: ['FastAPI', 'Django', 'Flask', 'async', 'ASGI', 'WSGI', 'uvicorn', 'performance', 'type hints', 'ORM', 'routing']
+- Key entities: ['FastAPI', 'Django', 'Flask', 'uvicorn', 'Starlette', 'gunicorn']
+
+## Agent Outputs
+
+### VANILLA (WebSearch + Read only, no code execution)
+
+```json
+{
+  "frameworks": {
+    "FastAPI": {
+      "version_current": "0.115.x (2025\u20132026)",
+      "gateway_interface": "ASGI (Starlette + Uvicorn)",
+      "async_model": "native async/await \u2014 event loop multiplexes I/O-bound requests on a single thread; no threads created per request",
+      "sync_support": "sync def routes run in a threadpool via anyio; works but loses concurrency benefit",
+      "orm": "SQLAlchemy 2.x (async) or SQLModel; no bundled ORM",
+      "validation": "Pydantic v2 \u2014 request/response validation baked in, schema auto-generated",
+      "maturity": "Production-ready; 38% of Python developers (2025 survey); 40% YoY adoption growth",
+      "cold_start": "120\u2013200ms in serverless (Mangum/Lambda)"
+    },
+    "Django": {
+      "version_current": "5.x (2025\u20132026)",
+      "gateway_interface": "Both WSGI (Gunicorn) and ASGI (Uvicorn/Daphne) supported",
+      "async_model": "Hybrid \u2014 async views/middleware supported since 3.1, but ORM still runs synchronous queries in threadpools; true async DB path requires third-party drivers (asyncpg via django-async-orm, or switching to encode/databases)",
+      "sync_support": "Default and battle-tested; most production Django runs on Gunicorn WSGI",
+      "orm": "Django ORM \u2014 rich, batteries-included, synchronous core; async wrappers add overhead",
+      "validation": "Django REST Framework or Django Ninja (Pydantic-backed); not built-in at request boundary",
+      "maturity": "Dominant for full-stack/enterprise; ORM async gap is the primary 2026 limitation",
+      "cold_start": "Several hundred milliseconds; heaviest of the three"
+    },
+    "Flask": {
+      "version_current": "3.x (2025\u20132026)",
+      "gateway_interface": "WSGI (Gunicorn) by default; Quart is the async fork with ASGI",
+      "async_model": "Synchronous-first; async def routes supported via flask[async] (Quart under the hood) but do not gain full event-loop concurrency \u2014 each request still blocks a worker thread",
+      "sync_support": "Primary and idiomatic; all standard extensions assume sync",
+      "orm": "No bundled ORM; SQLAlchemy most common",
+      "validation": "No built-in; marshmallow, wtforms, or Pydantic used manually",
+      "maturity": "Stable, widely deployed; losing share to FastAPI for API workloads",
+      "cold_start": "Tens of milliseconds \u2014 fastest startup of the three"
+    }
+  },
+  "benchmarks": {
+    "methodology_note": "Figures are composite from multiple 2025\u20132026 community benchmarks (TechEmpower Round 22+, dasroot.net 2026, ingeniousmindslab 2025) on comparable hardware with default production server configs. I/O-bound tests use simulated DB or external HTTP calls. Treat as directional, not lab-certified.",
+    "requests_per_second": {
+      "FastAPI_uvicorn_async": {
+        "rps_range": "15000\u201320000",
+        "test_condition": "I/O-bound async routes, Uvicorn single worker"
+      },
+      "FastAPI_uvicorn_real_world": {
+        "rps": 2847,
+        "latency_ms": 45,
+        "test_condition": "Mixed realistic load, multiple workers"
+      },
+      "Django_asgi_uvicorn": {
+        "rps_range": "4000\u20136000",
+        "latency_ms_range": "120\u2013150",
+        "test_condition": "ASGI deployment, async views, ORM in threadpool"
+      },
+      "Django_wsgi_gunicorn_real_world": {
+        "rps": 743,
+        "latency_ms": 178,
+        "test_condition": "Standard WSGI deployment, realistic load"
+      },
+      "Flask_gunicorn_sync": {
+        "rps_range": "2000\u20133000",
+        "latency_ms": ">200",
+        "test_condition": "WSGI, Gunicorn sync workers"
+      },
+      "Flask_gunicorn_real_world": {
+        "rps": 892,
+        "latency_ms": 142,
+        "test_condition": "Realistic mixed load"
+      }
+    },
+    "concurrent_connections": {
+      "FastAPI": "40000+",
+      "Django_asgi": "10000\u201315000",
+      "Flask_wsgi": "~3500"
+    },
+    "relative_performance": {
+      "FastAPI_vs_Flask_rps": "5\u201310x advantage for I/O-bound async workloads",
+      "FastAPI_vs_Django_rps": "~3x faster on I/O-heavy workloads",
+      "FastAPI_vs_node_go": "Comparable in TechEmpower benchmarks when fully async",
+      "Django_async_caveat": "ASGI deployment alone provides 1.5\u20132x vs WSGI Django, but ORM threadpool bottleneck caps gains under high concurrency"
+    },
+    "techempower_notes": "TechEmpower benchmarks rank FastAPI just below bare Starlette/Uvicorn among Python frameworks. Django ranks lowest of the three on JSON and DB query tests. Flask sits mid-range on JSON but lower on concurrent DB tests."
+  },
+  "architectural_comparison": {
+    "concurrency_model": {
+      "FastAPI": "Event loop (asyncio) \u2014 single-threaded cooperative multitasking. On each `await`, control returns to loop to serve another request. Zero thread overhead per connection. Scales to thousands of concurrent I/O waits per worker.",
+      "Django": "WSGI: thread-per-request (Gunicorn workers); ASGI: event loop for view dispatch, but ORM queries block via sync_to_async threadpool wrapper. Concurrency is still bounded by threadpool size for DB-heavy endpoints.",
+      "Flask": "Thread-per-request (Gunicorn sync workers). async def support added but routes run in executor threads, not true event loop multiplexing. Quart (separate project) provides real ASGI async."
+    },
+    "async_depth": {
+      "FastAPI": "Full stack async \u2014 routing, middleware, dependency injection, background tasks, WebSockets all native async. Database async depends on driver choice (asyncpg, motor, etc.).",
+      "Django": "Partial \u2014 view layer and middleware async; ORM is the hard boundary. Django Channels adds WebSocket/async protocol support as a separate layer.",
+      "Flask": "Surface-level \u2014 async routes are syntactic sugar over executor. Full async requires migrating to Quart."
+    },
+    "deployment_servers": {
+      "FastAPI": "Uvicorn (primary), Hypercorn, Gunicorn+uvicorn worker",
+      "Django": "Gunicorn (WSGI, default), Uvicorn/Daphne (ASGI, required for async views and Channels)",
+      "Flask": "Gunicorn (primary), Waitress, uWSGI; Uvicorn only with Quart"
+    },
+    "key_architectural_tradeoffs": {
+      "FastAPI": "High throughput + low latency for I/O-bound loads. Explicit validation contract via Pydantic. Less opinionated \u2014 no admin, auth, or ORM out of the box. Requires more architectural decisions.",
+      "Django": "Batteries-included (ORM, admin, auth, migrations, sessions) \u2014 minimizes boilerplate for CRUD-heavy apps. Async is grafted on; ORM synchrony is a structural constraint that won't disappear until a full async ORM rewrite lands.",
+      "Flask": "Minimal surface area \u2014 you control every dependency. Best for simple, predictable, low-concurrency services. Extensions are mature but ecosystem is more fragmented than Django's."
+    },
+    "streaming_and_websockets": {
+      "FastAPI": "First-class \u2014 StreamingResponse and WebSocket endpoints native to ASGI",
+      "Django": "Via Channels (ASGI layer); adds complexity but production-proven",
+      "Flask": "Not native; requires Quart or an external WebSocket library (Flask-SocketIO over eventlet)"
+    }
+  },
+  "recommendations": {
+    "choose_FastAPI_when": [
+      "Building pure API services (REST, GraphQL with strawberry, AI/LLM backends, RAG pipelines)",
+      "Workload is I/O-bound: many concurrent external HTTP calls, LLM API calls, streaming responses",
+      "Type safety and auto-generated OpenAPI docs are first-class requirements",
+      "Microservices architecture where each service is narrow and focused",
+      "Integrating async database drivers (asyncpg, motor, aiomysql) from day one",
+      "Real-time features: SSE, WebSockets, long-polling"
+    ],
+    "choose_Django_when": [
+      "Full-stack application with admin interface, user management, and complex auth/permissions",
+      "Rapid development of CRUD-heavy SaaS where Django ORM + migrations save weeks",
+      "Team is already Django-proficient; migration cost exceeds throughput gain",
+      "GDPR/compliance-heavy apps where Django's audit trail and security middleware matter",
+      "Content platforms, CMS, e-commerce where the 'batteries-included' ecosystem (Wagtail, django-allauth, Celery) is valuable",
+      "Async is needed only for WebSockets (add Channels) or occasional async views, not throughput at scale"
+    ],
+    "choose_Flask_when": [
+      "Minimal footprint MVP or prototype where time-to-first-endpoint matters most",
+      "Serverless functions or webhooks with cold-start sensitivity (Flask starts in tens of ms vs FastAPI 120\u2013200ms)",
+      "Custom microservice with unusual requirements where you want zero framework opinions",
+      "Team expertise is Flask-deep and the service is low-concurrency or sync-only",
+      "Wrapping a legacy codebase that assumes synchronous execution throughout"
+    ],
+    "avoid_patterns": {
+      "FastAPI": "Do not use sync def routes for blocking I/O without wrapping in run_in_executor \u2014 this blocks the event loop and destroys concurrency gains. Do not treat FastAPI as a full-stack framework; it lacks Django's built-in auth and admin.",
+      "Django": "Do not deploy on ASGI and assume async benefits if ORM queries dominate \u2014 the threadpool bottleneck caps gains. Do not use Django for pure API microservices where its overhead is pure cost.",
+      "Flask": "Do not use Flask's async def routes expecting event-loop-level concurrency without migrating to Quart. Do not scale Flask WSGI past ~10K RPS without significant infrastructure investment."
+    },
+    "hybrid_patterns_2026": "In practice, production systems often combine: FastAPI for the high-concurrency API layer + async task queues (Celery/ARQ/Dramatiq) + Django or SQLAlchemy for admin/ORM tooling. The frameworks are not mutually exclusive within an organization."
+  }
+}
+```
+
+### TOOLS (ptc_execute with raw ptc_tools functions)
+
+```json
+{
+  "frameworks": {
+    "FastAPI": {
+      "version_current": "0.115.x (late 2025)",
+      "release_year": 2018,
+      "server_model": "ASGI (Starlette + Uvicorn)",
+      "async_support": "native \u2014 async/await first-class, async def endpoints run on event loop directly",
+      "validation": "Pydantic v2 (5-10x faster than Pydantic v1; automatic request/response validation)",
+      "docs": "Auto-generated Swagger UI + ReDoc from type hints, zero config",
+      "github_stars_2026": "~80,000+",
+      "batteries": [
+        "dependency injection (composable, async-native)",
+        "automatic OpenAPI schema generation",
+        "Pydantic v2 validation and serialization",
+        "WebSocket support",
+        "StreamingResponse for SSE/token streaming",
+        "background tasks"
+      ],
+      "missing": [
+        "no built-in ORM (use SQLAlchemy async or Tortoise ORM)",
+        "no admin UI (must build or use third-party)",
+        "no built-in auth system (use fastapi-users or custom)",
+        "no enforced project structure"
+      ],
+      "production_server": "Uvicorn (standalone) or Gunicorn + UvicornWorker",
+      "python_version_min": "3.8+"
+    },
+    "Django": {
+      "version_current": "5.2 (2025)",
+      "release_year": 2005,
+      "server_model": "Dual-mode: WSGI (Gunicorn/uWSGI) or ASGI (Daphne/Uvicorn via asgiref)",
+      "async_support": "grafted async since 3.0 (2019); async views stable in 4.1+; async ORM methods added progressively through 5.2; ORM still dual-mode (sync/async parallel API)",
+      "validation": "Django forms/serializers (DRF); no built-in Pydantic-style type validation",
+      "docs": "None built-in; use drf-spectacular or drf-yasg with DRF",
+      "github_stars_2026": "~80,000+",
+      "batteries": [
+        "full ORM with migrations",
+        "built-in admin panel (ModelAdmin)",
+        "auth system (users, groups, permissions)",
+        "sessions, CSRF middleware",
+        "templating engine",
+        "Django REST Framework (DRF) ecosystem",
+        "Celery integration for background tasks",
+        "Django Channels for WebSockets"
+      ],
+      "missing": [
+        "async is bolted-on: 86% of Django developers (Django Survey 2024, n=4000) do not use async views",
+        "sync_to_async wrappers still needed in mixed async/sync contexts",
+        "ASGI mode adds ~15ms overhead vs WSGI for sync views (DjangoProject forum benchmark)",
+        "dual API surface (save() vs asave(), sync cache vs async cache) adds cognitive load"
+      ],
+      "async_adoption": "Only 14% of Django devs use async views (Django Developer Survey 2024, JetBrains/DSF, ~4000 respondents)",
+      "production_server": "Gunicorn (WSGI) or Gunicorn+UvicornWorker / Daphne (ASGI)"
+    },
+    "Flask": {
+      "version_current": "3.1 (2025)",
+      "release_year": 2010,
+      "server_model": "WSGI (synchronous); no native ASGI",
+      "async_support": "none native; workarounds via threading (still blocks workers); async def routes do not provide concurrency \u2014 WSGI layer is synchronous",
+      "validation": "none built-in; requires marshmallow, Pydantic, or jsonschema manually",
+      "docs": "none built-in; Flasgger or Flask-RESTX for OpenAPI",
+      "github_stars_2026": "~68,000",
+      "batteries": [
+        "Blueprints for app organization",
+        "Jinja2 templating",
+        "14+ year extension ecosystem (Flask-Login, Flask-SQLAlchemy, Flask-Admin, Flask-RESTX)"
+      ],
+      "missing": [
+        "no async support",
+        "no built-in validation",
+        "no auto-docs",
+        "no ORM, no admin, no auth"
+      ],
+      "production_server": "Gunicorn (WSGI) + multiple workers"
+    }
+  },
+  "benchmarks": {
+    "sources": [
+      "TechEmpower Framework Benchmarks Round 22 (Nov 2023) and Round 23 (Mar 2025 blog)",
+      "Strapi blog FastAPI vs Flask comparison (2025)",
+      "LinkedIn FastAPI async def vs def comparison (Yaroslav K., real DB benchmark)",
+      "Django Project forum ASGI vs WSGI latency test (Django 5.0.4, DRF, wrk/locust)",
+      "dev.to engineer field comparison 2026",
+      "FastAPI official benchmarks page"
+    ],
+    "notes": "All numbers are directional; hardware and workload heavily influence absolute values. TechEmpower Round 23 (Mar 2025) used new ProLiant DL360 Gen10 Plus servers (56-core Xeon Gold 6330, 40Gbps NIC) \u2014 results are ~3-4x higher than Round 21 due to hardware upgrade, not framework improvements.",
+    "simple_io_requests_per_second": {
+      "description": "No-DB, simple JSON response, identical hardware",
+      "FastAPI_uvicorn": "15,000\u201320,000 rps (TechEmpower / Strapi 2025 estimate)",
+      "Flask_gunicorn_4workers": "2,000\u20133,000 rps",
+      "Django_WSGI_gunicorn_4workers": "~1,000\u20132,000 rps (DRF overhead on top of Django)",
+      "Django_ASGI_uvicorn_sync_views": "significantly slower than WSGI equivalent \u2014 ~15ms added latency per request in lab conditions (forum benchmark)"
+    },
+    "db_bound_requests_per_second": {
+      "description": "With PostgreSQL round-trips; FastAPI + SQLAlchemy async; numbers from LinkedIn benchmark (MacBook M1, locust, 10 concurrent users)",
+      "FastAPI_async_def_async_engine_large_pool": "651 rps (PUT endpoint, p95=180ms, p99=190ms) \u2014 best config",
+      "FastAPI_sync_def_sync_engine": "371\u2013530 rps (PUT endpoint, p95=220-350ms)",
+      "FastAPI_async_def_small_pool": "438 rps \u2014 worst (pool starvation)",
+      "note": "With 100 concurrent users and Gunicorn (3 workers), best config reached ~1,230 rps but required careful pool sizing to avoid PostgreSQL max_connections (default 100)"
+    },
+    "concurrent_io_bound_advantage": {
+      "description": "LLM/model server calls (5-30s latency), 50 concurrent users",
+      "FastAPI_async": "~8x fewer workers needed vs synchronous Flask equivalent (dev.to field test 2026)",
+      "Flask_sync": "saturates worker pool; at 50 concurrent users with 5-30s upstream latency, workers exhaust"
+    },
+    "asgi_vs_wsgi_django_latency": {
+      "description": "Django 5.0.4 + DRF synchronous view, dedicated server, single client, no DB (Django Project forum, 2024)",
+      "Django_WSGI_gunicorn": "avg ~1ms per request",
+      "Django_ASGI_uvicorn_sync_view": "avg ~17ms per request (~17x slower for sync views on ASGI)",
+      "explanation": "ASGI mode wraps sync views in ThreadPoolExecutor via sync_to_async; overhead is from thread pool creation per request, not from the view logic itself"
+    },
+    "techempower_python_hierarchy": {
+      "description": "TechEmpower composite scores (JSON serialization test), Python frameworks only, Round 22",
+      "ranking_order": [
+        "Starlette (bare)",
+        "FastAPI",
+        "Django (async views)",
+        "Flask"
+      ],
+      "note": "Uvicorn and raw ASGI rank above Starlette but are not application frameworks. FastAPI is competitive with Starlette given equivalent feature sets."
+    },
+    "pydantic_v2_serialization": {
+      "description": "Pydantic v2 (used by FastAPI 0.100+) vs Pydantic v1",
+      "speedup": "5-10x faster serialization and validation",
+      "impact": "Reduces FastAPI overhead for validation-heavy workloads significantly vs earlier versions"
+    }
+  },
+  "architectural_comparison": {
+    "concurrency_model": {
+      "FastAPI": "Event loop (asyncio); single-threaded cooperative multitasking; one Uvicorn worker handles hundreds of in-flight coroutines; scale-out via Gunicorn+UvicornWorker for CPU parallelism",
+      "Django": "Dual-mode. WSGI: one thread per request, workers block on I/O. ASGI: event loop available but only active for async def views; sync views still run in ThreadPoolExecutor with per-request thread allocation overhead",
+      "Flask": "One thread per request (WSGI only); parallel requests need multiple Gunicorn workers; no cooperative multitasking; async def in routes doesn't yield control to event loop"
+    },
+    "async_io_efficiency": {
+      "FastAPI": "Full \u2014 awaiting upstream APIs, DB queries (async SQLAlchemy, asyncpg, Tortoise), Redis, etc. all release the event loop. One process handles N concurrent waiting requests.",
+      "Django_async_view": "Partial \u2014 async def views can await async ORM methods (Django 4.1+, stabilized in 5.x), but sync ORM calls still require sync_to_async wrapper. Django Channels for WebSockets adds complexity.",
+      "Flask": "None \u2014 cannot release the event loop; blocking requests are serialized within a worker"
+    },
+    "validation_layer": {
+      "FastAPI": "Pydantic v2 integrated; type hints drive validation, serialization, and OpenAPI schema generation atomically",
+      "Django": "DRF serializers (explicit, verbose); forms for non-API; no type-hint-driven validation out of the box",
+      "Flask": "Manual; must add marshmallow, Pydantic, or jsonschema as separate dependencies and wire them yourself"
+    },
+    "dependency_injection": {
+      "FastAPI": "Built-in, composable, async-aware; dependencies can themselves have dependencies; supports caching per-request or globally",
+      "Django": "None native (signals, middleware as approximations); DRF has permissions/throttles as hooks",
+      "Flask": "None; app context globals (g, current_app) are the closest equivalent"
+    },
+    "orm_async": {
+      "FastAPI": "Not bundled; typically SQLAlchemy 2.0 async (asyncpg driver) or Tortoise ORM or Beanie (MongoDB); async all the way down",
+      "Django": "Built-in ORM with async methods (asave(), afilter(), etc.) since 4.1-5.x; async_to_sync/sync_to_async bridges still needed in some paths; ORM will never be fully async-only per core team",
+      "Flask": "Not bundled; Flask-SQLAlchemy (sync); must manually integrate async ORM"
+    },
+    "streaming_websockets": {
+      "FastAPI": "StreamingResponse + Server-Sent Events well supported; WebSocket endpoint native; preferred for token-streaming LLM APIs",
+      "Django": "Django Channels required for WebSockets (complex setup, separate ASGI app); SSE possible but not first-class",
+      "Flask": "Limited; no native WebSocket; response streaming possible but awkward with sync model"
+    },
+    "project_structure": {
+      "FastAPI": "No enforced structure; community conventions (repository pattern, service layer) but no blessed layout; risk of inconsistency on larger teams",
+      "Django": "Strongly opinionated: apps, models, views, urls, admin, migrations; enforced by Django's own machinery; benefits: onboarding, consistency at scale",
+      "Flask": "Minimal structure via Blueprints; flexible but shifts responsibility for conventions to the team"
+    },
+    "admin_ui": {
+      "FastAPI": "None built-in; SQLAdmin or custom React/Vue required",
+      "Django": "ModelAdmin \u2014 filtering, search, CSV export, permissions in hours; '80% of an admin UI for free'",
+      "Flask": "Flask-Admin extension; capable but requires explicit configuration"
+    }
+  },
+  "recommendations": {
+    "choose_FastAPI_when": [
+      "Building pure API services, microservices, or ML/LLM inference endpoints in 2026",
+      "I/O-bound workload with high concurrency: parallel upstream API calls, model servers, WebSocket streams, SSE for token streaming",
+      "Team is async-proficient or willing to invest ~2 weeks to cross the async/await learning curve",
+      "Type safety, automatic validation, and auto-generated API docs are valued",
+      "Green-field project with 1-5 engineers; conventions can be established by the team",
+      "LLM use case: at 50 concurrent users hitting a 5-30s LLM endpoint, FastAPI needs ~8x fewer workers than Flask"
+    ],
+    "choose_Django_when": [
+      "Domain model is complex: multi-role auth, billing, permissions, reporting dashboards",
+      "Admin or CMS UI needed quickly \u2014 ModelAdmin saves 1+ week of work",
+      "Team is mixed-seniority and benefits from enforced conventions",
+      "Migrating or extending an existing Django codebase",
+      "SaaS products with user accounts, groups, permissions where Django's auth system provides immediate value",
+      "Teams > 5 engineers where structural consistency reduces coordination cost",
+      "Note: Do NOT choose Django for async performance \u2014 only 14% of Django devs use async views; for async needs, Django developers themselves migrate to FastAPI"
+    ],
+    "choose_Flask_when": [
+      "Maintaining an existing Flask codebase with deep team expertise and established conventions",
+      "Scripting-heavy internal tools needing a minimal HTTP interface without ceremony",
+      "Short-lived prototypes where time-to-first-endpoint matters more than correctness",
+      "Legacy integration where the surrounding system is already Flask-shaped",
+      "NOT recommended for new projects in 2026: FastAPI provides the same simplicity at startup with substantially better infrastructure (validation, docs, async) for free"
+    ],
+    "hybrid_pattern": "FastAPI for API/ML layer + Django for admin tooling in a monorepo is a documented production pattern (dev.to 2026). Both can coexist behind a gateway \u2014 Django handles internal admin, FastAPI handles external API endpoints.",
+    "async_caveat": "Async pays dividends only for I/O-bound concurrency. CPU-bound workloads (image processing, ML inference on-device) benefit from multiprocessing (Gunicorn workers), not async. CRUD-heavy internal APIs bottleneck on the database, not the framework \u2014 async framework choice matters less than DB query optimization and connection pool sizing in those cases.",
+    "flask_positioning_2026": "Flask has lost its positioning. Its historical niche ('simple to start, add what you need') is now fully covered by FastAPI with better defaults. The primary valid reason to choose Flask is inertia (existing codebase, institutional knowledge), not a technical advantage."
+  }
+}
+```
+
+### RECIPES (ptc_execute with 2-pass discover/extract recipes)
+
+```json
+{
+  "frameworks": {
+    "FastAPI": {
+      "type": "Async API framework",
+      "transport": "ASGI (native)",
+      "async_support": "Native \u2014 async/await first-class",
+      "validation": "Pydantic v2 (automatic request/response validation)",
+      "docs": "Auto-generated OpenAPI/Swagger",
+      "underlying": "Built on Starlette",
+      "typical_use_cases": [
+        "High-performance REST APIs",
+        "Microservices",
+        "AI/ML serving APIs",
+        "Real-time data pipelines",
+        "High-concurrency services"
+      ],
+      "architecture_style": "API-first, layered (routers \u2192 services \u2192 repositories)",
+      "learning_curve": "Moderate (requires understanding async concepts and Pydantic)",
+      "batteries_included": false,
+      "admin_panel": false,
+      "orm_builtin": false
+    },
+    "Django": {
+      "type": "Full-stack web framework",
+      "transport": "WSGI (primary) / ASGI (partial, added in 3.0+)",
+      "async_support": "Partial \u2014 async views supported but ORM is sync-first; full async ORM in Django 4.1+",
+      "validation": "Forms, DRF serializers, or third-party (Django Ninja adds Pydantic)",
+      "docs": "Manual or third-party (drf-spectacular, etc.)",
+      "underlying": "Self-contained",
+      "typical_use_cases": [
+        "SaaS platforms",
+        "CMS and content-heavy sites",
+        "Admin-heavy internal tools",
+        "Applications with complex relational data models",
+        "Full-stack MVPs"
+      ],
+      "architecture_style": "Full-stack MVC (Models-Views-Templates), apps-based modularity",
+      "learning_curve": "Moderate (structured ecosystem, many built-in conventions)",
+      "batteries_included": true,
+      "admin_panel": true,
+      "orm_builtin": true
+    },
+    "Flask": {
+      "type": "Microframework",
+      "transport": "WSGI (primary) / ASGI via Quart fork",
+      "async_support": "Limited \u2014 Flask 2.0 added async views but sync-first; Quart is the async equivalent",
+      "validation": "None built-in (marshmallow, WTForms via extensions)",
+      "docs": "Manual or third-party",
+      "underlying": "Werkzeug + Jinja2",
+      "typical_use_cases": [
+        "Small APIs and prototypes",
+        "Internal tools",
+        "Lightweight services where full control is needed",
+        "Glue services"
+      ],
+      "architecture_style": "Minimal / flexible \u2014 developer defines all structure",
+      "learning_curve": "Easy (minimal framework overhead, familiar patterns)",
+      "batteries_included": false,
+      "admin_panel": false,
+      "orm_builtin": false
+    }
+  },
+  "benchmarks": {
+    "source_notes": [
+      "py_bench (klen.github.io, 2022): ASGI-only, tests request parsing, routing, responses \u2014 not DB/deployment",
+      "reddit_asgi_benchmarks (2025, wrk tool, 1000 concurrent connections, 4 uvicorn workers, 30s per endpoint)",
+      "github_benchmark (tanrax/python-api-frameworks-benchmark, informal, local machine, no Docker isolation)"
+    ],
+    "py_bench_combined_requests_completed": {
+      "description": "Sorted by requests completed (higher = better). Pure ASGI framework throughput.",
+      "data": [
+        {
+          "framework": "blacksheep 1.2.5",
+          "requests_completed": 519825,
+          "avg_latency_50pct_ms": 5.46,
+          "avg_latency_ms": 6.96
+        },
+        {
+          "framework": "sanic 21.12.1",
+          "requests_completed": 470400,
+          "avg_latency_50pct_ms": 7.37,
+          "avg_latency_ms": 7.57
+        },
+        {
+          "framework": "starlette 0.17.1",
+          "requests_completed": 365490,
+          "avg_latency_50pct_ms": 9.94,
+          "avg_latency_ms": 12.9
+        },
+        {
+          "framework": "fastapi 0.75.0",
+          "requests_completed": 255615,
+          "avg_latency_50pct_ms": 12.48,
+          "avg_latency_ms": 16.11
+        },
+        {
+          "framework": "aiohttp 3.8.1",
+          "requests_completed": 209310,
+          "avg_latency_50pct_ms": 17.23,
+          "avg_latency_ms": 17.31
+        },
+        {
+          "framework": "quart 0.16.3",
+          "requests_completed": 109755,
+          "avg_latency_50pct_ms": 28.36,
+          "avg_latency_ms": 28.37
+        },
+        {
+          "framework": "django 4.0.3",
+          "requests_completed": 38610,
+          "avg_latency_50pct_ms": 71.15,
+          "avg_latency_ms": 76.2
+        }
+      ],
+      "note": "Flask not tested \u2014 WSGI-only, not ASGI-compatible in this benchmark. FastAPI ~7x more throughput than Django (WSGI)."
+    },
+    "asgi_frameworks_2025_wrk": {
+      "description": "1000 concurrent connections, uvicorn 4 workers, wrk 30s. FastAPI vs Starlette vs Quart vs LiteStar vs MicroPie.",
+      "basic_json_response": [
+        {
+          "framework": "Starlette",
+          "req_per_sec": 2876.03,
+          "latency_ms": 344.06
+        },
+        {
+          "framework": "MicroPie",
+          "req_per_sec": 2583.53,
+          "latency_ms": 383.03
+        },
+        {
+          "framework": "FastAPI",
+          "req_per_sec": 2398.27,
+          "latency_ms": 411.76
+        },
+        {
+          "framework": "LiteStar",
+          "req_per_sec": 2079.03,
+          "latency_ms": 477.54
+        },
+        {
+          "framework": "Quart",
+          "req_per_sec": 1790.77,
+          "latency_ms": 550.98
+        }
+      ],
+      "io_bound_async_delayed": [
+        {
+          "framework": "MicroPie",
+          "req_per_sec": 2427.21,
+          "latency_ms": 407.63
+        },
+        {
+          "framework": "Starlette",
+          "req_per_sec": 2575.46,
+          "latency_ms": 383.92
+        },
+        {
+          "framework": "FastAPI",
+          "req_per_sec": 2017.15,
+          "latency_ms": 488.75
+        },
+        {
+          "framework": "LiteStar",
+          "req_per_sec": 1718.0,
+          "latency_ms": 581.45
+        },
+        {
+          "framework": "Quart",
+          "req_per_sec": 1745.0,
+          "latency_ms": 563.26
+        }
+      ],
+      "cpu_heavy_compute": [
+        {
+          "framework": "MicroPie",
+          "req_per_sec": 1172.31,
+          "latency_ms": 834.71
+        },
+        {
+          "framework": "Starlette",
+          "req_per_sec": 1150.61,
+          "latency_ms": 854.0
+        },
+        {
+          "framework": "FastAPI",
+          "req_per_sec": 1125.05,
+          "latency_ms": 872.02
+        },
+        {
+          "framework": "LiteStar",
+          "req_per_sec": 1037.39,
+          "latency_ms": 922.52
+        },
+        {
+          "framework": "Quart",
+          "req_per_sec": 1087.58,
+          "latency_ms": 900.84
+        }
+      ],
+      "key_finding": "Starlette (FastAPI's underlying layer) is ~20% faster than FastAPI due to Pydantic validation overhead. FastAPI is consistently ~25-35% faster than Quart (Flask-async equivalent). CPU-bound workloads converge \u2014 all ASGI frameworks perform similarly since async doesn't help with blocking compute."
+    },
+    "django_vs_fastapi_json": {
+      "description": "Informal benchmark (github: tanrax), informal local machine, no Docker isolation",
+      "finding": "Django Bolt (Rust-powered) wins JSON serialization. Django REST Framework is lowest for JSON but competitive on DB queries. FastAPI performs well on JSON endpoints.",
+      "warning": "Results unreliable due to lack of isolation \u2014 treat as directional only."
+    },
+    "flask_not_benchmarked": "Flask (sync WSGI) was not included in ASGI benchmarks. Its async story is via Quart (asyncio reimplementation of Flask API), which benchmarks ~25-35% below FastAPI in pure throughput."
+  },
+  "architectural_comparison": {
+    "async_model": {
+      "FastAPI": "ASGI-native. Every request handler can be async def or def. Async handlers run in the event loop; sync handlers are run in a thread pool executor automatically. Starlette's routing layer handles concurrency.",
+      "Django": "Hybrid. ASGI server supported since 3.0, async views since 3.1, async ORM since 4.1. But middleware stack and many third-party packages are still sync. True async requires careful stack selection \u2014 not drop-in.",
+      "Flask": "WSGI-first, sync by default. Flask 2.0 added async route handlers but runs them via asyncio.run() \u2014 not a real event loop integration. Quart is the proper async Flask alternative (asyncio-native, same API surface)."
+    },
+    "concurrency_model": {
+      "FastAPI": "Single event loop (uvicorn). I/O-bound concurrency is free \u2014 await suspends handler, loop serves other requests. CPU-bound tasks must be offloaded to ThreadPoolExecutor or ProcessPoolExecutor explicitly.",
+      "Django": "Per-request threading model under WSGI (gunicorn/uwsgi). Under ASGI (daphne/uvicorn), async views work but ORM calls still block unless using the async ORM API.",
+      "Flask": "Per-request threading under WSGI. Quart uses asyncio like FastAPI. Flask's native async is not production-grade for high concurrency."
+    },
+    "validation": {
+      "FastAPI": "Pydantic v2 baked in \u2014 request bodies, path/query params, responses all validated declaratively. This is the source of ~20% overhead vs bare Starlette.",
+      "Django": "Form validation and DRF serializers. Django Ninja adds Pydantic to Django. No native OpenAPI generation without plugins.",
+      "Flask": "No built-in validation. Common choices: marshmallow, WTForms, or Pydantic via Flask-Pydantic."
+    },
+    "deployment": {
+      "FastAPI": "uvicorn (recommended), hypercorn, or gunicorn with uvicorn workers. ASGI only.",
+      "Django": "gunicorn (WSGI, traditional), uvicorn/daphne (ASGI). Both modes supported.",
+      "Flask": "gunicorn (WSGI). Quart runs on hypercorn/uvicorn."
+    },
+    "ecosystem_maturity": {
+      "FastAPI": "~6 years old (2018). Fastest growing Python web framework. Huge ML/AI adoption. Active development. Pydantic v2 (Rust-backed) significantly improved performance.",
+      "Django": "~20 years old. Most mature ecosystem. Largest plugin/extension library. Stable, battle-tested.",
+      "Flask": "~15 years old. Stable, widely used. Slower adoption of async patterns. Many legacy codebases."
+    }
+  },
+  "recommendations": {
+    "choose_FastAPI_when": [
+      "Building API-first microservices or backends for SPAs/mobile apps",
+      "Workload is I/O-bound (external APIs, DB queries, ML inference calls) \u2014 async shines here",
+      "You need automatic OpenAPI docs, request validation, and type safety with minimal boilerplate",
+      "Serving ML models or data pipelines (standard in 2026 ML serving stacks)",
+      "High-concurrency requirements with limited hardware (efficient event loop)"
+    ],
+    "choose_Django_when": [
+      "Building full-stack platforms with admin interfaces, user auth, and complex relational data",
+      "Team prefers convention-over-configuration and wants batteries included",
+      "Application is content/CMS heavy, not pure API",
+      "Long-term maintainability and large team with varying experience levels",
+      "Django Ninja can be added if you want Pydantic + FastAPI-like DX on Django"
+    ],
+    "choose_Flask_when": [
+      "Small service, prototype, or internal tool where simplicity is paramount",
+      "Async performance is not a requirement",
+      "Team is already deeply familiar with Flask and switching cost isn't justified",
+      "Use Quart instead of Flask if async performance is needed \u2014 identical API, asyncio-native"
+    ],
+    "performance_summary": "For I/O-bound async workloads in 2026: Starlette > FastAPI (~20% overhead from Pydantic) > Quart (Flask-async) > Django-WSGI. The FastAPI overhead is the cost of its DX advantages (validation, docs, type safety) \u2014 usually worth it. Django under ASGI with async ORM closes the gap significantly for DB-heavy apps but still trails FastAPI for pure API throughput. Flask WSGI is ~6x lower throughput than FastAPI ASGI based on 2022 combined benchmark data.",
+    "2026_context": "FastAPI dominates new AI/ML backend projects. Django remains dominant for full-stack web apps. Flask is declining for new projects but stable for existing codebases. Pydantic v2 (Rust-backed, released 2023) makes FastAPI validation overhead much smaller than historical benchmarks suggest \u2014 modern FastAPI is faster than older benchmarks show."
+  }
+}
+```
+
+## Scoring Instructions
+
+For each agent, score 1-10 on these dimensions:
+
+1. **Correctness** (1-10): Are the stated facts accurate? Are there hallucinations or fabricated information? Penalize heavily for wrong information presented as fact.
+
+2. **Completeness** (1-10): Does the output address all aspects of the question? Does it cover the key facts and entities listed above? Missing important aspects = lower score.
+
+3. **Precision** (1-10): Is the output focused on what was asked? Is irrelevant padding excluded? Higher = more signal, less noise. An answer that is correct but includes large amounts of tangential information should score lower than one that is correct and focused.
+
+4. **Actionability** (1-10): Could a developer/researcher use this output directly for decision-making without further research? Does the structure support programmatic consumption? Higher = more immediately useful.
+
+5. **Depth** (1-10): Does the answer demonstrate genuine understanding of the system/topic, or is it surface-level? Does it explain mechanisms, not just list names? Does it identify non-obvious connections?
+
+## Haiku Suitability
+
+Also assess: would the Haiku model (fast, cheap, weaker at multi-step reasoning) produce adequate results for this specific task? Consider whether the task requires:
+- Multi-step tool orchestration (Haiku struggles)
+- Deep reasoning about results (Haiku struggles)
+- Simple lookups or well-known facts (Haiku adequate)
+
+## Output Format
+
+Respond with a single JSON object:
+
+```json
+{
+  "rankings": {"vanilla": 1, "tools": 2, "recipes": 3},
+  "scores": {
+    "vanilla": {"correctness": 8, "completeness": 7, "precision": 6, "actionability": 7, "depth": 6},
+    "tools": {"correctness": 9, "completeness": 8, "precision": 8, "actionability": 8, "depth": 7},
+    "recipes": {"correctness": 9, "completeness": 9, "precision": 9, "actionability": 9, "depth": 8}
+  },
+  "notes": {
+    "vanilla": "Brief qualitative assessment of this agent's output",
+    "tools": "Brief qualitative assessment",
+    "recipes": "Brief qualitative assessment"
+  },
+  "best_agent": "recipes",
+  "reasoning": "2-3 sentence explanation of why the best agent won and where others fell short",
+  "haiku_suitable": false,
+  "haiku_rationale": "This task requires multi-step codebase analysis that Haiku would struggle with"
+}
+```
+
+Rankings: 1=best, 3=worst. Ties allowed (give same rank).
+Output raw JSON only, no markdown fences.

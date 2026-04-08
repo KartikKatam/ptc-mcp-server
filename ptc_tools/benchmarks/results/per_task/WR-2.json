@@ -1,0 +1,717 @@
+{
+  "task_id": "WR-2",
+  "agent_outputs": {
+    "vanilla": {
+      "output": {
+        "best_practices": [
+          {
+            "category": "Structured Concurrency",
+            "title": "Prefer TaskGroup over gather() for all new production code",
+            "detail": "asyncio.TaskGroup (3.11+) cancels all remaining tasks when any child fails, preventing orphaned tasks and silent leaks. gather() leaves remaining tasks running on failure unless return_exceptions=True, which silently swallows errors. Python 3.14 equalized TaskGroup performance with gather(), eliminating the last argument for gather().",
+            "version": "3.11+"
+          },
+          {
+            "category": "Structured Concurrency",
+            "title": "Always store task references from create_task()",
+            "detail": "Unreferenced tasks can be garbage-collected mid-execution if the event loop doesn't hold a strong reference. Always assign: task = asyncio.create_task(coro(), name='meaningful-name'). Name tasks for debuggability \u2014 names appear in repr() and debug logs.",
+            "version": "3.7+"
+          },
+          {
+            "category": "Timeouts",
+            "title": "Use asyncio.timeout() context manager, not wait_for()",
+            "detail": "asyncio.timeout() (3.11+) is the canonical timeout primitive. It transforms CancelledError into TimeoutError caught outside the context manager, supports rescheduling via Timeout.reschedule(), and nests safely. asyncio.wait_for() remains valid but is lower-level and less composable. Catch TimeoutError outside the 'async with asyncio.timeout()' block, never inside it.",
+            "version": "3.11+"
+          },
+          {
+            "category": "Timeouts",
+            "title": "Reschedule timeouts rather than nesting new ones for dynamic deadlines",
+            "detail": "Use asyncio.timeout_at() with loop.time() for absolute deadlines. Access the Timeout object to call reschedule() when the deadline must extend. Nesting works but creates separate independent scopes; rescheduling mutates the existing scope, which is cleaner for retry logic.",
+            "version": "3.11+"
+          },
+          {
+            "category": "Cancellation",
+            "title": "Always re-raise CancelledError unless you own the full suppression lifecycle",
+            "detail": "CancelledError is a BaseException (3.8+). catch it only in try/finally for cleanup, then re-raise. Suppressing it without calling task.uncancel() leaves the task in an inconsistent cancellation state. The only legitimate suppression is when you own the cancel scope and call task.uncancel() to decrement the counter.",
+            "version": "3.8+"
+          },
+          {
+            "category": "Cancellation",
+            "title": "Use task.cancelling() to distinguish internal vs external cancellation",
+            "detail": "task.cancelling() returns the number of pending cancel() calls minus uncancel() calls. In a catch block, if cancelling() > 0 the cancellation came from outside (external); if 0, it's from your own timeout scope. This is how TaskGroup and asyncio.timeout() internally distinguish which cancellations are theirs to handle.",
+            "version": "3.11+"
+          },
+          {
+            "category": "Concurrency Control",
+            "title": "Gate unbounded concurrency with Semaphore or a worker pool",
+            "detail": "asyncio.Semaphore limits simultaneous coroutines against a shared resource (DB, HTTP). For throughput-controlled pipelines, use asyncio.Queue with N fixed worker tasks \u2014 this is the classic producer-consumer pattern. Never launch unbounded create_task() loops over large datasets.",
+            "version": "3.7+"
+          },
+          {
+            "category": "Blocking Code",
+            "title": "Offload CPU-bound and blocking-I/O to executors",
+            "detail": "loop.run_in_executor(ThreadPoolExecutor, fn) for blocking I/O (legacy SDKs, file I/O). loop.run_in_executor(ProcessPoolExecutor, fn) for CPU-bound work. Never call time.sleep(), blocking socket ops, or subprocess.run() directly in an async context \u2014 they block the entire event loop thread.",
+            "version": "3.7+"
+          },
+          {
+            "category": "Async Generators",
+            "title": "Wrap async generators with contextlib.aclosing()",
+            "detail": "Early exits from async for loops may leave generators open. Use 'async with contextlib.aclosing(gen()) as g: async for x in g:' to guarantee __aclose__() is called. Never iterate the same async generator concurrently from multiple tasks \u2014 concurrent __anext__() calls cause RuntimeError and corrupt generator state.",
+            "version": "3.10+"
+          },
+          {
+            "category": "Observability",
+            "title": "Enable debug mode in development; configure asyncio logger in production",
+            "detail": "PYTHONASYNCIODEBUG=1 or asyncio.run(main(), debug=True) enables: slow callback logging (>100ms), never-awaited coroutine warnings, non-threadsafe API call exceptions. In production: set logging.getLogger('asyncio').setLevel(logging.WARNING) to suppress noise, but keep slow_callback_duration tuned to your SLA.",
+            "version": "3.7+"
+          },
+          {
+            "category": "Thread Safety",
+            "title": "Use loop.call_soon_threadsafe() and run_coroutine_threadsafe() for cross-thread scheduling",
+            "detail": "asyncio objects are not thread-safe. From non-event-loop threads: schedule callbacks with loop.call_soon_threadsafe(cb, *args); schedule coroutines with asyncio.run_coroutine_threadsafe(coro, loop) which returns a concurrent.futures.Future. Signal handlers must run in the main thread where the event loop lives.",
+            "version": "3.7+"
+          }
+        ],
+        "patterns": [
+          {
+            "name": "TaskGroup with except* for typed multi-error handling",
+            "description": "Catch multiple concurrent task failures by exception type using PEP 654 except* syntax. Each except* clause receives an ExceptionGroup containing all matched exceptions.",
+            "code": "try:\n    async with asyncio.TaskGroup() as tg:\n        tg.create_task(fetch_user(user_id), name='fetch-user')\n        tg.create_task(fetch_orders(user_id), name='fetch-orders')\n        tg.create_task(fetch_inventory(), name='fetch-inventory')\nexcept* ValueError as eg:\n    for exc in eg.exceptions:\n        logger.error('Validation error: %s', exc)\nexcept* httpx.TimeoutException as eg:\n    # All timeout failures available here\n    raise ServiceUnavailableError(f'{len(eg.exceptions)} requests timed out') from eg",
+            "version": "3.11+"
+          },
+          {
+            "name": "Scoped timeout with rescheduling",
+            "description": "Use asyncio.timeout() for dynamic deadlines. The Timeout object can be inspected and rescheduled without nesting new contexts.",
+            "code": "async def fetch_with_budget(url: str, deadline: float) -> bytes:\n    async with asyncio.timeout_at(deadline) as timeout_ctx:\n        try:\n            return await client.get(url)\n        except httpx.TooManyRedirects:\n            # Extend deadline by 2s for retry on redirect\n            if not timeout_ctx.expired():\n                timeout_ctx.reschedule(asyncio.get_event_loop().time() + 2)\n            return await client.get(final_url)\n\ntry:\n    data = await fetch_with_budget(url, loop.time() + 10)\nexcept TimeoutError:\n    logger.warning('Request timed out after budget exhausted')",
+            "version": "3.11+"
+          },
+          {
+            "name": "Cooperative cancellation with cleanup",
+            "description": "Proper cancellation handling: use try/finally for cleanup, catch CancelledError only to perform teardown, always re-raise. Check cancelling() to distinguish external cancellation from timeout.",
+            "code": "async def managed_worker(queue: asyncio.Queue) -> None:\n    conn = await db.connect()\n    try:\n        while True:\n            item = await queue.get()\n            await process(item, conn)\n            queue.task_done()\n    except asyncio.CancelledError:\n        # Teardown only \u2014 do NOT suppress\n        logger.info('Worker cancelled, flushing...')\n        await conn.rollback()\n        raise\n    finally:\n        await conn.close()  # Always runs, even on CancelledError",
+            "version": "3.7+"
+          },
+          {
+            "name": "Semaphore-gated worker pool",
+            "description": "Bound concurrency for external service calls. Semaphore is the lightest primitive; Queue-based pools add backpressure and allow dynamic work submission.",
+            "code": "CONCURRENCY = 20\n\nasync def bounded_fetch_all(urls: list[str]) -> list[bytes]:\n    sem = asyncio.Semaphore(CONCURRENCY)\n\n    async def fetch_one(url: str) -> bytes:\n        async with sem:\n            async with asyncio.timeout(30):\n                return await client.get(url)\n\n    async with asyncio.TaskGroup() as tg:\n        tasks = [tg.create_task(fetch_one(url), name=f'fetch-{i}')\n                 for i, url in enumerate(urls)]\n    return [t.result() for t in tasks]",
+            "version": "3.11+"
+          },
+          {
+            "name": "Retry-safe cancellation propagation",
+            "description": "Retry decorators that catch broad Exception silently eat CancelledError in older Python. With 3.8+ CancelledError as BaseException this is less likely, but tenacity and custom decorators wrapping BaseException still cause the bug. Explicitly re-raise on CancelledError.",
+            "code": "async def retry_aware(coro_fn, *args, max_attempts=3, **kwargs):\n    for attempt in range(max_attempts):\n        try:\n            return await coro_fn(*args, **kwargs)\n        except asyncio.CancelledError:\n            raise  # Never retry a cancelled task \u2014 propagate immediately\n        except Exception as e:\n            if attempt == max_attempts - 1:\n                raise\n            await asyncio.sleep(2 ** attempt)",
+            "version": "3.8+"
+          },
+          {
+            "name": "Shield for non-cancellable cleanup",
+            "description": "asyncio.shield() protects a coroutine from propagated cancellation. Use sparingly: the caller still receives CancelledError (interrupting the await), but the shielded task continues. Useful for critical writes that must complete even if the request is cancelled.",
+            "code": "async def save_audit_log(event: dict) -> None:\n    \"\"\"Must complete even if caller is cancelled.\"\"\"\n    await db.insert('audit_log', event)\n\nasync def handle_request(req) -> Response:\n    try:\n        result = await process(req)\n        # Audit log must not be cancelled even if client disconnects\n        await asyncio.shield(save_audit_log({'req': req.id, 'result': result}))\n        return Response(result)\n    except asyncio.CancelledError:\n        # shield() means save_audit_log() keeps running after this raise\n        raise",
+            "version": "3.8+"
+          },
+          {
+            "name": "anyio / trio for library code with backend portability",
+            "description": "Libraries that want to run on both asyncio and Trio use anyio as the compatibility layer. anyio.create_task_group() and anyio.move_on_after() map to native primitives per backend. Prefer anyio in reusable library code; use asyncio directly in application code where the backend is fixed.",
+            "code": "import anyio\n\nasync def fetch_parallel(urls: list[str]) -> list[str]:\n    results = []\n    async with anyio.create_task_group() as tg:\n        async def fetch(url):\n            with anyio.move_on_after(10):\n                results.append(await client.get(url))\n        for url in urls:\n            tg.start_soon(fetch, url)\n    return results",
+            "version": "anyio 4.x"
+          }
+        ],
+        "pitfalls": [
+          {
+            "name": "Retry decorators silently eating CancelledError",
+            "severity": "critical",
+            "description": "Retry libraries (tenacity, custom decorators) that catch broad Exception or BaseException will intercept CancelledError, log it as a retryable failure, and re-run the coroutine. The task appears to be running but the cancellation is lost. The enclosing TaskGroup or timeout context never gets the CancelledError it's waiting for, causing deadlocks or zombie tasks.",
+            "fix": "Always check: does your retry wrapper explicitly re-raise asyncio.CancelledError before attempting a retry? In Python 3.8+ CancelledError inherits BaseException, so 'except Exception' won't catch it \u2014 but libraries wrapping 'except BaseException' or using broad try/except will. Audit all retry decorators."
+          },
+          {
+            "name": "asyncio.timeout() catching unrelated external cancellation (known CPython bug)",
+            "severity": "high",
+            "description": "asyncio.timeout(0) (zero delay) can intercept a pre-existing external cancellation of the enclosing task on the same event loop iteration. This means the timeout handler processes a cancellation that was not its own, preventing the real cancellation from propagating. Encountered in production with redis-py. Tracked as CPython issue #134471.",
+            "fix": "Avoid asyncio.timeout(0) in production. Use asyncio.timeout(None) to express 'no timeout' rather than a zero delay. For immediate-timeout semantics, use task.cancel() directly. Upgrade to Python 3.13+ where internal/external cancellation handling in TaskGroup was improved."
+          },
+          {
+            "name": "Yielding inside cancel scopes (async generators inside TaskGroup/timeout)",
+            "severity": "high",
+            "description": "Suspending an async generator frame inside a TaskGroup or asyncio.timeout() violates structured concurrency: child tasks are still running when the parent frame is suspended, meaning exceptions can be delivered to the wrong task or vanish. PEP 789 proposes sys.prevent_yields() to make this a RuntimeError at the interpreter level, but is not yet merged.",
+            "fix": "Never yield (yield, async for over a yielding generator) from inside a TaskGroup or asyncio.timeout() context manager. Wrap async generators with contextlib.aclosing(). If you need streaming inside a task group, collect results into a queue or list within the task, then process outside."
+          },
+          {
+            "name": "Task.cancel() is asynchronous \u2014 tasks do not stop immediately",
+            "severity": "high",
+            "description": "task.cancel() schedules CancelledError delivery at the next await point. It does not immediately terminate the task. Code that calls cancel() and then proceeds assuming the task is dead will encounter race conditions. The task may still be accessing shared state.",
+            "fix": "Always await the task after calling cancel(): task.cancel(); try: await task; except asyncio.CancelledError: pass. Or use TaskGroup which handles this automatically."
+          },
+          {
+            "name": "Blocking the event loop with synchronous I/O or sleep",
+            "severity": "high",
+            "description": "Any synchronous call that takes >~1ms blocks all other coroutines: time.sleep(), requests.get(), open() on slow filesystems, subprocess.run(), heavy computation. The event loop is single-threaded; one blocking call stalls every concurrent operation.",
+            "fix": "Use await asyncio.sleep() not time.sleep(). Use async HTTP clients (httpx, aiohttp). Offload file I/O and CPU work with await loop.run_in_executor(executor, fn). Use PYTHONASYNCIODEBUG=1 and slow_callback_duration to detect violations."
+          },
+          {
+            "name": "Unawaited coroutines produce no-op + RuntimeWarning, not errors",
+            "severity": "medium",
+            "description": "Calling async_fn() without await returns a coroutine object that is never scheduled. Python emits RuntimeWarning: coroutine was never awaited, but continues execution. The function body never runs. This is a silent correctness bug, not a crash.",
+            "fix": "Use static analysis (pylint, pyright, mypy) to catch unawaited coroutines at lint time. Enable -W error::RuntimeWarning in test runs to convert warnings to errors. Consider ruff rule RUF006 (asyncio-dangling-task)."
+          },
+          {
+            "name": "create_task() exceptions silently discarded if task is garbage-collected",
+            "severity": "medium",
+            "description": "If you call asyncio.create_task(coro()) without storing the reference, and the task raises an exception before being awaited, the exception is logged as 'Task exception was never retrieved' but not propagated. The calling code sees no error.",
+            "fix": "Store all task references. Add done callbacks for fire-and-forget tasks: task.add_done_callback(lambda t: t.exception() if not t.cancelled() else None). Or use a background task registry that logs all exceptions."
+          },
+          {
+            "name": "Concurrent async generator iteration from multiple tasks",
+            "severity": "medium",
+            "description": "Calling __anext__() or asend() on the same async generator from two concurrent tasks raises RuntimeError('already running') and corrupts generator state. Async generators are not thread-safe or task-safe for concurrent access.",
+            "fix": "Iterate each async generator from exactly one task. Fan results out via asyncio.Queue if multiple consumers need the data."
+          },
+          {
+            "name": "Network log handlers blocking the event loop",
+            "severity": "medium",
+            "description": "Standard Python logging is synchronous. If a log handler sends over a network (Logstash, Splunk, remote syslog) and the network is slow, the logging call blocks the event loop thread.",
+            "fix": "Use async-compatible logging: python-json-logger with a QueueHandler + QueueListener pattern to offload log emission to a background thread. Or use structlog with async processors."
+          },
+          {
+            "name": "asyncio.gather() with return_exceptions=True hiding failures",
+            "severity": "medium",
+            "description": "gather(return_exceptions=True) returns exceptions as regular list items instead of raising them. Code that doesn't inspect every element for isinstance(result, Exception) silently swallows failures.",
+            "fix": "Prefer TaskGroup which raises immediately. If gather() is required (e.g., for result ordering with mixed success/failure), always iterate results and check: for r in results: if isinstance(r, BaseException): handle(r)."
+          },
+          {
+            "name": "Async generators created before the event loop starts",
+            "severity": "low",
+            "description": "Creating an async generator object outside an async context (before asyncio.run()) means the asyncgen hooks registered by sys.set_asyncgen_hooks() are not called on first iteration. This prevents proper cleanup on shutdown and can cause RuntimeError: async generator ignored GeneratorExit.",
+            "fix": "Always create async generators inside async functions, after the event loop is running. Use the 'async with asyncio.Runner() as runner:' pattern for long-running processes that need explicit lifecycle control."
+          }
+        ],
+        "examples": [
+          {
+            "name": "Full production async service: TaskGroup + timeout + semaphore + cancellation",
+            "description": "A realistic fetch-and-aggregate pattern combining all major primitives correctly.",
+            "code": "import asyncio\nimport logging\nfrom contextlib import aclosing\n\nlogger = logging.getLogger(__name__)\n\nasync def fetch_with_timeout(client, url: str, sem: asyncio.Semaphore) -> dict:\n    async with sem:\n        async with asyncio.timeout(30):\n            resp = await client.get(url)\n            resp.raise_for_status()\n            return await resp.json()\n\nasync def aggregate(client, urls: list[str]) -> list[dict]:\n    sem = asyncio.Semaphore(10)  # Max 10 concurrent requests\n    results: list[dict] = []\n\n    try:\n        async with asyncio.TaskGroup() as tg:\n            tasks = [\n                tg.create_task(\n                    fetch_with_timeout(client, url, sem),\n                    name=f'fetch-{i}'\n                )\n                for i, url in enumerate(urls)\n            ]\n    except* TimeoutError as eg:\n        logger.error('%d requests timed out', len(eg.exceptions))\n        raise\n    except* Exception as eg:\n        logger.error('Fetch failures: %s', eg.exceptions)\n        raise\n\n    return [t.result() for t in tasks]\n\nasync def main():\n    import httpx\n    async with httpx.AsyncClient() as client:\n        data = await aggregate(client, ['https://api.example.com/item/1',\n                                         'https://api.example.com/item/2'])\n        print(data)\n\nasyncio.run(main())"
+          },
+          {
+            "name": "Cancellation-safe background task with registry",
+            "description": "Fire-and-forget pattern that ensures exceptions are captured and tasks don't leak on shutdown.",
+            "code": "class TaskRegistry:\n    def __init__(self):\n        self._tasks: set[asyncio.Task] = set()\n\n    def spawn(self, coro, *, name: str) -> asyncio.Task:\n        task = asyncio.create_task(coro, name=name)\n        self._tasks.add(task)\n        task.add_done_callback(self._on_done)\n        return task\n\n    def _on_done(self, task: asyncio.Task) -> None:\n        self._tasks.discard(task)\n        if not task.cancelled() and (exc := task.exception()):\n            logger.error('Background task %s failed: %s', task.get_name(), exc,\n                         exc_info=exc)\n\n    async def shutdown(self) -> None:\n        if not self._tasks:\n            return\n        for task in list(self._tasks):\n            task.cancel()\n        await asyncio.gather(*self._tasks, return_exceptions=True)\n        self._tasks.clear()\n\nregistry = TaskRegistry()\nregistry.spawn(send_webhook(payload), name='webhook-send')"
+          },
+          {
+            "name": "Timeout with external cancellation distinction",
+            "description": "Use task.cancelling() to correctly handle the case where both a timeout and an external cancellation arrive.",
+            "code": "async def operation_with_deadline(deadline_secs: float) -> str:\n    task = asyncio.current_task()\n    try:\n        async with asyncio.timeout(deadline_secs):\n            return await do_work()\n    except TimeoutError:\n        # timeout() already converted CancelledError to TimeoutError\n        logger.warning('Operation timed out after %ss', deadline_secs)\n        raise\n    except asyncio.CancelledError:\n        # This is an EXTERNAL cancellation (not from our timeout scope)\n        # task.cancelling() > 0 confirms pending external cancel\n        logger.info('Operation externally cancelled (pending=%d)',\n                    task.cancelling() if task else 0)\n        raise  # Always propagate"
+          },
+          {
+            "name": "Async generator with safe cleanup",
+            "description": "Correct pattern for consuming an async generator inside a task group context.",
+            "code": "import contextlib\n\nasync def record_stream(db_cursor) -> AsyncIterator[dict]:\n    async for row in db_cursor:\n        yield dict(row)\n        await asyncio.sleep(0)  # Yield control to event loop\n\nasync def process_stream(db_cursor) -> list[dict]:\n    results = []\n    # aclosing() guarantees __aclose__() on early exit or exception\n    async with contextlib.aclosing(record_stream(db_cursor)) as stream:\n        async for record in stream:\n            if record['status'] == 'done':\n                break  # aclosing ensures generator is closed here\n            results.append(record)\n    return results"
+          },
+          {
+            "name": "Worker pool with backpressure via Queue",
+            "description": "Producer-consumer pattern with bounded queue for controlled throughput and clean shutdown.",
+            "code": "async def worker(queue: asyncio.Queue, results: list, worker_id: int) -> None:\n    while True:\n        try:\n            item = await asyncio.wait_for(queue.get(), timeout=5.0)\n        except TimeoutError:\n            break  # No more items for 5s, worker exits cleanly\n        try:\n            result = await process_item(item)\n            results.append(result)\n        except Exception as e:\n            logger.error('Worker %d failed on %s: %s', worker_id, item, e)\n        finally:\n            queue.task_done()\n\nasync def run_pipeline(items: list, concurrency: int = 5) -> list:\n    queue: asyncio.Queue = asyncio.Queue(maxsize=concurrency * 2)  # Backpressure\n    results: list = []\n\n    async with asyncio.TaskGroup() as tg:\n        # Spawn workers\n        for i in range(concurrency):\n            tg.create_task(worker(queue, results, i), name=f'worker-{i}')\n        # Feed producer\n        for item in items:\n            await queue.put(item)  # Blocks when queue is full (backpressure)\n        await queue.join()  # Wait for all items to be processed\n\n    return results"
+          }
+        ]
+      },
+      "total_tokens": 2347,
+      "tool_uses": 13,
+      "duration_ms": 203435,
+      "error": null
+    },
+    "tools": {
+      "output": {
+        "best_practices": [
+          {
+            "category": "Structured Concurrency \u2014 TaskGroup",
+            "practice": "Prefer asyncio.TaskGroup over asyncio.gather for grouped concurrent tasks",
+            "rationale": "TaskGroup enforces explicit task lifetime: the async-with block does not exit until all child tasks finish. On first failure, remaining tasks are automatically cancelled and exceptions are aggregated into an ExceptionGroup. This prevents runaway/orphaned tasks.",
+            "since": "Python 3.11",
+            "notes": "asyncio.gather with return_exceptions=True is still valid for fan-out where you want all results regardless of failures, but it offers no automatic cancellation of siblings."
+          },
+          {
+            "category": "Structured Concurrency \u2014 TaskGroup",
+            "practice": "Handle TaskGroup exceptions with except* (PEP 654 ExceptionGroup syntax)",
+            "rationale": "TaskGroup raises ExceptionGroup when multiple tasks fail. The except* clause lets you handle each exception type individually without swallowing others. Missing this means all errors collapse into an unhandled ExceptionGroup.",
+            "example": "try:\n    async with asyncio.TaskGroup() as tg:\n        tasks = [tg.create_task(process(i)) for i in items]\nexcept* ValueError as eg:\n    for exc in eg.exceptions:\n        logger.error('Value error: %s', exc)\nexcept* IOError as eg:\n    # re-raise or handle separately\n    raise"
+          },
+          {
+            "category": "Structured Concurrency \u2014 TaskGroup",
+            "practice": "Do not yield (use generators) inside a TaskGroup or timeout cancel scope",
+            "rationale": "PEP 789 documents that yielding inside a cancel scope causes the wrong task to be cancelled, timeouts to be ignored, and exceptions to be misrouted. This is a sharp edge: Python 3.14+ will raise RuntimeError for this pattern via sys.prevent_yields().",
+            "since": "Python 3.14 (enforcement); avoid now"
+          },
+          {
+            "category": "Timeouts",
+            "practice": "Use asyncio.timeout() context manager (not wait_for) for timeouts",
+            "rationale": "asyncio.timeout() (Python 3.11+) converts the internal CancelledError to TimeoutError at the correct scope boundary. The TimeoutError must be caught OUTSIDE the context manager. It is nestable and reschedulable via Timeout.reschedule().",
+            "example": "try:\n    async with asyncio.timeout(10):\n        await long_running_task()\nexcept TimeoutError:\n    logger.warning('Task timed out')"
+          },
+          {
+            "category": "Timeouts",
+            "practice": "Use asyncio.timeout(None) with reschedule() when the deadline is not known upfront",
+            "rationale": "Allows creating the context manager before the deadline is computed, then setting it dynamically. The cm.expired() attribute tells you if the timeout triggered vs. normal exit.",
+            "example": "async with asyncio.timeout(None) as cm:\n    deadline = loop.time() + compute_deadline()\n    cm.reschedule(deadline)\n    await work()"
+          },
+          {
+            "category": "Cancellation",
+            "practice": "Always re-raise CancelledError in cleanup handlers; never silently swallow it",
+            "rationale": "Suppressing CancelledError breaks structured concurrency: asyncio.timeout() and TaskGroup use cancellation internally. If you suppress it, timeouts stop working and task groups misbehave. If you must suppress it (e.g., to run cleanup), call task.uncancel() to remove the cancellation state.",
+            "example": "async def worker():\n    try:\n        await some_io()\n    except asyncio.CancelledError:\n        await cleanup()  # OK to await briefly\n        raise  # ALWAYS re-raise"
+          },
+          {
+            "category": "Cancellation",
+            "practice": "Use asyncio.shield() only for transient protection during cleanup, not as a general pattern",
+            "rationale": "shield() protects the inner task from the outer cancellation, but the outer await still raises CancelledError. The shielded task continues running even if the outer task is cancelled. If the shielded task is separately cancelled, shield() propagates it. Not recommended as a general concurrency primitive.",
+            "example": "task = asyncio.create_task(critical_cleanup())\ntry:\n    res = await asyncio.shield(task)\nexcept asyncio.CancelledError:\n    # outer was cancelled but task continues\n    await task  # optionally wait for cleanup to finish\n    raise"
+          },
+          {
+            "category": "Task Lifecycle",
+            "practice": "Always hold a strong reference to fire-and-forget tasks",
+            "rationale": "The event loop only keeps weak references to tasks. A task with no other reference can be garbage collected mid-execution with no warning. Use a module-level or instance-level set; remove on completion via add_done_callback.",
+            "example": "_background_tasks: set = set()\n\ndef spawn(coro):\n    task = asyncio.create_task(coro)\n    _background_tasks.add(task)\n    task.add_done_callback(_background_tasks.discard)"
+          },
+          {
+            "category": "Task Lifecycle",
+            "practice": "Name tasks for observability",
+            "rationale": "asyncio.create_task(coro, name='fetch-user-{id}') makes task names visible in stack traces, asyncio debug mode output, and profilers. Critical in production for diagnosing hangs."
+          },
+          {
+            "category": "Concurrency Control",
+            "practice": "Use asyncio.Semaphore to bound concurrent I/O fan-out",
+            "rationale": "Unbounded fan-out can exhaust file descriptors, connection pools, or remote rate limits. A semaphore acts as a gate: tasks beyond the limit await until a slot is free.",
+            "example": "sem = asyncio.Semaphore(10)\nasync def fetch_limited(client, url):\n    async with sem:\n        return await client.get(url)\n\nasync def fetch_all(urls):\n    async with httpx.AsyncClient() as client:\n        tasks = [asyncio.create_task(fetch_limited(client, url)) for url in urls]\n        return await asyncio.gather(*tasks)"
+          },
+          {
+            "category": "Event Loop",
+            "practice": "Never block the event loop with synchronous I/O or CPU-bound work",
+            "rationale": "asyncio is single-threaded. Any blocking call (time.sleep, psycopg2 queries, file reads, CPU-heavy computation) freezes all concurrent tasks for its entire duration. Use async equivalents or run_in_executor.",
+            "example": "# CPU-bound\nresult = await loop.run_in_executor(None, cpu_heavy_fn, data)\n\n# Blocking I/O in thread pool\nresult = await loop.run_in_executor(executor, sync_db_query, params)"
+          },
+          {
+            "category": "Error Handling",
+            "practice": "Use structured logging with correlation IDs for async error chains",
+            "rationale": "In async systems, exceptions from concurrent tasks arrive out-of-order and without obvious parent context. Attach correlation IDs to contextvars, not function parameters, so they propagate automatically through all awaited calls.",
+            "example": "import contextvars\nrequest_id: contextvars.ContextVar[str] = contextvars.ContextVar('request_id')\n\nasync def handler(req):\n    request_id.set(req.id)\n    async with asyncio.TaskGroup() as tg:\n        tg.create_task(fetch_user())  # inherits request_id context"
+          },
+          {
+            "category": "Error Handling",
+            "practice": "Use return_exceptions=True in asyncio.gather only when you want partial results",
+            "rationale": "Default gather propagates the first exception and cancels nothing \u2014 other tasks continue running orphaned. return_exceptions=True collects all results (including Exception objects) without cancellation. For full cancellation-on-failure semantics, use TaskGroup instead."
+          },
+          {
+            "category": "AnyIO / Framework Choice",
+            "practice": "Prefer AnyIO for library code that should work with both asyncio and Trio backends",
+            "rationale": "AnyIO provides cancel scopes (level cancellation semantics), task groups, and timeout primitives that work identically on asyncio and Trio. asyncio's cancellation is edge-based (one shot); AnyIO/Trio use level-based (repeated delivery until exit). Mixing these in the same codebase requires understanding the mismatch."
+          }
+        ],
+        "patterns": [
+          {
+            "name": "TaskGroup with ExceptionGroup handling",
+            "use_case": "Parallel I/O with per-exception-type recovery",
+            "code": "async def process_all(items: list) -> list:\n    results = []\n    try:\n        async with asyncio.TaskGroup() as tg:\n            tasks = [tg.create_task(process(item), name=f'process-{item}') for item in items]\n        results = [t.result() for t in tasks]\n    except* ValueError as eg:\n        logger.error('Validation errors: %s', eg.exceptions)\n    except* IOError as eg:\n        logger.error('IO errors: %s', eg.exceptions)\n        raise  # propagate IO errors\n    return results"
+          },
+          {
+            "name": "Bounded fan-out with Semaphore + TaskGroup",
+            "use_case": "Rate-limited parallel requests (e.g., external API calls)",
+            "code": "async def fetch_all(urls: list[str], limit: int = 10) -> list:\n    sem = asyncio.Semaphore(limit)\n    async def _fetch(url: str):\n        async with sem:\n            async with httpx.AsyncClient() as client:\n                r = await client.get(url)\n                r.raise_for_status()\n                return r.json()\n    async with asyncio.TaskGroup() as tg:\n        tasks = [tg.create_task(_fetch(url), name=f'fetch-{url}') for url in urls]\n    return [t.result() for t in tasks]"
+          },
+          {
+            "name": "Timeout with reschedule",
+            "use_case": "Deadline computed after context manager entry",
+            "code": "async def run_with_dynamic_timeout(work, get_deadline_fn):\n    try:\n        async with asyncio.timeout(None) as cm:\n            deadline = asyncio.get_event_loop().time() + get_deadline_fn()\n            cm.reschedule(deadline)\n            return await work()\n    except TimeoutError:\n        logger.warning('Deadline exceeded')\n        raise"
+          },
+          {
+            "name": "Fire-and-forget with lifecycle tracking",
+            "use_case": "Background tasks that must not be silently dropped",
+            "code": "_tasks: set[asyncio.Task] = set()\n\ndef create_background_task(coro, name: str) -> asyncio.Task:\n    task = asyncio.create_task(coro, name=name)\n    _tasks.add(task)\n    task.add_done_callback(_tasks.discard)\n    task.add_done_callback(_log_task_result)  # log exceptions on done\n    return task\n\ndef _log_task_result(task: asyncio.Task):\n    if not task.cancelled() and (exc := task.exception()):\n        logger.error('Background task %s failed: %s', task.get_name(), exc)"
+          },
+          {
+            "name": "Producer-consumer with Queue (backpressure)",
+            "use_case": "Streaming pipeline with flow control",
+            "code": "async def pipeline(sources: list[str], max_queue: int = 100):\n    queue: asyncio.Queue[dict] = asyncio.Queue(maxsize=max_queue)\n\n    async def producer():\n        for source in sources:\n            item = await fetch(source)\n            await queue.put(item)  # blocks if full \u2014 backpressure\n        await queue.put(None)  # sentinel\n\n    async def consumer():\n        while (item := await queue.get()) is not None:\n            await process(item)\n            queue.task_done()\n\n    async with asyncio.TaskGroup() as tg:\n        tg.create_task(producer())\n        tg.create_task(consumer())"
+          },
+          {
+            "name": "Async resource pool with asynccontextmanager",
+            "use_case": "Reusable resource (DB connection, HTTP session) lifetime management",
+            "code": "from contextlib import asynccontextmanager\n\n@asynccontextmanager\nasync def get_connection(pool):\n    conn = await pool.acquire()\n    try:\n        yield conn\n    finally:\n        await pool.release(conn)  # always runs, even on CancelledError\n\nasync def query(pool, sql, *args):\n    async with get_connection(pool) as conn:\n        return await conn.fetch(sql, *args)"
+          },
+          {
+            "name": "ContextVar for request-scoped correlation IDs",
+            "use_case": "Tracing/logging that follows async context across awaits",
+            "code": "import contextvars\nimport uuid\n\nrequest_id: contextvars.ContextVar[str] = contextvars.ContextVar('request_id', default='-')\n\nasync def handle_request(req):\n    token = request_id.set(str(uuid.uuid4()))\n    try:\n        async with asyncio.TaskGroup() as tg:\n            # Child tasks inherit the context automatically\n            tg.create_task(fetch_data())\n            tg.create_task(write_audit())\n    finally:\n        request_id.reset(token)"
+          }
+        ],
+        "pitfalls": [
+          {
+            "name": "Blocking the event loop",
+            "severity": "critical",
+            "description": "Calling any synchronous blocking function (time.sleep, psycopg2, requests, os.read on a socket, CPU loops) inside an async function freezes all concurrent tasks for the duration.",
+            "fix": "Use async equivalents (asyncio.sleep, asyncpg, httpx/aiohttp) or await loop.run_in_executor() for blocking calls."
+          },
+          {
+            "name": "Swallowing CancelledError",
+            "severity": "critical",
+            "description": "Catching asyncio.CancelledError in a bare except or except Exception clause and not re-raising it breaks timeout and TaskGroup semantics. The task appears to complete normally while the cancellation is silently discarded.",
+            "fix": "Always re-raise CancelledError. If cleanup is needed, do it before re-raising. If suppression is intentional, call task.uncancel()."
+          },
+          {
+            "name": "Yielding inside a cancel scope (TaskGroup or timeout)",
+            "severity": "critical",
+            "description": "Using a generator (yield) inside an async with asyncio.TaskGroup() or async with asyncio.timeout() causes the wrong task to be cancelled, exceptions to be misrouted, and timeouts to be ignored. PEP 789 identifies this as a fundamental violation of structured concurrency.",
+            "fix": "Never yield inside a TaskGroup or timeout scope. Python 3.14+ will enforce this with RuntimeError."
+          },
+          {
+            "name": "Creating tasks without holding a reference",
+            "severity": "high",
+            "description": "asyncio.create_task() without storing the returned Task object. The event loop holds only a weak reference; the task can be garbage-collected mid-execution with no exception raised.",
+            "fix": "Always capture the Task in a variable or add it to a tracked set with a done-callback to discard on completion."
+          },
+          {
+            "name": "asyncio.gather without return_exceptions=True",
+            "severity": "high",
+            "description": "Default gather propagates the first exception but leaves other tasks running unmanaged in the background. These orphaned tasks can cause state corruption, hold resources, or raise further exceptions that are never observed.",
+            "fix": "Use return_exceptions=True to collect all results, or switch to TaskGroup for automatic cancellation of siblings on failure."
+          },
+          {
+            "name": "Unbounded fan-out",
+            "severity": "high",
+            "description": "Spawning one task per item in a large list with no concurrency limit. Can exhaust file descriptors, overwhelm connection pools, trigger rate-limit errors, or OOM the process.",
+            "fix": "Gate concurrent execution with asyncio.Semaphore(N). Common safe limits: 10-50 for external HTTP, 5-20 for database connections (match pool size)."
+          },
+          {
+            "name": "Using synchronous DB drivers in async handlers",
+            "severity": "high",
+            "description": "Importing psycopg2, pymysql, or sqlite3 and calling them directly in async functions. Each call blocks the event loop for the full query duration.",
+            "fix": "Use asyncpg, aiosqlite, or motor (MongoDB). For libraries with no async driver, use run_in_executor with a dedicated ThreadPoolExecutor."
+          },
+          {
+            "name": "Mixing asyncio.run() with a running event loop",
+            "severity": "medium",
+            "description": "Calling asyncio.run() from within an already-running event loop raises RuntimeError. Common mistake when integrating async code into sync frameworks (e.g., Django ORM hooks, pytest without anyio plugin).",
+            "fix": "In an async context, await coroutines directly or use create_task. For sync-to-async bridging, use asyncio.run_coroutine_threadsafe() or a dedicated loop in a background thread."
+          },
+          {
+            "name": "asyncio.Condition busy-wait under AnyIO level cancellation",
+            "severity": "medium",
+            "description": "asyncio.Condition suppresses CancelledError until it reacquires the lock. Under AnyIO's level-cancellation model, this causes a busy-wait loop that consumes 100% CPU until the condition is met or the scope exits.",
+            "fix": "Use anyio's own synchronization primitives when writing code that may run under AnyIO/Trio backends."
+          },
+          {
+            "name": "Broad exception clauses masking async errors",
+            "severity": "medium",
+            "description": "except Exception catching CancelledError (pre-3.8 it was an Exception subclass), TimeoutError, or ExceptionGroup. Production systems show 'errors' in monitoring with no actionable signal.",
+            "fix": "Catch specific exception types. Use except* for ExceptionGroups from TaskGroup. Log exception type, message, and correlation ID at the catch site."
+          },
+          {
+            "name": "Task names omitted",
+            "severity": "low",
+            "description": "Unnamed tasks appear as Task-1, Task-2 in tracebacks and asyncio debug output, making diagnosis of hangs, slow tasks, and unhandled exceptions extremely difficult in production.",
+            "fix": "Always pass name= to create_task() with a meaningful identifier, e.g., name=f'fetch-user-{user_id}'."
+          }
+        ],
+        "examples": [
+          {
+            "title": "Correct TaskGroup usage with ExceptionGroup handling (Python 3.11+)",
+            "code": "import asyncio\nimport logging\n\nlogger = logging.getLogger(__name__)\n\nasync def process_item(item: int) -> int:\n    await asyncio.sleep(0.1)\n    if item == 5:\n        raise ValueError(f'Item {item} is invalid')\n    return item * 2\n\nasync def process_all(items: list[int]) -> list[int]:\n    results: list[int] = []\n    try:\n        async with asyncio.TaskGroup() as tg:\n            tasks = [\n                tg.create_task(process_item(i), name=f'process-{i}')\n                for i in items\n            ]\n        # All tasks succeeded \u2014 safe to collect results\n        results = [t.result() for t in tasks]\n    except* ValueError as eg:\n        for exc in eg.exceptions:\n            logger.error('Validation error: %s', exc)\n        # Partial results are not available on failure; handle or re-raise\n    return results"
+          },
+          {
+            "title": "Timeout with correct catch placement",
+            "code": "import asyncio\n\nasync def fetch_with_timeout(url: str, timeout_s: float) -> dict:\n    try:\n        # TimeoutError must be caught OUTSIDE the context manager\n        async with asyncio.timeout(timeout_s):\n            async with httpx.AsyncClient() as client:\n                r = await client.get(url)\n                r.raise_for_status()\n                return r.json()\n    except TimeoutError:\n        return {'error': 'timeout', 'url': url}"
+          },
+          {
+            "title": "Correct CancelledError handling during cleanup",
+            "code": "import asyncio\n\nasync def worker_with_cleanup():\n    resource = await acquire_resource()\n    try:\n        while True:\n            await do_work(resource)\n    except asyncio.CancelledError:\n        # Cleanup is allowed before re-raising\n        await resource.flush()\n        await resource.close()\n        raise  # MUST re-raise \u2014 do not suppress"
+          },
+          {
+            "title": "Semaphore-bounded parallel fetch",
+            "code": "import asyncio\nimport httpx\n\nasync def fetch_all(urls: list[str], max_concurrent: int = 10) -> list[dict]:\n    sem = asyncio.Semaphore(max_concurrent)\n\n    async def _fetch(client: httpx.AsyncClient, url: str) -> dict:\n        async with sem:\n            try:\n                r = await client.get(url, timeout=10)\n                r.raise_for_status()\n                return {'url': url, 'data': r.json()}\n            except Exception as exc:\n                return {'url': url, 'error': str(exc)}\n\n    async with httpx.AsyncClient() as client:\n        async with asyncio.TaskGroup() as tg:\n            tasks = [tg.create_task(_fetch(client, url), name=f'fetch-{i}') for i, url in enumerate(urls)]\n        return [t.result() for t in tasks]"
+          },
+          {
+            "title": "Background task with lifecycle tracking",
+            "code": "import asyncio\nimport logging\n\nlogger = logging.getLogger(__name__)\n_bg_tasks: set[asyncio.Task] = set()\n\ndef fire_and_forget(coro, name: str) -> asyncio.Task:\n    \"\"\"Spawn a background task that won't be silently dropped.\"\"\"\n    task = asyncio.create_task(coro, name=name)\n    _bg_tasks.add(task)\n    task.add_done_callback(_bg_tasks.discard)\n    task.add_done_callback(_on_done)\n    return task\n\ndef _on_done(task: asyncio.Task) -> None:\n    if task.cancelled():\n        return\n    if exc := task.exception():\n        logger.error('Background task %r raised: %s', task.get_name(), exc, exc_info=exc)"
+          },
+          {
+            "title": "ContextVar for async-safe request tracing",
+            "code": "import asyncio\nimport contextvars\nimport uuid\n\nrequest_id: contextvars.ContextVar[str] = contextvars.ContextVar('request_id', default='-')\n\nasync def traced_handler(request):\n    token = request_id.set(str(uuid.uuid4()))\n    try:\n        # All child tasks automatically inherit this context\n        async with asyncio.TaskGroup() as tg:\n            tg.create_task(fetch_user(request.user_id))\n            tg.create_task(write_audit_log(request))\n    finally:\n        request_id.reset(token)\n\nasync def fetch_user(user_id: int):\n    # request_id is accessible here without passing it as a parameter\n    logger.info('[%s] Fetching user %s', request_id.get(), user_id)\n    return await db.fetchrow('SELECT * FROM users WHERE id = $1', user_id)"
+          }
+        ]
+      },
+      "total_tokens": 18910,
+      "tool_uses": 24,
+      "duration_ms": 351472,
+      "error": null
+    },
+    "recipes": {
+      "output": {
+        "best_practices": [
+          {
+            "title": "Use asyncio.TaskGroup (Python 3.11+) for all concurrent task spawning",
+            "detail": "TaskGroup is the modern, canonical API for structured concurrency. It guarantees all child tasks are awaited before the block exits, cancels remaining tasks if any child raises, and surfaces all errors as an ExceptionGroup \u2014 no silent task leaks.",
+            "since": "Python 3.11",
+            "replaces": "asyncio.gather(), bare create_task()"
+          },
+          {
+            "title": "Never use blocking calls inside async functions",
+            "detail": "Blocking calls (time.sleep, requests.get, CPU-heavy work) freeze the entire event loop for every concurrent task. Run sync I/O with loop.run_in_executor(None, fn) and CPU work with ProcessPoolExecutor.",
+            "detection": "Set PYTHONASYNCIODEBUG=1 or asyncio.get_event_loop().set_debug(True) \u2014 logs any coroutine that takes >100ms without yielding."
+          },
+          {
+            "title": "Use asyncio.timeout() context manager for deadline enforcement",
+            "detail": "asyncio.timeout(seconds) (Python 3.11+) is the preferred way to set per-operation deadlines. It converts internal CancelledError into TimeoutError outside the context manager. Catch TimeoutError outside, not inside, the async with block. Supports reschedule() for dynamic deadlines. Timeouts can be safely nested.",
+            "since": "Python 3.11",
+            "replaces": "asyncio.wait_for()"
+          },
+          {
+            "title": "Use try/finally for cleanup in cancellable coroutines",
+            "detail": "CancelledError is a BaseException subclass. Use try/finally to run cleanup regardless of cancellation. If you catch CancelledError explicitly, re-raise it after cleanup \u2014 never swallow it. TaskGroup and asyncio.timeout() use cancellation internally and misbehave if CancelledError is suppressed.",
+            "pattern": "try:\n    await work()\nfinally:\n    await cleanup()  # always runs"
+          },
+          {
+            "title": "Use async-native libraries exclusively",
+            "detail": "Mixing sync I/O libraries (requests, psycopg2) into async code blocks the event loop. Use aiohttp for HTTP, asyncpg for PostgreSQL, aiofiles for file I/O. Creating a new aiohttp.ClientSession per request bypasses the connection pool and leaks connections \u2014 create one session at application level and reuse it."
+          },
+          {
+            "title": "Cap concurrency with asyncio.Semaphore",
+            "detail": "Unbounded concurrency causes rate limiting, connection exhaustion, and memory pressure. Use asyncio.Semaphore(n) to limit the number of simultaneous in-flight tasks. Combine with TaskGroup for structured lifetime management.",
+            "pattern": "sem = asyncio.Semaphore(10)\nasync def bounded_task():\n    async with sem:\n        await do_work()"
+          },
+          {
+            "title": "Prefer create_task() over ensure_future()",
+            "detail": "create_task() is the modern API (Python 3.7+). ensure_future() is legacy and also accepts raw Future objects. In application code, always use create_task(). Keep a reference to every task created outside a TaskGroup \u2014 the event loop holds only weak references and a task may be GC'd mid-execution."
+          },
+          {
+            "title": "Use asyncio.run() as the single top-level entry point",
+            "detail": "asyncio.run() creates a fresh event loop, runs main(), and shuts it down cleanly. Never call loop.run_until_complete() in application code. Never nest asyncio.run() \u2014 if a loop is already running, use await or create_task() instead."
+          },
+          {
+            "title": "Handle ExceptionGroup with except* for TaskGroup errors",
+            "detail": "TaskGroup raises ExceptionGroup (PEP 654) when multiple child tasks fail. Use except* SomeError to handle specific exception types from the group. Available from Python 3.11+.",
+            "pattern": "try:\n    async with asyncio.TaskGroup() as tg:\n        tg.create_task(coro_a())\n        tg.create_task(coro_b())\nexcept* ValueError as eg:\n    for exc in eg.exceptions:\n        handle(exc)"
+          },
+          {
+            "title": "Enable asyncio debug mode in development",
+            "detail": "PYTHONASYNCIODEBUG=1 enables: (1) log when any task takes >100ms without yielding, (2) warn about unawaited coroutines, (3) enable ResourceWarning for unclosed resources. Never leave enabled in production \u2014 logging overhead is significant."
+          },
+          {
+            "title": "Inspect running tasks for production debugging",
+            "detail": "asyncio.all_tasks() returns all currently running tasks. Add a SIGUSR1 handler that dumps all_tasks() snapshots to detect stuck or leaked tasks in production without restarting the process."
+          }
+        ],
+        "patterns": [
+          {
+            "name": "Structured Concurrency with TaskGroup",
+            "description": "All concurrent tasks live inside a TaskGroup context. Tasks cannot outlive the block \u2014 the event loop awaits all of them at __aexit__. If any task fails, the rest are cancelled. Exceptions from all tasks are gathered into an ExceptionGroup.",
+            "example": "async with asyncio.TaskGroup() as tg:\n    task1 = tg.create_task(fetch(url1))\n    task2 = tg.create_task(fetch(url2))\n# Both complete (or are cancelled) before this line\nresults = [task1.result(), task2.result()]"
+          },
+          {
+            "name": "Nursery / TaskGroup with dynamic task addition",
+            "description": "Tasks can be added to a TaskGroup dynamically from within child coroutines by passing the tg reference. This enables producer patterns where work is discovered during execution.",
+            "example": "async def producer(tg, urls):\n    for url in urls:\n        tg.create_task(fetch(url))\n\nasync with asyncio.TaskGroup() as tg:\n    tg.create_task(producer(tg, url_list))"
+          },
+          {
+            "name": "Bounded concurrency with Semaphore + TaskGroup",
+            "description": "Combine TaskGroup for lifetime management with Semaphore for rate limiting. This is the recommended pattern for bulk I/O (scrapers, API clients).",
+            "example": "sem = asyncio.Semaphore(10)\nasync def bounded(url):\n    async with sem:\n        return await fetch(url)\n\nasync with asyncio.TaskGroup() as tg:\n    tasks = [tg.create_task(bounded(u)) for u in urls]"
+          },
+          {
+            "name": "Timeout with rescheduling",
+            "description": "asyncio.timeout(None) defers the deadline to be set dynamically after context entry, useful when deadline is computed from a response or config.",
+            "example": "async with asyncio.timeout(None) as cm:\n    config = await fetch_config()\n    cm.reschedule(asyncio.get_event_loop().time() + config.deadline)\n    await do_work()"
+          },
+          {
+            "name": "Cancellation-safe cleanup with try/finally",
+            "description": "Use try/finally (not try/except CancelledError) for cleanup. finally always runs regardless of how the coroutine exits \u2014 normal return, exception, or cancellation.",
+            "example": "async def worker():\n    conn = await get_connection()\n    try:\n        await process(conn)\n    finally:\n        await conn.close()  # runs even if cancelled"
+          },
+          {
+            "name": "Shielding a task from cancellation",
+            "description": "asyncio.shield(task) protects a task from being cancelled by its caller's cancellation. The caller still receives CancelledError, but the shielded task continues. Use sparingly \u2014 for critical cleanup or commit operations that must not be interrupted.",
+            "example": "task = asyncio.create_task(commit_to_db())\ntry:\n    result = await asyncio.shield(task)\nexcept asyncio.CancelledError:\n    # caller was cancelled, but commit_to_db keeps running\n    result = None"
+          },
+          {
+            "name": "gather() with return_exceptions for independent tasks",
+            "description": "asyncio.gather() with return_exceptions=True is appropriate when tasks are fully independent and you want all results regardless of individual failures. Each result is either a value or an exception object. Use this when partial success is acceptable.",
+            "example": "results = await asyncio.gather(\n    fetch(url1), fetch(url2), fetch(url3),\n    return_exceptions=True\n)\nfor r in results:\n    if isinstance(r, Exception):\n        log_error(r)\n    else:\n        process(r)"
+          },
+          {
+            "name": "Connection pool per application lifecycle",
+            "description": "Create aiohttp.ClientSession and asyncpg connection pools once at application startup; close them at shutdown. Never create per-request sessions or connections.",
+            "example": "async def lifespan():\n    pool = await asyncpg.create_pool(DSN)\n    session = aiohttp.ClientSession()\n    try:\n        yield {\"pool\": pool, \"session\": session}\n    finally:\n        await pool.close()\n        await session.close()"
+          },
+          {
+            "name": "Run blocking code in executor",
+            "description": "Wrap any synchronous blocking call with loop.run_in_executor(). Use None (default ThreadPoolExecutor) for blocking I/O, ProcessPoolExecutor for CPU-bound work.",
+            "example": "loop = asyncio.get_event_loop()\nresult = await loop.run_in_executor(None, blocking_io_fn, arg)\n\n# CPU-bound:\nexec = concurrent.futures.ProcessPoolExecutor()\nresult = await loop.run_in_executor(exec, cpu_heavy_fn, data)"
+          },
+          {
+            "name": "Graceful shutdown with CancelledError propagation",
+            "description": "On SIGTERM/SIGINT, cancel the main task. All tasks using try/finally will clean up. Never suppress CancelledError at the top level \u2014 let it propagate so asyncio.run() can finalize the loop cleanly.",
+            "example": "import signal, asyncio\n\nasync def main():\n    loop = asyncio.get_running_loop()\n    task = asyncio.current_task()\n    loop.add_signal_handler(signal.SIGTERM, task.cancel)\n    try:\n        await run_server()\n    except asyncio.CancelledError:\n        await shutdown_resources()\n        raise  # re-raise so asyncio.run() knows we're done"
+          }
+        ],
+        "pitfalls": [
+          {
+            "name": "Sequential await instead of concurrent scheduling",
+            "severity": "high",
+            "description": "Calling 'await coro()' three times in sequence takes 3x the time of one call. You get async syntax with sync execution. Use TaskGroup or gather() to schedule concurrently.",
+            "wrong": "result1 = await fetch(url1)\nresult2 = await fetch(url2)  # doesn't start until url1 finishes",
+            "right": "async with asyncio.TaskGroup() as tg:\n    t1 = tg.create_task(fetch(url1))\n    t2 = tg.create_task(fetch(url2))"
+          },
+          {
+            "name": "Blocking call inside async function",
+            "severity": "critical",
+            "description": "time.sleep(), requests.get(), open() on slow storage, or any CPU-heavy loop inside async def freezes the entire event loop. Every other task stops for the duration. This is invisible in low-load tests but catastrophic in production.",
+            "wrong": "async def handler():\n    time.sleep(1)  # blocks event loop\n    data = requests.get(url).json()  # blocks event loop",
+            "right": "async def handler():\n    await asyncio.sleep(1)\n    async with aiohttp.ClientSession() as s:\n        async with s.get(url) as r:\n            data = await r.json()"
+          },
+          {
+            "name": "Swallowing CancelledError",
+            "severity": "critical",
+            "description": "TaskGroup and asyncio.timeout() use CancelledError internally for coordination. If a coroutine catches and suppresses CancelledError (bare 'except Exception' will NOT catch it since it's a BaseException, but explicit 'except asyncio.CancelledError: pass' will), it breaks TaskGroup semantics, prevents timeout expiry, and causes hangs.",
+            "wrong": "try:\n    await work()\nexcept asyncio.CancelledError:\n    pass  # never do this",
+            "right": "try:\n    await work()\nexcept asyncio.CancelledError:\n    await cleanup()\n    raise  # always re-raise"
+          },
+          {
+            "name": "Unawaited coroutine (silent no-op)",
+            "severity": "high",
+            "description": "Calling an async def function without await returns a coroutine object that never executes. Python emits 'RuntimeWarning: coroutine was never awaited' to stderr, but many production log configs miss this. Treat all RuntimeWarnings from asyncio as errors in CI.",
+            "wrong": "save_to_db(data)  # coroutine object created and immediately GC'd \u2014 no write happens",
+            "right": "await save_to_db(data)\n# or\ntg.create_task(save_to_db(data))  # inside a TaskGroup"
+          },
+          {
+            "name": "Fire-and-forget tasks without reference",
+            "severity": "high",
+            "description": "Tasks created with create_task() outside a TaskGroup are held by weak reference only. If no strong reference is kept, the GC can collect the task mid-execution. Additionally, if the event loop closes before the task completes, work is lost silently.",
+            "wrong": "asyncio.create_task(background_work())  # may be GC'd",
+            "right": "_background_tasks = set()\ntask = asyncio.create_task(background_work())\n_background_tasks.add(task)\ntask.add_done_callback(_background_tasks.discard)"
+          },
+          {
+            "name": "Per-request connection/session creation",
+            "severity": "high",
+            "description": "Creating aiohttp.ClientSession() or asyncpg connection per request defeats connection pooling, adds TLS handshake overhead per call, and leaks file descriptors if sessions aren't closed. Always create once at application startup.",
+            "wrong": "async def handler():\n    async with aiohttp.ClientSession() as s:  # new pool per request\n        ...",
+            "right": "# at startup:\napp.state.session = aiohttp.ClientSession()\n# in handler:\nasync with app.state.session.get(url) as r: ..."
+          },
+          {
+            "name": "Calling asyncio.run() inside a running event loop",
+            "severity": "medium",
+            "description": "asyncio.run() raises RuntimeError if called from within a running event loop (e.g., inside a FastAPI handler or Jupyter notebook). Use 'await coro()' or 'asyncio.create_task()' instead. In Jupyter, use 'await coro()' directly \u2014 the notebook runs its own loop.",
+            "wrong": "async def handler():\n    result = asyncio.run(fetch())  # RuntimeError in uvicorn",
+            "right": "async def handler():\n    result = await fetch()"
+          },
+          {
+            "name": "CPU-bound work on the event loop",
+            "severity": "high",
+            "description": "Image processing, cryptography, JSON parsing of huge payloads, numpy operations \u2014 any compute-intensive code blocks the event loop even though it's in async def. asyncio is designed for I/O wait, not computation. Offload with ProcessPoolExecutor.",
+            "wrong": "async def resize(img_bytes):\n    return cv2.resize(decode(img_bytes), ...)  # blocks loop for ms-seconds",
+            "right": "async def resize(img_bytes):\n    loop = asyncio.get_event_loop()\n    return await loop.run_in_executor(process_pool, _sync_resize, img_bytes)"
+          },
+          {
+            "name": "Catching ExceptionGroup as a single exception",
+            "severity": "medium",
+            "description": "TaskGroup raises ExceptionGroup, not a single exception. A bare 'except ValueError' will NOT match if the ValueError is wrapped in an ExceptionGroup. Use 'except* ValueError' (Python 3.11+) to match individual exceptions within the group.",
+            "wrong": "try:\n    async with asyncio.TaskGroup() as tg: ...\nexcept ValueError as e:  # won't catch \u2014 it's in an ExceptionGroup",
+            "right": "try:\n    async with asyncio.TaskGroup() as tg: ...\nexcept* ValueError as eg:\n    for e in eg.exceptions:\n        handle(e)"
+          },
+          {
+            "name": "Missing timeout on external I/O",
+            "severity": "high",
+            "description": "Without timeouts, a stalled upstream service (hung TCP connection, slow DB query) can cause a task to wait indefinitely, exhausting your connection pool and starving other requests. Apply asyncio.timeout() on every external I/O call.",
+            "wrong": "result = await session.get(url)  # can hang forever",
+            "right": "async with asyncio.timeout(10):\n    result = await session.get(url)"
+          }
+        ],
+        "examples": [
+          {
+            "title": "Structured concurrent I/O with TaskGroup + Semaphore + timeout",
+            "description": "Production pattern: fetch N URLs concurrently, cap at 10 simultaneous, 5s per-request timeout, collect errors as data.",
+            "code": "import asyncio\nimport aiohttp\n\nasync def fetch_one(session: aiohttp.ClientSession, url: str, sem: asyncio.Semaphore) -> dict:\n    async with sem:\n        try:\n            async with asyncio.timeout(5):\n                async with session.get(url) as resp:\n                    return {\"url\": url, \"status\": resp.status, \"body\": await resp.text()}\n        except TimeoutError:\n            return {\"url\": url, \"error\": \"timeout\"}\n        except aiohttp.ClientError as e:\n            return {\"url\": url, \"error\": str(e)}\n\nasync def fetch_all(urls: list[str]) -> list[dict]:\n    sem = asyncio.Semaphore(10)\n    async with aiohttp.ClientSession() as session:\n        async with asyncio.TaskGroup() as tg:\n            tasks = [tg.create_task(fetch_one(session, url, sem)) for url in urls]\n    return [t.result() for t in tasks]"
+          },
+          {
+            "title": "Cancellation-safe worker with cleanup",
+            "description": "Worker that holds a resource and cleans up correctly on cancellation. Uses try/finally, re-raises CancelledError.",
+            "code": "async def worker(queue: asyncio.Queue):\n    conn = await acquire_connection()\n    try:\n        while True:\n            item = await queue.get()\n            try:\n                await process(conn, item)\n            except asyncio.CancelledError:\n                await conn.rollback()\n                raise  # propagate \u2014 do not swallow\n            except Exception as e:\n                await conn.rollback()\n                log.error(\"processing failed\", exc_info=e)\n            finally:\n                queue.task_done()\n    finally:\n        await conn.close()  # always released"
+          },
+          {
+            "title": "ExceptionGroup handling with except*",
+            "description": "Handle multiple error types from concurrent tasks using except* (Python 3.11+).",
+            "code": "async def main():\n    try:\n        async with asyncio.TaskGroup() as tg:\n            tg.create_task(coro_that_raises_value_error())\n            tg.create_task(coro_that_raises_io_error())\n    except* ValueError as eg:\n        for e in eg.exceptions:\n            print(f\"ValueError: {e}\")\n    except* IOError as eg:\n        for e in eg.exceptions:\n            print(f\"IOError: {e}\")\n    # Both exception types handled independently"
+          },
+          {
+            "title": "Graceful shutdown on SIGTERM",
+            "description": "Cancel main task on signal, allow all TaskGroup children to clean up via try/finally.",
+            "code": "import asyncio, signal\n\nasync def main():\n    loop = asyncio.get_running_loop()\n    main_task = asyncio.current_task()\n    loop.add_signal_handler(signal.SIGTERM, main_task.cancel)\n    loop.add_signal_handler(signal.SIGINT, main_task.cancel)\n    try:\n        async with asyncio.TaskGroup() as tg:\n            tg.create_task(worker_a())\n            tg.create_task(worker_b())\n    except asyncio.CancelledError:\n        # TaskGroup already cancelled all children and awaited them\n        await flush_buffers()\n        raise\n\nasyncio.run(main())"
+          },
+          {
+            "title": "CPU-bound work offloaded to ProcessPoolExecutor",
+            "description": "Keep the event loop free by running CPU-heavy work in a separate process.",
+            "code": "import asyncio\nimport concurrent.futures\n\n_process_pool = concurrent.futures.ProcessPoolExecutor()\n\ndef _cpu_heavy(data: bytes) -> bytes:\n    # runs in a subprocess \u2014 safe to block here\n    import cv2, numpy as np\n    img = cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_COLOR)\n    return cv2.imencode('.jpg', img, [cv2.IMWRITE_JPEG_QUALITY, 85])[1].tobytes()\n\nasync def compress_image(data: bytes) -> bytes:\n    loop = asyncio.get_running_loop()\n    return await loop.run_in_executor(_process_pool, _cpu_heavy, data)"
+          },
+          {
+            "title": "Dynamic deadline with asyncio.timeout reschedule",
+            "description": "Set timeout deadline after fetching config \u2014 useful when the budget depends on upstream metadata.",
+            "code": "async def fetch_with_dynamic_timeout(url: str) -> dict:\n    async with asyncio.timeout(None) as cm:  # no deadline yet\n        meta = await fetch_metadata(url)\n        # now we know the budget\n        deadline = asyncio.get_event_loop().time() + meta[\"timeout_seconds\"]\n        cm.reschedule(deadline)\n        return await fetch_payload(url)"
+          }
+        ]
+      },
+      "total_tokens": 16198,
+      "tool_uses": 21,
+      "duration_ms": 282418,
+      "error": null
+    }
+  },
+  "judge_verdict": {
+    "best_agent": "vanilla",
+    "reasoning": "Vanilla produced the highest-depth output with accurate, version-tagged information covering all required entities plus production-critical non-obvious details (CPython timeout(0) bug, task.cancelling() semantics, PEP 789 enforcement timeline, anyio backend portability). Tools was a close second with excellent structure and completeness but lacked the deepest mechanistic detail. Recipes was accurate for fundamentals but noticeably shallower and missing several key entities.",
+    "rankings": {
+      "vanilla": 1,
+      "tools": 2,
+      "recipes": 3
+    },
+    "scores": {
+      "vanilla": {
+        "correctness": 10,
+        "completeness": 10,
+        "precision": 8,
+        "actionability": 9,
+        "depth": 10
+      },
+      "tools": {
+        "correctness": 10,
+        "completeness": 9,
+        "precision": 9,
+        "actionability": 9,
+        "depth": 9
+      },
+      "recipes": {
+        "correctness": 9,
+        "completeness": 8,
+        "precision": 9,
+        "actionability": 8,
+        "depth": 7
+      }
+    },
+    "notes": {
+      "vanilla": "Exceptional depth and precision. Covers every required entity with accurate version-tagged details. Stands out for including non-obvious production-relevant facts: the CPython asyncio.timeout(0) bug (issue #134471), task.cancelling() semantics, PEP 789 context, asyncio.timeout() vs wait_for() with reschedule() detail, and the anyio/trio backend portability angle. Code examples are complete and directly usable. Slightly penalized on precision for breadth \u2014 but the breadth is substantive rather than padded.",
+      "tools": "Strong, well-structured output covering all key entities. Best practice entries are clear and actionable with concise rationale. Correctly identifies ExceptionGroup/except* pattern, fire-and-forget tracking, ContextVar propagation, and asyncio.timeout() reschedule. Slightly less depth than vanilla \u2014 misses the CPython timeout(0) bug, task.cancelling() internals, and asyncio.timeout() vs wait_for() nuance. Pitfalls section is solid. Overall very usable for production decision-making.",
+      "recipes": "Competent and well-organized. Covers the core practices accurately. However, depth is noticeably shallower \u2014 patterns read as introductory rather than production-hardened. Missing: task.cancelling(), the CPython timeout(0) bug, PEP 789 yield-inside-scope enforcement timeline, anyio/trio portability, and asyncio.shield() nuance. Pitfalls section includes the useful 'sequential await instead of concurrent scheduling' entry not found in the others. The 'ExceptionGroup as single exception' pitfall is partially truncated. Least depth of the three."
+    },
+    "haiku_suitable": false,
+    "haiku_rationale": "This task requires synthesizing accurate, version-specific technical detail across multiple interconnected asyncio subsystems (structured concurrency, cancellation internals, timeout scoping, PEP references), identifying non-obvious pitfalls like the CPython timeout(0) bug, and producing well-structured multi-key JSON with code examples. Haiku would likely produce surface-level facts without the mechanistic depth or awareness of subtle production pitfalls.",
+    "usage": {
+      "vanilla": {
+        "tokens": 2347,
+        "duration_ms": 203435,
+        "tool_uses": 13
+      },
+      "tools": {
+        "tokens": 18910,
+        "duration_ms": 351472,
+        "tool_uses": 24
+      },
+      "recipes": {
+        "tokens": 16198,
+        "duration_ms": 282418,
+        "tool_uses": 21
+      }
+    }
+  }
+}

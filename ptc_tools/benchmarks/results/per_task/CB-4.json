@@ -1,0 +1,388 @@
+{
+  "task_id": "CB-4",
+  "agent_outputs": {
+    "vanilla": {
+      "output": {
+        "middleware_chain": {
+          "description": "FastAPI overrides Starlette's build_middleware_stack() to insert a custom layer. The full chain from outermost to innermost is:",
+          "layers": [
+            {
+              "order": 1,
+              "name": "ServerErrorMiddleware",
+              "source": "starlette.middleware.errors",
+              "role": "Catches unhandled exceptions and returns 500 responses; optionally renders debug tracebacks"
+            },
+            {
+              "order": 2,
+              "name": "User middlewares",
+              "source": "app.add_middleware() calls, reversed insertion order",
+              "role": "Any middleware added by the application developer (CORS, GZip, TrustedHost, BaseHTTPMiddleware, custom)"
+            },
+            {
+              "order": 3,
+              "name": "ExceptionMiddleware",
+              "source": "starlette.middleware.exceptions",
+              "role": "Routes exceptions to registered handlers (e.g., HTTPException -> http_exception_handler, RequestValidationError -> request_validation_exception_handler)"
+            },
+            {
+              "order": 4,
+              "name": "AsyncExitStackMiddleware",
+              "source": "fastapi.middleware.asyncexitstack",
+              "role": "Creates an AsyncExitStack stored at scope['fastapi_middleware_astack']. Used primarily for file auto-close (UploadFile) after response completes. Placed inside all user middlewares to preserve contextvars context correctly"
+            },
+            {
+              "order": 5,
+              "name": "Router (APIRouter / Starlette Router)",
+              "source": "fastapi.routing",
+              "role": "Route matching and dispatch; not a middleware but the innermost ASGI app"
+            }
+          ],
+          "build_location": "fastapi/applications.py:1018 FastAPI.build_middleware_stack()",
+          "key_note": "The FastAPI middleware stack is built lazily on first request. The AsyncExitStackMiddleware is intentionally placed after user middlewares to share the same contextvars context that AnyIO task groups would otherwise copy."
+        },
+        "dependency_injection": {
+          "design_model": "Declarative, signature-driven DI resolved at request time via recursive descent through a Dependant tree",
+          "Depends_class": {
+            "location": "fastapi/params.py:746",
+            "fields": {
+              "dependency": "Callable or None (if None, the param type annotation is used as the callable)",
+              "use_cache": "bool \u2014 whether to reuse the resolved value within the same request if the same (callable, scopes) key appears multiple times",
+              "scope": "'function' | 'request' | None \u2014 controls which AsyncExitStack generator dependencies are tied to"
+            }
+          },
+          "Security_class": "Subclass of Depends with extra scopes: list[str] for OAuth2 scope accumulation",
+          "param_types": {
+            "Path": "Matched from URL path segments",
+            "Query": "From query string",
+            "Header": "From request headers (underscores converted to hyphens by default)",
+            "Cookie": "From cookies",
+            "Body": "From JSON/form request body",
+            "Form": "Multipart/form-data (requires python-multipart)",
+            "File": "UploadFile from multipart",
+            "Depends": "Recursive dependency \u2014 calls another callable and injects its return value",
+            "Special injections": [
+              "Request",
+              "WebSocket",
+              "HTTPConnection",
+              "Response",
+              "BackgroundTasks",
+              "SecurityScopes \u2014 detected by type annotation, no Depends needed"
+            ]
+          }
+        },
+        "resolution_mechanism": {
+          "phase_1_static_analysis": {
+            "when": "Route registration time (APIRoute.__init__)",
+            "what": "get_dependant() introspects the endpoint signature via inspect.signature(). For each parameter it calls analyze_param() which extracts FieldInfo (param marker) or Depends from either Annotated[T, Marker] metadata or the default value. Nested Depends cause recursive calls to get_dependant(), building a tree of Dependant dataclass instances. The tree is stored as APIRoute.dependant.",
+            "key_files": [
+              "fastapi/dependencies/utils.py:286 get_dependant()",
+              "fastapi/dependencies/utils.py:393 analyze_param()",
+              "fastapi/dependencies/models.py:32 Dependant dataclass"
+            ]
+          },
+          "phase_2_request_time_resolution": {
+            "when": "Each incoming request",
+            "entry_point": "routing.py:351 get_request_handler() returns an async app closure; routing.py:457 that closure calls solve_dependencies()",
+            "solve_dependencies": {
+              "location": "fastapi/dependencies/utils.py:598",
+              "algorithm": "Depth-first recursive resolution of the Dependant tree. For each sub_dependant: (1) check dependency_overrides_provider for test overrides; (2) recursively solve its own sub-dependencies first; (3) validate and coerce params from path/query/header/cookie/body using Pydantic ModelField; (4) check dependency_cache keyed by (callable, sorted_oauth_scopes, scope_string) \u2014 if cache hit and use_cache=True, skip re-execution; (5) execute the callable: await if coroutine, run_in_threadpool if sync, or enter via AsyncExitStack if generator; (6) store result in dependency_cache and in values dict under the parameter name",
+              "two_exit_stacks": {
+                "fastapi_inner_astack": "Request-scoped AsyncExitStack stored in scope. Generator dependencies with scope='request' (or default) are entered here. Lives for the full request including after streaming response body completes.",
+                "fastapi_function_astack": "Function-scoped AsyncExitStack. Generator dependencies with scope='function' are entered here \u2014 they are closed before the response is sent (exiting the inner async with block in request_response()).",
+                "fastapi_middleware_astack": "Middleware-scoped stack for file auto-close; not used for dependency generators."
+              },
+              "returns": "SolvedDependency(values, errors, background_tasks, response, dependency_cache)"
+            },
+            "cache_key": {
+              "type": "tuple[Callable, tuple[str, ...], str]",
+              "components": [
+                "the callable itself",
+                "sorted set of oauth scopes (only when security scopes are involved)",
+                "computed_scope string ('request', 'function', or '')"
+              ],
+              "location": "fastapi/dependencies/models.py:63 Dependant.cache_key"
+            },
+            "generator_lifecycle": {
+              "sync_generator": "Wrapped with contextmanager() then contextmanager_in_threadpool() \u2014 runs setup in threadpool, yields value, cleanup runs in threadpool after request",
+              "async_generator": "Wrapped with asynccontextmanager() \u2014 setup/cleanup run in the event loop",
+              "entered_via": "AsyncExitStack.enter_async_context() \u2014 guarantees teardown even on exceptions"
+            },
+            "override_mechanism": "dependency_overrides_provider (the FastAPI app instance) exposes a dependency_overrides dict mapping original callable to replacement callable. Checked on every sub_dependant resolution, allowing test-time substitution without modifying route definitions."
+          }
+        },
+        "execution_flow_summary": "Request arrives -> ASGI middleware chain runs outermost to innermost -> AsyncExitStackMiddleware creates file-close stack -> Router matches route -> request_response() wrapper creates fastapi_inner_astack and fastapi_function_astack on scope -> get_request_handler() app closure reads body -> calls solve_dependencies() -> recursive DI resolution fills values dict -> run_endpoint_function() calls endpoint with **values -> response serialized -> function_astack exits (scope='function' generators cleaned up) -> response sent to client -> inner_astack exits (scope='request' generators cleaned up, SSE task groups cancelled)"
+      },
+      "total_tokens": 4754,
+      "tool_uses": 24,
+      "duration_ms": 97789,
+      "error": null
+    },
+    "tools": {
+      "output": {
+        "middleware_chain": {
+          "overview": "FastAPI overrides Starlette's build_middleware_stack() to insert its own AsyncExitStackMiddleware at a specific position in the ASGI chain. The chain is built once (lazily, on first request) and wraps from outermost to innermost.",
+          "layers_outermost_to_innermost": [
+            "ServerErrorMiddleware \u2014 catches unhandled exceptions, returns 500, optionally shows debug tracebacks",
+            "user_middleware (in registration order, reversed during wrapping) \u2014 any middleware added via app.add_middleware() or @app.middleware('http')",
+            "ExceptionMiddleware \u2014 maps exception types and status codes to handler functions",
+            "AsyncExitStackMiddleware \u2014 creates an AsyncExitStack per request stored as scope['fastapi_middleware_astack']; used for closing file/form uploads after response is sent",
+            "FastAPI Router (the actual ASGI app)"
+          ],
+          "key_insight": "AsyncExitStackMiddleware is placed inside all user middlewares deliberately: user middlewares (e.g. BaseHTTPMiddleware) spawn new AnyIO task groups which copy the contextvars context. Placing the exit stack inside preserves contextvars continuity for file cleanup callbacks.",
+          "construction": "build_middleware_stack() in FastAPI.applications builds the list [ServerErrorMiddleware] + user_middleware + [ExceptionMiddleware, AsyncExitStackMiddleware], then folds right: for cls, args, kwargs in reversed(middleware): app = cls(app, *args, *kwargs). Result is a single callable ASGI app.",
+          "bundled_middleware": {
+            "CORSMiddleware": "re-exported from starlette.middleware.cors",
+            "GZipMiddleware": "re-exported from starlette.middleware.gzip",
+            "HTTPSRedirectMiddleware": "re-exported from starlette.middleware.httpsredirect",
+            "TrustedHostMiddleware": "re-exported from starlette.middleware.trustedhost",
+            "WSGIMiddleware": "re-exported from starlette.middleware.wsgi",
+            "AsyncExitStackMiddleware": "FastAPI-native, fastapi/middleware/asyncexitstack.py"
+          }
+        },
+        "dependency_injection": {
+          "overview": "FastAPI's DI system works in two phases: compile-time graph construction (at route registration) and runtime resolution (per request). The unit of DI is the Dependant dataclass, which forms a recursive tree mirroring the Python call graph.",
+          "compile_time": {
+            "trigger": "APIRoute.__init__() calls get_dependant(path, endpoint, scope='function')",
+            "what_happens": "get_dependant() introspects the endpoint signature via get_typed_signature(). For each parameter it calls analyze_param(), which checks for Annotated[..., Depends(...)], Annotated[..., FieldInfo], or plain type annotations. Parameters with Depends recurse into get_dependant() for the dependency callable, building a Dependant tree. Parameters without Depends are classified as path/query/header/cookie/body params and added to the corresponding list on Dependant.",
+            "dependant_structure": {
+              "path_params": "list[ModelField]",
+              "query_params": "list[ModelField]",
+              "header_params": "list[ModelField]",
+              "cookie_params": "list[ModelField]",
+              "body_params": "list[ModelField]",
+              "dependencies": "list[Dependant] \u2014 sub-dependencies, resolved recursively"
+            },
+            "special_params": "Request, WebSocket, HTTPConnection, Response, BackgroundTasks, SecurityScopes are detected by type and stored as named slots (request_param_name, etc.) rather than ModelFields",
+            "route_level_deps": "dependencies= kwarg on APIRoute/router.get() etc. are prepended to dependant.dependencies via get_parameterless_sub_dependant()"
+          },
+          "dependency_types": {
+            "regular": "Depends(callable, use_cache=True) \u2014 default, result cached per request via dependency_cache dict keyed by (callable, oauth_scopes_tuple, scope_str)",
+            "no_cache": "Depends(callable, use_cache=False) \u2014 callable is invoked fresh on every call even within same request",
+            "security": "Security(callable, scopes=[...]) \u2014 same as Depends but accumulates OAuth2 scopes up the tree",
+            "scope_function": "Depends(callable, scope='function') \u2014 generator cleanup runs after endpoint handler returns but before streaming response completes",
+            "scope_request": "Depends(callable, scope='request') \u2014 generator cleanup runs after the full response (including streaming) is sent"
+          }
+        },
+        "resolution_mechanism": {
+          "overview": "At request time, solve_dependencies() is a recursive async function that performs a depth-first traversal of the Dependant tree, resolving each node before its parent.",
+          "entry_point": "get_request_handler() (fastapi/routing.py) builds the inner async def app(request) closure. It calls solve_dependencies() then invokes dependant.call(**solved_result.values).",
+          "scope_stacks": {
+            "fastapi_middleware_astack": "Set by AsyncExitStackMiddleware in scope. Used for file/form cleanup (request-scoped generators used to go here, now deprecated).",
+            "fastapi_inner_astack": "Created inside request_response() wrapper per request. Used for scope='request' generator dependencies \u2014 teardown runs after streaming response completes.",
+            "fastapi_function_astack": "Created inside request_response() wrapper per request. Used for scope='function' generator dependencies \u2014 teardown runs immediately after endpoint function returns, before streaming response body is sent."
+          },
+          "resolution_steps": [
+            "1. For each sub_dependant in dependant.dependencies:",
+            "   a. Check dependency_overrides_provider.dependency_overrides for substitution (testing hook)",
+            "   b. Recursively call solve_dependencies() to resolve the sub-dependency's own params",
+            "   c. If use_cache=True and cache_key already in dependency_cache, return cached value",
+            "   d. If callable is a generator (sync or async): call _solve_generator() which wraps it as a context manager and enters it on the appropriate AsyncExitStack (inner_astack for scope='request', function_astack for scope='function')",
+            "   e. If callable is a coroutine: await call(**sub_values)",
+            "   f. If callable is sync: run_in_threadpool(call, **sub_values)",
+            "   g. Store result in dependency_cache[cache_key] and in values[sub_dependant.name]",
+            "2. Resolve path/query/header/cookie params via request_params_to_args() using Pydantic ModelField validation",
+            "3. Resolve body params via request_body_to_args() with JSON/form parsing",
+            "4. Inject special params (request, response, background_tasks, security_scopes) directly by name",
+            "5. Return SolvedDependency(values, errors, background_tasks, response, dependency_cache)"
+          ],
+          "cache_key": "Tuple of (callable, sorted_oauth_scopes_tuple, computed_scope_string). This means the same callable with the same scopes shares one resolved instance per request.",
+          "error_handling": "Errors from param validation accumulate in errors list. If errors is non-empty after solve_dependencies(), endpoint callable is NOT invoked and a RequestValidationError is raised instead.",
+          "generator_yield_cleanup": "Generator dependencies (def dep(): ... yield value ... [cleanup]) are entered via AsyncExitStack.enter_async_context(). Cleanup code after yield runs when the stack exits \u2014 function_astack exits immediately after handler, inner_astack exits after full response including stream."
+        },
+        "key_files": [
+          {
+            "path": "/workspace/benchmarks/repos/fastapi/fastapi/dependencies/utils.py",
+            "role": "Core DI engine: get_dependant() (compile-time graph construction), solve_dependencies() (runtime resolution), request_params_to_args(), request_body_to_args(), _solve_generator()"
+          },
+          {
+            "path": "/workspace/benchmarks/repos/fastapi/fastapi/dependencies/models.py",
+            "role": "Dependant dataclass \u2014 the DI graph node. Holds all param lists, sub-dependencies, cache_key logic, scope detection (is_gen_callable, computed_scope), OAuth scope accumulation"
+          },
+          {
+            "path": "/workspace/benchmarks/repos/fastapi/fastapi/routing.py",
+            "role": "APIRoute.__init__() calls get_dependant() at registration; get_request_handler() builds the per-request closure that calls solve_dependencies(); request_response() wraps it as ASGI app and manages inner/function AsyncExitStacks"
+          },
+          {
+            "path": "/workspace/benchmarks/repos/fastapi/fastapi/applications.py",
+            "role": "FastAPI class; overrides build_middleware_stack() to insert AsyncExitStackMiddleware inside ExceptionMiddleware but inside user middlewares"
+          },
+          {
+            "path": "/workspace/benchmarks/repos/fastapi/fastapi/middleware/asyncexitstack.py",
+            "role": "AsyncExitStackMiddleware \u2014 creates scope['fastapi_middleware_astack'] per request for file upload cleanup"
+          },
+          {
+            "path": "/workspace/benchmarks/repos/fastapi/fastapi/params.py",
+            "role": "Depends, Security, Query, Path, Header, Cookie, Body, Form, File param marker classes \u2014 detected by analyze_param() during compile-time graph construction"
+          }
+        ]
+      },
+      "total_tokens": 7274,
+      "tool_uses": 25,
+      "duration_ms": 136099,
+      "error": null
+    },
+    "recipes": {
+      "output": {
+        "middleware_chain": {
+          "overview": "FastAPI overrides Starlette's build_middleware_stack() to insert AsyncExitStackMiddleware at a specific position in the chain. The chain is built by reversing the ordered middleware list and wrapping each layer around the inner app.",
+          "order_outermost_to_innermost": [
+            "ServerErrorMiddleware (catches 500-level errors, calls error_handler)",
+            "User-defined middlewares (added via app.add_middleware(), stored in self.user_middleware)",
+            "ExceptionMiddleware (routes HTTP exceptions to registered handlers)",
+            "AsyncExitStackMiddleware (creates 'fastapi_middleware_astack' AsyncExitStack in scope \u2014 used for closing uploaded files after response)",
+            "Router (Starlette Router \u2014 dispatches to matched APIRoute handlers)"
+          ],
+          "assembly": "Each middleware wraps the next via cls(app, *args, **kwargs) in reversed(middleware) order. Result is stored as app.middleware_stack and called as a single ASGI callable chain on each request.",
+          "key_note": "AsyncExitStackMiddleware is placed INSIDE ExceptionMiddleware and INSIDE user middlewares. This ensures it shares the same contextvars context created by user middlewares (which spawn AnyIO task groups), so file cleanup callbacks fire in the right context.",
+          "key_files": [
+            "fastapi/applications.py (build_middleware_stack override)",
+            "fastapi/middleware/asyncexitstack.py (AsyncExitStackMiddleware implementation)"
+          ]
+        },
+        "dependency_injection": {
+          "overview": "FastAPI uses a declarative, annotation-driven DI system. Dependencies are declared as function parameters annotated with Depends(callable). At route registration time, FastAPI inspects function signatures recursively to build a static Dependant tree. At request time, solve_dependencies() traverses this tree and resolves values.",
+          "Depends_class": {
+            "location": "fastapi/params.py",
+            "fields": {
+              "dependency": "Callable \u2014 the function/class to call",
+              "use_cache": "bool (default True) \u2014 if True, the same dependency callable returns the same value within one request",
+              "scope": "Literal['function', 'request'] | None \u2014 controls which AsyncExitStack yield-based deps are registered into"
+            }
+          },
+          "Dependant_model": {
+            "location": "fastapi/dependencies/models.py",
+            "description": "Dataclass capturing all param categories for one callable in the dependency tree",
+            "fields": [
+              "call: Callable \u2014 the function to invoke",
+              "dependencies: list[Dependant] \u2014 sub-dependencies (tree children)",
+              "path_params, query_params, header_params, cookie_params, body_params: list[ModelField]",
+              "request_param_name, websocket_param_name, response_param_name, background_tasks_param_name: str | None",
+              "use_cache: bool",
+              "scope: 'function' | 'request' | None",
+              "cache_key: (call, oauth_scopes_tuple, scope_str) \u2014 cached_property, used as dict key"
+            ],
+            "computed_scope": "If scope is explicit, use it. Otherwise, generator callables default to 'request' scope."
+          },
+          "registration_time": {
+            "entry_point": "get_dependant() in fastapi/dependencies/utils.py",
+            "process": "Called once per route at app startup (inside APIRoute.__init__). Uses inspect.signature() to walk all parameters. For each param: (1) check if it is in path_param_names \u2192 path param; (2) analyze annotation with analyze_param() to detect Depends/Security markers or raw type annotations; (3) if Depends found, recurse into get_dependant() for the sub-callable; (4) if special types (Request, WebSocket, Response, BackgroundTasks, SecurityScopes) \u2192 stored by name only; (5) otherwise \u2192 classified as body/query/header/cookie ModelField."
+          }
+        },
+        "resolution_mechanism": {
+          "overview": "At request time, solve_dependencies() in fastapi/dependencies/utils.py performs a recursive post-order traversal of the pre-built Dependant tree. It resolves sub-dependencies first, then resolves current-node parameters from the request, calls the callable, and returns the solved value.",
+          "two_exit_stacks": {
+            "fastapi_middleware_astack": "Created by AsyncExitStackMiddleware per request. Used for file upload cleanup (request.form() close callback).",
+            "fastapi_inner_astack": "Created per-request inside the route handler wrapper (routing.py). Used for 'request'-scoped yield dependencies \u2014 they are entered here and torn down after response is sent.",
+            "fastapi_function_astack": "Created per-request inside the route handler wrapper. Used for 'function'-scoped yield dependencies \u2014 torn down immediately after the endpoint function returns (before streaming)."
+          },
+          "solve_dependencies_steps": [
+            "1. For each sub_dependant in dependant.dependencies (depth-first, recursive): resolve sub-tree values first.",
+            "2. Check dependency_overrides_provider.dependency_overrides \u2014 if the callable is overridden (e.g., in testing), rebuild the Dependant using the override callable.",
+            "3. Cache check: if use_cache=True and cache_key already in dependency_cache, reuse stored value (same callable returns same value per request).",
+            "4. If callable is a generator (sync or async): wrap in contextmanager/asynccontextmanager, enter via AsyncExitStack (request_astack or function_astack depending on scope). Yield value is the resolved value; cleanup runs on stack exit.",
+            "5. If callable is a coroutine: await call(**sub_values).",
+            "6. If callable is sync: run_in_threadpool(call, **sub_values) to avoid blocking the event loop.",
+            "7. Store result in dependency_cache[cache_key] and values[param_name].",
+            "8. After all sub-deps resolved: extract path/query/header/cookie params from request using request_params_to_args() with Pydantic validation.",
+            "9. If body params exist: await request_body_to_args() \u2014 parses JSON body or form data, validates with Pydantic.",
+            "10. Inject special params: request, websocket, response, background_tasks, security_scopes by name.",
+            "11. Return SolvedDependency(values, errors, background_tasks, response, dependency_cache).",
+            "12. Back in get_request_handler: call endpoint(**solved_result.values), serialize response."
+          ],
+          "caching_key": "cache_key = (callable, sorted_oauth_scopes_tuple, scope_string). Shared within one request's dependency_cache dict. Dependency overrides do NOT use the cache (re-analyzed each time).",
+          "generator_scopes": {
+            "request_scope": "Default for yield deps. Entered into fastapi_inner_astack. Cleanup runs after response body is fully sent \u2014 supports streaming.",
+            "function_scope": "Entered into fastapi_function_astack. Cleanup runs immediately after endpoint function returns, before response is sent. A request-scoped dep CANNOT depend on a function-scoped dep (DependencyScopeError raised at registration time)."
+          },
+          "error_handling": "Validation errors for path/query/header/cookie/body params accumulate in errors list. If any errors exist after all params are resolved, a RequestValidationError is raised before the endpoint is called."
+        },
+        "key_files": [
+          {
+            "path": "fastapi/applications.py",
+            "role": "FastAPI class \u2014 overrides Starlette's build_middleware_stack() to inject AsyncExitStackMiddleware at the correct position inside ExceptionMiddleware and user middlewares"
+          },
+          {
+            "path": "fastapi/middleware/asyncexitstack.py",
+            "role": "AsyncExitStackMiddleware \u2014 creates 'fastapi_middleware_astack' AsyncExitStack in request scope for file cleanup"
+          },
+          {
+            "path": "fastapi/dependencies/models.py",
+            "role": "Dependant dataclass \u2014 static representation of one node in the dependency tree, with cached_property for cache_key, is_gen_callable, is_coroutine_callable, computed_scope"
+          },
+          {
+            "path": "fastapi/dependencies/utils.py",
+            "role": "Core DI engine: get_dependant() builds the tree at registration time; solve_dependencies() resolves it at request time; _solve_generator() handles yield-based lifecycle deps"
+          },
+          {
+            "path": "fastapi/routing.py",
+            "role": "get_request_handler() \u2014 wraps endpoint in ASGI app, creates fastapi_inner_astack and fastapi_function_astack per request, calls solve_dependencies(), invokes endpoint, serializes response"
+          },
+          {
+            "path": "fastapi/params.py",
+            "role": "Depends and Security dataclasses \u2014 markers used in function annotations to declare dependencies"
+          }
+        ]
+      },
+      "total_tokens": 8146,
+      "tool_uses": 25,
+      "duration_ms": 174526,
+      "error": null
+    }
+  },
+  "judge_verdict": {
+    "best_agent": "vanilla",
+    "reasoning": "VANILLA produced the deepest mechanistic analysis: it uniquely explains the sync vs async generator wrapping difference (contextmanager_in_threadpool vs asynccontextmanager), provides exact source line numbers for key functions, and delivers a synthesized end-to-end execution flow summary. TOOLS and RECIPES are functionally tied in quality \u2014 both accurate, complete, and actionable \u2014 but neither reaches vanilla's level of implementation detail. The line numbers suggest vanilla read the actual source rather than relying on general knowledge, resulting in higher verifiable precision.",
+    "rankings": {
+      "vanilla": 1,
+      "tools": 2,
+      "recipes": 2
+    },
+    "scores": {
+      "vanilla": {
+        "correctness": 9,
+        "completeness": 9,
+        "precision": 8,
+        "actionability": 9,
+        "depth": 10
+      },
+      "tools": {
+        "correctness": 9,
+        "completeness": 9,
+        "precision": 8,
+        "actionability": 9,
+        "depth": 9
+      },
+      "recipes": {
+        "correctness": 9,
+        "completeness": 9,
+        "precision": 8,
+        "actionability": 9,
+        "depth": 9
+      }
+    },
+    "notes": {
+      "vanilla": "Exceptional depth \u2014 uniquely identifies the two-exit-stack distinction (fastapi_inner_astack vs fastapi_function_astack) with correct scoping semantics, names exact line numbers and function signatures (e.g., get_dependant() at utils.py:286, solve_dependencies() at utils.py:598), and explains the cache_key tuple structure. The execution_flow_summary is a high-value single-paragraph synthesis not present in the other outputs. Covers all ground-truth facts including lifespan, call_next context, and generator lifecycle differences between sync/async. Line number references may be version-specific but demonstrate genuine source-level analysis.",
+      "tools": "Accurate and well-structured. Strong on dependency_types (enumerates no_cache, scope_function, scope_request variants explicitly), clearly distinguishes compile-time vs runtime phases, and names all key files with correct roles. The resolution_steps list is clear and actionable. Slightly less precise than vanilla on generator lifecycle mechanics (sync vs async wrapping difference not called out), and the cache_key description omits the computed_scope component detail. No line number references, reducing verifiability.",
+      "recipes": "Comparable to TOOLS in coverage and accuracy. Adds a useful note about DependencyScopeError raised at registration time when scope ordering is violated \u2014 a non-obvious correctness detail neither other agent mentioned. The solve_dependencies_steps are slightly more verbose without adding proportionally more signal. The Dependant_model field listing is thorough. Misses the sync generator threadpool wrapping detail that vanilla covers. No line number references."
+    },
+    "haiku_suitable": false,
+    "haiku_rationale": "This task requires multi-step codebase traversal across several interdependent files (applications.py, routing.py, dependencies/utils.py, dependencies/models.py, params.py) plus synthesizing how compile-time graph construction relates to runtime resolution. Haiku struggles with the multi-hop reasoning needed to correctly describe the two-exit-stack lifecycle and generator scope semantics.",
+    "usage": {
+      "vanilla": {
+        "tokens": 4754,
+        "duration_ms": 97789,
+        "tool_uses": 24
+      },
+      "tools": {
+        "tokens": 7274,
+        "duration_ms": 136099,
+        "tool_uses": 25
+      },
+      "recipes": {
+        "tokens": 8146,
+        "duration_ms": 174526,
+        "tool_uses": 25
+      }
+    }
+  }
+}

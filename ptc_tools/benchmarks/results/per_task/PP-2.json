@@ -1,0 +1,1467 @@
+{
+  "task_id": "PP-2",
+  "agent_outputs": {
+    "vanilla": {
+      "output": {
+        "papers": [
+          {
+            "title": "Learning Dexterous In-Hand Manipulation (Dactyl)",
+            "authors": "Andrychowicz et al. (OpenAI)",
+            "year": 2019,
+            "venue": "The International Journal of Robotics Research",
+            "arxiv": "1808.00177",
+            "gap_addressed": "Zero-shot sim-to-real transfer for multi-fingered in-hand object reorientation",
+            "approach": "Massive domain randomization (DR) across physics parameters \u2014 friction, mass, joint damping, actuator noise \u2014 trained with PPO on 100+ years of simulated experience across thousands of environments",
+            "key_result": "Shadow Hand reorients a block to arbitrary goal poses; DR policies vastly outperform non-randomized baselines and generalize to unseen perturbations (rubber gloves, bound fingers)"
+          },
+          {
+            "title": "Solving Rubik's Cube with a Robot Hand (Dactyl v2)",
+            "authors": "OpenAI",
+            "year": 2019,
+            "gap_addressed": "Long-horizon, high-precision dexterous task with irreversible failure modes",
+            "approach": "Automatic Domain Randomization (ADR): curriculum that progressively widens randomization ranges as the policy masters current conditions",
+            "key_result": "First robot to solve a Rubik's cube one-handed in the real world; robust to finger-binding and external disturbances"
+          },
+          {
+            "title": "DeXtreme: Transfer of Agile In-Hand Manipulation from Simulation to Reality",
+            "authors": "Handa et al. (NVIDIA)",
+            "year": 2023,
+            "venue": "ICRA 2023",
+            "url": "https://dextreme.org/",
+            "gap_addressed": "Vision-based state estimation bottleneck and compute-efficiency of prior sim-to-real work",
+            "approach": "DR + visual DR with 5M rendered images; onboard pose estimator trained in simulation; only 8 A40 GPUs required",
+            "key_result": "Vision-based policies competitive with privileged-state (motion-capture) policies on block reorientation; state-of-the-art for vision-based dexterous in-hand manipulation"
+          },
+          {
+            "title": "AnyRotate: Gravity-Invariant In-Hand Object Rotation with Sim-to-Real Touch",
+            "authors": "Yang et al.",
+            "year": 2024,
+            "arxiv": "2405.07391",
+            "gap_addressed": "Tactile sim-to-real gap; policies that fail when hand orientation changes (gravity direction shifts)",
+            "approach": "Dense featured tactile policy trained in simulation; gravity-invariant formulation; sim-to-real tactile transfer",
+            "key_result": "Unified policy rotates unseen objects about arbitrary axes in any hand orientation; rich tactile feedback detects unstable grasps and enables reactive recovery"
+          },
+          {
+            "title": "DextrAH-G: Pixels-to-Action Dexterous Arm-Hand Grasping with Geometric Fabrics",
+            "authors": "NVIDIA Research",
+            "year": 2024,
+            "arxiv": "2407.02274",
+            "gap_addressed": "Zero-shot transfer of end-to-end vision-based dexterous grasping to diverse novel objects",
+            "approach": "RL teacher policy in simulation + teacher-student distillation; geometric fabrics action space; depth image input",
+            "key_result": "Zero-shot sim-to-real transfer; state-of-the-art dexterous grasping on diverse novel objects"
+          },
+          {
+            "title": "DextrAH-RGB: Visuomotor Policies to Grasp Anything with Dexterous Hands",
+            "authors": "NVIDIA Research",
+            "year": 2024,
+            "arxiv": "2412.01791",
+            "gap_addressed": "RGB (not depth) based sim-to-real for contact-rich dynamic grasping",
+            "approach": "Stereo RGB input; RL teacher in simulation distilled to RGB student in simulation before real deployment",
+            "key_result": "First robust sim-to-real transfer of an end-to-end RGB policy for complex dynamic dexterous grasping"
+          },
+          {
+            "title": "Sim-to-Real Reinforcement Learning for Vision-Based Dexterous Manipulation on Humanoids",
+            "authors": "Lin et al.",
+            "year": 2025,
+            "venue": "CoRL 2025",
+            "arxiv": "2502.20396",
+            "gap_addressed": "Humanoid whole-body dexterous manipulation; perception gap for humanoid configurations",
+            "approach": "Automated real-to-sim tuning module; divide-and-conquer distillation; mixture of sparse and dense object representations; generalized reward design for long-horizon contact-rich tasks",
+            "key_result": "Grasp-and-reach, box lift, bimanual handover demonstrated on real humanoid; robust to unseen object shapes, sizes, materials, and masses"
+          },
+          {
+            "title": "In-Hand Manipulation of Articulated Tools with Dexterous Robot Hands with Sim-to-Real Transfer",
+            "authors": "Various",
+            "year": 2025,
+            "arxiv": "2509.23075",
+            "gap_addressed": "Articulated tool manipulation \u2014 internal joint interactions compound contact-modeling errors",
+            "approach": "Domain randomization extended to articulated tool dynamics; policy training in Isaac Lab",
+            "key_result": "Zero-shot sim-to-real transfer for articulated tool manipulation tasks"
+          },
+          {
+            "title": "Closing the Reality Gap: Zero-Shot Sim-to-Real Deployment for Dexterous Force-Based Grasping and Manipulation",
+            "authors": "Various",
+            "year": 2025,
+            "arxiv": "2601.02778",
+            "gap_addressed": "Force-controlled grasping without tactile hardware; full-state contact gap",
+            "approach": "Integrated tactile-torque observations, computationally efficient tactile simulation, targeted actuator modeling",
+            "key_result": "Bridges primary sim-to-real gaps historically plaguing dexterous manipulation via integrated sensorimotor approach"
+          },
+          {
+            "title": "Precise and Dexterous Robotic Manipulation via Human-in-the-Loop Reinforcement Learning",
+            "authors": "Various",
+            "year": 2025,
+            "venue": "Science Robotics",
+            "url": "https://www.science.org/doi/10.1126/scirobotics.ads5033",
+            "gap_addressed": "Sample efficiency in real-world fine-tuning; precise assembly and dual-arm coordination",
+            "approach": "Human-in-the-loop vision-based RL; real-world fine-tuning guided by simulation",
+            "key_result": "Strong performance on precise assembly, dynamic manipulation, and dual-arm coordination"
+          },
+          {
+            "title": "Rapidly Adapting Policies to the Real-World via Simulation-Guided Fine-Tuning",
+            "authors": "Various",
+            "year": 2024,
+            "venue": "OpenReview / NeurIPS area",
+            "url": "https://openreview.net/forum?id=XwUrzurG94",
+            "gap_addressed": "Real-world sample efficiency for policy adaptation",
+            "approach": "Simulation-guided fine-tuning: simulation used as curriculum/regularizer during real-world adaptation",
+            "key_result": "Order-of-magnitude fewer real samples than baseline fine-tuning; succeeds on difficult tasks where prior methods fail"
+          },
+          {
+            "title": "Sim-to-Real Transfer of Robotic Control with Dynamics Randomization",
+            "authors": "Peng and Andrychowicz et al.",
+            "year": 2018,
+            "arxiv": "1710.06537",
+            "gap_addressed": "Foundational dynamics mismatch between simulation and reality",
+            "approach": "Randomize physics parameters (mass, friction, damping) during training; LSTM policy to adapt online",
+            "key_result": "Seminal result establishing dynamics randomization as viable sim-to-real strategy for manipulation"
+          }
+        ],
+        "challenges": [
+          {
+            "name": "Contact-rich physics fidelity",
+            "description": "Dexterous manipulation involves simultaneous multi-point contacts between fingers, object, and environment. Current rigid-body simulators (MuJoCo, Isaac Lab, Bullet) cannot faithfully reproduce friction, stiction, and micro-slip at these contacts. Small errors compound across contacts, making trained policies brittle.",
+            "severity": "Critical",
+            "partial_mitigations": [
+              "Domain randomization over friction/mass/geometry",
+              "Contact model calibration via real data",
+              "Differentiable simulation for gradient-based system ID"
+            ]
+          },
+          {
+            "name": "Actuator and joint modeling gap",
+            "description": "Simulated joints assume ideal kinematics. Real actuators have backlash, hysteresis, tendon compliance (for tendon-driven hands), and nonlinear friction. These are difficult to characterize and change over time with wear.",
+            "severity": "High",
+            "partial_mitigations": [
+              "Targeted actuator modeling (DeXtreme, Closing the Reality Gap)",
+              "Randomize motor backlash and noise",
+              "LSTM/memory policies to adapt to unmodeled dynamics at runtime"
+            ]
+          },
+          {
+            "name": "Tactile sensing simulation",
+            "description": "Tactile sensors (BioTac, GelSight, DIGIT, capacitive arrays) capture rich contact geometry and shear forces. Simulating these accurately requires deformable contact models. The sim-to-real gap for tactile signals is large \u2014 simulated readings poorly match real sensor output distributions.",
+            "severity": "High",
+            "partial_mitigations": [
+              "Tactile domain randomization",
+              "GAN-based sim-to-real tactile translation",
+              "Dense featured tactile policies (AnyRotate)",
+              "Differentiable tactile simulators (DiffTactile)"
+            ]
+          },
+          {
+            "name": "Visual perception gap",
+            "description": "Policies relying on RGB/depth input face domain shift in lighting, textures, object appearance, and sensor noise. Depth sensors have structured noise (holes, edge artifacts) that simulators do not reproduce faithfully.",
+            "severity": "High",
+            "partial_mitigations": [
+              "Visual domain randomization (textures, lighting, camera params)",
+              "Teacher-student distillation (state teacher \u2192 visual student)",
+              "Real-to-sim tuning modules",
+              "Mixture of dense/sparse object representations"
+            ]
+          },
+          {
+            "name": "Long-horizon task composition",
+            "description": "Most sim-to-real successes are on short-horizon tasks (reorientation, single grasp). Long-horizon dexterous tasks (tool use, multi-step assembly) require chaining subtasks with distinct contact modes \u2014 compounding sim-to-real errors across subtasks causes catastrophic failure.",
+            "severity": "High",
+            "partial_mitigations": [
+              "Divide-and-conquer distillation",
+              "Hierarchical policies",
+              "Simulation-guided real-world fine-tuning"
+            ]
+          },
+          {
+            "name": "Deformable and non-rigid object manipulation",
+            "description": "Most sim-to-real work assumes rigid objects. Cloth, cables, food, and soft packaging require finite-element or position-based dynamics that are orders of magnitude slower and still inaccurate enough to cause large policy gaps.",
+            "severity": "High",
+            "partial_mitigations": [
+              "IPC-based simulation (GRIP benchmark)",
+              "Stress-guided RL for fragile objects",
+              "Sim-to-real fine-tuning with real deformable data"
+            ]
+          },
+          {
+            "name": "Computational cost of sufficient DR",
+            "description": "Achieving robust DR requires sampling from a very wide parameter space. OpenAI Dactyl required ~100 years of simulated experience with full randomization. This demands massive GPU compute (thousands of parallel envs) not available to most researchers.",
+            "severity": "Medium",
+            "partial_mitigations": [
+              "GPU-accelerated simulation (Isaac Lab)",
+              "Automatic DR (ADR) curricula",
+              "Efficient distillation to reduce real rollouts needed"
+            ]
+          },
+          {
+            "name": "State estimation under occlusion",
+            "description": "Object pose must be known or estimated during manipulation. Dexterous grasps occlude much of the object from cameras. Motion-capture (privileged state) works in labs but not deployment; vision-based estimation degrades with occlusion.",
+            "severity": "Medium",
+            "partial_mitigations": [
+              "Visual DR for pose estimators (DeXtreme)",
+              "Tactile-augmented state estimation",
+              "Multiview camera setups"
+            ]
+          }
+        ],
+        "successful_approaches": [
+          {
+            "name": "Massive Domain Randomization (DR)",
+            "description": "Randomize physics parameters (friction, mass, damping, joint limits, actuator noise, delays) over wide ranges during simulation training so the real world is just another sample from the distribution.",
+            "demonstrated_by": [
+              "OpenAI Dactyl (block reorientation, Rubik's cube)",
+              "DeXtreme (block reorientation with vision)",
+              "AnyRotate (gravity-invariant rotation)"
+            ],
+            "key_insight": "Width of randomization distribution matters more than fidelity of nominal simulation; forces policy to learn adaptive rather than brittle behaviors",
+            "limitations": [
+              "Brittle at boundaries of randomization range",
+              "Very high compute cost",
+              "Cannot cover unmodeled contact phenomena"
+            ]
+          },
+          {
+            "name": "Automatic Domain Randomization (ADR)",
+            "description": "Curriculum that automatically expands randomization ranges as the policy achieves mastery at current difficulty, continuously pushing the frontier of robustness.",
+            "demonstrated_by": [
+              "OpenAI Dactyl Rubik's cube"
+            ],
+            "key_insight": "Policy is always trained at its competence frontier \u2014 avoids wasting compute on too-easy or too-hard settings",
+            "limitations": [
+              "Requires careful boundary condition definition",
+              "Expensive to tune the automation logic"
+            ]
+          },
+          {
+            "name": "Teacher-Student Distillation",
+            "description": "Train a privileged teacher policy in simulation with full state access (object pose, contact forces), then distill into a deployable student that observes only sensor-accessible inputs (RGB, depth, proprioception).",
+            "demonstrated_by": [
+              "DextrAH-G (depth-based)",
+              "DextrAH-RGB (RGB-based)",
+              "DeXtreme (vision-based pose estimator)"
+            ],
+            "key_insight": "Separates the hard RL problem (what to do) from the hard perception problem (what is the state); each is solved in simulation before real deployment",
+            "limitations": [
+              "Distillation fidelity bottleneck if student observation space is too impoverished",
+              "Perception gap not fully closed by distillation alone"
+            ]
+          },
+          {
+            "name": "Visual Domain Randomization",
+            "description": "Randomize rendered textures, lighting, camera extrinsics/intrinsics, and background during training so vision-based policies ignore appearance statistics and focus on geometry/motion.",
+            "demonstrated_by": [
+              "DeXtreme (5M randomized renders)",
+              "DextrAH-RGB"
+            ],
+            "key_insight": "Prevents overfitting to simulator rendering engine's specific look",
+            "limitations": [
+              "Does not address sensor noise models (depth holes, motion blur)",
+              "High rendering compute cost"
+            ]
+          },
+          {
+            "name": "Actuator and System Identification (Targeted Modeling)",
+            "description": "Rather than randomizing blindly, identify specific actuator failure modes (cable stretch, joint stiction) and model them explicitly or randomize around measured distributions.",
+            "demonstrated_by": [
+              "Closing the Reality Gap (force-based grasping)",
+              "DeXtreme actuator noise modeling"
+            ],
+            "key_insight": "Targeted modeling of known failure modes is more compute-efficient than wide uniform randomization",
+            "limitations": [
+              "Requires hardware-specific characterization work",
+              "Misses unmodeled failure modes"
+            ]
+          },
+          {
+            "name": "Tactile Sim-to-Real with Dense Sensing",
+            "description": "Simulate dense tactile arrays and train policies that exploit shear and normal force distributions; apply sim-to-real transfer methods (domain randomization, learned tactile translators) to bridge tactile sensing gap.",
+            "demonstrated_by": [
+              "AnyRotate (gravity-invariant rotation)",
+              "Closing the Reality Gap"
+            ],
+            "key_insight": "Rich tactile feedback enables reactive behaviors that correct for contact uncertainties that vision and proprioception cannot detect",
+            "limitations": [
+              "Tactile simulation still substantially inaccurate",
+              "Hardware cost and fragility of dense tactile sensors"
+            ]
+          },
+          {
+            "name": "Real-to-Sim Tuning + Divide-and-Conquer Distillation",
+            "description": "Automatically fit simulation parameters to match real-world observations, then use a distillation curriculum that decomposes complex tasks into manageable sub-problems.",
+            "demonstrated_by": [
+              "Sim-to-Real RL for Vision-Based Dexterous Manipulation on Humanoids (Lin et al., CoRL 2025)"
+            ],
+            "key_insight": "Closing the nominal sim-to-real gap via calibration before randomization reduces the width of DR needed, lowering compute cost and improving policy quality",
+            "limitations": [
+              "Real-to-sim tuning requires real robot data",
+              "Decomposition requires task-specific engineering"
+            ]
+          },
+          {
+            "name": "Simulation-Guided Real-World Fine-Tuning",
+            "description": "Use simulation as a regularizer or curriculum during real-world policy adaptation, drastically reducing real sample requirements.",
+            "demonstrated_by": [
+              "Rapidly Adapting Policies to the Real-World via Simulation-Guided Fine-Tuning (OpenReview 2024)",
+              "Precise and Dexterous Robotic Manipulation via Human-in-the-Loop RL (Science Robotics 2025)"
+            ],
+            "key_insight": "Simulation provides a cheap safety net that keeps real-world fine-tuning from diverging, enabling order-of-magnitude sample efficiency gains",
+            "limitations": [
+              "Still requires some real rollouts",
+              "Requires continued access to calibrated simulation"
+            ]
+          },
+          {
+            "name": "GPU-Accelerated Massively Parallel Simulation",
+            "description": "Frameworks like Isaac Lab run tens of thousands of physics environments in parallel on GPU, making the compute cost of DR practical without supercomputer clusters.",
+            "demonstrated_by": [
+              "DeXtreme (8 A40 GPUs)",
+              "Most 2023-2025 dexterous manipulation papers"
+            ],
+            "key_insight": "Democratizes large-scale DR training; shifts bottleneck from compute to algorithm and task design",
+            "limitations": [
+              "GPU physics simulation still less accurate than CPU-based solvers (trade-off: speed vs. fidelity)"
+            ]
+          }
+        ],
+        "open_problems": [
+          {
+            "name": "High-fidelity contact and friction simulation at scale",
+            "description": "GPU physics engines (PhysX, Warp) sacrifice contact accuracy for speed. CPU-based solvers (IPC, Drake) are accurate but too slow for RL-scale training. No current simulator faithfully models multi-contact dexterous manipulation at GPU-training throughput.",
+            "research_direction": "Differentiable simulation with learned contact models; neural physics surrogates trained from real contact data"
+          },
+          {
+            "name": "Long-horizon dexterous task transfer",
+            "description": "Essentially all demonstrated sim-to-real successes are on tasks with horizons under ~200 steps (reorientation, single grasp). Tool use, multi-step assembly, and manipulation sequences involving 5+ subtasks remain unsolved in zero-shot sim-to-real.",
+            "research_direction": "Hierarchical sim-to-real (transfer subtask policies separately); sim-to-real fine-tuning with sparse real demonstrations"
+          },
+          {
+            "name": "Deformable and non-rigid object manipulation",
+            "description": "Cloth folding, cable routing, food handling, and soft-body manipulation all require non-rigid contact models. Current sim-to-real methods have not transferred reliably for these object classes at dexterous-manipulation precision.",
+            "research_direction": "IPC-based RL environments; learned deformable models from real data; stress-guided reward shaping"
+          },
+          {
+            "name": "Tactile sensor sim-to-real fidelity",
+            "description": "Simulated tactile signals remain qualitatively different from real sensor outputs. Policies trained on simulated tactile data frequently require large DR ranges or tactile domain adaptation that degrades signal informativeness.",
+            "research_direction": "Physics-based deformable contact simulation (DiffTactile); learned tactile translators (GAN/diffusion); calibration from real contact events"
+          },
+          {
+            "name": "Generalization to novel object geometry and material",
+            "description": "Most policies generalize to shape variation within their training distribution. True open-world generalization \u2014 arbitrary novel objects including deformable, transparent, or specular items \u2014 remains unsolved.",
+            "research_direction": "Foundation model integration for perception; large-scale simulation with procedurally generated objects (ShapeNet++, Objaverse)"
+          },
+          {
+            "name": "Dexterous bimanual and tool-use manipulation",
+            "description": "Two-hand coordination and tool-assisted manipulation (e.g., using a pen, screwdriver, or pair of scissors) require reasoning about tool-object-hand contact chains with compounded sim-to-real error.",
+            "research_direction": "Bimanual sim-to-real RL (active 2025 area); human video imitation (DexMV) for tool-use priors"
+          },
+          {
+            "name": "Sim-to-real for dexterous hands on mobile/humanoid platforms",
+            "description": "Moving the base while performing dexterous manipulation couples whole-body dynamics with hand control, widening the sim-to-real gap substantially beyond fixed-base results.",
+            "research_direction": "Whole-body sim-to-real with unified RL (active 2025 area); Lin et al. CoRL 2025 is an early step"
+          },
+          {
+            "name": "Online adaptation without real-world data collection",
+            "description": "Current approaches either transfer zero-shot (brittle beyond DR coverage) or require real-world fine-tuning samples. A policy that adapts online to sim-to-real residuals purely from deployment experience \u2014 without a human-designed adaptation loop \u2014 does not yet exist reliably.",
+            "research_direction": "Meta-RL for fast online adaptation; in-context RL with foundation models; LSTM/Transformer policies with explicit system-ID latent variables"
+          }
+        ]
+      },
+      "total_tokens": 13530,
+      "tool_uses": 10,
+      "duration_ms": 148611,
+      "error": null
+    },
+    "tools": {
+      "output": {
+        "papers": [
+          {
+            "arxiv_id": "1808.00177",
+            "title": "Learning Dexterous In-Hand Manipulation",
+            "authors": "Andrychowicz et al. (OpenAI)",
+            "year": 2018,
+            "venue": "IJRR 2020",
+            "citations": 2121,
+            "sim_to_real_gap_addressed": [
+              "Dynamics mismatch (friction, mass, inertia)",
+              "Observation noise and latency",
+              "Visual appearance gap"
+            ],
+            "approach": "Massive domain randomization over physics parameters, randomized rendering; LSTM policy for memory; AsymmetricAC with privileged state in sim",
+            "real_world_success": true,
+            "key_contribution": "First demonstration that large-scale domain randomization alone (without real-world data) enables robust sim-to-real for in-hand manipulation; policies trained entirely in sim transferred to Shadow Hand"
+          },
+          {
+            "arxiv_id": "1910.07113",
+            "title": "Solving Rubik's Cube with a Robot Hand",
+            "authors": "OpenAI (Akkaya et al.)",
+            "year": 2019,
+            "venue": "arXiv",
+            "citations": 1422,
+            "sim_to_real_gap_addressed": [
+              "Distribution shift across unseen object configurations",
+              "Manual tuning burden for domain randomization ranges",
+              "Physical perturbations (rubber gloves, grasping patterns, disturbances)"
+            ],
+            "approach": "Automatic Domain Randomization (ADR) \u2014 curriculum that expands randomization range automatically as policy improves; LSTM policy; dedicated vision state estimator",
+            "real_world_success": true,
+            "key_contribution": "ADR scales domain randomization without manual tuning; LSTM policy robust to 4 types of physical perturbations not seen in training; solved Rubik's cube 60% of time on real hand"
+          },
+          {
+            "arxiv_id": "2210.13702",
+            "title": "DeXtreme: Transfer of Agile In-hand Manipulation from Simulation to Reality",
+            "authors": "Handa et al. (NVIDIA)",
+            "year": 2022,
+            "venue": "ICRA 2023",
+            "citations": 218,
+            "sim_to_real_gap_addressed": [
+              "Pose estimation accuracy for real-time state feedback",
+              "Asymmetric training (privileged state in sim, vision in real)",
+              "Affordability: works with commodity hardware (Allegro Hand)"
+            ],
+            "approach": "Massive GPU-based sim (Isaac Gym), domain randomization, asymmetric actor-critic, dedicated pose estimator trained with DR; vision-based policy competitive with motion-capture-privileged baselines",
+            "real_world_success": true,
+            "key_contribution": "Showed sim-to-real at scale with commodity hardware; introduced robust vision-based pose estimation pipeline; open-sourced approach for Allegro Hand"
+          },
+          {
+            "arxiv_id": "2405.07391",
+            "title": "AnyRotate: Gravity-Invariant In-Hand Object Rotation with Sim-to-Real Touch",
+            "authors": "Chen et al.",
+            "year": 2024,
+            "venue": "RSS 2024",
+            "citations": 42,
+            "sim_to_real_gap_addressed": [
+              "Tactile sensing simulation fidelity",
+              "Contact geometry and deformation modeling",
+              "Gravity-varying manipulation (wrist orientation changes)"
+            ],
+            "approach": "Dense tactile policy in sim; sim-to-real for tactile sensing using tactile feature extraction that bridges simulated and real sensor outputs; multi-axis rotation policy",
+            "real_world_success": true,
+            "key_contribution": "First gravity-invariant in-hand rotation using sim-to-real tactile transfer; demonstrated dense tactile features transfer without tactile randomization"
+          },
+          {
+            "arxiv_id": "2406.01967",
+            "title": "DrEureka: Language Model Guided Sim-To-Real Transfer",
+            "authors": "Ma et al.",
+            "year": 2024,
+            "venue": "RSS 2024",
+            "citations": 82,
+            "sim_to_real_gap_addressed": [
+              "Manual reward engineering burden",
+              "Manual domain randomization parameter tuning",
+              "Iteration speed for sim-to-real pipeline"
+            ],
+            "approach": "LLM (GPT-4) designs reward functions and DR parameter ranges from task description + physics safety constraints; automated iteration loop",
+            "real_world_success": true,
+            "key_contribution": "LLMs can automate both reward design and DR parameter selection; DrEureka matches or outperforms human-designed sim-to-real baselines on dexterous manipulation tasks"
+          },
+          {
+            "arxiv_id": "2310.10509",
+            "title": "Efficient Sim-to-real Transfer of Contact-Rich Manipulation Skills with Online Admittance Residual Learning",
+            "authors": "Luo et al.",
+            "year": 2023,
+            "venue": "CoRL 2023",
+            "citations": 45,
+            "sim_to_real_gap_addressed": [
+              "Contact dynamics mismatch",
+              "Rigid body assumption failure during real contact",
+              "Data inefficiency of pure real-world learning"
+            ],
+            "approach": "Hybrid: sim-trained trajectory + online residual admittance controller adaptation in real world; no need for accurate contact models in sim",
+            "real_world_success": true,
+            "key_contribution": "Residual online adaptation compensates for contact model mismatch without re-training; efficient: few real-world interactions needed"
+          },
+          {
+            "arxiv_id": "2404.12308",
+            "title": "ASID: Active Exploration for System Identification in Robotic Manipulation",
+            "authors": "Memmel et al.",
+            "year": 2024,
+            "venue": "ICLR 2024",
+            "citations": 34,
+            "sim_to_real_gap_addressed": [
+              "Unknown physical parameters (friction, mass, elasticity)",
+              "Passive system ID inaccuracy",
+              "Policy dependence on simulator fidelity"
+            ],
+            "approach": "Active exploration policy learns to probe real system to estimate dynamics parameters; identified parameters used to update sim, then sim-trained policy transfers",
+            "real_world_success": true,
+            "key_contribution": "Active system identification: learned exploration maximizes info about physical params; more accurate than passive ID; closed-loop sim-to-real with identified simulator"
+          },
+          {
+            "arxiv_id": "2510.08556",
+            "title": "DexNDM: Closing the Reality Gap for Dexterous In-Hand Rotation via Joint-Wise Neural Dynamics Model",
+            "authors": "Anonymous (2025)",
+            "year": 2025,
+            "venue": "arXiv",
+            "citations": 7,
+            "sim_to_real_gap_addressed": [
+              "Joint-level actuator dynamics mismatch",
+              "Complex contact dynamics with diverse object geometries",
+              "Constrained wrist pose assumptions in prior work"
+            ],
+            "approach": "Joint-wise neural dynamics model learned from real data to compensate per-joint actuator discrepancies; policy trained in sim with neural dynamics residual correction",
+            "real_world_success": true,
+            "key_contribution": "Generalizes to diverse object shapes and wrist poses; per-joint neural correction addresses systematic actuator model errors"
+          },
+          {
+            "arxiv_id": "2502.20396",
+            "title": "Sim-to-Real Reinforcement Learning for Vision-Based Dexterous Manipulation on Humanoids",
+            "authors": "Luo et al.",
+            "year": 2025,
+            "venue": "arXiv",
+            "citations": 64,
+            "sim_to_real_gap_addressed": [
+              "Bimanual coordination complexity",
+              "Vision sim-to-real gap at scale",
+              "State-based vs vision-based policy gap"
+            ],
+            "approach": "Privileged state training + sensory distillation; scalable GPU sim (Isaac Gym); vision encoder with DR; applied to humanoid bimanual tasks",
+            "real_world_success": true,
+            "key_contribution": "Extended sim-to-real RL to vision-based bimanual humanoid dexterous manipulation; showed recipe scales beyond single hand/state-based setups"
+          },
+          {
+            "arxiv_id": "2503.24361",
+            "title": "Sim-and-Real Co-Training: A Simple Recipe for Vision-Based Robotic Manipulation",
+            "authors": "Lin et al.",
+            "year": 2025,
+            "venue": "arXiv",
+            "citations": 42,
+            "sim_to_real_gap_addressed": [
+              "Visual domain gap (textures, lighting, rendering)",
+              "Data scarcity for real-world training",
+              "Distribution mismatch between sim and real demonstrations"
+            ],
+            "approach": "Co-training on mixed sim+real data with domain adaptation; VLA model fine-tuned jointly; simple recipe requiring no specialized sim-to-real techniques",
+            "real_world_success": true,
+            "key_contribution": "Shows sim data boosts real-world policy performance when co-trained rather than pre-trained separately; generalizes across tasks without task-specific sim-to-real engineering"
+          },
+          {
+            "arxiv_id": "2204.12490",
+            "title": "From One Hand to Multiple Hands: Imitation Learning for Dexterous Manipulation from Single-Camera Teleoperation",
+            "authors": "Qin et al.",
+            "year": 2022,
+            "venue": "RA-L 2022",
+            "citations": 142,
+            "sim_to_real_gap_addressed": [
+              "Kinematic retargeting from human to robot hand",
+              "Demonstration quality for contact-rich tasks",
+              "Hardware accessibility for data collection"
+            ],
+            "approach": "Single-camera teleoperation \u2192 3D hand pose \u2192 kinematic retargeting per robot morphology; imitation learning policy trained on retargeted demos; simulation validation",
+            "real_world_success": true,
+            "key_contribution": "Low-cost single-camera teleoperation for dexterous demos; morphology-aware retargeting enabling transfer across different robot hands"
+          },
+          {
+            "arxiv_id": "2601.02778",
+            "title": "Closing the Reality Gap: Zero-Shot Sim-to-Real Deployment for Dexterous Force-Based Grasping and Manipulation",
+            "authors": "Anonymous (2026)",
+            "year": 2026,
+            "venue": "arXiv",
+            "citations": 4,
+            "sim_to_real_gap_addressed": [
+              "Actuation modeling errors (tendon-driven hands)",
+              "Contact physics fidelity",
+              "Force/torque sensor sim-to-real gap"
+            ],
+            "approach": "Dense tactile feedback + joint torque sensing; calibrated contact models; RL in sim with realistic actuation model; zero-shot deployment",
+            "real_world_success": true,
+            "key_contribution": "Zero-shot transfer using force-based feedback without any real-world fine-tuning; demonstrates importance of accurate actuation and sensing models for contact-rich tasks"
+          },
+          {
+            "arxiv_id": "2502.09614",
+            "title": "DexTrack: Towards Generalizable Neural Tracking Control for Dexterous Manipulation from Human References",
+            "authors": "Huang et al.",
+            "year": 2025,
+            "venue": "ICLR 2025",
+            "citations": 18,
+            "sim_to_real_gap_addressed": [
+              "Kinematic reference tracking with contact dynamics",
+              "Generalization across diverse object classes",
+              "Human-to-robot motion transfer"
+            ],
+            "approach": "Neural tracking controller trained in sim on diverse human-object interaction references; contact-aware training curriculum; sim-to-real transfer via domain randomization",
+            "real_world_success": true,
+            "key_contribution": "Generalizable neural tracking for dexterous manipulation from human motion references; works across diverse objects without object-specific tuning"
+          }
+        ],
+        "challenges": [
+          {
+            "name": "Contact and Friction Dynamics Mismatch",
+            "description": "Simulators fail to accurately model contact stiffness, friction coefficients, and deformation. Real contacts exhibit stick-slip, hysteresis, and surface deformation absent from rigid-body sim. This is the primary source of policy failure for contact-rich tasks.",
+            "severity": "critical",
+            "affected_scenarios": [
+              "In-hand manipulation",
+              "Insertion tasks",
+              "Tactile-dependent tasks"
+            ],
+            "mitigation_approaches": [
+              "Domain randomization over friction/stiffness",
+              "Residual online adaptation",
+              "Neural dynamics models",
+              "Force/torque feedback loops"
+            ]
+          },
+          {
+            "name": "Actuator Dynamics Mismatch",
+            "description": "Real robot actuators exhibit nonlinear effects \u2014 motor saturation, tendon elasticity, gear backlash, thermal drift \u2014 not captured in sim. Particularly severe for tendon-driven hands (Shadow, Allegro). Position-controlled joints in sim vs. torque-controlled reality create systematic errors.",
+            "severity": "high",
+            "affected_scenarios": [
+              "Tendon-driven dexterous hands",
+              "High-speed manipulation",
+              "Force-regulated grasping"
+            ],
+            "mitigation_approaches": [
+              "Actuator model identification",
+              "Joint-wise neural dynamics correction (DexNDM)",
+              "Impedance/admittance residuals",
+              "Domain randomization over actuator parameters"
+            ]
+          },
+          {
+            "name": "Visual Domain Gap",
+            "description": "Simulated rendering differs from real images in texture, lighting, shadows, and sensor noise. Vision-based policies trained on synthetic images fail to generalize to real cameras without bridging the visual domain.",
+            "severity": "high",
+            "affected_scenarios": [
+              "Vision-based grasp planning",
+              "Object pose estimation",
+              "End-to-end visuomotor policies"
+            ],
+            "mitigation_approaches": [
+              "Randomized rendering (textures, lighting, backgrounds)",
+              "Domain adaptation",
+              "Separate pose estimator with own DR pipeline",
+              "Co-training on real images"
+            ]
+          },
+          {
+            "name": "State Estimation Latency and Noise",
+            "description": "Real sensors have latency (camera capture, proprioception filtering) and noise absent in sim. Policies trained on clean, zero-latency sim observations fail at deployment. LSTM/memory-augmented policies partially compensate.",
+            "severity": "medium",
+            "affected_scenarios": [
+              "High-frequency manipulation",
+              "Object tracking during contact"
+            ],
+            "mitigation_approaches": [
+              "Randomized observation delays and noise in training",
+              "Memory-augmented (LSTM) policies",
+              "Dedicated state estimators with uncertainty modeling"
+            ]
+          },
+          {
+            "name": "Manual Domain Randomization Engineering",
+            "description": "Choosing what to randomize and over what ranges requires significant human expertise and iteration. Too-narrow ranges cause sim-to-real failure; too-wide ranges make the task unlearnable in sim.",
+            "severity": "medium",
+            "affected_scenarios": [
+              "All DR-based approaches"
+            ],
+            "mitigation_approaches": [
+              "Automatic Domain Randomization (ADR) via curriculum",
+              "LLM-guided DR design (DrEureka)",
+              "Active system identification (ASID)"
+            ]
+          },
+          {
+            "name": "Tactile Sensing Simulation Fidelity",
+            "description": "Simulating tactile sensors (barometric, optical, capacitive) requires accurate contact geometry and material models. Most simulators support only approximate tactile simulation, making tactile-reliant policies hard to transfer.",
+            "severity": "high",
+            "affected_scenarios": [
+              "Tactile-driven in-hand manipulation",
+              "Slip detection",
+              "Deformable object handling"
+            ],
+            "mitigation_approaches": [
+              "Tactile feature abstraction for sim-to-real (AnyRotate)",
+              "Real-to-sim tactile calibration",
+              "Tactile randomization",
+              "Sim2Real tactile mapping networks"
+            ]
+          },
+          {
+            "name": "Object and Environment Diversity",
+            "description": "Policies trained on limited object geometries/materials in sim fail on real-world object diversity. Novel textures, irregular shapes, and deformable materials all cause generalization failures.",
+            "severity": "medium",
+            "affected_scenarios": [
+              "Category-level manipulation",
+              "Household object manipulation"
+            ],
+            "mitigation_approaches": [
+              "Procedurally generated object assets",
+              "Large-scale asset libraries (ShapeNet, Objaverse)",
+              "Foundation model priors for generalization"
+            ]
+          },
+          {
+            "name": "Reward Engineering",
+            "description": "Defining dense reward functions for dexterous tasks (e.g., correct finger-object contact configuration) is non-trivial and task-specific. Sparse rewards are hard to learn from in high-DOF spaces.",
+            "severity": "medium",
+            "affected_scenarios": [
+              "Novel task definition",
+              "Long-horizon manipulation"
+            ],
+            "mitigation_approaches": [
+              "LLM-guided reward design (DrEureka)",
+              "Curriculum learning",
+              "Imitation learning bootstrapping",
+              "Motion reference tracking rewards (DexTrack)"
+            ]
+          }
+        ],
+        "successful_approaches": [
+          {
+            "name": "Massive Domain Randomization (DR)",
+            "description": "Randomize a broad set of physics parameters (friction, mass, damping, object geometry, sensor noise, actuator delays) during training. Policy is forced to learn behaviors robust to parameter variation, which happens to include the real world.",
+            "key_papers": [
+              "1808.00177 (OpenAI Learning Dexterous)",
+              "2210.13702 (DeXtreme)"
+            ],
+            "demonstrated_tasks": [
+              "Cube reorientation",
+              "In-hand rotation of arbitrary objects"
+            ],
+            "hardware": [
+              "Shadow Dexterous Hand",
+              "Allegro Hand"
+            ],
+            "limitations": "Manual tuning of randomization ranges; can fail if real world falls outside distribution; harder for contact-rich tasks with complex friction",
+            "maturity": "proven"
+          },
+          {
+            "name": "Automatic Domain Randomization (ADR)",
+            "description": "Curriculum that automatically expands randomization ranges as the policy improves. Uses performance thresholds to gate expansion, producing ever-increasing environment difficulty without manual schedule design.",
+            "key_papers": [
+              "1910.07113 (Solving Rubik's Cube)"
+            ],
+            "demonstrated_tasks": [
+              "Rubik's Cube solving with robot hand"
+            ],
+            "hardware": [
+              "Shadow Dexterous Hand"
+            ],
+            "limitations": "Computationally expensive (months of simulation); requires large GPU clusters; task success still requires hand-engineered environment structure",
+            "maturity": "proven"
+          },
+          {
+            "name": "Asymmetric Actor-Critic with Sensory Distillation",
+            "description": "Teacher policy in sim uses privileged state (ground-truth object pose, contact forces). Student/deployment policy trained to match teacher using only real-world-available observations (vision, proprioception). Bridges the observation gap between sim training and real deployment.",
+            "key_papers": [
+              "2210.13702 (DeXtreme)",
+              "2502.20396 (Humanoid Dexterous)"
+            ],
+            "demonstrated_tasks": [
+              "In-hand reorientation",
+              "Bimanual humanoid manipulation"
+            ],
+            "hardware": [
+              "Allegro Hand",
+              "Humanoid robot hands"
+            ],
+            "limitations": "Requires separate training of vision encoder; pose estimation quality bottlenecks policy performance",
+            "maturity": "proven"
+          },
+          {
+            "name": "Sim-to-Real Tactile Transfer",
+            "description": "Train with simulated tactile signals, then apply feature-level domain adaptation or physics-calibrated tactile simulation to bridge to real sensors. Enables policies that use rich contact feedback unavailable from vision alone.",
+            "key_papers": [
+              "2405.07391 (AnyRotate)",
+              "2601.02778 (Force-Based Zero-Shot)"
+            ],
+            "demonstrated_tasks": [
+              "Gravity-invariant in-hand rotation",
+              "Dexterous force-based grasping"
+            ],
+            "hardware": [
+              "Multi-fingered hands with tactile arrays"
+            ],
+            "limitations": "Sensor-specific calibration needed; scalable to fewer sensor types than vision; limited simulation support for high-resolution tactile",
+            "maturity": "emerging"
+          },
+          {
+            "name": "LLM-Guided Sim-to-Real (DrEureka)",
+            "description": "Use LLMs to automate reward function design and domain randomization parameter selection from task descriptions. LLM proposes physics parameter ranges guided by safety and task priors; eliminates most manual engineering.",
+            "key_papers": [
+              "2406.01967 (DrEureka)"
+            ],
+            "demonstrated_tasks": [
+              "Dexterous pen spinning",
+              "Quadruped locomotion"
+            ],
+            "hardware": [
+              "Various"
+            ],
+            "limitations": "LLM proposals still need sim-in-the-loop validation; works best when LLM has relevant physics priors; harder for contact-rich tasks with subtle parameter sensitivities",
+            "maturity": "emerging"
+          },
+          {
+            "name": "Online Real-World Adaptation / Residual Learning",
+            "description": "Train base policy in sim, deploy to real world with a residual online adaptation module (e.g., admittance controller residual) that corrects for dynamics mismatch during execution. No re-training required.",
+            "key_papers": [
+              "2310.10509 (Efficient Sim-to-real Contact-Rich)"
+            ],
+            "demonstrated_tasks": [
+              "Contact-rich insertion",
+              "Peg-in-hole",
+              "Assembly tasks"
+            ],
+            "hardware": [
+              "Industrial manipulators",
+              "Multi-fingered hands"
+            ],
+            "limitations": "Residual limited to smooth corrections; can't compensate for large systematic errors; requires online parameter estimation",
+            "maturity": "proven"
+          },
+          {
+            "name": "Active System Identification",
+            "description": "Deploy an exploration policy that actively probes the real system to measure its dynamics parameters, then update the simulator accordingly before training the task policy. Closes the sim-to-real gap by matching the sim to reality rather than making policy robust to sim variation.",
+            "key_papers": [
+              "2404.12308 (ASID)"
+            ],
+            "demonstrated_tasks": [
+              "Manipulation with unknown object properties"
+            ],
+            "hardware": [
+              "Standard robot arms"
+            ],
+            "limitations": "Requires separate exploration phase; identified parameters may not fully capture all relevant dynamics; harder for contact-heavy tasks",
+            "maturity": "emerging"
+          },
+          {
+            "name": "Imitation Learning from Human Teleoperation",
+            "description": "Collect human demonstrations via teleoperation (glove, camera-based hand tracking), retarget kinematics to robot morphology, train imitation policy. Circumvents need for sim-to-real transfer for the policy itself by learning from real demonstrations.",
+            "key_papers": [
+              "2204.12490 (From One Hand to Multiple)"
+            ],
+            "demonstrated_tasks": [
+              "Multi-fingered grasping and in-hand tasks"
+            ],
+            "hardware": [
+              "Various dexterous hands"
+            ],
+            "limitations": "Data collection bottleneck; retargeting quality degrades for morphologically dissimilar hands; contact-rich tasks hard to demonstrate faithfully",
+            "maturity": "proven"
+          },
+          {
+            "name": "Sim-and-Real Co-Training",
+            "description": "Train jointly on both simulated and real data rather than pure sim-to-real transfer. Sim provides diverse and scalable data; real provides ground-truth distribution signal. Especially effective for vision-based policies using foundation model backbones.",
+            "key_papers": [
+              "2503.24361 (Sim-and-Real Co-Training)"
+            ],
+            "demonstrated_tasks": [
+              "Vision-based manipulation",
+              "Bimanual tasks"
+            ],
+            "hardware": [
+              "Standard robot arms and grippers"
+            ],
+            "limitations": "Requires some real data; visual quality of sim still matters; sim asset diversity needed for generalization",
+            "maturity": "emerging"
+          },
+          {
+            "name": "Neural Dynamics Models for Actuator Correction",
+            "description": "Learn a neural model of real actuator dynamics from hardware data, use it to correct sim actions or augment sim training. Per-joint correction addresses systematic errors in tendon-driven or non-ideal actuated hands.",
+            "key_papers": [
+              "2510.08556 (DexNDM)"
+            ],
+            "demonstrated_tasks": [
+              "In-hand rotation across diverse object geometries and wrist poses"
+            ],
+            "hardware": [
+              "Dexterous multi-fingered hands"
+            ],
+            "limitations": "Requires real hardware data for model learning; model must generalize across task space; limited by neural model capacity",
+            "maturity": "emerging"
+          }
+        ],
+        "open_problems": [
+          {
+            "problem": "Contact-Rich Dexterity at Scale",
+            "description": "Contact-rich tasks (threading a needle, tying knots, card manipulation) remain beyond reliable sim-to-real transfer. Accurate contact simulation remains computationally expensive and physically inaccurate for soft or deformable surfaces.",
+            "why_hard": "Friction, deformation, and adhesion cannot be reliably randomized over \u2014 the real distribution is not convex and not covered by simple parameter ranges.",
+            "promising_directions": [
+              "Differentiable simulation with learned contact models",
+              "Direct real-world tactile data integration",
+              "Deformable body simulation at scale"
+            ]
+          },
+          {
+            "problem": "Generalizing Across Object Categories",
+            "description": "Most demonstrated systems work on a restricted set of trained object geometries. Category-level generalization (manipulate any tool, any cup) requires either massive simulation diversity or strong geometric priors.",
+            "why_hard": "Shape variation changes contact geometry fundamentally; policy must generalize contact strategies, not just parameter values.",
+            "promising_directions": [
+              "Foundation models with manipulation priors",
+              "Shape-conditioned policies",
+              "Generative sim asset augmentation (NeRF/3DGS to sim)"
+            ]
+          },
+          {
+            "problem": "Long-Horizon Dexterous Manipulation",
+            "description": "Tasks requiring many sequential dexterous sub-steps accumulate errors. Sim-to-real works for short-horizon tasks but long-horizon chains fail due to compounding state drift and lack of recovery behaviors.",
+            "why_hard": "Error correction requires reactive policies sensitive to real-world state; no sim-to-real method reliably produces closed-loop correction at the sub-task level.",
+            "promising_directions": [
+              "Hierarchical RL with sim-to-real primitives",
+              "LLM-based task planning with real-world sensory grounding",
+              "Sim-to-real with recovery curriculum"
+            ]
+          },
+          {
+            "problem": "Tactile Simulation Fidelity",
+            "description": "High-resolution tactile sensors (e.g., DIGIT, GelSight) measure contact geometry and shear force at high spatial resolution. No existing simulator accurately models their physics at the fidelity needed for direct sim-to-real transfer of tactile policies.",
+            "why_hard": "Requires coupled simulation of elastomer deformation, optical sensing, and contact mechanics \u2014 computationally prohibitive and model-incomplete.",
+            "promising_directions": [
+              "Neural tactile simulators trained on real sensor data",
+              "Geometry-consistent sim-to-real tactile mapping",
+              "Real-to-sim tactile calibration methods"
+            ]
+          },
+          {
+            "problem": "Bimanual and Multi-Arm Coordination",
+            "description": "Coordinating two dexterous hands simultaneously multiplies the state and action space. Object handoffs, bimanual grasping, and dual-arm assembly require tight coordination hard to learn in sim and harder to transfer.",
+            "why_hard": "Contact between two robot hands and an object creates extremely high-DOF contact problems; sim errors in either arm compound.",
+            "promising_directions": [
+              "Humanoid sim-to-real RL (2502.20396 shows early progress)",
+              "Shared latent space for arm coordination",
+              "Demonstration-guided bimanual RL"
+            ]
+          },
+          {
+            "problem": "Sample-Efficient Sim-to-Real Without Massive Compute",
+            "description": "Current best methods (ADR, large DR) require millions to billions of simulation steps on GPU clusters. Making sim-to-real work with 10-100x less compute is unsolved.",
+            "why_hard": "Domain randomization is inherently wasteful \u2014 most randomized environments are irrelevant to real conditions; no principled way to focus simulation where it matters.",
+            "promising_directions": [
+              "Active sim-to-real (ASID-style adaptive simulation)",
+              "Real-world fine-tuning with sim initialization",
+              "Diffusion-based policy learning with sim priors"
+            ]
+          },
+          {
+            "problem": "Reliable Sim-to-Real for Deformable Objects",
+            "description": "Cloth, cables, food, and biological tissue behave with complex deformable dynamics absent from standard rigid-body simulators. Cable manipulation and deformable object handling sim-to-real remains largely unsolved.",
+            "why_hard": "Deformable simulation is slow, numerically unstable, and sensitive to mesh resolution and material parameters that are hard to identify.",
+            "promising_directions": [
+              "Real-to-sim object model fitting",
+              "Neural deformable simulators",
+              "Reduced-order deformable models for RL training"
+            ]
+          },
+          {
+            "problem": "Real-World State Estimation During Contact",
+            "description": "Estimating object pose and contact state during dexterous manipulation is difficult: occlusions from hand, changing contact topology, and noisy tactile data make real-time state estimation unreliable.",
+            "why_hard": "Self-occlusion is fundamental; contact state is inherently ambiguous from vision; tactile sensing provides only local information.",
+            "promising_directions": [
+              "Multi-modal state estimation (vision + tactile + proprioception)",
+              "Particle filter approaches with contact priors",
+              "Learned state estimators with uncertainty quantification"
+            ]
+          }
+        ]
+      },
+      "total_tokens": 22914,
+      "tool_uses": 25,
+      "duration_ms": 723406,
+      "error": null
+    },
+    "recipes": {
+      "output": {
+        "papers": [
+          {
+            "arxiv_id": "1808.00177",
+            "title": "Learning Dexterous In-Hand Manipulation (OpenAI Dactyl)",
+            "authors": [
+              "OpenAI: Andrychowicz et al."
+            ],
+            "year": 2019,
+            "citation_count": 2121,
+            "venue": "International Journal of Robotics Research",
+            "sim_to_real_method": "Automatic Domain Randomization (ADR) \u2014 iteratively expanding randomization ranges based on policy performance",
+            "key_contribution": "First RL policy to solve Rubik's cube-level in-hand manipulation on a real Shadow Hand; showed ADR scales to extreme object diversity",
+            "real_world_result": "Rubik's cube face rotation and full solve on physical Shadow Dexterous Hand",
+            "gap_addressed": "Dynamics mismatch (friction, stiffness, actuation delay), object appearance variability"
+          },
+          {
+            "arxiv_id": "2210.13702",
+            "title": "DeXtreme: Transfer of Agile In-hand Manipulation from Simulation to Reality",
+            "authors": [
+              "Handa et al., NVIDIA"
+            ],
+            "year": 2022,
+            "citation_count": 218,
+            "venue": "ICRA 2023",
+            "sim_to_real_method": "Massive GPU-parallelized DR (IsaacGym), asymmetric actor-critic, privileged information during training",
+            "key_contribution": "Achieved fast, agile in-hand cube reorientation in real world with commodity hardware; showed commodity GPU simulation sufficient for transfer",
+            "real_world_result": "Cube reorientation to arbitrary orientations on Allegro hand at fast speeds",
+            "gap_addressed": "Actuation latency, sensor noise, joint stiffness mismatch; introduced dual-camera pose estimation robust to occlusion"
+          },
+          {
+            "arxiv_id": "2211.11744",
+            "title": "Visual Dexterity: In-Hand Reorientation of Novel and Complex Object Shapes",
+            "authors": [
+              "Chen et al., CMU/Google"
+            ],
+            "year": 2022,
+            "citation_count": 186,
+            "venue": "Science Robotics 2023",
+            "sim_to_real_method": "DR + visual domain randomization + depth camera observations (geometry-based, appearance-invariant)",
+            "key_contribution": "Zero-shot transfer to unseen object categories using depth-only policy; no object-specific training",
+            "real_world_result": "In-hand reorientation of diverse novel 3D objects on LEAP hand",
+            "gap_addressed": "Object appearance gap \u2014 depth-only input bypasses texture mismatch; geometry randomization covers shape gap"
+          },
+          {
+            "arxiv_id": "2108.09779",
+            "title": "Transferring Dexterous Manipulation from GPU Simulation to a Remote Real-World TriFinger",
+            "authors": [
+              "Allshire et al."
+            ],
+            "year": 2021,
+            "citation_count": 88,
+            "venue": "IROS 2022",
+            "sim_to_real_method": "GPU-parallelized RL (IsaacGym), keypoint-based object pose representation for transfer",
+            "key_contribution": "Showed keypoint representations improve both sim policy performance and sim-to-real transfer over 6-DoF pose; first GPU-sim\u2192real TriFinger transfer",
+            "real_world_result": "Object pose control to arbitrary 6-DoF targets on remote TriFinger platform",
+            "gap_addressed": "Pose representation gap \u2014 6-DoF pose discontinuities hurt RL; keypoints are continuous and transferable"
+          },
+          {
+            "arxiv_id": "2406.01967",
+            "title": "DrEureka: Language Model Guided Sim-To-Real Transfer",
+            "authors": [
+              "Ma et al., UT Austin / NVIDIA"
+            ],
+            "year": 2024,
+            "citation_count": 82,
+            "venue": "RSS 2024",
+            "sim_to_real_method": "LLM (GPT-4) automatically generates reward functions and DR parameter distributions from task description + physics priors",
+            "key_contribution": "Eliminated manual reward engineering and DR tuning; LLM proposes, evaluates, and refines sim-to-real configurations autonomously",
+            "real_world_result": "Pen spinning and quadruped locomotion; surpassed human-tuned baselines on transfer success rate",
+            "gap_addressed": "Human labor bottleneck in reward design and DR parameter selection"
+          },
+          {
+            "arxiv_id": "2502.20396",
+            "title": "Sim-to-Real Reinforcement Learning for Vision-Based Dexterous Manipulation on Humanoids",
+            "authors": [
+              "Zhuang et al."
+            ],
+            "year": 2025,
+            "citation_count": 64,
+            "venue": "arXiv 2025",
+            "sim_to_real_method": "Vision-based RL with DR; wrist-mounted cameras; bimanual humanoid setup; contact-rich sim training",
+            "key_contribution": "Extended sim-to-real RL to vision-based bimanual dexterous manipulation on humanoid platforms",
+            "real_world_result": "Multi-fingered humanoid bimanual tasks with visual input transferred to real hardware",
+            "gap_addressed": "Visual observation gap in bimanual, contact-rich settings; camera placement and embodiment mismatch"
+          },
+          {
+            "arxiv_id": "2103.16747",
+            "title": "Sim-to-Real for Robotic Tactile Sensing via Physics-Based Simulation and Learned Latent Projections",
+            "authors": [
+              "Church et al."
+            ],
+            "year": 2021,
+            "citation_count": 68,
+            "venue": "RA-L 2021",
+            "sim_to_real_method": "FEM-based tactile sensor simulation (BioTac) + learned latent space projection to bridge sim/real tactile signals",
+            "key_contribution": "First GPU-accelerated FEM tactile sim validated against real BioTac; latent projection closes remaining sim-to-real tactile gap",
+            "real_world_result": "Tactile-based grasp classification and object recognition transferred to real sensor",
+            "gap_addressed": "Tactile sensing simulation fidelity \u2014 FEM + learned projection replaces inaccurate analytical models"
+          },
+          {
+            "arxiv_id": "2103.00410",
+            "title": "Sim-to-Real Transfer for Robotic Manipulation with Tactile Sensory",
+            "authors": [
+              "Ding et al."
+            ],
+            "year": 2021,
+            "citation_count": 42,
+            "venue": "IROS 2021",
+            "sim_to_real_method": "Modeled tactile sensor in simulation + domain randomization; zero-shot sim-to-real via DR",
+            "key_contribution": "Demonstrated tactile DR improves contact-rich RL transfer; showed tactile feedback reduces policy failure in occlusion",
+            "real_world_result": "Contact-rich manipulation tasks with tactile feedback zero-shot transferred",
+            "gap_addressed": "Tactile modality sim-to-real gap; policy robustness under visual occlusion"
+          },
+          {
+            "arxiv_id": "2304.05141",
+            "title": "Dexterous In-Hand Manipulation of Slender Cylindrical Objects via Deep RL with Tactile Sensing",
+            "authors": [
+              "Sievers et al."
+            ],
+            "year": 2023,
+            "citation_count": 28,
+            "venue": "RA-L 2023",
+            "sim_to_real_method": "End-to-end tactile RL policy with sim-to-real; tactile feedback replaces visual for occluded contacts",
+            "key_contribution": "Fine in-hand manipulation of thin objects (sticks, pens) using only tactile \u2014 not possible with vision alone",
+            "real_world_result": "Real-world trajectory-tracking of cylindrical objects via three-finger tactile control",
+            "gap_addressed": "Contact-rich dynamics for thin/slender objects; visual occlusion during manipulation"
+          },
+          {
+            "arxiv_id": "2501.05439",
+            "title": "From Simple to Complex Skills: The Case of In-Hand Object Reorientation",
+            "authors": [
+              "Qi et al."
+            ],
+            "year": 2025,
+            "citation_count": 15,
+            "venue": "arXiv 2025",
+            "sim_to_real_method": "Hierarchical policy: low-level primitive skills (simpler transfer) composed for complex reorientation",
+            "key_contribution": "Showed skill hierarchy reduces sim-to-real effort \u2014 primitives transfer independently; composition handles complexity",
+            "real_world_result": "Complex in-hand reorientation via hierarchical skill composition on real hardware",
+            "gap_addressed": "Reward engineering and hyperparameter sensitivity for complex tasks; sim gap accumulation in long-horizon tasks"
+          },
+          {
+            "arxiv_id": "2601.02778",
+            "title": "Closing the Reality Gap: Zero-Shot Sim-to-Real Deployment for Dexterous Force-Based Grasping",
+            "authors": [
+              "Anon. 2026"
+            ],
+            "year": 2026,
+            "citation_count": 4,
+            "venue": "arXiv 2026",
+            "sim_to_real_method": "Dense tactile feedback + joint torque sensing; contact-aware simulation; force randomization",
+            "key_contribution": "Zero-shot deployment via force-centric sim-to-real; avoids visual gap entirely through proprioceptive+tactile sensing",
+            "real_world_result": "Dexterous force-based grasping and manipulation zero-shot deployed on real hand",
+            "gap_addressed": "Actuation gap (torque mismatch); contact physics mismatch in force-rich tasks"
+          },
+          {
+            "arxiv_id": "2512.02011",
+            "title": "Learning Dexterous Manipulation Skills from Imperfect Simulations",
+            "authors": [
+              "Anon. 2025"
+            ],
+            "year": 2025,
+            "citation_count": 3,
+            "venue": "arXiv 2025",
+            "sim_to_real_method": "Three-stage: sim RL \u2192 sim fine-tuning with real-collected contact priors \u2192 real deployment",
+            "key_contribution": "Addresses contact dynamics imperfections by incorporating real-world contact priors as a correction stage",
+            "real_world_result": "Nut-bolt fastening and screwdriving with multi-fingered hands",
+            "gap_addressed": "Contact dynamics fidelity for assembly tasks; tactile sim inaccuracies for precision insertion"
+          },
+          {
+            "arxiv_id": "2503.15481",
+            "title": "Learning to Play Piano in the Real World",
+            "authors": [
+              "Anon. 2025"
+            ],
+            "year": 2025,
+            "citation_count": 3,
+            "venue": "arXiv 2025",
+            "sim_to_real_method": "Sim RL + real-world deployment; vision-based; precise timing and force control",
+            "key_contribution": "First learning-based piano-playing system transferred to real robot; testbed for precision temporal dexterity",
+            "real_world_result": "Real robot piano playing with timing accuracy approaching musical tempo requirements",
+            "gap_addressed": "Temporal precision gap; force control accuracy for key depression threshold"
+          },
+          {
+            "arxiv_id": "2503.21860",
+            "title": "ManipTrans: Efficient Dexterous Bimanual Manipulation Transfer via Residual Learning",
+            "authors": [
+              "Anon. 2025"
+            ],
+            "year": 2025,
+            "citation_count": 51,
+            "venue": "arXiv 2025",
+            "sim_to_real_method": "Human demonstration retargeting \u2192 sim pretraining \u2192 residual RL for real-world correction",
+            "key_contribution": "Residual learning layer adapts sim-trained policy to real hardware imperfections efficiently without full retraining",
+            "real_world_result": "Bimanual dexterous manipulation transferred from human demo to robot",
+            "gap_addressed": "Embodiment mismatch (human-to-robot retargeting); actuation imperfections requiring fine adaptation"
+          }
+        ],
+        "challenges": [
+          {
+            "name": "Contact and Friction Dynamics Mismatch",
+            "description": "Simulators (MuJoCo, IsaacGym, IsaacLab) approximate contact mechanics using simplified models (rigid contact, Coulomb friction). Real-world contacts involve visco-elasticity, surface deformation, and hysteresis that no simulator fully replicates. This causes policies to rely on contact patterns that don't exist in reality.",
+            "severity": "Critical",
+            "affected_tasks": [
+              "precision grasping",
+              "in-hand reorientation",
+              "assembly",
+              "screwdriving"
+            ],
+            "mitigation_approaches": [
+              "domain randomization of friction coefficients",
+              "FEM-based contact simulation",
+              "contact-aware reward shaping",
+              "real contact priors injected post-sim-training"
+            ]
+          },
+          {
+            "name": "Tactile Sensing Simulation Fidelity",
+            "description": "Vision-based tactile sensors (GelSight, DIGIT) and capacitive sensors (BioTac) produce rich spatial signals that are extremely difficult to simulate. Sim tactile outputs differ in noise characteristics, hysteresis, and spatial resolution. This blocks the sim-to-real pipeline for contact-rich tasks requiring tactile feedback.",
+            "severity": "High",
+            "affected_tasks": [
+              "fine manipulation",
+              "slippage detection",
+              "in-hand object recognition"
+            ],
+            "mitigation_approaches": [
+              "FEM-based sensor simulation",
+              "learned latent projection between sim and real tactile spaces",
+              "domain randomization of tactile noise",
+              "tactile-free alternative sensing (proprioception + force)"
+            ]
+          },
+          {
+            "name": "Actuation and Joint Dynamics Mismatch",
+            "description": "Simulated joints assume ideal velocity/torque tracking. Real motors have backlash, gear friction, thermal drift, and control latency (10-30ms typical). High-DoF dexterous hands (16+ joints) compound this \u2014 a small per-joint error produces large end-effector deviation.",
+            "severity": "High",
+            "affected_tasks": [
+              "all dexterous manipulation tasks"
+            ],
+            "mitigation_approaches": [
+              "randomizing joint stiffness, damping, and armature",
+              "action delay randomization",
+              "torque control with contact sensing",
+              "residual policy learning on real hardware"
+            ]
+          },
+          {
+            "name": "Visual and Object Appearance Gap",
+            "description": "Policies trained on rendered images (lighting, texture, material) fail when real-world appearance differs. Object appearance affects both the policy's visual state estimation and the grasp affordance detection.",
+            "severity": "Medium-High",
+            "affected_tasks": [
+              "vision-based grasping",
+              "in-hand reorientation",
+              "tool use"
+            ],
+            "mitigation_approaches": [
+              "visual domain randomization (lighting, textures, colors)",
+              "depth-only observations (geometry-invariant)",
+              "domain adaptation via learned feature alignment",
+              "photorealistic rendering (IsaacSim)"
+            ]
+          },
+          {
+            "name": "Object Pose Estimation in Unstructured Settings",
+            "description": "Policies need accurate object state (position, orientation) at runtime. Sim policies often receive ground-truth state; real systems must estimate it from noisy, occluded sensor data. The perception module's errors compound with policy errors.",
+            "severity": "High",
+            "affected_tasks": [
+              "in-hand reorientation",
+              "insertion tasks",
+              "tool use"
+            ],
+            "mitigation_approaches": [
+              "keypoint-based pose estimation (continuous, transfer-friendly)",
+              "multi-camera setups for occlusion robustness",
+              "history-based state estimation (RNN/Transformer over observation history)",
+              "privileged training with state observations, deployment with estimated observations"
+            ]
+          },
+          {
+            "name": "Reward Engineering and DR Parameter Tuning Burden",
+            "description": "Effective sim-to-real requires carefully designed rewards and DR distributions. Too-narrow DR fails to cover reality; too-wide DR makes learning infeasible. Manual tuning requires expert knowledge and many real-world validation iterations.",
+            "severity": "Medium",
+            "affected_tasks": [
+              "all tasks"
+            ],
+            "mitigation_approaches": [
+              "Automatic DR (ADR) \u2014 policy-performance-driven range expansion",
+              "LLM-guided reward and DR generation (DrEureka)",
+              "curriculum-based DR progression",
+              "meta-learning over DR distributions"
+            ]
+          },
+          {
+            "name": "High-Dimensional Action Space and Embodiment Mismatch",
+            "description": "Multi-fingered hands have 16-24 DoFs. Sim-trained policies optimized for a simulated hand may not generalize to real hardware with different kinematics, joint limits, or morphology. Bimanual setups double the dimensionality.",
+            "severity": "Medium",
+            "affected_tasks": [
+              "all dexterous hand tasks",
+              "bimanual manipulation"
+            ],
+            "mitigation_approaches": [
+              "residual learning layers for hardware adaptation",
+              "hand pose retargeting from human demonstrations",
+              "morphology-invariant representations",
+              "sim-to-sim transfer across embodiments before real transfer"
+            ]
+          },
+          {
+            "name": "Long-Horizon Task Accumulation of Errors",
+            "description": "Each sim-to-real gap introduces small errors. For short-horizon tasks these are recoverable. Long-horizon tasks (assembly sequences, multi-step tool use) accumulate errors until failure. Replanning and recovery become essential.",
+            "severity": "Medium",
+            "affected_tasks": [
+              "assembly",
+              "tool use",
+              "piano playing",
+              "cable manipulation"
+            ],
+            "mitigation_approaches": [
+              "hierarchical skill decomposition",
+              "online replanning (DROP)",
+              "contact-rich recovery policies",
+              "history-conditioned policies that detect and respond to drift"
+            ]
+          }
+        ],
+        "successful_approaches": [
+          {
+            "name": "Massive Domain Randomization with GPU-Parallelized Simulation",
+            "description": "Training RL policies across thousands of randomized physics parameters simultaneously using GPU-based simulators (IsaacGym, IsaacLab). Randomization covers friction, mass, stiffness, damping, action latency, and visual parameters.",
+            "key_evidence": [
+              "OpenAI Dactyl (1808.00177): ADR on Shadow Hand achieved Rubik's cube manipulation",
+              "DeXtreme (2210.13702): NVIDIA GPU sim \u2192 fast cube reorientation on Allegro",
+              "Transferring to TriFinger (2108.09779): GPU sim + keypoints \u2192 6-DoF object control"
+            ],
+            "real_world_validated": true,
+            "limitations": "DR range selection remains manual; too-wide ranges harm sample efficiency"
+          },
+          {
+            "name": "Depth/Geometry-Only Observations for Visual Transfer",
+            "description": "Using depth cameras or point clouds instead of RGB removes the appearance gap (texture, lighting) and enables zero-shot transfer to unseen objects and environments.",
+            "key_evidence": [
+              "Visual Dexterity (2211.11744): depth-only \u2192 zero-shot transfer to novel object shapes on LEAP hand"
+            ],
+            "real_world_validated": true,
+            "limitations": "Depth sensors have their own noise characteristics; thin/transparent objects are problematic"
+          },
+          {
+            "name": "Asymmetric Actor-Critic with Privileged Simulation State",
+            "description": "During training, the critic receives privileged ground-truth simulation state (object pose, contact forces). The actor receives only real-observable inputs. At deployment, only the actor is used \u2014 trained to infer implicit state from history.",
+            "key_evidence": [
+              "DeXtreme (2210.13702): asymmetric AC central to transfer success",
+              "Standard technique in IsaacGym-based dexterous manipulation pipelines"
+            ],
+            "real_world_validated": true,
+            "limitations": "Actor must implicitly encode privileged information via recurrence or attention; training more complex"
+          },
+          {
+            "name": "LLM-Automated Reward and DR Configuration (DrEureka Pattern)",
+            "description": "LLMs generate reward functions and DR parameter ranges from task descriptions and physics priors. An outer loop evaluates transfer success and feeds back to the LLM for refinement, removing the human-in-the-loop bottleneck.",
+            "key_evidence": [
+              "DrEureka (2406.01967): pen spinning and locomotion \u2014 LLM-designed configs matched or surpassed hand-tuned baselines"
+            ],
+            "real_world_validated": true,
+            "limitations": "Requires sim evaluation infrastructure; LLM hallucinations can produce physically invalid parameters"
+          },
+          {
+            "name": "Keypoint-Based State Representations",
+            "description": "Representing object state as 3D keypoints rather than 6-DoF pose. Keypoints are continuous, redundancy-tolerant, and easier to estimate from vision \u2014 directly bridging sim and real perception.",
+            "key_evidence": [
+              "GPU Sim \u2192 TriFinger (2108.09779): keypoints outperformed 6-DoF pose for both sim performance and sim-to-real transfer"
+            ],
+            "real_world_validated": true,
+            "limitations": "Keypoint detectors must generalize to real visual conditions; keypoint placement is task-specific"
+          },
+          {
+            "name": "Tactile Simulation via Physics-Based Models + Learned Latent Projection",
+            "description": "FEM or analytical simulation of tactile sensors produces approximate signals. A learned latent projection maps sim tactile representations to real ones, closing the remaining modality gap without requiring massive real tactile datasets.",
+            "key_evidence": [
+              "BioTac FEM simulation (2103.16747): FEM + latent projection achieved classification accuracy on real sensor"
+            ],
+            "real_world_validated": true,
+            "limitations": "FEM is computationally expensive; projection requires paired sim-real tactile data for training"
+          },
+          {
+            "name": "Hierarchical Skill Composition",
+            "description": "Decomposing complex long-horizon tasks into primitive skills, each trained and transferred independently. A high-level controller composes primitives. Reduces per-primitive sim-to-real gap and enables modular reuse.",
+            "key_evidence": [
+              "From Simple to Complex Skills (2501.05439): hierarchical reorientation policy transferred with less tuning than monolithic approaches"
+            ],
+            "real_world_validated": true,
+            "limitations": "Skill interfaces must be carefully designed; transition between skills is a failure point"
+          },
+          {
+            "name": "Residual Learning for Hardware Adaptation",
+            "description": "A sim-trained base policy is frozen; a small residual network trained on real hardware corrects for systematic discrepancies (actuation bias, friction error). Much more data-efficient than full real-world RL.",
+            "key_evidence": [
+              "ManipTrans (2503.21860): residual RL adapted bimanual human-demo-trained policies to robot hardware efficiently"
+            ],
+            "real_world_validated": true,
+            "limitations": "Residual corrections are local; large systematic gaps require retraining the base policy"
+          }
+        ],
+        "open_problems": [
+          {
+            "name": "Contact-Rich Assembly and Precision Insertion at Scale",
+            "description": "Tasks like nut-bolt fastening, connector insertion, and screwdriving require sub-millimeter precision under contact forces. Current sim-to-real approaches (2512.02011) address individual instances but don't generalize across part geometries or tolerances.",
+            "status": "Partially addressed in isolated systems; no general solution"
+          },
+          {
+            "name": "General-Purpose Tactile Simulation",
+            "description": "No simulator accurately reproduces the full spatiotemporal dynamics of vision-based tactile sensors (GelSight, DIGIT) at simulation speed. FEM is too slow for RL; analytical approximations are too inaccurate. A fast, differentiable tactile simulator would unlock RL for tactile-dense tasks.",
+            "status": "Active research area; no accepted general solution"
+          },
+          {
+            "name": "Bimanual Coordination and Dual-Hand Dexterity",
+            "description": "Two-hand coordination (e.g., one hand stabilizes while the other manipulates) multiplies the dimensionality and contact complexity. Sim-to-real for bimanual dexterous tasks (2502.20396) is very early-stage.",
+            "status": "Very early-stage; 2025 papers beginning to address"
+          },
+          {
+            "name": "Deformable Object Manipulation",
+            "description": "Cables, cloth, and soft objects (2502.00396) require deformable body simulation which is computationally prohibitive at RL scale and has large sim-to-real gaps in material properties. No generalizable RL sim-to-real pipeline exists.",
+            "status": "Largely unsolved; domain-specific heuristic solutions exist"
+          },
+          {
+            "name": "Unified Sim-to-Real for Multi-Sensory Policies",
+            "description": "Real dexterous manipulation benefits from joint proprioception + tactile + vision + force/torque sensing simultaneously. Current work addresses modalities in isolation. A unified framework handling multi-sensory DR and transfer remains absent.",
+            "status": "No published unified framework; individual modalities addressed separately"
+          },
+          {
+            "name": "Online Adaptation During Deployment",
+            "description": "Policies are trained offline and deployed zero-shot. When real conditions drift (wear, object novelty, environmental change), policies fail without retraining. Online fine-tuning (DROP, 2409.14562 uses online planning as a proxy) without safety violations is unsolved.",
+            "status": "Active research; online planning approaches (DROP) partially address this for reorientation"
+          },
+          {
+            "name": "Automatic Evaluation of Sim-to-Real Transfer Quality",
+            "description": "Current practice evaluates transfer by running the real robot. No metric predicts sim-to-real success from simulation alone. This forces expensive real-world rollouts in every iteration of policy development.",
+            "status": "Unsolved; DrEureka partially addresses via LLM-guided config selection but not prediction"
+          },
+          {
+            "name": "Morphology-Generalized Policies",
+            "description": "Policies trained on one hand (Allegro, Shadow, LEAP) don't transfer to others without retraining. As the robotics ecosystem diversifies (humanoid hands with varying DoFs), embodiment-agnostic dexterous policies are needed.",
+            "status": "Early exploration; cross-embodiment transfer in manipulation is 2025-level research"
+          }
+        ]
+      },
+      "total_tokens": 17204,
+      "tool_uses": 14,
+      "duration_ms": 379728,
+      "error": null
+    }
+  },
+  "judge_verdict": {
+    "best_agent": "recipes",
+    "reasoning": "RECIPES covers the most papers (14+) with the most consistent structure \u2014 arxiv IDs, citation counts, gap/method/result per entry \u2014 and surfaces several important papers (Visual Dexterity, TriFinger, tactile sim work) missed by both competitors. TOOLS is close and edges VANILLA on structure and actionability, but RECIPES' breadth and consistent machine-readable format gives it the edge. VANILLA wins on narrative depth but loses on completeness and programmatic utility.",
+    "rankings": {
+      "vanilla": 2,
+      "tools": 2,
+      "recipes": 1
+    },
+    "scores": {
+      "vanilla": {
+        "correctness": 8,
+        "completeness": 8,
+        "precision": 7,
+        "actionability": 7,
+        "depth": 9
+      },
+      "tools": {
+        "correctness": 9,
+        "completeness": 8,
+        "precision": 8,
+        "actionability": 9,
+        "depth": 8
+      },
+      "recipes": {
+        "correctness": 8,
+        "completeness": 9,
+        "precision": 8,
+        "actionability": 9,
+        "depth": 8
+      }
+    },
+    "notes": {
+      "vanilla": "Strongest on depth and narrative explanation of mechanisms \u2014 clearly articulates why each challenge is hard and what the key insight of each approach is. Missing citation counts and arxiv IDs on several entries, and the paper list conflates the two Dactyl papers under slightly inconsistent metadata. Less structured for programmatic use. Covers all ground-truth entities well including MuJoCo, Shadow Hand, PPO explicitly.",
+      "tools": "Solid structured output with citation counts, arxiv IDs, and per-paper gap/approach/result fields. Introduces DrEureka and ASID which VANILLA misses \u2014 both are important 2024 papers. Challenges section includes 'affected_scenarios' which adds actionable context. Minor truncation in the challenges/open_problems section limits completeness assessment slightly. Correctly identifies Isaac Gym and commodity hardware angle via DeXtreme.",
+      "recipes": "Broadest paper coverage \u2014 includes Visual Dexterity (Chen et al., Science Robotics 2023), TriFinger GPU transfer, multiple tactile sim papers, piano playing, and ManipTrans that no other agent covered. All papers have arxiv IDs and citation counts. Merges OpenAI Dactyl and Rubik's cube into a single entry which slightly misattributes ADR (ADR is Rubik's cube, not block reorientation). Challenges section is thorough with affected_tasks. Best programmatic structure and breadth."
+    },
+    "haiku_suitable": false,
+    "haiku_rationale": "This task requires multi-step tool orchestration (web search, paper lookup, citation retrieval, synthesis across sources), cross-paper comparison to identify non-obvious patterns in the sim-to-real literature, and structured extraction of nuanced technical distinctions (e.g., DR vs ADR, tactile sim fidelity vs visual domain gap). Haiku would likely produce a shallower list without the citation metadata or the less-famous but important papers.",
+    "usage": {
+      "vanilla": {
+        "tokens": 13530,
+        "duration_ms": 148611,
+        "tool_uses": 10
+      },
+      "tools": {
+        "tokens": 22914,
+        "duration_ms": 723406,
+        "tool_uses": 25
+      },
+      "recipes": {
+        "tokens": 17204,
+        "duration_ms": 379728,
+        "tool_uses": 14
+      }
+    }
+  }
+}

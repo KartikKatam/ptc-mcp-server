@@ -1,0 +1,22 @@
+{
+  "facts": [
+    "DataFrame",
+    "groupby",
+    "agg",
+    "transform",
+    "apply",
+    "rolling",
+    "ewm",
+    "resample",
+    "window",
+    "aggregation"
+  ],
+  "entities": [
+    "DataFrame",
+    "GroupBy",
+    "Rolling",
+    "Resampler",
+    "Series",
+    "pandas"
+  ]
+}

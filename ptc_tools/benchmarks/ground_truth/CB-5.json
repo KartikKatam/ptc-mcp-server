@@ -1,0 +1,23 @@
+{
+  "facts": [
+    "QuerySet",
+    "filter",
+    "SQL compiler",
+    "query",
+    "expression",
+    "lookup",
+    "Q object",
+    "manager",
+    "lazy evaluation",
+    "chaining"
+  ],
+  "entities": [
+    "QuerySet",
+    "SQLCompiler",
+    "Query",
+    "Manager",
+    "Q",
+    "F",
+    "Expression"
+  ]
+}

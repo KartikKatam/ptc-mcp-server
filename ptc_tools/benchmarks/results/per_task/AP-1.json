@@ -1,0 +1,1241 @@
+{
+  "task_id": "AP-1",
+  "agent_outputs": {
+    "vanilla": {
+      "output": {
+        "config_options": {
+          "title": {
+            "type": "str | None",
+            "default": null,
+            "description": "The title for the generated JSON schema, defaults to the model's name"
+          },
+          "model_title_generator": {
+            "type": "Callable[[type], str] | None",
+            "default": null,
+            "description": "A callable that takes a model class and returns the title for it"
+          },
+          "field_title_generator": {
+            "type": "Callable[[str, FieldInfo], str] | None",
+            "default": null,
+            "description": "A callable that takes a field's name and info and returns a title for it"
+          },
+          "str_to_lower": {
+            "type": "bool",
+            "default": false,
+            "description": "Whether to convert all characters to lowercase for str types"
+          },
+          "str_to_upper": {
+            "type": "bool",
+            "default": false,
+            "description": "Whether to convert all characters to uppercase for str types"
+          },
+          "str_strip_whitespace": {
+            "type": "bool",
+            "default": false,
+            "description": "Whether to strip leading and trailing whitespace for str types"
+          },
+          "str_min_length": {
+            "type": "int",
+            "default": null,
+            "description": "The minimum length for str types"
+          },
+          "str_max_length": {
+            "type": "int | None",
+            "default": null,
+            "description": "The maximum length for str types"
+          },
+          "extra": {
+            "type": "Literal['ignore', 'forbid', 'allow'] | None",
+            "default": "ignore",
+            "description": "Whether to ignore, forbid, or allow extra fields not defined in the model"
+          },
+          "frozen": {
+            "type": "bool",
+            "default": false,
+            "description": "Whether models are faux-immutable; generates __hash__() method"
+          },
+          "populate_by_name": {
+            "type": "bool",
+            "default": false,
+            "description": "Whether an aliased field may also be populated by its original Python attribute name (deprecated in v2.11+ in favor of validate_by_name)"
+          },
+          "use_enum_values": {
+            "type": "bool",
+            "default": false,
+            "description": "Whether to populate models with the enum .value property rather than the raw enum member"
+          },
+          "validate_assignment": {
+            "type": "bool",
+            "default": false,
+            "description": "Whether to run validation when model attributes are assigned after construction"
+          },
+          "arbitrary_types_allowed": {
+            "type": "bool",
+            "default": false,
+            "description": "Whether to allow arbitrary (non-pydantic-native) types for field annotations"
+          },
+          "from_attributes": {
+            "type": "bool",
+            "default": false,
+            "description": "Whether to build models from Python object attributes (ORM mode)"
+          },
+          "loc_by_alias": {
+            "type": "bool",
+            "default": true,
+            "description": "Whether to use the actual key provided (e.g. alias) for error locations rather than the field name"
+          },
+          "alias_generator": {
+            "type": "Callable[[str], str] | AliasGenerator | None",
+            "default": null,
+            "description": "A callable or AliasGenerator that generates aliases for fields automatically"
+          },
+          "ignored_types": {
+            "type": "tuple[type, ...]",
+            "default": "()",
+            "description": "A tuple of types that may appear as class attributes without annotations without triggering errors"
+          },
+          "allow_inf_nan": {
+            "type": "bool",
+            "default": true,
+            "description": "Whether to allow infinity (inf) and NaN values for float and Decimal fields"
+          },
+          "json_schema_extra": {
+            "type": "JsonDict | Callable[[JsonDict], None] | None",
+            "default": null,
+            "description": "A dict or callable to provide extra JSON schema properties at the model level"
+          },
+          "json_encoders": {
+            "type": "dict[type, JsonEncoder] | None",
+            "default": null,
+            "description": "A dict of custom JSON encoders for specific types (deprecated since v2)"
+          },
+          "strict": {
+            "type": "bool",
+            "default": false,
+            "description": "Whether strict validation (no coercion) is applied to all fields on the model"
+          },
+          "revalidate_instances": {
+            "type": "Literal['always', 'never', 'subclass-instances']",
+            "default": "never",
+            "description": "When and how to revalidate model instances and dataclasses during validation"
+          },
+          "ser_json_timedelta": {
+            "type": "Literal['iso8601', 'float']",
+            "default": "iso8601",
+            "description": "The format of JSON-serialized timedeltas (deprecated in v2.12 in favor of ser_json_temporal)"
+          },
+          "ser_json_temporal": {
+            "type": "Literal['iso8601', 'seconds', 'milliseconds']",
+            "default": "iso8601",
+            "description": "The format of JSON-serialized datetime module types"
+          },
+          "val_temporal_unit": {
+            "type": "Literal['seconds', 'milliseconds', 'infer']",
+            "default": "infer",
+            "description": "The unit to assume when validating numeric datetime-like inputs (timestamps)"
+          },
+          "ser_json_bytes": {
+            "type": "Literal['utf8', 'base64', 'hex']",
+            "default": "utf8",
+            "description": "The encoding to use when JSON-serializing bytes fields"
+          },
+          "val_json_bytes": {
+            "type": "Literal['utf8', 'base64', 'hex']",
+            "default": "utf8",
+            "description": "The encoding to assume when deserializing bytes from JSON"
+          },
+          "ser_json_inf_nan": {
+            "type": "Literal['null', 'constants', 'strings']",
+            "default": "null",
+            "description": "How to encode inf and NaN float values when JSON-serializing"
+          },
+          "validate_default": {
+            "type": "bool",
+            "default": false,
+            "description": "Whether to validate default values during model construction"
+          },
+          "validate_return": {
+            "type": "bool",
+            "default": false,
+            "description": "Whether to validate return values from validators"
+          },
+          "protected_namespaces": {
+            "type": "tuple[str | Pattern[str], ...]",
+            "default": "('model_validate', 'model_dump')",
+            "description": "A tuple of strings or regex patterns that field names must not match to avoid conflicts with BaseModel internals"
+          },
+          "hide_input_in_errors": {
+            "type": "bool",
+            "default": false,
+            "description": "Whether to hide the input value in validation error messages"
+          },
+          "defer_build": {
+            "type": "bool",
+            "default": false,
+            "description": "Whether to defer construction of model validators and serializers until first use"
+          },
+          "plugin_settings": {
+            "type": "dict[str, object] | None",
+            "default": null,
+            "description": "A dict of settings passed to registered Pydantic plugins"
+          },
+          "schema_generator": {
+            "type": "type[GenerateSchema] | None",
+            "default": null,
+            "description": "A custom GenerateSchema subclass to use during core schema generation"
+          },
+          "json_schema_serialization_defaults_required": {
+            "type": "bool",
+            "default": false,
+            "description": "Whether fields with defaults should be marked as required in the serialization JSON schema"
+          },
+          "json_schema_mode_override": {
+            "type": "Literal['validation', 'serialization', None]",
+            "default": null,
+            "description": "Force a specific mode for JSON schema generation regardless of context"
+          },
+          "coerce_numbers_to_str": {
+            "type": "bool",
+            "default": false,
+            "description": "Enable automatic coercion of numeric types to str in lax (non-strict) validation mode"
+          },
+          "regex_engine": {
+            "type": "Literal['rust-regex', 'python-re']",
+            "default": "rust-regex",
+            "description": "The regex engine used for pattern validation on string fields"
+          },
+          "validation_error_cause": {
+            "type": "bool",
+            "default": false,
+            "description": "If True, exceptions caught during validation appear as __cause__ on ValidationError for debugging"
+          },
+          "use_attribute_docstrings": {
+            "type": "bool",
+            "default": false,
+            "description": "Whether to use attribute docstrings (PEP 257) as field descriptions in JSON schema"
+          },
+          "cache_strings": {
+            "type": "bool | Literal['all', 'keys', 'none']",
+            "default": true,
+            "description": "Whether to cache Python string objects during validation/serialization to reduce allocations"
+          },
+          "validate_by_alias": {
+            "type": "bool",
+            "default": true,
+            "description": "Whether an aliased field may be populated by its alias (v2.11+)"
+          },
+          "validate_by_name": {
+            "type": "bool",
+            "default": false,
+            "description": "Whether an aliased field may be populated by its Python attribute name (v2.11+, replaces populate_by_name)"
+          },
+          "serialize_by_alias": {
+            "type": "bool",
+            "default": false,
+            "description": "Whether aliased fields should be serialized using their alias by default"
+          },
+          "url_preserve_empty_path": {
+            "type": "bool",
+            "default": false,
+            "description": "Whether to preserve empty path segments when validating URL types"
+          }
+        },
+        "validators": {
+          "field_validator": {
+            "kind": "decorator",
+            "import": "from pydantic import field_validator",
+            "description": "Decorator that marks a classmethod on a model as a field validator. Can target one or more fields. Must be used with @classmethod.",
+            "modes": {
+              "after": "Runs after Pydantic's internal validation. Receives the already-coerced typed value. Default mode.",
+              "before": "Runs before Pydantic's internal validation. Receives raw input (Any). Can transform input before type coercion.",
+              "plain": "Completely replaces Pydantic's internal validation for the field. No further validators run after it.",
+              "wrap": "Wraps Pydantic's internal validation. Receives raw input and a handler callable; can call handler or bypass it."
+            },
+            "parameters": {
+              "field": "str \u2014 first required positional field name to validate",
+              "*fields": "str \u2014 additional field names to apply the same validator to",
+              "mode": "Literal['after', 'before', 'plain', 'wrap'] \u2014 default 'after'",
+              "check_fields": "bool | None \u2014 if False, disables check that named fields exist on the model",
+              "json_schema_input_type": "Any \u2014 hint for the JSON schema input type (relevant for before/plain/wrap modes)"
+            },
+            "validator_function_signatures": {
+              "after_or_before_or_plain": "def validator(cls, value: T, info: FieldValidationInfo = ...) -> T",
+              "wrap": "def validator(cls, value: Any, handler: ValidatorFunctionWrapHandler, info: FieldValidationInfo = ...) -> T"
+            }
+          },
+          "model_validator": {
+            "kind": "decorator",
+            "import": "from pydantic import model_validator",
+            "description": "Decorator that marks a method on a model as a model-level validator. Runs on the entire model's data.",
+            "modes": {
+              "after": "Runs after full model validation. Defined as an instance method (self). Receives the constructed model instance. Return Self.",
+              "before": "Runs before model instantiation. Defined as a classmethod. Receives raw input data (Any). Can return modified dict/object.",
+              "wrap": "Most flexible. Classmethod. Receives raw data and a handler; can call handler to get the model instance or bypass."
+            },
+            "parameters": {
+              "mode": "Literal['after', 'before', 'wrap'] \u2014 required keyword-only argument"
+            },
+            "validator_function_signatures": {
+              "after": "def validator(self) -> Self",
+              "before": "@classmethod def validator(cls, data: Any) -> Any",
+              "wrap": "@classmethod def validator(cls, data: Any, handler: ModelWrapValidatorHandler) -> Self"
+            },
+            "info_parameter": "All modes optionally accept a second parameter of type ModelInfo for access to model config and context"
+          },
+          "AfterValidator": {
+            "kind": "annotated_metadata",
+            "import": "from pydantic import AfterValidator",
+            "description": "Annotated metadata that applies a validator function after Pydantic's internal validation. Usable in Annotated[].",
+            "parameters": {
+              "func": "Callable \u2014 the validator function; signature: (value: T) -> T or (value: T, info: FieldValidationInfo) -> T"
+            },
+            "example": "Annotated[int, AfterValidator(lambda v: v)]"
+          },
+          "BeforeValidator": {
+            "kind": "annotated_metadata",
+            "import": "from pydantic import BeforeValidator",
+            "description": "Annotated metadata that applies a validator function before Pydantic's internal validation.",
+            "parameters": {
+              "func": "Callable \u2014 the validator function; signature: (value: Any) -> Any",
+              "json_schema_input_type": "Any \u2014 optional hint for JSON schema generation"
+            },
+            "example": "Annotated[list[int], BeforeValidator(lambda v: [v] if not isinstance(v, list) else v)]"
+          },
+          "PlainValidator": {
+            "kind": "annotated_metadata",
+            "import": "from pydantic import PlainValidator",
+            "description": "Annotated metadata that completely replaces Pydantic's internal validation with the provided function.",
+            "parameters": {
+              "func": "Callable \u2014 the validator function; signature: (value: Any) -> T",
+              "json_schema_input_type": "Any \u2014 optional hint for JSON schema generation"
+            },
+            "example": "Annotated[int, PlainValidator(lambda v: int(v))]"
+          },
+          "WrapValidator": {
+            "kind": "annotated_metadata",
+            "import": "from pydantic import WrapValidator",
+            "description": "Annotated metadata that wraps Pydantic's internal validation, receiving both the raw value and a handler callable.",
+            "parameters": {
+              "func": "Callable \u2014 signature: (value: Any, handler: ValidatorFunctionWrapHandler) -> T or with optional info: (value: Any, handler: ValidatorFunctionWrapHandler, info: FieldValidationInfo) -> T",
+              "json_schema_input_type": "Any \u2014 optional hint for JSON schema generation"
+            },
+            "example": "Annotated[str, WrapValidator(lambda v, h: h(v).strip())]"
+          },
+          "InstanceOf": {
+            "kind": "annotated_metadata",
+            "import": "from pydantic import InstanceOf",
+            "description": "Annotated metadata that validates the value is an instance of the annotated type without coercion.",
+            "parameters": {},
+            "example": "Annotated[MyClass, InstanceOf]"
+          },
+          "SkipValidation": {
+            "kind": "annotated_metadata",
+            "import": "from pydantic import SkipValidation",
+            "description": "Annotated metadata that bypasses all Pydantic validation for a field. The value is accepted as-is.",
+            "parameters": {},
+            "example": "Annotated[Any, SkipValidation]"
+          },
+          "ValidateAs": {
+            "kind": "annotated_metadata",
+            "import": "from pydantic.functional_validators import ValidateAs",
+            "description": "Annotated metadata that validates a value as a different Pydantic-supported type, with optional instantiation hook.",
+            "parameters": {
+              "from_type": "type \u2014 the Pydantic-native type to validate against",
+              "instantiation_hook": "Callable | None \u2014 optional hook to construct the final object from the validated from_type"
+            }
+          },
+          "field_serializer": {
+            "kind": "decorator",
+            "import": "from pydantic import field_serializer",
+            "description": "Decorator that marks a method as a custom serializer for one or more fields.",
+            "parameters": {
+              "*fields": "str \u2014 field names to apply the serializer to",
+              "mode": "Literal['plain', 'wrap'] \u2014 default 'plain'",
+              "return_type": "Any \u2014 optional explicit return type annotation for the serializer",
+              "when_used": "Literal['always', 'unless-none', 'json', 'json-unless-none'] \u2014 when to invoke the serializer",
+              "check_fields": "bool | None \u2014 whether to verify named fields exist on the model"
+            },
+            "validator_function_signatures": {
+              "plain": "def serializer(self, value: T) -> Any",
+              "wrap": "def serializer(self, value: T, handler: SerializerFunctionWrapHandler, info: SerializationInfo) -> Any"
+            }
+          },
+          "model_serializer": {
+            "kind": "decorator",
+            "import": "from pydantic import model_serializer",
+            "description": "Decorator that marks a method as a custom serializer for the entire model.",
+            "parameters": {
+              "mode": "Literal['plain', 'wrap'] \u2014 default 'plain'",
+              "return_type": "Any \u2014 optional explicit return type for the serialized output",
+              "when_used": "Literal['always', 'unless-none', 'json', 'json-unless-none'] \u2014 when to invoke"
+            },
+            "validator_function_signatures": {
+              "plain": "def serializer(self) -> Any",
+              "plain_with_info": "def serializer(self, info: SerializationInfo) -> Any",
+              "wrap": "def serializer(self, handler: SerializerFunctionWrapHandler) -> Any",
+              "wrap_with_info": "def serializer(self, handler: SerializerFunctionWrapHandler, info: SerializationInfo) -> Any"
+            }
+          },
+          "PlainSerializer": {
+            "kind": "annotated_metadata",
+            "import": "from pydantic import PlainSerializer",
+            "description": "Annotated metadata that replaces default serialization for a field with a custom function.",
+            "parameters": {
+              "func": "Callable \u2014 serializer function; signature: (value: T) -> Any",
+              "return_type": "Any \u2014 optional explicit return type",
+              "when_used": "Literal['always', 'unless-none', 'json', 'json-unless-none'] \u2014 default 'always'"
+            },
+            "example": "Annotated[datetime, PlainSerializer(lambda v: v.isoformat())]"
+          },
+          "WrapSerializer": {
+            "kind": "annotated_metadata",
+            "import": "from pydantic import WrapSerializer",
+            "description": "Annotated metadata that wraps default serialization for a field.",
+            "parameters": {
+              "func": "Callable \u2014 signature: (value: T, handler: SerializerFunctionWrapHandler) -> Any or with info: (value: T, handler: SerializerFunctionWrapHandler, info: SerializationInfo) -> Any",
+              "return_type": "Any \u2014 optional explicit return type",
+              "when_used": "Literal['always', 'unless-none', 'json', 'json-unless-none'] \u2014 default 'always'"
+            }
+          },
+          "computed_field": {
+            "kind": "decorator",
+            "import": "from pydantic import computed_field",
+            "description": "Decorator for @property methods that should be included in model serialization and JSON schema.",
+            "parameters": {
+              "alias": "str | None \u2014 alias for the field in serialization",
+              "alias_priority": "int | None",
+              "title": "str | None",
+              "description": "str | None",
+              "deprecated": "bool | str | None",
+              "examples": "list[Any] | None",
+              "exclude": "bool \u2014 whether to exclude from serialization",
+              "repr": "bool \u2014 whether to include in __repr__",
+              "return_type": "Any \u2014 explicit return type if not inferrable from annotation",
+              "json_schema_extra": "dict | Callable | None"
+            }
+          }
+        },
+        "signatures": {
+          "field_validator": {
+            "overload_after": "field_validator(field: str, /, *fields: str, mode: Literal['after'] = 'after', check_fields: bool | None = None) -> Callable[[_V2BeforeAfterOrPlainValidatorType], _V2BeforeAfterOrPlainValidatorType]",
+            "overload_before_plain": "field_validator(field: str, /, *fields: str, mode: Literal['before', 'plain'], check_fields: bool | None = None, json_schema_input_type: Any = Any) -> Callable[[_V2BeforeAfterOrPlainValidatorType], _V2BeforeAfterOrPlainValidatorType]",
+            "overload_wrap": "field_validator(field: str, /, *fields: str, mode: Literal['wrap'], check_fields: bool | None = None, json_schema_input_type: Any = Any) -> Callable[[_V2WrapValidatorType], _V2WrapValidatorType]",
+            "decorated_function_after": "@classmethod def validate(cls, value: T, info: FieldValidationInfo = ...) -> T",
+            "decorated_function_before_plain": "@classmethod def validate(cls, value: Any, info: FieldValidationInfo = ...) -> Any",
+            "decorated_function_wrap": "@classmethod def validate(cls, value: Any, handler: ValidatorFunctionWrapHandler, info: FieldValidationInfo = ...) -> T"
+          },
+          "model_validator": {
+            "signature": "model_validator(*, mode: Literal['after', 'before', 'wrap']) -> Callable",
+            "decorated_function_after": "def validate(self, info: ModelInfo = ...) -> Self",
+            "decorated_function_before": "@classmethod def validate(cls, data: Any, info: ModelInfo = ...) -> Any",
+            "decorated_function_wrap": "@classmethod def validate(cls, data: Any, handler: ModelWrapValidatorHandler, info: ModelInfo = ...) -> Self"
+          },
+          "AfterValidator": "AfterValidator(func: Callable[[T], T])",
+          "BeforeValidator": "BeforeValidator(func: Callable[[Any], Any], json_schema_input_type: Any = Any)",
+          "PlainValidator": "PlainValidator(func: Callable[[Any], T], json_schema_input_type: Any = Any)",
+          "WrapValidator": "WrapValidator(func: Callable[[Any, ValidatorFunctionWrapHandler], T] | Callable[[Any, ValidatorFunctionWrapHandler, FieldValidationInfo], T], json_schema_input_type: Any = Any)",
+          "field_serializer": "field_serializer(*fields: str, mode: Literal['plain', 'wrap'] = 'plain', return_type: Any = PydanticUndefined, when_used: Literal['always', 'unless-none', 'json', 'json-unless-none'] = 'always', check_fields: bool | None = None) -> Callable",
+          "model_serializer": "model_serializer(*, mode: Literal['plain', 'wrap'] = 'plain', when_used: Literal['always', 'unless-none', 'json', 'json-unless-none'] = 'always', return_type: Any = PydanticUndefined) -> Callable",
+          "PlainSerializer": "PlainSerializer(func: Callable[[T], Any], return_type: Any = PydanticUndefined, when_used: Literal['always', 'unless-none', 'json', 'json-unless-none'] = 'always')",
+          "WrapSerializer": "WrapSerializer(func: Callable[[T, SerializerFunctionWrapHandler], Any] | Callable[[T, SerializerFunctionWrapHandler, SerializationInfo], Any], return_type: Any = PydanticUndefined, when_used: Literal['always', 'unless-none', 'json', 'json-unless-none'] = 'always')",
+          "Field": "Field(default: Any = PydanticUndefined, *, default_factory: Callable[[], Any] | Callable[[dict[str, Any]], Any] | None = _Unset, alias: str | None = _Unset, alias_priority: int | None = _Unset, validation_alias: str | AliasPath | AliasChoices | None = _Unset, serialization_alias: str | None = _Unset, title: str | None = _Unset, field_title_generator: Callable[[str, FieldInfo], str] | None = _Unset, description: str | None = _Unset, examples: list[Any] | None = _Unset, exclude: bool | None = _Unset, exclude_if: Callable[[Any], bool] | None = _Unset, discriminator: str | Discriminator | None = _Unset, deprecated: Deprecated | str | bool | None = _Unset, json_schema_extra: JsonDict | Callable[[JsonDict], None] | None = _Unset, frozen: bool | None = _Unset, validate_default: bool | None = _Unset, repr: bool = _Unset, init: bool | None = _Unset, init_var: bool | None = _Unset, kw_only: bool | None = _Unset, pattern: str | Pattern[str] | None = _Unset, strict: bool | None = _Unset, coerce_numbers_to_str: bool | None = _Unset, gt: SupportsGt | None = _Unset, ge: SupportsGe | None = _Unset, lt: SupportsLt | None = _Unset, le: SupportsLe | None = _Unset, multiple_of: float | None = _Unset, allow_inf_nan: bool | None = _Unset, max_digits: int | None = _Unset, decimal_places: int | None = _Unset, min_length: int | None = _Unset, max_length: int | None = _Unset, union_mode: Literal['smart', 'left_to_right'] = _Unset, fail_fast: bool | None = _Unset) -> Any",
+          "computed_field": "computed_field(*, alias: str | None = None, alias_priority: int | None = None, title: str | None = None, description: str | None = None, deprecated: bool | str | None = None, examples: list[Any] | None = None, exclude: bool = False, repr: bool = True, return_type: Any = PydanticUndefined, json_schema_extra: JsonDict | Callable[[JsonDict], None] | None = None) -> Callable"
+        }
+      },
+      "total_tokens": 9797,
+      "tool_uses": 10,
+      "duration_ms": 136860,
+      "error": null
+    },
+    "tools": {
+      "output": {
+        "config_options": [
+          "alias_generator",
+          "allow_inf_nan",
+          "arbitrary_types_allowed",
+          "cache_strings",
+          "coerce_numbers_to_str",
+          "defer_build",
+          "extra",
+          "field_title_generator",
+          "from_attributes",
+          "frozen",
+          "hide_input_in_errors",
+          "ignored_types",
+          "json_encoders",
+          "json_schema_extra",
+          "json_schema_mode_override",
+          "json_schema_serialization_defaults_required",
+          "loc_by_alias",
+          "model_title_generator",
+          "plugin_settings",
+          "populate_by_name",
+          "protected_namespaces",
+          "regex_engine",
+          "revalidate_instances",
+          "schema_generator",
+          "ser_json_bytes",
+          "ser_json_inf_nan",
+          "ser_json_temporal",
+          "ser_json_timedelta",
+          "serialize_by_alias",
+          "str_max_length",
+          "str_min_length",
+          "str_strip_whitespace",
+          "str_to_lower",
+          "str_to_upper",
+          "strict",
+          "title",
+          "url_preserve_empty_path",
+          "use_attribute_docstrings",
+          "use_enum_values",
+          "val_json_bytes",
+          "val_temporal_unit",
+          "validate_assignment",
+          "validate_by_alias",
+          "validate_by_name",
+          "validate_default",
+          "validate_return",
+          "validation_error_cause"
+        ],
+        "validators": {
+          "field_validator": {
+            "found": true,
+            "kind": "function",
+            "module": "pydantic.functional_validators",
+            "description": "!!! abstract \"Usage Documentation\"",
+            "parameters": {
+              "field": {
+                "default": "<required>",
+                "kind": "POSITIONAL_ONLY"
+              },
+              "fields": {
+                "default": "<required>",
+                "kind": "VAR_POSITIONAL"
+              },
+              "mode": {
+                "default": "'after'",
+                "kind": "KEYWORD_ONLY"
+              },
+              "check_fields": {
+                "default": "None",
+                "kind": "KEYWORD_ONLY"
+              },
+              "json_schema_input_type": {
+                "default": "PydanticUndefined",
+                "kind": "KEYWORD_ONLY"
+              }
+            }
+          },
+          "model_validator": {
+            "found": true,
+            "kind": "function",
+            "module": "pydantic.functional_validators",
+            "description": "!!! abstract \"Usage Documentation\"",
+            "parameters": {
+              "mode": {
+                "default": "<required>",
+                "kind": "KEYWORD_ONLY"
+              }
+            }
+          },
+          "validator": {
+            "found": true,
+            "kind": "function",
+            "module": "pydantic.deprecated.class_validators",
+            "description": "Decorate methods on the class indicating that they should be used to validate fields.",
+            "parameters": {
+              "__field": {
+                "default": "<required>",
+                "kind": "POSITIONAL_OR_KEYWORD"
+              },
+              "fields": {
+                "default": "<required>",
+                "kind": "VAR_POSITIONAL"
+              },
+              "pre": {
+                "default": "False",
+                "kind": "KEYWORD_ONLY"
+              },
+              "each_item": {
+                "default": "False",
+                "kind": "KEYWORD_ONLY"
+              },
+              "always": {
+                "default": "False",
+                "kind": "KEYWORD_ONLY"
+              },
+              "check_fields": {
+                "default": "None",
+                "kind": "KEYWORD_ONLY"
+              },
+              "allow_reuse": {
+                "default": "False",
+                "kind": "KEYWORD_ONLY"
+              }
+            }
+          },
+          "root_validator": {
+            "found": true,
+            "kind": "function",
+            "module": "pydantic.deprecated.class_validators",
+            "description": "Decorate methods on a model indicating that they should be used to validate (and perhaps",
+            "parameters": {
+              "__args": {
+                "default": "<required>",
+                "kind": "VAR_POSITIONAL"
+              },
+              "pre": {
+                "default": "False",
+                "kind": "KEYWORD_ONLY"
+              },
+              "skip_on_failure": {
+                "default": "False",
+                "kind": "KEYWORD_ONLY"
+              },
+              "allow_reuse": {
+                "default": "False",
+                "kind": "KEYWORD_ONLY"
+              }
+            }
+          },
+          "field_serializer": {
+            "found": true,
+            "kind": "function",
+            "module": "pydantic.functional_serializers",
+            "description": "Decorator that enables custom field serialization.",
+            "parameters": {
+              "fields": {
+                "default": "<required>",
+                "kind": "VAR_POSITIONAL"
+              },
+              "mode": {
+                "default": "'plain'",
+                "kind": "KEYWORD_ONLY"
+              },
+              "return_type": {
+                "default": "PydanticUndefined",
+                "kind": "KEYWORD_ONLY"
+              },
+              "when_used": {
+                "default": "'always'",
+                "kind": "KEYWORD_ONLY"
+              },
+              "check_fields": {
+                "default": "None",
+                "kind": "KEYWORD_ONLY"
+              }
+            }
+          },
+          "model_serializer": {
+            "found": true,
+            "kind": "function",
+            "module": "pydantic.functional_serializers",
+            "description": "Decorator that enables custom model serialization.",
+            "parameters": {
+              "f": {
+                "default": "None",
+                "kind": "POSITIONAL_ONLY"
+              },
+              "mode": {
+                "default": "'plain'",
+                "kind": "KEYWORD_ONLY"
+              },
+              "when_used": {
+                "default": "'always'",
+                "kind": "KEYWORD_ONLY"
+              },
+              "return_type": {
+                "default": "PydanticUndefined",
+                "kind": "KEYWORD_ONLY"
+              }
+            }
+          },
+          "computed_field": {
+            "found": true,
+            "kind": "function",
+            "module": "pydantic.fields",
+            "description": "!!! abstract \"Usage Documentation\"",
+            "parameters": {
+              "func": {
+                "default": "None",
+                "kind": "POSITIONAL_ONLY"
+              },
+              "alias": {
+                "default": "None",
+                "kind": "KEYWORD_ONLY"
+              },
+              "alias_priority": {
+                "default": "None",
+                "kind": "KEYWORD_ONLY"
+              },
+              "title": {
+                "default": "None",
+                "kind": "KEYWORD_ONLY"
+              },
+              "field_title_generator": {
+                "default": "None",
+                "kind": "KEYWORD_ONLY"
+              },
+              "description": {
+                "default": "None",
+                "kind": "KEYWORD_ONLY"
+              },
+              "deprecated": {
+                "default": "None",
+                "kind": "KEYWORD_ONLY"
+              },
+              "examples": {
+                "default": "None",
+                "kind": "KEYWORD_ONLY"
+              },
+              "json_schema_extra": {
+                "default": "None",
+                "kind": "KEYWORD_ONLY"
+              },
+              "repr": {
+                "default": "None",
+                "kind": "KEYWORD_ONLY"
+              },
+              "return_type": {
+                "default": "PydanticUndefined",
+                "kind": "KEYWORD_ONLY"
+              }
+            }
+          },
+          "BeforeValidator": {
+            "found": true,
+            "kind": "class",
+            "module": "pydantic.functional_validators",
+            "description": "!!! abstract \"Usage Documentation\"",
+            "parameters": {
+              "func": {
+                "default": "<required>",
+                "kind": "POSITIONAL_OR_KEYWORD"
+              },
+              "json_schema_input_type": {
+                "default": "PydanticUndefined",
+                "kind": "POSITIONAL_OR_KEYWORD"
+              }
+            }
+          },
+          "AfterValidator": {
+            "found": true,
+            "kind": "class",
+            "module": "pydantic.functional_validators",
+            "description": "!!! abstract \"Usage Documentation\"",
+            "parameters": {
+              "func": {
+                "default": "<required>",
+                "kind": "POSITIONAL_OR_KEYWORD"
+              }
+            }
+          },
+          "PlainValidator": {
+            "found": true,
+            "kind": "class",
+            "module": "pydantic.functional_validators",
+            "description": "!!! abstract \"Usage Documentation\"",
+            "parameters": {
+              "func": {
+                "default": "<required>",
+                "kind": "POSITIONAL_OR_KEYWORD"
+              },
+              "json_schema_input_type": {
+                "default": "typing.Any",
+                "kind": "POSITIONAL_OR_KEYWORD"
+              }
+            }
+          },
+          "WrapValidator": {
+            "found": true,
+            "kind": "class",
+            "module": "pydantic.functional_validators",
+            "description": "!!! abstract \"Usage Documentation\"",
+            "parameters": {
+              "func": {
+                "default": "<required>",
+                "kind": "POSITIONAL_OR_KEYWORD"
+              },
+              "json_schema_input_type": {
+                "default": "PydanticUndefined",
+                "kind": "POSITIONAL_OR_KEYWORD"
+              }
+            }
+          },
+          "InstanceOf": {
+            "found": true,
+            "kind": "class",
+            "module": "pydantic.functional_validators",
+            "description": "Generic type for annotating a type that is an instance of a given class.",
+            "parameters": {}
+          },
+          "SkipValidation": {
+            "found": true,
+            "kind": "class",
+            "module": "pydantic.functional_validators",
+            "description": "If this is applied as an annotation (e.g., via `x: Annotated[int, SkipValidation]`), validation will be",
+            "parameters": {}
+          }
+        },
+        "signatures": {
+          "field_validator": "(field: 'str', /, *fields: 'str', mode: 'FieldValidatorModes' = 'after', check_fields: 'bool | None' = None, json_schema_input_type: 'Any' = PydanticUndefined) -> 'Callable[[Any], Any]'",
+          "model_validator": "(*, mode: \"Literal['wrap', 'before', 'after']\") -> 'Any'",
+          "validator": "(__field: 'str', *fields: 'str', pre: 'bool' = False, each_item: 'bool' = False, always: 'bool' = False, check_fields: 'bool | None' = None, allow_reuse: 'bool' = False) -> 'Callable[[_V1ValidatorType], _V1ValidatorType]'",
+          "root_validator": "(*__args, pre: 'bool' = False, skip_on_failure: 'bool' = False, allow_reuse: 'bool' = False) -> 'Any'",
+          "field_serializer": "(*fields: 'str', mode: \"Literal['plain', 'wrap']\" = 'plain', return_type: 'Any' = PydanticUndefined, when_used: 'WhenUsed' = 'always', check_fields: 'bool | None' = None) -> 'Callable[[_FieldWrapSerializerT], _FieldWrapSerializerT] | Callable[[_FieldPlainSerializerT], _FieldPlainSerializerT]'",
+          "model_serializer": "(f: '_ModelPlainSerializerT | _ModelWrapSerializerT | None' = None, /, *, mode: \"Literal['plain', 'wrap']\" = 'plain', when_used: 'WhenUsed' = 'always', return_type: 'Any' = PydanticUndefined) -> '_ModelPlainSerializerT | Callable[[_ModelWrapSerializerT], _ModelWrapSerializerT] | Callable[[_ModelPlainSerializerT], _ModelPlainSerializerT]'",
+          "computed_field": "(func: 'PropertyT | None' = None, /, *, alias: 'str | None' = None, alias_priority: 'int | None' = None, title: 'str | None' = None, field_title_generator: 'Callable[[str, ComputedFieldInfo], str] | None' = None, description: 'str | None' = None, deprecated: 'Deprecated | str | bool | None' = None, examples: 'list[Any] | None' = None, json_schema_extra: 'JsonDict | Callable[[JsonDict], None] | None' = None, repr: 'bool | None' = None, return_type: 'Any' = PydanticUndefined) -> 'PropertyT | Callable[[PropertyT], PropertyT]'",
+          "BeforeValidator": "(func: 'core_schema.NoInfoValidatorFunction | core_schema.WithInfoValidatorFunction', json_schema_input_type: 'Any' = PydanticUndefined) -> None",
+          "AfterValidator": "(func: 'core_schema.NoInfoValidatorFunction | core_schema.WithInfoValidatorFunction') -> None",
+          "PlainValidator": "(func: 'core_schema.NoInfoValidatorFunction | core_schema.WithInfoValidatorFunction', json_schema_input_type: 'Any' = typing.Any) -> None",
+          "WrapValidator": "(func: 'core_schema.NoInfoWrapValidatorFunction | core_schema.WithInfoWrapValidatorFunction', json_schema_input_type: 'Any' = PydanticUndefined) -> None",
+          "InstanceOf": "() -> None",
+          "SkipValidation": "() -> None"
+        }
+      },
+      "total_tokens": 963,
+      "tool_uses": 3,
+      "duration_ms": 52332,
+      "error": null
+    },
+    "recipes": {
+      "output": {
+        "config_options": {
+          "title": {
+            "type": "str | None",
+            "description": "The title for the generated JSON schema, defaults to the model's name"
+          },
+          "model_title_generator": {
+            "type": "Callable[[type], str] | None",
+            "description": "A callable that takes a model class and returns the title for it. Defaults to None."
+          },
+          "field_title_generator": {
+            "type": "Callable[[str, FieldInfo | ComputedFieldInfo], str] | None",
+            "description": "A callable that takes a field's name and info and returns title for it. Defaults to None."
+          },
+          "str_to_lower": {
+            "type": "bool",
+            "description": "Whether to convert all characters to lowercase for str types. Defaults to False."
+          },
+          "str_to_upper": {
+            "type": "bool",
+            "description": "Whether to convert all characters to uppercase for str types. Defaults to False."
+          },
+          "str_strip_whitespace": {
+            "type": "bool",
+            "description": "Whether to strip leading and trailing whitespace for str types."
+          },
+          "str_min_length": {
+            "type": "int",
+            "description": "The minimum length for str types. Defaults to None."
+          },
+          "str_max_length": {
+            "type": "int | None",
+            "description": "The maximum length for str types. Defaults to None."
+          },
+          "extra": {
+            "type": "Literal['ignore', 'allow', 'forbid'] | None",
+            "description": "Whether to ignore, allow, or forbid extra data during model initialization. Defaults to 'ignore'."
+          },
+          "frozen": {
+            "type": "bool",
+            "description": "Whether models are faux-immutable (disables __setattr__) and generates __hash__(). Defaults to False."
+          },
+          "populate_by_name": {
+            "type": "bool",
+            "description": "Whether an aliased field may be populated by its name. Deprecated in v2.11+; use validate_by_name instead. Defaults to False."
+          },
+          "use_enum_values": {
+            "type": "bool",
+            "description": "Whether to populate models with the value property of enums rather than the raw enum. Defaults to False."
+          },
+          "validate_assignment": {
+            "type": "bool",
+            "description": "Whether to validate data when the model is changed. Defaults to False."
+          },
+          "arbitrary_types_allowed": {
+            "type": "bool",
+            "description": "Whether arbitrary types are allowed for field types. Defaults to False."
+          },
+          "from_attributes": {
+            "type": "bool",
+            "description": "Whether to build models from python object attributes (ORM mode). Defaults to False."
+          },
+          "loc_by_alias": {
+            "type": "bool",
+            "description": "Whether to use the actual key provided in the data (alias) for error locs. Defaults to True."
+          },
+          "alias_generator": {
+            "type": "Callable[[str], str] | AliasGenerator | None",
+            "description": "A callable or AliasGenerator for generating field aliases. Defaults to None."
+          },
+          "ignored_types": {
+            "type": "tuple[type, ...]",
+            "description": "A tuple of types that may occur as class attribute values without annotations (e.g., custom descriptors)."
+          },
+          "allow_inf_nan": {
+            "type": "bool",
+            "description": "Whether to allow infinity and NaN values for float/decimal fields. Defaults to True."
+          },
+          "json_schema_extra": {
+            "type": "JsonDict | Callable[[JsonDict], None] | None",
+            "description": "A dict or callable to provide extra JSON schema properties. Defaults to None."
+          },
+          "json_encoders": {
+            "type": "dict[type[object], JsonEncoder] | None",
+            "description": "Custom JSON encoders for specific types (v1 carryover, deprecated). Defaults to None."
+          },
+          "strict": {
+            "type": "bool",
+            "description": "Whether strict validation is applied to all fields (no coercion). Defaults to False."
+          },
+          "revalidate_instances": {
+            "type": "Literal['always', 'never', 'subclass-instances']",
+            "description": "When/how to revalidate models during validation. Defaults to 'never'."
+          },
+          "ser_json_timedelta": {
+            "type": "Literal['iso8601', 'float']",
+            "description": "The format of JSON serialized timedeltas. Defaults to 'iso8601'."
+          },
+          "ser_json_temporal": {
+            "type": "Literal['iso8601', 'seconds', 'milliseconds']",
+            "description": "The format of JSON serialized datetime module types. Defaults to 'iso8601'."
+          },
+          "val_temporal_unit": {
+            "type": "Literal['seconds', 'milliseconds', 'infer']",
+            "description": "Unit to assume for validating numeric input for datetime/date types. Defaults to 'seconds'."
+          },
+          "ser_json_bytes": {
+            "type": "Literal['utf8', 'base64', 'hex']",
+            "description": "The encoding of JSON serialized bytes. Defaults to 'utf8'."
+          },
+          "val_json_bytes": {
+            "type": "Literal['utf8', 'base64', 'hex']",
+            "description": "The encoding to use when deserializing JSON bytes. Defaults to 'utf8'."
+          },
+          "ser_json_inf_nan": {
+            "type": "Literal['null', 'constants', 'strings']",
+            "description": "The encoding of JSON serialized infinity and NaN float values. Defaults to 'null'."
+          },
+          "validate_default": {
+            "type": "bool",
+            "description": "Whether to validate default values during validation. Defaults to False."
+          },
+          "validate_return": {
+            "type": "bool",
+            "description": "Whether to validate the return value from call validators. Defaults to False."
+          },
+          "protected_namespaces": {
+            "type": "tuple[str | Pattern[str], ...]",
+            "description": "Strings/patterns that prevent models from having fields conflicting with members/methods (e.g., 'model_')."
+          },
+          "hide_input_in_errors": {
+            "type": "bool",
+            "description": "Whether to hide inputs when printing ValidationError messages. Defaults to False."
+          },
+          "defer_build": {
+            "type": "bool",
+            "description": "Whether to defer model validator/serializer construction until first validation. Defaults to False."
+          },
+          "plugin_settings": {
+            "type": "dict[str, object] | None",
+            "description": "A dict of settings for plugins. Defaults to None."
+          },
+          "schema_generator": {
+            "type": "type[GenerateSchema] | None",
+            "description": "The GenerateSchema class to use during core schema generation (deprecated in v2.10). Defaults to None."
+          },
+          "json_schema_serialization_defaults_required": {
+            "type": "bool",
+            "description": "Whether fields with default values are marked required in the serialization schema. Defaults to False."
+          },
+          "json_schema_mode_override": {
+            "type": "Literal['validation', 'serialization', None]",
+            "description": "Forces a specific JSON schema mode regardless of the mode passed to the function. Defaults to None."
+          },
+          "coerce_numbers_to_str": {
+            "type": "bool",
+            "description": "Enables automatic coercion of Number types to str in lax mode. Defaults to False."
+          },
+          "regex_engine": {
+            "type": "Literal['rust-regex', 'python-re']",
+            "description": "The regex engine for pattern validation. Defaults to 'rust-regex'."
+          },
+          "validation_error_cause": {
+            "type": "bool",
+            "description": "If True, Python exceptions from validation failures are shown as an exception group cause. Defaults to False."
+          },
+          "use_attribute_docstrings": {
+            "type": "bool",
+            "description": "Whether to use bare string literal docstrings on attributes for field descriptions. Defaults to False."
+          },
+          "cache_strings": {
+            "type": "bool | Literal['all', 'keys', 'none']",
+            "description": "Whether to cache strings to avoid constructing new Python objects. Defaults to True."
+          },
+          "validate_by_alias": {
+            "type": "bool",
+            "description": "Whether an aliased field may be populated by its alias. Defaults to True."
+          },
+          "validate_by_name": {
+            "type": "bool",
+            "description": "Whether an aliased field may be populated by its model attribute name. Defaults to False."
+          },
+          "serialize_by_alias": {
+            "type": "bool",
+            "description": "Whether aliased fields should be serialized by their alias. Defaults to False."
+          },
+          "url_preserve_empty_path": {
+            "type": "bool",
+            "description": "Whether to preserve empty URL paths when validating URL type values. Defaults to False."
+          }
+        },
+        "validators": {
+          "field_validator": {
+            "kind": "decorator",
+            "description": "Decorate class methods to validate one or more fields. Must be a classmethod. Applied in order: before -> wrap -> after.",
+            "parameters": {
+              "field": {
+                "type": "str",
+                "description": "First field name to validate (positional, required)"
+              },
+              "*fields": {
+                "type": "str",
+                "description": "Additional field names to validate"
+              },
+              "mode": {
+                "type": "Literal['before', 'after', 'wrap', 'plain']",
+                "default": "'after'",
+                "description": "Validation mode: 'before' runs before type coercion, 'after' runs after, 'wrap' wraps inner validation, 'plain' replaces all validation"
+              },
+              "check_fields": {
+                "type": "bool | None",
+                "default": "None",
+                "description": "Whether to check that the fields actually exist on the model"
+              },
+              "json_schema_input_type": {
+                "type": "Any",
+                "default": "PydanticUndefined",
+                "description": "Input type hint for JSON schema generation (useful with 'before'/'wrap'/'plain' modes)"
+              }
+            },
+            "return_type": "Callable[[Any], Any]"
+          },
+          "model_validator": {
+            "kind": "decorator",
+            "description": "Decorate model methods for whole-model validation. 'before'/'wrap' modes receive raw input data; 'after' mode receives the model instance.",
+            "parameters": {
+              "mode": {
+                "type": "Literal['before', 'after', 'wrap']",
+                "description": "Required. 'before': classmethod, receives raw input (dict/Any). 'after': receives validated Self instance. 'wrap': classmethod, receives raw input and a handler callable."
+              }
+            },
+            "return_type": "Any"
+          },
+          "AfterValidator": {
+            "kind": "annotated_metadata",
+            "description": "Used inside Annotated[...] to apply validation AFTER inner/type validation. Composable as a type alias.",
+            "parameters": {
+              "func": {
+                "type": "NoInfoValidatorFunction | WithInfoValidatorFunction",
+                "description": "The validator callable: (value) -> value or (value, info: ValidationInfo) -> value"
+              }
+            }
+          },
+          "BeforeValidator": {
+            "kind": "annotated_metadata",
+            "description": "Used inside Annotated[...] to apply validation BEFORE inner/type validation. Receives raw input.",
+            "parameters": {
+              "func": {
+                "type": "NoInfoValidatorFunction | WithInfoValidatorFunction",
+                "description": "The validator callable: (value) -> value or (value, info: ValidationInfo) -> value"
+              },
+              "json_schema_input_type": {
+                "type": "Any",
+                "default": "PydanticUndefined",
+                "description": "Input type to use in JSON schema generation (actual input type is Any)"
+              }
+            }
+          },
+          "PlainValidator": {
+            "kind": "annotated_metadata",
+            "description": "Used inside Annotated[...] to REPLACE inner validation entirely. The function must return the final validated value.",
+            "parameters": {
+              "func": {
+                "type": "NoInfoValidatorFunction | WithInfoValidatorFunction",
+                "description": "The validator callable: (value) -> value or (value, info: ValidationInfo) -> value"
+              },
+              "json_schema_input_type": {
+                "type": "Any",
+                "default": "Any",
+                "description": "Input type for JSON schema generation in validation mode"
+              }
+            }
+          },
+          "WrapValidator": {
+            "kind": "annotated_metadata",
+            "description": "Used inside Annotated[...] to WRAP inner validation. The function receives the value and a handler that calls the inner validator.",
+            "parameters": {
+              "func": {
+                "type": "NoInfoWrapValidatorFunction | WithInfoWrapValidatorFunction",
+                "description": "The validator callable: (value, handler) -> value or (value, handler, info: ValidationInfo) -> value"
+              },
+              "json_schema_input_type": {
+                "type": "Any",
+                "default": "PydanticUndefined",
+                "description": "Input type for JSON schema generation in validation mode"
+              }
+            }
+          },
+          "field_serializer": {
+            "kind": "decorator",
+            "description": "Decorate class methods to customize serialization of one or more fields.",
+            "parameters": {
+              "*fields": {
+                "type": "str",
+                "description": "Field names to serialize with this method"
+              },
+              "mode": {
+                "type": "Literal['plain', 'wrap']",
+                "default": "'plain'",
+                "description": "'plain': function returns the final serialized value; 'wrap': function receives a handler callable for the default serializer"
+              },
+              "return_type": {
+                "type": "Any",
+                "default": "PydanticUndefined",
+                "description": "Override the return type used for JSON schema"
+              },
+              "when_used": {
+                "type": "Literal['always', 'unless-none', 'json', 'json-unless-none']",
+                "default": "'always'",
+                "description": "When the serializer is used"
+              },
+              "check_fields": {
+                "type": "bool | None",
+                "default": "None",
+                "description": "Whether to check that the fields actually exist on the model"
+              }
+            },
+            "return_type": "Callable"
+          },
+          "model_serializer": {
+            "kind": "decorator",
+            "description": "Decorate a method to customize serialization of the entire model.",
+            "parameters": {
+              "mode": {
+                "type": "Literal['plain', 'wrap']",
+                "default": "'plain'",
+                "description": "'plain': method returns the final serialized value; 'wrap': method receives a handler for the default serializer"
+              },
+              "when_used": {
+                "type": "Literal['always', 'unless-none', 'json', 'json-unless-none']",
+                "default": "'always'",
+                "description": "When the serializer is used"
+              },
+              "return_type": {
+                "type": "Any",
+                "default": "PydanticUndefined",
+                "description": "Override the return type annotation for schema generation"
+              }
+            },
+            "return_type": "Callable"
+          },
+          "validate_call": {
+            "kind": "decorator",
+            "description": "Wraps a function to validate its arguments (and optionally return value) using Pydantic. Can be used as @validate_call or @validate_call(...).",
+            "parameters": {
+              "func": {
+                "type": "AnyCallableT | None",
+                "default": "None",
+                "description": "The function to wrap (passed implicitly when used as a plain decorator)"
+              },
+              "config": {
+                "type": "ConfigDict | None",
+                "default": "None",
+                "description": "A ConfigDict to configure validation behavior"
+              },
+              "validate_return": {
+                "type": "bool",
+                "default": "False",
+                "description": "Whether to also validate the return value"
+              }
+            },
+            "return_type": "AnyCallableT | Callable[[AnyCallableT], AnyCallableT]"
+          }
+        },
+        "signatures": {
+          "field_validator": "@field_validator('field1', 'field2', ..., mode='after', check_fields=None, json_schema_input_type=PydanticUndefined)",
+          "model_validator": "@model_validator(mode='before'|'after'|'wrap')",
+          "AfterValidator": "Annotated[T, AfterValidator(func: (v, info?) -> v)]",
+          "BeforeValidator": "Annotated[T, BeforeValidator(func: (v, info?) -> v, json_schema_input_type=PydanticUndefined)]",
+          "PlainValidator": "Annotated[T, PlainValidator(func: (v, info?) -> v, json_schema_input_type=Any)]",
+          "WrapValidator": "Annotated[T, WrapValidator(func: (v, handler, info?) -> v, json_schema_input_type=PydanticUndefined)]",
+          "field_serializer": "@field_serializer('field1', ..., mode='plain'|'wrap', return_type=PydanticUndefined, when_used='always', check_fields=None)",
+          "model_serializer": "@model_serializer(mode='plain'|'wrap', when_used='always', return_type=PydanticUndefined)",
+          "validate_call": "@validate_call(config=None, validate_return=False)"
+        }
+      },
+      "total_tokens": 14634,
+      "tool_uses": 13,
+      "duration_ms": 211151,
+      "error": null
+    }
+  },
+  "judge_verdict": {
+    "best_agent": "recipes",
+    "reasoning": "RECIPES provides the most complete and actionable output \u2014 it covers all major config options with types/descriptions and all validator/serializer types with rich parameter schemas, including validate_call which others missed. VANILLA is close but omits serializer decorators. TOOLS has accurate runtime signatures but the flat config list and raw docstring fragments make it the least useful for direct developer consumption.",
+    "rankings": {
+      "vanilla": 2,
+      "tools": 3,
+      "recipes": 1
+    },
+    "scores": {
+      "vanilla": {
+        "correctness": 9,
+        "completeness": 8,
+        "precision": 8,
+        "actionability": 8,
+        "depth": 8
+      },
+      "tools": {
+        "correctness": 9,
+        "completeness": 7,
+        "precision": 6,
+        "actionability": 6,
+        "depth": 5
+      },
+      "recipes": {
+        "correctness": 9,
+        "completeness": 9,
+        "precision": 9,
+        "actionability": 9,
+        "depth": 9
+      }
+    },
+    "notes": {
+      "vanilla": "Excellent structured output with full config options including types, defaults, and descriptions. Validator coverage is solid with mode explanations and function signatures. Slightly missing serializer decorators (field_serializer, model_serializer, validate_call) that recipes covers.",
+      "tools": "Factually accurate with real runtime-introspected signatures, and uniquely includes deprecated v1 validators (validator, root_validator) and serializers. However config_options is a flat list with no types, defaults, or descriptions \u2014 much less useful for decision-making. The raw inspect output (description truncated to docstring fragments) reduces readability.",
+      "recipes": "Most complete output: structured config with types and descriptions, validators with detailed parameter schemas covering both validation and serialization decorators plus validate_call. Includes annotated metadata validators with function signature guidance. Well-organized for direct programmatic consumption or developer reference."
+    },
+    "haiku_suitable": false,
+    "haiku_rationale": "This task requires multi-step tool orchestration (discovering config options, enumerating validators, extracting signatures), cross-referencing multiple API surfaces, and synthesizing structured output \u2014 all areas where Haiku's weaker multi-step reasoning would produce incomplete or shallow results.",
+    "usage": {
+      "vanilla": {
+        "tokens": 9797,
+        "duration_ms": 136860,
+        "tool_uses": 10
+      },
+      "tools": {
+        "tokens": 963,
+        "duration_ms": 52332,
+        "tool_uses": 3
+      },
+      "recipes": {
+        "tokens": 14634,
+        "duration_ms": 211151,
+        "tool_uses": 13
+      }
+    }
+  }
+}

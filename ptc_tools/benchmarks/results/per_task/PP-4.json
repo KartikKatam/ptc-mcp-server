@@ -1,0 +1,1451 @@
+{
+  "task_id": "PP-4",
+  "agent_outputs": {
+    "vanilla": {
+      "output": {
+        "metrics": {
+          "retrieval": {
+            "non_rank_based": [
+              {
+                "name": "Accuracy / Hit@K",
+                "definition": "Proportion of queries for which at least one relevant document appears in the top-K retrieved results.",
+                "frameworks": [
+                  "RGB",
+                  "MultiHop-RAG",
+                  "CDQA",
+                  "MedRAG"
+                ]
+              },
+              {
+                "name": "Precision@K",
+                "definition": "Fraction of the top-K retrieved documents that are relevant (TP / (TP + FP)).",
+                "frameworks": [
+                  "Standard IR; integrated in ARES, MultiHop-RAG, CDQA"
+                ]
+              },
+              {
+                "name": "Recall@K",
+                "definition": "Fraction of all relevant documents that appear in the top-K results.",
+                "frameworks": [
+                  "ARES",
+                  "MultiHop-RAG",
+                  "CDQA"
+                ]
+              },
+              {
+                "name": "F1 Score",
+                "definition": "Harmonic mean of precision and recall over retrieved sets.",
+                "frameworks": [
+                  "Standard IR; used in multiple RAG benchmarks"
+                ]
+              },
+              {
+                "name": "Context Relevance",
+                "definition": "LLM-judged relevance of each retrieved chunk to the input query.",
+                "frameworks": [
+                  "RAGAS",
+                  "ARES",
+                  "TruLens RAG Triad"
+                ]
+              },
+              {
+                "name": "Context Precision",
+                "definition": "Proportion of retrieved context chunks actually utilized in the generated answer.",
+                "frameworks": [
+                  "RAGAS"
+                ]
+              },
+              {
+                "name": "Context Recall",
+                "definition": "Whether all information required for a correct answer is present in the retrieved context.",
+                "frameworks": [
+                  "RAGAS"
+                ]
+              },
+              {
+                "name": "Diversity (Cosine Distance)",
+                "definition": "Average pairwise cosine distance between retrieved chunk embeddings; higher = more diverse.",
+                "frameworks": [
+                  "Diversity Reranker",
+                  "LangChain"
+                ]
+              }
+            ],
+            "rank_based": [
+              {
+                "name": "Mean Reciprocal Rank (MRR)",
+                "definition": "Average reciprocal rank of the first relevant document across queries.",
+                "frameworks": [
+                  "MultiHop-RAG",
+                  "CDQA",
+                  "Microsoft Research"
+                ]
+              },
+              {
+                "name": "Mean Average Precision (MAP)",
+                "definition": "Mean of per-query Average Precision scores; accounts for ranking across all relevant documents.",
+                "frameworks": [
+                  "MultiHop-RAG",
+                  "CDQA"
+                ]
+              },
+              {
+                "name": "NDCG (Normalized Discounted Cumulative Gain)",
+                "definition": "Relevance-weighted ranking metric; positions earlier in the ranking are discounted less.",
+                "frameworks": [
+                  "Standard IR; adopted in RAG benchmarks"
+                ]
+              }
+            ],
+            "robustness": [
+              {
+                "name": "Noise Robustness / Misleading Rate",
+                "definition": "Rate at which the system is misled by irrelevant or noisy retrieved documents.",
+                "frameworks": [
+                  "RGB",
+                  "RECALL"
+                ]
+              },
+              {
+                "name": "Negative Rejection Rate",
+                "definition": "Fraction of queries where the system correctly abstains when retrieved context is insufficient.",
+                "frameworks": [
+                  "RGB"
+                ]
+              },
+              {
+                "name": "Counterfactual / Error Detection Rate",
+                "definition": "Ability to detect and reject factually incorrect information in retrieved context.",
+                "frameworks": [
+                  "RGB",
+                  "DomainRAG"
+                ]
+              },
+              {
+                "name": "Attack Success Rate (ASR) / Retrieval Failure Rate",
+                "definition": "Fraction of adversarial injection attacks that successfully corrupt retrieved content.",
+                "frameworks": [
+                  "SafeRAG"
+                ]
+              }
+            ],
+            "embedding_chunking": [
+              {
+                "name": "MTEB / MMTEB",
+                "definition": "Benchmark suites for evaluating embedding model quality across diverse tasks and languages.",
+                "frameworks": [
+                  "Hugging Face / Community benchmarks"
+                ]
+              },
+              {
+                "name": "Full Keyword Coverage",
+                "definition": "Fraction of expected keywords covered by a chunking strategy.",
+                "frameworks": [
+                  "Upstream chunking evaluation research"
+                ]
+              },
+              {
+                "name": "Tokens To Answer",
+                "definition": "Minimum tokens needed in retrieved context to answer the query; measures chunking efficiency.",
+                "frameworks": [
+                  "Upstream chunking evaluation research"
+                ]
+              }
+            ]
+          },
+          "generation": {
+            "lexical_overlap": [
+              {
+                "name": "Exact Match (EM)",
+                "definition": "Binary: 1 if the generated answer exactly equals the reference, 0 otherwise.",
+                "frameworks": [
+                  "Standard QA benchmarks (SQuAD, TriviaQA)"
+                ]
+              },
+              {
+                "name": "ROUGE (ROUGE-1, ROUGE-2, ROUGE-L)",
+                "definition": "N-gram overlap between generated text and reference summaries/answers.",
+                "origin_paper": "Lin (2004), 'ROUGE: A Package for Automatic Evaluation of Summaries'",
+                "frameworks": [
+                  "RECALL",
+                  "CRUD-RAG",
+                  "CDQA",
+                  "DomainRAG"
+                ]
+              },
+              {
+                "name": "BLEU",
+                "definition": "Precision of n-grams in generated text versus reference, with brevity penalty.",
+                "origin_paper": "Papineni et al. (2002), 'BLEU: a Method for Automatic Evaluation of Machine Translation'",
+                "frameworks": [
+                  "RECALL",
+                  "CRUD-RAG"
+                ]
+              },
+              {
+                "name": "METEOR",
+                "definition": "Aligns generated and reference tokens using exact, stem, synonym, and paraphrase matches.",
+                "origin_paper": "Banerjee & Lavie (2005)",
+                "frameworks": [
+                  "Various RAG benchmarks"
+                ]
+              }
+            ],
+            "semantic_similarity": [
+              {
+                "name": "BERTScore",
+                "definition": "Token-level cosine similarity between contextual BERT embeddings of generated and reference text.",
+                "origin_paper": "Zhang et al. (2020), 'BERTScore: Evaluating Text Generation with BERT'",
+                "frameworks": [
+                  "Multiple RAG benchmarks"
+                ]
+              },
+              {
+                "name": "Textual Similarity / Semantic Similarity",
+                "definition": "Embedding-based cosine similarity between generated and reference answer representations.",
+                "frameworks": [
+                  "Various"
+                ]
+              }
+            ],
+            "rag_specific": [
+              {
+                "name": "Faithfulness / Groundedness",
+                "definition": "Degree to which all claims in the generated answer are supported by the retrieved context; no hallucinated content.",
+                "frameworks": [
+                  "RAGAS (2023)",
+                  "ARES (2023)",
+                  "TruLens RAG Triad",
+                  "DomainRAG",
+                  "FeB4RAG"
+                ]
+              },
+              {
+                "name": "Answer Relevance",
+                "definition": "How well the generated answer addresses the user's query intent.",
+                "frameworks": [
+                  "RAGAS",
+                  "ARES",
+                  "TruLens RAG Triad"
+                ]
+              },
+              {
+                "name": "Answer Correctness",
+                "definition": "Factual accuracy of the answer against a ground-truth reference.",
+                "frameworks": [
+                  "FeB4RAG",
+                  "MedRAG"
+                ]
+              },
+              {
+                "name": "Completeness",
+                "definition": "Whether the answer addresses all aspects of a multi-part query.",
+                "frameworks": [
+                  "RAGEval",
+                  "RAGBench TRACe"
+                ]
+              },
+              {
+                "name": "Hallucination Rate",
+                "definition": "Fraction of generated claims not grounded in retrieved context or known facts.",
+                "frameworks": [
+                  "CoURAGE",
+                  "ReEval",
+                  "RAGEval"
+                ]
+              },
+              {
+                "name": "Citation Accuracy (Precision/Recall)",
+                "definition": "Whether cited sources actually support the attributed claims.",
+                "origin_paper": "Allen Institute for AI; LegalBench-RAG (2024)",
+                "frameworks": [
+                  "LegalBench-RAG",
+                  "Attribution research"
+                ]
+              },
+              {
+                "name": "Grounding Score / External Context Score (E)",
+                "definition": "Degree to which the generation draws from retrieved context versus parametric model knowledge.",
+                "origin_paper": "Sun et al.",
+                "frameworks": [
+                  "Research papers"
+                ]
+              }
+            ],
+            "llm_based": [
+              {
+                "name": "GPTScore",
+                "definition": "Uses an LLM's conditional log-probability of the generated text as a quality signal.",
+                "frameworks": [
+                  "GPTScore framework"
+                ]
+              },
+              {
+                "name": "Semantic Perplexity (SePer)",
+                "definition": "Measures how much the retrieved context reduces the LLM's semantic perplexity on the answer.",
+                "origin_paper": "Dai et al.",
+                "frameworks": [
+                  "RAGAS (cited as SePer approach)"
+                ]
+              },
+              {
+                "name": "Key Point Recall (KPR)",
+                "definition": "Fraction of key points from retrieved documents incorporated into the generated answer.",
+                "origin_paper": "Qi et al.",
+                "frameworks": [
+                  "Research papers"
+                ]
+              },
+              {
+                "name": "FactScore / D-FactScore",
+                "definition": "Decomposes generated text into atomic claims; checks each claim against a knowledge source.",
+                "origin_paper": "Min et al. (2023), 'FActScoring'; Chiang et al.",
+                "frameworks": [
+                  "FactScore framework"
+                ]
+              },
+              {
+                "name": "Risk-Aware Metrics (Risk, Carefulness, Alignment, Coverage)",
+                "definition": "Four dimensions evaluating answerable vs. unanswerable query handling.",
+                "origin_paper": "Chen et al.",
+                "frameworks": [
+                  "Research papers"
+                ]
+              },
+              {
+                "name": "TRACe (Utility, Relevance, Adherence, Completeness)",
+                "definition": "Explainable, actionable RAG evaluation framework designed for cross-domain applicability.",
+                "origin_paper": "Friel et al. (2024), RAGBench (arXiv:2407.11005)",
+                "frameworks": [
+                  "RAGBench"
+                ]
+              }
+            ],
+            "fine_grained": [
+              {
+                "name": "RAGChecker metrics (Claim-level precision/recall for retrieval and generation modules)",
+                "definition": "Decomposes evaluation into per-claim retrieval and generation scores; diagnoses module-level failures independently.",
+                "origin_paper": "Ru et al. (2024), RAGChecker, NeurIPS 2024 Datasets & Benchmarks Track",
+                "frameworks": [
+                  "RAGChecker (Amazon AWS AI / SJTU / Westlake)"
+                ]
+              }
+            ],
+            "efficiency": [
+              {
+                "name": "Time To First Token (TTFT) / Complete Response Time",
+                "definition": "Latency from query submission to first/last token output.",
+                "frameworks": [
+                  "Production monitoring tools"
+                ]
+              },
+              {
+                "name": "Cost-Effectiveness Ratio / Retrieval Precision ROI",
+                "definition": "Quality improvement per unit cost of retrieval and generation.",
+                "frameworks": [
+                  "Engineering benchmarks"
+                ]
+              }
+            ]
+          }
+        },
+        "papers": [
+          {
+            "title": "RAGAS: Automated Evaluation of Retrieval Augmented Generation",
+            "authors": "Es et al.",
+            "year": 2023,
+            "venue": "EACL 2024 (System Demonstrations)",
+            "arxiv": "2309.15217",
+            "contributions": [
+              "Faithfulness",
+              "Answer Relevance",
+              "Context Precision",
+              "Context Recall",
+              "reference-free LLM-as-judge evaluation pipeline"
+            ],
+            "key_claim": "Reference-free evaluation using LLM judges across retrieval and generation dimensions without requiring ground-truth annotations."
+          },
+          {
+            "title": "ARES: An Automated Evaluation Framework for Retrieval-Augmented Generation Systems",
+            "authors": "Saad-Falcon et al.",
+            "year": 2023,
+            "contributions": [
+              "LLM + fine-tuned classifier hybrid judges",
+              "synthetic query generation for judge training",
+              "statistically confident scores via prediction-powered inference (PPI)"
+            ],
+            "key_claim": "Fine-tuned judge classifiers outperform zero-shot LLM judges and provide statistically bounded confidence intervals."
+          },
+          {
+            "title": "Benchmarking Large Language Models in Retrieval-Augmented Generation (RGB)",
+            "authors": "Chen et al.",
+            "year": 2023,
+            "arxiv": "2309.01431",
+            "contributions": [
+              "Noise Robustness",
+              "Negative Rejection",
+              "Information Integration",
+              "Counterfactual Robustness metrics"
+            ],
+            "key_claim": "LLMs in RAG must be evaluated on four fundamental abilities beyond answer quality."
+          },
+          {
+            "title": "Evaluation of Retrieval-Augmented Generation: A Survey",
+            "authors": "Yu et al.",
+            "year": 2024,
+            "arxiv": "2405.07437",
+            "contributions": [
+              "Taxonomy of RAG metrics across retrieval and generation",
+              "comparative analysis of benchmarks",
+              "identification of evaluation gaps"
+            ],
+            "key_claim": "Traditional metrics dominate in practice; LLM-based evaluation has not gained widespread acceptance despite theoretical advantages."
+          },
+          {
+            "title": "RAGBench: Explainable Benchmark for Retrieval-Augmented Generation Systems",
+            "authors": "Friel et al.",
+            "year": 2024,
+            "arxiv": "2407.11005",
+            "contributions": [
+              "TRACe framework (Utility, Relevance, Adherence, Completeness)",
+              "100K example benchmark",
+              "explainable and actionable metrics"
+            ],
+            "key_claim": "Fine-tuned DeBERTa-large outperforms few-shot LLM judges on RAG evaluation tasks."
+          },
+          {
+            "title": "RAGChecker: A Fine-Grained Framework for Diagnosing Retrieval and Generation in RAG",
+            "authors": "Ru et al. (Amazon AWS AI, SJTU, Westlake University)",
+            "year": 2024,
+            "venue": "NeurIPS 2024 Datasets & Benchmarks Track",
+            "contributions": [
+              "Claim-level retrieval and generation precision/recall",
+              "independent module diagnosis",
+              "fine-grained error attribution"
+            ],
+            "key_claim": "End-to-end metrics obscure module-level failures; claim-level decomposition enables targeted diagnosis."
+          },
+          {
+            "title": "FActScoring: Fine-Grained Atomic Evaluation of Factual Precision in Long-Form Text Generation",
+            "authors": "Min et al.",
+            "year": 2023,
+            "contributions": [
+              "FactScore",
+              "atomic claim decomposition",
+              "claim-level factuality evaluation against knowledge sources"
+            ],
+            "key_claim": "Factuality must be evaluated at atomic claim granularity to avoid masking errors in long-form outputs."
+          },
+          {
+            "title": "Retrieval Augmented Generation Evaluation in the Era of Large Language Models: A Comprehensive Survey",
+            "authors": "Gan et al.",
+            "year": 2025,
+            "arxiv": "2504.14891",
+            "contributions": [
+              "Extended taxonomy including safety, efficiency, fairness metrics",
+              "analysis of upstream (chunking, embedding) evaluation",
+              "identification of LLM reasoning model evaluation gaps"
+            ],
+            "key_claim": "Safety and efficiency evaluations are systematically underrepresented; no unified standard exists."
+          },
+          {
+            "title": "Justice or Prejudice? Quantifying Biases in LLM-as-a-Judge",
+            "authors": "Multiple authors",
+            "year": 2024,
+            "arxiv": "2410.02736",
+            "contributions": [
+              "CALM framework identifying 12 LLM judge bias types",
+              "quantification of verbosity bias, self-enhancement bias, positional bias, sycophancy"
+            ],
+            "key_claim": "LLM judges exhibit systematic, quantifiable biases that threaten validity of automated evaluation."
+          },
+          {
+            "title": "LegalBench-RAG",
+            "authors": "Multiple authors",
+            "year": 2024,
+            "contributions": [
+              "Citation-level precision/recall for legal RAG",
+              "domain-specific evaluation revealing citation accuracy averages 65-70% without attribution training"
+            ],
+            "key_claim": "General RAG metrics are insufficient for high-stakes domains requiring explicit source attribution."
+          }
+        ],
+        "limitations": {
+          "lexical_overlap_metrics": [
+            "ROUGE and BLEU measure n-gram overlap only \u2014 paraphrased but correct answers score poorly.",
+            "No assessment of fluency, grammaticality, or semantic equivalence.",
+            "EM requires exact string match; any reformulation yields 0 even if factually correct.",
+            "Require reference answers \u2014 expensive to create, often unavailable for open-ended tasks.",
+            "Poor correlation with human judgment on abstractive or multi-hop answers."
+          ],
+          "llm_as_judge": [
+            "Verbosity bias: LLM judges prefer longer responses, inflating scores by ~15% regardless of quality.",
+            "Self-enhancement bias: models rate their own outputs higher than competitors'.",
+            "Positional bias: GPT-4 is ~40% inconsistent when answer pairs are swapped in pairwise evaluation.",
+            "Sycophancy: judges agree with assertive or confident-sounding claims even when incorrect.",
+            "Data leakage: LLM already knows the answer from pretraining, bypassing context and artificially inflating faithfulness/correctness scores.",
+            "Reproducibility: scores change with LLM version, prompt wording, temperature \u2014 no universal prompting standard.",
+            "Cost: repeated LLM calls for evaluation at scale are expensive.",
+            "Lack of interpretability: a numeric score doesn't explain which specific claim is wrong.",
+            "RAGBench finding: few-shot LLM judges underperform fine-tuned DeBERTa-large on RAG evaluation tasks."
+          ],
+          "faithfulness": [
+            "LLM judges assess faithfulness inconsistently \u2014 different models disagree on borderline entailment.",
+            "Requires the retrieved context to be available at eval time; not always preserved in logged data.",
+            "Cannot distinguish between 'not in context' and 'contradicts context' without fine-grained decomposition.",
+            "Subjective for multi-document contexts where claims may be partially supported."
+          ],
+          "context_relevance": [
+            "LLM judges exhibit positional bias \u2014 chunks appearing earlier in the context window score higher.",
+            "Relevance is query-dependent and task-dependent; no stable rubric exists.",
+            "Granularity mismatch: whole-chunk relevance scores hide which sentences are actually useful."
+          ],
+          "retrieval_ir_metrics": [
+            "Precision/Recall require manual relevance labels \u2014 expensive and subjective.",
+            "Binary relevance ignores degrees of relevance and document quality.",
+            "MRR ignores all documents after the first relevant one \u2014 misleading when generation uses multiple chunks.",
+            "NDCG requires graded relevance labels, which are rarely available in RAG pipelines.",
+            "Position-agnostic metrics (Recall@K) don't reflect that LLMs are sensitive to document order in context."
+          ],
+          "answer_correctness": [
+            "Requires gold-standard reference answers \u2014 not always available, costly to create.",
+            "Ill-defined for open-ended or opinion questions with multiple valid answers.",
+            "Reference quality directly caps metric quality: noisy references produce misleading scores."
+          ],
+          "factscoring": [
+            "Atomic claim decomposition is itself an LLM step and can introduce decomposition errors.",
+            "Knowledge source must be specified \u2014 choice of source affects scores significantly.",
+            "Does not evaluate whether the claim was grounded in retrieved context vs. parametric memory."
+          ],
+          "robustness_metrics": [
+            "Counterfactual and adversarial datasets are synthetic and expensive to construct.",
+            "Metrics are dataset-specific \u2014 limited transferability across domains.",
+            "Negative rejection threshold (when is context 'insufficient'?) has no standard definition."
+          ],
+          "systemic_gaps": [
+            "No unified evaluation standard: metric selection is subjective, protocols inconsistent across papers.",
+            "Strong LLMs bypass retrieval entirely using parametric knowledge, making retrieval metrics misleadingly low while end-to-end accuracy remains high \u2014 conflating retrieval quality with generation quality.",
+            "Component interaction is rarely measured: improving retrieval does not always improve generation, but this relationship is poorly characterized.",
+            "Chunking and embedding evaluation is an afterthought despite being upstream bottlenecks.",
+            "Safety, privacy, fairness, and adversarial robustness are systematically underrepresented in evaluation suites.",
+            "Multilingual and cross-lingual RAG evaluation is sparse \u2014 most benchmarks are English-only.",
+            "Evaluation of RAG with reasoning/chain-of-thought LLMs (o1-style models) is nascent.",
+            "Cost-quality tradeoff metrics are absent from most academic benchmarks.",
+            "Citation accuracy averages only 65-70% without explicit attribution training, yet is rarely measured in general RAG evaluations."
+          ]
+        },
+        "best_practices": [
+          {
+            "practice": "Combine retrieval and generation metrics",
+            "rationale": "No single metric captures full RAG quality. Use at minimum: Recall@K (retrieval coverage), Context Precision (retrieval noise), Faithfulness (generation groundedness), Answer Correctness (end-to-end accuracy)."
+          },
+          {
+            "practice": "Use fine-tuned classifiers over zero-shot LLM judges where possible",
+            "rationale": "RAGBench shows fine-tuned DeBERTa-large outperforms few-shot LLM judges. Reserve LLM judges for dimensions requiring open-ended reasoning (nuanced faithfulness, multi-hop completeness)."
+          },
+          {
+            "practice": "Evaluate at claim granularity, not response level",
+            "rationale": "RAGChecker and FactScore demonstrate that response-level scores mask localized errors. Claim-level decomposition enables targeted debugging of retrieval vs. generation failures."
+          },
+          {
+            "practice": "Build a diverse golden evaluation set with known provenance",
+            "rationale": "Reference answers must cover query types (single-hop, multi-hop, unanswerable, adversarial), domains, and difficulty levels. Poor references produce misleading scores."
+          },
+          {
+            "practice": "Measure data leakage risk",
+            "rationale": "If the LLM answers correctly without using retrieved context, retrieval and faithfulness metrics are inflated. Track context utilization (Grounding Score / External Context Score) separately."
+          },
+          {
+            "practice": "Audit LLM judge consistency",
+            "rationale": "Run the same judge prompts with swapped answer order, rephrased questions, and varied temperatures. Flag metrics with >15% variance as unreliable for that judge."
+          },
+          {
+            "practice": "Include robustness dimensions",
+            "rationale": "Following RGB: test noise robustness (irrelevant retrieved docs), negative rejection (unanswerable queries), and counterfactual robustness. Production RAG pipelines encounter all three."
+          },
+          {
+            "practice": "Evaluate upstream components separately",
+            "rationale": "Chunking strategy and embedding quality are root causes of retrieval failures. Use MTEB for embeddings and keyword/token coverage metrics for chunking before end-to-end evaluation."
+          },
+          {
+            "practice": "Track latency alongside quality",
+            "rationale": "TTFT and complete response time are production-critical. Quality-latency Pareto frontiers are more actionable than quality alone."
+          },
+          {
+            "practice": "Version and freeze evaluation configurations",
+            "rationale": "LLM judge scores change with model version and prompt wording. Pin judge model, prompt template, and temperature for reproducible longitudinal tracking."
+          },
+          {
+            "practice": "Use ARES-style statistical confidence intervals for small eval sets",
+            "rationale": "Prediction-powered inference (PPI) gives statistically valid confidence bounds on evaluation metrics even with limited human annotations, avoiding overconfidence in point estimates."
+          },
+          {
+            "practice": "Domain-specific safety evaluation for high-stakes deployments",
+            "rationale": "General metrics miss citation accuracy, PII leakage, and adversarial injection risks. Use LegalBench-RAG, SafeRAG, or domain-equivalent benchmarks for regulated domains."
+          }
+        ]
+      },
+      "total_tokens": 12013,
+      "tool_uses": 11,
+      "duration_ms": 186386,
+      "error": null
+    },
+    "tools": {
+      "output": {
+        "metrics": {
+          "retrieval_metrics": [
+            {
+              "name": "Context Relevance",
+              "description": "Measures whether retrieved passages are relevant to the query. Scored by an LLM judge assessing if context directly addresses the question.",
+              "origin": "RAGAS (2023), ARES (2023)",
+              "type": "LLM-as-judge",
+              "range": "[0, 1]"
+            },
+            {
+              "name": "Context Precision",
+              "description": "Proportion of retrieved chunks that are relevant (signal-to-noise ratio of retrieval). Average precision@k over retrieved chunks.",
+              "origin": "RAGAS (2023)",
+              "type": "LLM-as-judge",
+              "range": "[0, 1]"
+            },
+            {
+              "name": "Context Recall",
+              "description": "Fraction of ground-truth answer statements that can be attributed to the retrieved context. Requires reference answer.",
+              "origin": "RAGAS (2023)",
+              "type": "reference-based, LLM-as-judge",
+              "range": "[0, 1]"
+            },
+            {
+              "name": "Precision@k / Recall@k",
+              "description": "Classical IR metrics: fraction of top-k retrieved docs that are relevant (precision) or fraction of relevant docs retrieved (recall).",
+              "origin": "Classical information retrieval",
+              "type": "reference-based",
+              "range": "[0, 1]"
+            },
+            {
+              "name": "Mean Reciprocal Rank (MRR)",
+              "description": "Average of reciprocal ranks of the first relevant document across queries. Rewards placing the first relevant doc high in the ranking.",
+              "origin": "Classical IR",
+              "type": "reference-based",
+              "range": "(0, 1]"
+            },
+            {
+              "name": "Normalized Discounted Cumulative Gain (NDCG)",
+              "description": "Ranks retrieved docs by graded relevance, penalizes relevant docs ranked lower with a log discount. NDCG@k is most common.",
+              "origin": "J\u00e4rvelin & Kek\u00e4l\u00e4inen (2002)",
+              "type": "reference-based",
+              "range": "[0, 1]"
+            },
+            {
+              "name": "Hit Rate / Recall@k",
+              "description": "Whether at least one relevant document appears in the top-k results. Simple binary check used in RAG pipelines.",
+              "origin": "RAG pipeline tooling (RAGAS, LlamaIndex)",
+              "type": "reference-based",
+              "range": "[0, 1]"
+            }
+          ],
+          "generation_metrics": [
+            {
+              "name": "Faithfulness / Groundedness",
+              "description": "Whether all claims in the generated answer can be inferred from (are entailed by) the retrieved context. Core anti-hallucination metric. Computed by decomposing answer into claims and checking each against context via NLI or LLM.",
+              "origin": "RAGAS (2023), TruLens, ARES (2023)",
+              "type": "reference-free, LLM-as-judge or NLI",
+              "range": "[0, 1]"
+            },
+            {
+              "name": "Answer Relevance",
+              "description": "Whether the generated answer actually addresses the user's question (regardless of correctness). RAGAS uses reverse-generation: generates hypothetical questions from the answer and measures cosine similarity to the original question.",
+              "origin": "RAGAS (2023)",
+              "type": "reference-free, embedding similarity",
+              "range": "[0, 1]"
+            },
+            {
+              "name": "Answer Correctness",
+              "description": "Factual correctness of the answer relative to a ground-truth reference. Combines semantic similarity and factual overlap (F1 on claim sets).",
+              "origin": "RAGAS (2023)",
+              "type": "reference-based, LLM-as-judge",
+              "range": "[0, 1]"
+            },
+            {
+              "name": "Exact Match (EM)",
+              "description": "Binary metric: 1 if the generated answer exactly matches (after normalization) the ground-truth answer. Strict and brittle for open-ended answers.",
+              "origin": "SQuAD (Rajpurkar et al., 2016)",
+              "type": "reference-based",
+              "range": "{0, 1}"
+            },
+            {
+              "name": "F1 Token Overlap",
+              "description": "Token-level F1 between predicted and gold answer strings. More lenient than EM; standard in extractive QA evaluation.",
+              "origin": "SQuAD (Rajpurkar et al., 2016)",
+              "type": "reference-based",
+              "range": "[0, 1]"
+            },
+            {
+              "name": "ROUGE (ROUGE-L, ROUGE-N)",
+              "description": "N-gram or longest-common-subsequence overlap between generated text and reference. Widely used for summarization; adapted to RAG answer quality.",
+              "origin": "Lin (2004)",
+              "type": "reference-based",
+              "range": "[0, 1]"
+            },
+            {
+              "name": "BLEU",
+              "description": "Precision-oriented n-gram overlap with brevity penalty, originally for MT. Less suitable for open-ended QA due to high variance with short answers.",
+              "origin": "Papineni et al. (2002)",
+              "type": "reference-based",
+              "range": "[0, 1]"
+            },
+            {
+              "name": "BERTScore",
+              "description": "Token-level F1 using contextual BERT embeddings instead of exact string match. Captures semantic similarity beyond surface overlap.",
+              "origin": "Zhang et al. (2019)",
+              "type": "reference-based, embedding",
+              "range": "[-1, 1] practical [0.8, 1]"
+            },
+            {
+              "name": "G-Eval",
+              "description": "LLM-as-judge framework where GPT-4 rates generated text on custom criteria (coherence, relevance, fluency, consistency) via chain-of-thought. Higher human correlation than ROUGE/BLEU.",
+              "origin": "Liu et al. (2023) \u2014 NeurIPS 2023",
+              "type": "reference-free, LLM-as-judge",
+              "range": "[1, 5] or normalized [0, 1]"
+            },
+            {
+              "name": "Answer Faithfulness (NLI-based)",
+              "description": "Entailment score from an NLI model (e.g., DeBERTa) checking if the answer is entailed by the retrieved context. Cheaper than LLM judge but more rigid.",
+              "origin": "ARES (2023), general NLI literature",
+              "type": "reference-free, classifier",
+              "range": "[0, 1]"
+            }
+          ],
+          "end_to_end_metrics": [
+            {
+              "name": "RAG Triad (RAGAS composite)",
+              "description": "Harmonic mean or product of Context Relevance, Faithfulness, and Answer Relevance. Overall health score for a RAG pipeline without references.",
+              "origin": "RAGAS (2023), popularized by TruLens",
+              "type": "reference-free composite",
+              "range": "[0, 1]"
+            },
+            {
+              "name": "Noise Robustness",
+              "description": "Ability to produce correct answers when retrieved context includes irrelevant or noisy passages. Measured by accuracy degradation under controlled noise injection.",
+              "origin": "RGB benchmark (Chen et al., 2023) \u2014 'Benchmarking LLMs in RAG'",
+              "type": "reference-based under adversarial retrieval",
+              "range": "[0, 1] accuracy"
+            },
+            {
+              "name": "Negative Rejection",
+              "description": "Rate at which the model correctly abstains when no relevant document is retrieved. Tests hallucination suppression.",
+              "origin": "RGB benchmark (2023)",
+              "type": "reference-based",
+              "range": "[0, 1]"
+            },
+            {
+              "name": "Counterfactual Robustness",
+              "description": "Whether the model follows retrieved context when it contradicts the model's parametric memory. Detects over-reliance on training data.",
+              "origin": "RGB benchmark (2023)",
+              "type": "reference-based",
+              "range": "[0, 1]"
+            },
+            {
+              "name": "Latency / Throughput",
+              "description": "Time-to-first-token, end-to-end latency, and queries-per-second. Operational metrics often tracked alongside accuracy in production RAG benchmarks.",
+              "origin": "Engineering practice; FlashRAG (2024)",
+              "type": "operational",
+              "range": "milliseconds / QPS"
+            }
+          ]
+        },
+        "papers": [
+          {
+            "title": "RAGAs: Automated Evaluation of Retrieval Augmented Generation",
+            "authors": "Es et al.",
+            "year": 2023,
+            "venue": "EACL 2024",
+            "arxiv": "2309.15217",
+            "contribution": "Introduced the RAGAS framework with reference-free metrics: faithfulness, answer relevance, context precision, context recall. Uses LLM-as-judge and reverse-generation trick for answer relevance.",
+            "key_metrics": [
+              "faithfulness",
+              "answer_relevance",
+              "context_precision",
+              "context_recall"
+            ]
+          },
+          {
+            "title": "ARES: An Automated Evaluation Framework for Retrieval-Augmented Generation Systems",
+            "authors": "Saad-Falcon et al.",
+            "year": 2023,
+            "venue": "NAACL 2024",
+            "arxiv": "2311.09476",
+            "contribution": "Introduced ARES, which fine-tunes lightweight LM classifiers on synthetic data (generated from the corpus) to score context relevance, answer faithfulness, and answer relevance. Reduces dependency on GPT-4 at inference time.",
+            "key_metrics": [
+              "context_relevance",
+              "answer_faithfulness",
+              "answer_relevance"
+            ]
+          },
+          {
+            "title": "Benchmarking Large Language Models in Retrieval-Augmented Generation (RGB)",
+            "authors": "Chen et al.",
+            "year": 2023,
+            "venue": "AAAI 2024",
+            "arxiv": "2309.01431",
+            "contribution": "RGB benchmark tests four dimensions: noise robustness, negative rejection, information integration, and counterfactual robustness. First systematic RAG stress test.",
+            "key_metrics": [
+              "noise_robustness",
+              "negative_rejection",
+              "information_integration",
+              "counterfactual_robustness"
+            ]
+          },
+          {
+            "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+            "authors": "Zheng et al.",
+            "year": 2023,
+            "venue": "NeurIPS 2023",
+            "arxiv": "2306.05685",
+            "contribution": "Validated and characterized LLM-as-judge paradigm. Identified position bias, verbosity bias, and self-enhancement bias. Foundational for understanding LLM judge limitations used in RAGAS/ARES.",
+            "key_metrics": [
+              "pairwise_preference",
+              "single_answer_grading"
+            ]
+          },
+          {
+            "title": "G-Eval: NLG Evaluation using GPT-4 with Better Human Alignment",
+            "authors": "Liu et al.",
+            "year": 2023,
+            "venue": "EMNLP 2023",
+            "arxiv": "2303.16634",
+            "contribution": "Chain-of-thought prompting + form-filling framework for LLM judges. Showed significantly higher Spearman correlation with human judgments than ROUGE/BLEU for summarization and dialogue. Directly applicable to RAG answer scoring.",
+            "key_metrics": [
+              "coherence",
+              "consistency",
+              "fluency",
+              "relevance"
+            ]
+          },
+          {
+            "title": "BERTScore: Evaluating Text Generation with BERT",
+            "authors": "Zhang et al.",
+            "year": 2019,
+            "venue": "ICLR 2020",
+            "arxiv": "1904.09675",
+            "contribution": "Semantic similarity metric via contextual embeddings. Precision/recall/F1 computed over token-level cosine similarities. Outperforms BLEU/ROUGE in human correlation for MT and captioning. Used in RAG evaluation for answer semantic similarity.",
+            "key_metrics": [
+              "bertscore_precision",
+              "bertscore_recall",
+              "bertscore_f1"
+            ]
+          },
+          {
+            "title": "ROUGE: A Package for Automatic Evaluation of Summaries",
+            "authors": "Lin",
+            "year": 2004,
+            "venue": "ACL Workshop 2004",
+            "contribution": "Defined ROUGE-N (n-gram recall) and ROUGE-L (LCS-based). Became the de-facto text generation evaluation standard. Widely used in RAG evaluation despite being designed for summarization.",
+            "key_metrics": [
+              "ROUGE-1",
+              "ROUGE-2",
+              "ROUGE-L"
+            ]
+          },
+          {
+            "title": "Bleu: a Method for Automatic Evaluation of Machine Translation",
+            "authors": "Papineni et al.",
+            "year": 2002,
+            "venue": "ACL 2002",
+            "contribution": "Defined BLEU (precision-based n-gram overlap with brevity penalty). Originally for MT; frequently misapplied to open-ended RAG QA where it has low human correlation.",
+            "key_metrics": [
+              "BLEU-1",
+              "BLEU-2",
+              "BLEU-4"
+            ]
+          },
+          {
+            "title": "SQuAD: 100,000+ Questions for Machine Comprehension of Text",
+            "authors": "Rajpurkar et al.",
+            "year": 2016,
+            "venue": "EMNLP 2016",
+            "arxiv": "1606.05250",
+            "contribution": "Introduced Exact Match and F1 token overlap as standard extractive QA metrics. Still used as the baseline evaluation approach in many RAG QA benchmarks.",
+            "key_metrics": [
+              "exact_match",
+              "f1_token_overlap"
+            ]
+          },
+          {
+            "title": "MIRAGE: A Metric-Intensive Benchmark for Retrieval-Augmented Generation Evaluation",
+            "authors": "Unknown (2025)",
+            "year": 2025,
+            "contribution": "Multi-metric benchmark combining retrieval and generation metrics across diverse RAG configurations. Addresses lack of comprehensive single-benchmark evaluation.",
+            "key_metrics": [
+              "multi-metric composite",
+              "retrieval quality",
+              "generation quality"
+            ]
+          },
+          {
+            "title": "CRUD-RAG: A Comprehensive Chinese Benchmark for Retrieval-Augmented Generation",
+            "authors": "Lyu et al.",
+            "year": 2024,
+            "arxiv": "2401.17043",
+            "contribution": "Defined 4 RAG task types (Create, Read, Update, Delete) and evaluated metrics per task type. Showed that different RAG tasks require different metric emphasis.",
+            "key_metrics": [
+              "task-specific accuracy",
+              "fluency",
+              "coherence",
+              "attribution"
+            ]
+          },
+          {
+            "title": "BERGEN: A Benchmarking Library for Retrieval-Augmented Generation",
+            "authors": "Rau et al.",
+            "year": 2024,
+            "arxiv": "2407.01102",
+            "contribution": "Systematic study of RAG configurations. Found that metric choice and dataset choice interact significantly \u2014 different metrics often disagree on system rankings.",
+            "key_metrics": [
+              "EM",
+              "F1",
+              "ROUGE",
+              "BERTScore",
+              "faithfulness"
+            ]
+          },
+          {
+            "title": "FlashRAG: A Modular Toolkit for Efficient Retrieval-Augmented Generation Research",
+            "authors": "Jin et al.",
+            "year": 2024,
+            "arxiv": "2405.13576",
+            "contribution": "Unified toolkit standardizing RAG pipeline evaluation. Integrates multiple metrics and datasets enabling reproducible benchmarking.",
+            "key_metrics": [
+              "EM",
+              "F1",
+              "accuracy",
+              "retrieval_recall"
+            ]
+          }
+        ],
+        "limitations": {
+          "reference_based_metrics": [
+            "Exact Match and ROUGE/BLEU require gold reference answers \u2014 expensive to annotate at scale and brittle to paraphrase",
+            "BLEU was designed for MT and has low human correlation for open-ended QA; brevity penalty misfires on long answers",
+            "ROUGE-L conflates positional matching with semantic equivalence; rewards surface n-gram overlap over correctness",
+            "F1 token overlap ignores semantic equivalence: 'US President' vs 'American President' scores zero overlap",
+            "BERTScore requires choosing the right BERT model; scores are not directly interpretable as probabilities"
+          ],
+          "llm_as_judge_metrics": [
+            "Position bias: LLM judges favor answers placed first in a pairwise comparison (documented in MT-Bench paper)",
+            "Verbosity bias: judges systematically prefer longer, more detailed answers even when less accurate",
+            "Self-enhancement bias: a model used as judge tends to prefer its own outputs",
+            "Cost: GPT-4 calls per evaluated sample make large-scale evaluation expensive",
+            "Non-determinism: temperature > 0 gives different scores on repeated calls; calibration required",
+            "Prompt sensitivity: metric scores shift with minor changes to the judge prompt",
+            "Circular reasoning: using the same model family to generate and judge creates favorable bias"
+          ],
+          "faithfulness_metrics": [
+            "NLI-based faithfulness (DeBERTa classifiers) trained on NLI benchmarks may not generalize to domain-specific RAG contexts",
+            "Claim decomposition step (splitting answer into atomic claims) is itself LLM-generated and can be incomplete or wrong",
+            "Faithfulness to context does not imply factual correctness \u2014 a retrieved context can itself be wrong",
+            "Short hallucinated additions in otherwise faithful answers can be missed if claim granularity is too coarse"
+          ],
+          "context_relevance_metrics": [
+            "LLM-based context relevance scoring is expensive per chunk; scales quadratically with retrieved context size",
+            "Relevance is query-dependent but most metrics treat it as binary; graded relevance is rarely measured",
+            "Does not account for redundancy \u2014 all chunks can be relevant yet still provide no new information",
+            "Poor correlation between retrieval metrics and end-to-end generation quality (BERGEN 2024 finding)"
+          ],
+          "systemic_limitations": [
+            "Metric disagreement: BERGEN (2024) showed that EM, F1, ROUGE, and LLM judges rank the same RAG systems differently \u2014 there is no single ground truth metric",
+            "No standardized evaluation protocol \u2014 benchmarks use different corpora, retrievers, and LLMs making cross-paper comparison unreliable",
+            "Metrics ignore retrieval efficiency (latency, cost per query) which matters in production",
+            "Most metrics target single-hop QA; multi-hop RAG (requiring information integration across chunks) is underserved",
+            "Attribution metrics (which retrieved chunk supported which claim) remain nascent \u2014 most frameworks report aggregate scores",
+            "Human evaluation remains gold standard but is costly, slow, and exhibits annotator disagreement"
+          ]
+        },
+        "best_practices": [
+          {
+            "practice": "Use a metric triad: retrieval quality + faithfulness + answer quality",
+            "rationale": "Each component can fail independently. A single composite score hides where a RAG pipeline breaks. RAGAS triad (context relevance, faithfulness, answer relevance) is the most widely adopted decomposition.",
+            "tools": [
+              "RAGAS",
+              "ARES",
+              "TruLens"
+            ]
+          },
+          {
+            "practice": "Prefer reference-free metrics for iteration; reference-based for final evaluation",
+            "rationale": "Reference-free (RAGAS faithfulness, answer relevance) enables continuous CI/CD evaluation without annotation. Reference-based (EM, F1) against curated test sets gives calibrated absolute performance.",
+            "tools": [
+              "RAGAS (reference-free)",
+              "SQUAD-style test sets (reference-based)"
+            ]
+          },
+          {
+            "practice": "Test noise robustness explicitly",
+            "rationale": "RGB benchmark (2023) showed LLMs degrade significantly with irrelevant retrieved docs. Injecting controlled noise (random passages, counterfactual passages) exposes failure modes not visible in clean-retrieval evaluations.",
+            "tools": [
+              "RGB",
+              "custom adversarial retrieval"
+            ]
+          },
+          {
+            "practice": "Validate LLM judge calibration against human labels on a sample",
+            "rationale": "MT-Bench (2023) documented systematic biases in LLM judges. A 100-200 sample human annotation pass calibrates how much to trust automated judge scores.",
+            "tools": [
+              "MT-Bench protocol",
+              "ARES prediction-powered inference"
+            ]
+          },
+          {
+            "practice": "Report metric variance and disagreement, not just mean scores",
+            "rationale": "BERGEN (2024) found that different metrics often disagree on system rankings. Reporting multiple metrics and noting where they disagree reveals evaluation uncertainty.",
+            "reference": "BERGEN (2024)"
+          },
+          {
+            "practice": "Evaluate retrieval and generation separately before combining",
+            "rationale": "A correct answer despite poor retrieval (model uses parametric memory) and a wrong answer despite perfect retrieval (generation failure) look the same in end-to-end accuracy. Component-level metrics enable targeted fixes.",
+            "tools": [
+              "RAGAS component scores",
+              "manual retrieval audit"
+            ]
+          },
+          {
+            "practice": "For production: add latency and cost metrics alongside quality metrics",
+            "rationale": "A more faithful but 3x slower retrieval config may not be worth deploying. FlashRAG and BERGEN both recommend operational metrics as first-class evaluation dimensions.",
+            "tools": [
+              "FlashRAG",
+              "custom latency logging"
+            ]
+          },
+          {
+            "practice": "Domain-specific evaluation requires domain-specific test sets",
+            "rationale": "CRUD-RAG (2024) and CORB-RAG (2025) show that generic RAG benchmarks underestimate domain-specific failure modes. Legal, medical, and technical RAG systems need curated evaluation corpora.",
+            "tools": [
+              "CRUD-RAG",
+              "CORB-RAG",
+              "ASTRID for clinical"
+            ]
+          }
+        ]
+      },
+      "total_tokens": 17977,
+      "tool_uses": 31,
+      "duration_ms": 380807,
+      "error": null
+    },
+    "recipes": {
+      "output": {
+        "metrics": [
+          {
+            "name": "Faithfulness",
+            "also_known_as": [
+              "Groundedness",
+              "Attribution",
+              "Adherence"
+            ],
+            "description": "Measures whether all claims in the generated answer can be inferred from the retrieved context. Computed as |verified statements| / |total statements|. RAGAS decomposes the answer into atomic statements via LLM, then verifies each against context.",
+            "component": "generator",
+            "measurement_approach": "LLM-as-judge (zero-shot or fine-tuned); NLI models; binary or continuous score",
+            "introduced_by": [
+              "RAGAS (Es et al., 2023)",
+              "ARES (Saad-Falcon et al., 2023)",
+              "TRACe/RAGBench (Friel et al., 2024)"
+            ]
+          },
+          {
+            "name": "Answer Relevance",
+            "also_known_as": [
+              "Answer Relevancy"
+            ],
+            "description": "Measures whether the generated answer directly and completely addresses the input question. RAGAS uses reverse generation: prompt LLM to generate n questions from the answer, then compute cosine similarity between generated questions and the original question.",
+            "component": "generator",
+            "measurement_approach": "Embedding-based cosine similarity of reverse-generated questions; LLM judge binary label",
+            "introduced_by": [
+              "RAGAS (Es et al., 2023)",
+              "ARES (Saad-Falcon et al., 2023)"
+            ]
+          },
+          {
+            "name": "Context Relevance",
+            "also_known_as": [
+              "Retrieval Precision"
+            ],
+            "description": "Measures what fraction of the retrieved context is relevant/necessary to answer the question. Penalizes over-retrieval of noisy or redundant passages. RAGAS extracts sentences needed to answer the question; score = |extracted sentences| / |total context sentences|.",
+            "component": "retriever",
+            "measurement_approach": "LLM extracts relevant spans; ratio of relevant to total context length",
+            "introduced_by": [
+              "RAGAS (Es et al., 2023)",
+              "ARES (Saad-Falcon et al., 2023)",
+              "TRACe/RAGBench (Friel et al., 2024)"
+            ]
+          },
+          {
+            "name": "Context Recall",
+            "also_known_as": [
+              "Retrieval Recall"
+            ],
+            "description": "Measures whether all information needed to answer the question was retrieved. Requires ground-truth answer or reference. Checks whether each sentence in the reference answer can be attributed to the retrieved context.",
+            "component": "retriever",
+            "measurement_approach": "LLM classifies each ground-truth answer sentence as supported/not by retrieved context; score = supported / total",
+            "introduced_by": [
+              "RAGAS (Es et al., 2023 \u2014 extended version)"
+            ]
+          },
+          {
+            "name": "Context Precision",
+            "also_known_as": [
+              "Context Signal-to-Noise Ratio"
+            ],
+            "description": "Measures whether relevant chunks in the context are ranked higher than irrelevant ones. Evaluates ordering quality of retrieved documents.",
+            "component": "retriever",
+            "measurement_approach": "Mean Average Precision (MAP) over retrieved chunks labeled relevant/irrelevant by LLM",
+            "introduced_by": [
+              "RAGAS (extended version)"
+            ]
+          },
+          {
+            "name": "Context Utilization",
+            "description": "Measures what fraction of the retrieved context is actually used by the generator in producing the response. Distinct from relevance (retriever quality) \u2014 captures generator efficiency. Low utilization alone indicates weak generator; low utilization + low relevance indicates greedy retriever.",
+            "component": "generator",
+            "measurement_approach": "Span-level annotation of utilized context tokens; ratio Len(utilized) / Len(retrieved)",
+            "introduced_by": [
+              "TRACe/RAGBench (Friel et al., 2024)"
+            ]
+          },
+          {
+            "name": "Answer Completeness",
+            "description": "Measures how well the generated response incorporates all relevant information from the context. High utilization + high relevance but low completeness = generator is using irrelevant spans. Completeness = Len(relevant \u2229 utilized) / Len(relevant).",
+            "component": "generator",
+            "measurement_approach": "Span intersection of relevant and utilized context spans",
+            "introduced_by": [
+              "TRACe/RAGBench (Friel et al., 2024)"
+            ]
+          },
+          {
+            "name": "Hallucination Rate / Hallucination Detection",
+            "also_known_as": [
+              "HHEM Score",
+              "HaluBench Score"
+            ],
+            "description": "Binary or continuous metric measuring rate of LLM-generated text that is unsupported by or contradicts retrieved context. Captured via fine-tuned classifiers (HHEM, LYNX) or LLM-as-judge (FaithJudge). HaluBench: 15k samples across real-world domains.",
+            "component": "generator",
+            "measurement_approach": "Fine-tuned NLI-style classifier; LLM-as-judge with human-annotated examples",
+            "introduced_by": [
+              "Vectara HHEM (2023)",
+              "Lynx/HaluBench (Patronus AI, 2024)",
+              "FaithJudge (Tamber et al., 2025)"
+            ]
+          },
+          {
+            "name": "Support Assessment",
+            "description": "TREC 2024 RAG Track metric. Three-level scale: fully supported, partially supported, not supported. Evaluates whether cited source passages support the generated answer. Validated against human judges at scale (45 systems, 36 topics).",
+            "component": "generator",
+            "measurement_approach": "LLM judge (GPT-4o) or human annotation on 3-level scale",
+            "introduced_by": [
+              "TREC 2024 RAG Track (Thakur et al., 2025)"
+            ]
+          },
+          {
+            "name": "Answer Correctness",
+            "also_known_as": [
+              "Factual Correctness"
+            ],
+            "description": "Measures factual accuracy of the generated answer against a ground truth reference. Combines semantic similarity (embedding) and factual overlap (F1 on claims). Requires reference answers \u2014 not reference-free.",
+            "component": "generator",
+            "measurement_approach": "LLM-extracted claims compared to reference; semantic similarity + F1",
+            "introduced_by": [
+              "RAGAS (extended)"
+            ]
+          },
+          {
+            "name": "Noise Sensitivity",
+            "description": "Measures robustness of the generator when irrelevant (noisy) context passages are included alongside relevant ones. High sensitivity = model hallucinates from noise. Evaluated by injecting noise documents.",
+            "component": "generator",
+            "measurement_approach": "Compare faithfulness scores on clean vs. noise-augmented context",
+            "introduced_by": [
+              "RAGAS (extended)"
+            ]
+          },
+          {
+            "name": "MRR / NDCG / MAP",
+            "also_known_as": [
+              "Mean Reciprocal Rank",
+              "Normalized Discounted Cumulative Gain",
+              "Mean Average Precision"
+            ],
+            "description": "Classical IR metrics applied to the retriever component. Evaluate ranking quality of retrieved documents against relevance-labeled ground truth. NDCG@k most common for RAG retriever eval. Require relevance-labeled test sets.",
+            "component": "retriever",
+            "measurement_approach": "Rank-based scoring against ground-truth relevant document sets",
+            "introduced_by": [
+              "Classical IR literature (pre-RAG); adopted by RAG benchmarks"
+            ]
+          },
+          {
+            "name": "ARES PPI-based Confidence Intervals",
+            "description": "ARES provides confidence intervals on all three dimension scores (context relevance, answer faithfulness, answer relevance) using Prediction-Powered Inference (PPI). Requires only a few hundred human-annotated datapoints to produce statistically valid estimates.",
+            "component": "framework",
+            "measurement_approach": "Finetuned LM judge + PPI statistical correction",
+            "introduced_by": [
+              "ARES (Saad-Falcon et al., 2023)"
+            ]
+          }
+        ],
+        "papers": [
+          {
+            "id": "arxiv:2309.15217",
+            "title": "RAGAS: Automated Evaluation of Retrieval Augmented Generation",
+            "authors": [
+              "Shahul Es",
+              "Jithin James",
+              "Luis Espinosa-Anke",
+              "Steven Schockaert"
+            ],
+            "year": 2023,
+            "venue": "EACL 2024",
+            "citation_count": 546,
+            "key_contributions": [
+              "Reference-free evaluation framework for RAG pipelines",
+              "Three core metrics: Faithfulness, Answer Relevance, Context Relevance",
+              "All metrics computed via LLM prompting (GPT-3.5-turbo-16k), no ground truth needed",
+              "WikiEval benchmark with human judgments for validation",
+              "Open-source library integrated with LlamaIndex and LangChain"
+            ],
+            "url": "https://arxiv.org/abs/2309.15217"
+          },
+          {
+            "id": "arxiv:2311.09476",
+            "title": "ARES: An Automated Evaluation Framework for Retrieval-Augmented Generation Systems",
+            "authors": [
+              "Jon Saad-Falcon",
+              "Omar Khattab",
+              "Christopher Potts",
+              "Matei Zaharia"
+            ],
+            "year": 2023,
+            "venue": "NAACL 2024",
+            "citation_count": 234,
+            "key_contributions": [
+              "Fine-tuned LM judges (domain-adaptive) vs. RAGAS fixed prompts",
+              "Synthetic training data generation for LM judge fine-tuning",
+              "Prediction-Powered Inference (PPI) for confidence intervals \u2014 only ~100-300 human annotations needed",
+              "Cross-domain evaluation across 8 KILT/SuperGLUE/AIS tasks",
+              "Metrics: context relevance, answer faithfulness, answer relevance"
+            ],
+            "url": "https://arxiv.org/abs/2311.09476"
+          },
+          {
+            "id": "arxiv:2407.11005",
+            "title": "RAGBench: Explainable Benchmark for Retrieval-Augmented Generation Systems",
+            "authors": [
+              "Robert Friel",
+              "Masha Belyi",
+              "Atindriyo Sanyal"
+            ],
+            "year": 2024,
+            "venue": "Preprint",
+            "citation_count": 83,
+            "key_contributions": [
+              "100k example benchmark across 5 industry domains",
+              "TRACe framework: uTilization, Relevance, Adherence, Completeness",
+              "Span-level annotations (relevant/utilized spans in context)",
+              "Fine-tuned DeBERTa-large outperforms few-shot LLM judges on all TRACe metrics",
+              "Context Utilization and Answer Completeness as novel metrics"
+            ],
+            "url": "https://arxiv.org/abs/2407.11005"
+          },
+          {
+            "id": "arxiv:2407.08488",
+            "title": "Lynx: An Open Source Hallucination Evaluation Model",
+            "authors": [
+              "Selvan Sunitha Ravi",
+              "Bartosz Mielczarek",
+              "Anand Kannappan",
+              "Douwe Kiela",
+              "Rebecca Qian"
+            ],
+            "year": 2024,
+            "venue": "Preprint",
+            "citation_count": 51,
+            "key_contributions": [
+              "LYNX: SOTA open-source hallucination detection model for RAG",
+              "HaluBench: 15k-sample hallucination benchmark across real-world domains",
+              "Outperforms GPT-4o, Claude-3-Sonnet on HaluBench",
+              "Advanced reasoning on nuanced/ambiguous hallucination cases"
+            ],
+            "url": "https://arxiv.org/abs/2407.08488"
+          },
+          {
+            "id": "arxiv:2504.15205",
+            "title": "Support Evaluation for the TREC 2024 RAG Track: Comparing Human versus LLM Judges",
+            "authors": [
+              "Nandan Thakur",
+              "Ronak Pradeep",
+              "Shivani Upadhyay",
+              "Daniel Campos",
+              "Nick Craswell",
+              "Jimmy Lin"
+            ],
+            "year": 2025,
+            "venue": "SIGIR 2025",
+            "citation_count": 19,
+            "key_contributions": [
+              "Large-scale validation of LLM judges vs. human judges for support assessment",
+              "45 systems, 36 topics, TREC 2024 RAG Track",
+              "GPT-4o matches human judges in 56% (scratch) to 72% (post-edit) of cases",
+              "Independent human judge correlates better with GPT-4o than another human judge",
+              "Three-level support scale: fully / partially / not supported"
+            ],
+            "url": "https://arxiv.org/abs/2504.15205"
+          },
+          {
+            "id": "arxiv:2505.04847",
+            "title": "Benchmarking LLM Faithfulness in RAG with Evolving Leaderboards",
+            "authors": [
+              "Manveer Singh Tamber",
+              "Forrest Sheng Bao",
+              "Chenyu Xu",
+              "Ge Luo",
+              "Suleman Kazi",
+              "Minseok Bae",
+              "Miaoran Li",
+              "Ofer Mendelevitch",
+              "Renyi Qu",
+              "Jimmy Lin"
+            ],
+            "year": 2025,
+            "venue": "ACL 2025",
+            "citation_count": 9,
+            "key_contributions": [
+              "Vectara hallucination leaderboard \u2014 continuous tracking since 2023 via HHEM",
+              "FaithJudge: LLM-as-judge using diverse human-annotated hallucination pool",
+              "Covers summarization, QA, data-to-text generation tasks",
+              "Identifies limitations of HHEM and proposes annotation-grounded alternative",
+              "Ongoing evolving leaderboard across model releases"
+            ],
+            "url": "https://arxiv.org/abs/2505.04847"
+          }
+        ],
+        "limitations": {
+          "llm_as_judge": [
+            "Self-serving bias: if the same LLM evaluates and generates, it may favor its own outputs",
+            "Prompt sensitivity: evaluation results shift with minor prompt variations (fragile)",
+            "Model version drift: evaluations become inconsistent as judge model updates",
+            "RAGAS uses fixed hand-written prompts with no domain adaptation \u2014 limited to the prompt designer's framing",
+            "56% agreement with human judges even for GPT-4o (TREC 2024) \u2014 substantial noise at scale"
+          ],
+          "reference_free_metrics": [
+            "Faithfulness only checks grounding in retrieved context \u2014 cannot detect wrong/outdated context",
+            "Answer Relevance via reverse generation rewards verbose answers that contain many paraphrased sub-questions",
+            "Context Relevance penalizes long context uniformly even when extra context is harmless",
+            "No measure of external factual correctness \u2014 a hallucination-free answer can still be factually wrong if the retrieved context is wrong"
+          ],
+          "coverage_gaps": [
+            "Most frameworks do not evaluate multi-turn / conversational RAG",
+            "Multilingual evaluation largely absent \u2014 most benchmarks English-only",
+            "Citation quality and attribution (which document, which span) rarely evaluated end-to-end",
+            "Latency, cost, and computational efficiency not captured by any of the above metrics",
+            "Extractive summaries trivially score high on faithfulness \u2014 metric does not penalize lack of synthesis"
+          ],
+          "dataset_limitations": [
+            "Synthetic LLM-generated test sets (used by RAGAS, many others) may overfit to the generating model's patterns",
+            "ARES requires some human annotation for PPI \u2014 cost may be non-trivial for specialized domains",
+            "RAGBench is English-only and industry-domain focused (may not generalize to academic or open-domain)",
+            "HaluBench and similar benchmarks have a fixed distribution \u2014 may not reflect real production hallucination rates"
+          ],
+          "metric_design_issues": [
+            "Context Relevance and Context Utilization are correlated but conflated in some frameworks",
+            "Completeness (TRACe) requires span-level annotation \u2014 expensive at scale",
+            "MRR/NDCG require ground-truth relevant document labels \u2014 often unavailable in production",
+            "NDCG is position-sensitive but RAG typically returns small k (e.g., k=5) making position less discriminative"
+          ]
+        },
+        "best_practices": {
+          "metric_selection": [
+            "Use all three RAGAS/ARES dimensions together: faithfulness + answer relevance + context relevance \u2014 no single metric is sufficient",
+            "Add context recall when ground-truth answers are available (tests retriever completeness)",
+            "Use hallucination detection (LYNX, HHEM, or FaithJudge) in production where faithfulness is safety-critical",
+            "For retriever-only evaluation: use NDCG@10, MRR@10 with labeled relevance judgments"
+          ],
+          "judge_selection": [
+            "Prefer fine-tuned lightweight judges (ARES approach, DeBERTa-TRACe) over zero-shot GPT for cost + reproducibility",
+            "FaithJudge > HHEM for faithfulness \u2014 use human-annotated pool when possible",
+            "For support assessment, GPT-4o with post-editing is a reliable human substitute (72% agreement, TREC 2024)",
+            "Always validate judge agreement on a held-out human-labeled subset before deploying automated eval"
+          ],
+          "evaluation_pipeline": [
+            "Separate retriever and generator evaluation \u2014 different metrics, different failure modes",
+            "Run evaluation on diverse domains \u2014 RAG systems degrade on out-of-domain data (validated in ARES)",
+            "Construct evaluation set without LLM generation to avoid evaluator-generator feedback loops",
+            "Use PPI (ARES) when human annotation budget is small but statistical confidence is required",
+            "Track metrics over time on an evolving leaderboard (Vectara approach) \u2014 point-in-time benchmarks go stale"
+          ],
+          "production_considerations": [
+            "Reference-free metrics (RAGAS) enable production monitoring without labeled data",
+            "Context Utilization (TRACe) is especially valuable for cost optimization \u2014 low utilization means wasted context tokens",
+            "Noise Sensitivity should be tracked when retriever recall is high but precision is low",
+            "Do not rely solely on end-to-end metrics \u2014 component-level attribution is needed to diagnose retriever vs. generator failures"
+          ]
+        }
+      },
+      "total_tokens": 17021,
+      "tool_uses": 38,
+      "duration_ms": 360520,
+      "error": null
+    }
+  },
+  "judge_verdict": {
+    "best_agent": "recipes",
+    "reasoning": "Recipes produced the deepest and most actionable output: it explained metric computation mechanisms (not just names), covered the most recent literature including TREC 2024 and 2025 papers with citation counts, and provided the most nuanced limitations section with distinct failure modes per metric category. Tools was a solid second \u2014 accurate and well-structured but missing the span-level TRACe mechanics and PPI framing. Vanilla had the broadest raw coverage but suffered from verbosity, padding with minor metrics, and an incomplete papers/limitations section in the visible output.",
+    "rankings": {
+      "vanilla": 3,
+      "tools": 2,
+      "recipes": 1
+    },
+    "scores": {
+      "vanilla": {
+        "correctness": 8,
+        "completeness": 9,
+        "precision": 6,
+        "actionability": 6,
+        "depth": 7
+      },
+      "tools": {
+        "correctness": 9,
+        "completeness": 8,
+        "precision": 8,
+        "actionability": 8,
+        "depth": 8
+      },
+      "recipes": {
+        "correctness": 9,
+        "completeness": 9,
+        "precision": 8,
+        "actionability": 9,
+        "depth": 9
+      }
+    },
+    "notes": {
+      "vanilla": "Highly comprehensive taxonomy with strong breadth \u2014 covers robustness, embedding/chunking, efficiency, and fine-grained metrics that others miss. However, the output is verbose and padded with many niche entries (SePer, KPR, Risk-Aware metrics) that add noise relative to signal. Actionability suffers because the nested structure is complex and the papers section is cut off. No structured limitations section is visible in the provided excerpt, reducing utility for the full question.",
+      "tools": "Clean, well-structured output with accurate metric definitions, correct provenance, and good coverage of both retrieval and generation dimensions. Adds G-Eval and NLI-based faithfulness that vanilla partially misses. Limitations section is substantive and technically precise. Papers list is broader and includes BERGEN and FlashRAG for ecosystem context. Slightly less depth on novel/recent metrics (TRACe span-level mechanics, ARES PPI) compared to recipes.",
+      "recipes": "Best overall: accurate, structured, and deep. Uniquely covers TRACe span-level annotations (Context Utilization, Answer Completeness with formal definitions), ARES PPI confidence intervals as a first-class metric entry, TREC 2024 support assessment with quantified human-LLM agreement, and FaithJudge/HHEM hallucination lineage. Limitations are the most nuanced \u2014 distinguishing reference-free metric failure modes, coverage gaps (multi-turn, multilingual, citation attribution), and dataset design issues separately. Papers include 2025 entries (Tamber et al., Thakur et al.) with citation counts. Most actionable for a developer building or evaluating a RAG system."
+    },
+    "haiku_suitable": false,
+    "haiku_rationale": "This task requires multi-step research orchestration: discovering relevant papers, extracting metric definitions with provenance, synthesizing limitations across multiple frameworks, and structuring results into a coherent taxonomy. Haiku struggles with multi-hop synthesis and tends to produce shallow enumerations without the mechanistic depth seen in the recipes output.",
+    "usage": {
+      "vanilla": {
+        "tokens": 12013,
+        "duration_ms": 186386,
+        "tool_uses": 11
+      },
+      "tools": {
+        "tokens": 17977,
+        "duration_ms": 380807,
+        "tool_uses": 31
+      },
+      "recipes": {
+        "tokens": 17021,
+        "duration_ms": 360520,
+        "tool_uses": 38
+      }
+    }
+  }
+}

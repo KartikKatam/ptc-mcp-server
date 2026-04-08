@@ -1,0 +1,22 @@
+{
+  "facts": [
+    "gradient checkpointing",
+    "mixed precision",
+    "DeepSpeed",
+    "gradient accumulation",
+    "model sharding",
+    "offloading",
+    "batch size",
+    "VRAM",
+    "ZeRO",
+    "activation checkpointing"
+  ],
+  "entities": [
+    "DeepSpeed",
+    "FSDP",
+    "ZeRO",
+    "bitsandbytes",
+    "torch.cuda",
+    "Accelerate"
+  ]
+}

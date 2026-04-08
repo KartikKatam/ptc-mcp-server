@@ -1,0 +1,490 @@
+# Benchmark Judge
+
+You are evaluating 3 AI agents that answered the same question with different tool access.
+Your job is to compare their outputs and score each on multiple dimensions.
+
+## Original Question
+
+Analyze the agentic_workflow project at /workspace/benchmarks/repos/agentic_workflow (~184 files). Explain the agent lifecycle: how are agents spawned, how do they communicate via messages, and how does handoff work?
+
+## Expected Output Keys
+
+['spawn_mechanism', 'message_protocol', 'handoff_flow', 'key_files']
+
+## Ground Truth Hints
+
+These are key facts and entities a correct answer should cover (not exhaustive):
+- Facts: ['orchestrator', 'teammate', 'spawn', 'SendMessage', 'handoff', 'context pressure', 'Task tool', 'team', 'delegate', 'shutdown', 'session lifecycle']
+- Key entities: ['orchestrator.md', 'chunk-coder', 'scribe', 'plan-architect', 'researcher', 'codebase-explorer']
+
+## Agent Outputs
+
+### VANILLA (WebSearch + Read only, no code execution)
+
+```json
+{
+  "spawn_mechanism": {
+    "summary": "Agents are spawned by the orchestrator (main Claude Code session in workflow mode) using the Task tool with a team_name parameter, placing them into an Agent Team created via TeamCreate. All teammates are spawned with mode: bypassPermissions. The lead never writes code or reads content files \u2014 it only coordinates. Agents are classified as ephemeral (explorer, researcher \u2014 spawned fresh per task, shut down after task_complete) or persistent (scribe \u2014 spawned once at workflow start, reused for every commit via new task_assign messages). Models are fixed: plan-architect and chunk-coder use Opus 4.6 with thinking; explorer and researcher use Sonnet; scribe uses Haiku.",
+    "steps": [
+      "User triggers workflow: 'start workflow', 'plan [feature]', 'implement chunk-XX', etc.",
+      "Orchestrator reads required skill files (workflow-orchestration, session-lifecycle), checks for resumable state in .claude/temp/orchestrator-state.json and .claude/logs/*-log.json.",
+      "Orchestrator calls TeamCreate with team name '{feature}-workflow'.",
+      "Orchestrator spawns scribe immediately as persistent teammate via Task with team_name.",
+      "On demand, orchestrator spawns ephemeral teammates (explorer, researcher, plan-architect, chunk-coder) via Task with team_name and bypassPermissions mode.",
+      "Teammates load their required skill files at startup before doing any work.",
+      "Ephemeral teammates are shut down by the lead after task_complete; shutdown requires explicit user approval (hard rule)."
+    ]
+  },
+  "message_protocol": {
+    "transport": "SendMessage tool with structured JSON payloads; 5 message types defined in .claude/schemas/team-message.schema.json and documented in .claude/protocols/team-messaging.md.",
+    "cardinal_rule": "Never send file content in messages \u2014 only file paths. Content enters only the reading agent's context.",
+    "message_types": {
+      "task_assign": {
+        "direction": "lead -> teammate",
+        "purpose": "Assign work. Contains task_type, instructions, inputs.files_to_read, inputs.session_log, inputs.resume_instructions, output.write_to."
+      },
+      "task_complete": {
+        "direction": "teammate -> lead",
+        "purpose": "Signal work is done and files are written. Contains status (success|partial|failed|blocked), output_files (paths only), summary <= 200 chars, context_pressure flag."
+      },
+      "info_request": {
+        "direction": "teammate -> lead",
+        "purpose": "Request missing info without terminating. priority='blocking' means wait; priority='normal' means continue other work. Supports rich fields: what_we_need, why_we_need_it, relevant_context.specific_questions."
+      },
+      "info_ready": {
+        "direction": "lead -> teammate",
+        "purpose": "Route file paths back to the requester after the lead spawned a helper to satisfy the info_request. Lead never reads the content \u2014 just routes paths."
+      },
+      "status_update": {
+        "direction": "teammate -> lead",
+        "purpose": "Signal context pressure or mid-task progress. When needs_replacement=true, includes session_log path and resume_instructions for the replacement agent."
+      }
+    },
+    "native_sdk_types": [
+      "shutdown_request (lead -> teammate, requires user approval)",
+      "shutdown_response (teammate -> lead)",
+      "broadcast (available but expensive, avoided)"
+    ],
+    "discipline_rules": [
+      "Write all files to disk BEFORE sending any message.",
+      "One message per workflow event \u2014 never combine task_complete and status_update.",
+      "Summaries <= 200 chars; large outputs go to disk.",
+      "Lead stays thin: does not read content packets, research files, or source code.",
+      "Helpers spawned to satisfy info_requests are shut down immediately after task_complete.",
+      "Lead must wait 3+ minutes after dispatching work before checking, and check output files silently before sending any message.",
+      "One message per topic, ever \u2014 never re-ask the same question."
+    ]
+  },
+  "handoff_flow": {
+    "context_pressure_thresholds": {
+      "50_percent": "Teammate informs user of progress. Orchestrator (main session) becomes concise.",
+      "70_percent": "Teammate saves all handoff fields in session log (key_files_read, decisions_made, user_preferences, pending_decisions, resume_from_phase, resume_from_step, context_handoff_count), then sends status_update with needs_replacement=true. Never compacts context \u2014 always hands off.",
+      "orchestrator_at_70": "Saves state to .claude/temp/orchestrator-state.json (feature, phases, completed chunks, plan path, context paths, active teammates, scribe commit history). Continues working; accepts auto-compression."
+    },
+    "teammate_replacement_flow": [
+      "Teammate hits 70% context, writes full handoff state to session log.",
+      "Teammate sends status_update with needs_replacement=true, session_log path, and resume_instructions (1-line).",
+      "Lead spawns fresh replacement teammate via Task with team_name, passing session_log path and resume_instructions in the task_assign payload.",
+      "Lead does NOT shut down the old agent without explicit user approval.",
+      "Replacement reads session log at startup: loads key_files_read, decisions_made, user_preferences; resumes from resume_from_phase/resume_from_step; acknowledges carried-forward context to user.",
+      "context_handoff_count is incremented each time."
+    ],
+    "commit_handoff": [
+      "Chunk-coder sends task_complete with output files.",
+      "Lead presents results to user.",
+      "User says 'approved' / 'looks good' / 'ship it' \u2014 this is the ONLY gate.",
+      "Lead sends task_assign to persistent scribe with agent, feature, files, and log path.",
+      "Scribe stages and commits directly, sends task_complete with commit hash.",
+      "Scribe goes idle; no replacement spawned unless scribe hits context pressure."
+    ],
+    "inter_chunk_continuity": [
+      "After each chunk commit, lead triggers incremental re-exploration before spawning the next chunk-coder (skip conditions apply).",
+      "Next chunk-coder reads previous chunk's session log (decisions_made, user_preferences) to maintain continuity; explicitly acknowledges carried-forward context."
+    ],
+    "session_resume": [
+      "On 'start workflow', lead checks .claude/temp/orchestrator-state.json and .claude/logs/*-log.json for in_progress status.",
+      "If found, offers to resume with existing team and active teammate state.",
+      "Replacement teammate reads session log and picks up from resume_from_phase + resume_from_step."
+    ]
+  },
+  "key_files": [
+    "/home/kartik/personal/agentic_workflow/.claude/agents/orchestrator.md",
+    "/home/kartik/personal/agentic_workflow/.claude/agents/chunk-coder.md",
+    "/home/kartik/personal/agentic_workflow/.claude/agents/scribe.md",
+    "/home/kartik/personal/agentic_workflow/.claude/agents/codebase-explorer.md",
+    "/home/kartik/personal/agentic_workflow/.claude/agents/researcher.md",
+    "/home/kartik/personal/agentic_workflow/.claude/agents/plan-architect.md",
+    "/home/kartik/personal/agentic_workflow/.claude/protocols/team-messaging.md",
+    "/home/kartik/personal/agentic_workflow/.claude/schemas/team-message.schema.json",
+    "/home/kartik/personal/agentic_workflow/.claude/schemas/session-log.schema.json",
+    "/home/kartik/personal/agentic_workflow/.claude/CLAUDE.md"
+  ]
+}
+```
+
+### TOOLS (ptc_execute with raw ptc_tools functions)
+
+```json
+{
+  "spawn_mechanism": {
+    "summary": "Agents are spawned via the Claude Code SDK Task tool by the orchestrator (main session in workflow mode). The orchestrator first creates an Agent Team via TeamCreate, then spawns teammates into the team using Task with a team_name parameter and mode: bypassPermissions. All teammates are Claude instances with native MCP access. Spawning is role-based: plan-architect and chunk-coder use Opus 4.6 with thinking; codebase-explorer and researcher use Sonnet; scribe uses Haiku. A SubagentStart hook fires on every spawn and: (1) reads the parent director sidecar for a pending_spawn record, (2) registers the new sub-agent in the parent sidecar under active[], (3) injects worktree path, task context, workflow feature, and director role into the sub-agent's additionalContext. Without a pending_spawn, the hook auto-registers using naming conventions and Agent tool metadata. Sub-agents can themselves spawn further sub-agents (Haiku for mechanical tasks, Sonnet for synthesis) \u2014 the same hook fires recursively. Ephemeral agents (explorer, researcher) are spawned per-task and shut down after task_complete. The scribe is persistent \u2014 spawned once at workflow start and reused for all commits via task_assign messages.",
+    "team_creation": "TeamCreate tool creates named team (e.g. 'lpr-workflow'). All teammates must be spawned into this team via Task with team_name parameter. This enables SendMessage routing between teammates.",
+    "models": {
+      "plan-architect": "claude-opus-4-6, thinking enabled",
+      "chunk-coder": "claude-opus-4-6, thinking enabled",
+      "codebase-explorer": "claude-sonnet",
+      "researcher": "claude-sonnet",
+      "scribe": "claude-haiku"
+    },
+    "lifecycle": {
+      "ephemeral": [
+        "codebase-explorer",
+        "researcher"
+      ],
+      "persistent": [
+        "scribe"
+      ],
+      "on-demand": [
+        "plan-architect",
+        "chunk-coder"
+      ]
+    },
+    "hook_file": "hooks/subagent_start.py"
+  },
+  "message_protocol": {
+    "summary": "All inter-agent communication uses structured JSON payloads sent via the SendMessage tool. The cardinal rule is: never send file content in messages \u2014 only file paths. Content enters an agent's context only when it reads the file explicitly. This keeps the orchestrator's context thin and long-lived.",
+    "transport": "Claude Code native SendMessage tool (requires Agent Team membership for routing)",
+    "message_types": [
+      {
+        "type": "task_assign",
+        "direction": "lead -> teammate",
+        "purpose": "Assign work to a teammate. Replaces the Task() spawn prompt pattern.",
+        "key_fields": [
+          "task_type",
+          "instructions",
+          "inputs.files_to_read",
+          "output.write_to"
+        ]
+      },
+      {
+        "type": "task_complete",
+        "direction": "teammate -> lead",
+        "purpose": "Signal work is done and files are written to disk.",
+        "key_fields": [
+          "status",
+          "output_files",
+          "summary (<=200 chars)",
+          "context_pressure"
+        ]
+      },
+      {
+        "type": "info_request",
+        "direction": "teammate -> lead",
+        "purpose": "Request information without terminating. Replaces the old BLOCKED return pattern. priority=blocking means wait; priority=normal means keep working in parallel.",
+        "key_fields": [
+          "request_type",
+          "query",
+          "priority",
+          "what_we_need",
+          "why_we_need_it",
+          "relevant_context",
+          "existing_checked"
+        ]
+      },
+      {
+        "type": "info_ready",
+        "direction": "lead -> teammate",
+        "purpose": "Route file path of fulfilled info_request back to requester. Lead never reads the content \u2014 pure routing.",
+        "key_fields": [
+          "file_paths",
+          "summary",
+          "status"
+        ]
+      },
+      {
+        "type": "status_update",
+        "direction": "teammate -> lead",
+        "purpose": "Report context pressure / progress and trigger replacement. Replaces handoff_writer.py and context-threshold auto-handoff.",
+        "key_fields": [
+          "phase",
+          "progress",
+          "context_pressure",
+          "needs_replacement",
+          "session_log",
+          "resume_instructions"
+        ]
+      }
+    ],
+    "token_efficiency_rules": [
+      "Paths not content \u2014 content enters only the context of the agent that reads the file",
+      "No broadcast \u2014 all messages are targeted from->to",
+      "Summaries <=200 chars in task_complete and info_ready",
+      "Lead stays thin \u2014 does not read context packets, research files, or source code",
+      "Helper agents (spawned for info_request) are shut down after task_complete"
+    ],
+    "discipline_rules": [
+      "Write all files to disk FIRST, then send ONE message per event",
+      "One message per topic \u2014 never re-ask a teammate",
+      "No idle-triggered messages \u2014 idle notifications are normal turn boundaries every 10-20s",
+      "No shutdown without explicit user approval",
+      "Large outputs (>50 lines) go to disk; message contains only file path + short summary"
+    ],
+    "schema_file": ".claude/schemas/team-message.schema.json",
+    "protocol_file": ".claude/protocols/team-messaging.md"
+  },
+  "handoff_flow": {
+    "summary": "Handoff is triggered by context pressure thresholds. Agents monitor their own context usage and initiate replacement proactively. The session log is the persistence contract \u2014 all state that the replacement needs lives in it. The orchestrator (main session) cannot be auto-replaced; it uses a save-and-resume protocol instead.",
+    "context_thresholds": {
+      "foreground_agents": {
+        "warning": "50%",
+        "critical": "70%",
+        "action": "Prompt user, save state, send status_update"
+      },
+      "background_agents": {
+        "critical": "70%",
+        "action": "Drain in-flight work, write results, send status_update"
+      },
+      "orchestrator": {
+        "warning": "50%",
+        "critical": "70%",
+        "action": "Save state to .claude/temp/orchestrator-state.json"
+      }
+    },
+    "replacement_flow": [
+      "1. Agent reaches 70% context threshold",
+      "2. Agent finishes current safe checkpoint (not mid-edit) or drains in-flight sub-agents",
+      "3. Agent populates ALL handoff fields in session log: resume_from_phase, resume_from_step, key_files_read, decisions_made, user_preferences, pending_decisions",
+      "4. Agent sends status_update with needs_replacement=true and session_log path + resume_instructions to lead",
+      "5. Agent stops \u2014 no new work started after status_update",
+      "6. Lead spawns fresh replacement of same type via Task tool with team_name",
+      "7. Lead sends task_assign to replacement with session_log path and resume_instructions (from status_update)",
+      "8. Replacement reads session log, parses resume_from_phase and resume_from_step",
+      "9. Replacement loads key_files_read, applies decisions_made (locked), applies user_preferences",
+      "10. Replacement acknowledges to user what is already done and continues from resume_from_step",
+      "11. Lead does NOT shut down the old agent until user explicitly approves"
+    ],
+    "session_log_fields": {
+      "identity": [
+        "meta.feature",
+        "meta.chunk",
+        "meta.session_id",
+        "meta.agent_model"
+      ],
+      "progress": [
+        "status",
+        "phase",
+        "resume_point",
+        "files_modified",
+        "tests_written",
+        "quality_gate"
+      ],
+      "handoff": [
+        "resume_from_phase",
+        "resume_from_step",
+        "key_files_read",
+        "decisions_made",
+        "user_preferences",
+        "pending_decisions"
+      ],
+      "continuity": [
+        "learning_signals",
+        "deviations",
+        "user_interactions",
+        "user_preferences"
+      ]
+    },
+    "chunk_continuity": "When starting chunk-N where N>1, coder reads chunk-(N-1) session log, extracts decisions_made and user_preferences, carries them forward as locked decisions (unless user overrides). Overrides are documented with reason and reference to the overridden chunk.",
+    "orchestrator_resume": "On new session start, orchestrator reads .claude/temp/orchestrator-state.json if it exists, reads .claude/logs/*-log.json for status=in_progress, and offers to resume. State file includes: feature, workflow phase, completed phases/chunks, plan path, context paths, active teammates, scribe commit history, resume instructions.",
+    "background_drain_protocol": "Background agents (explorer, researcher, scribe) do NOT abandon mid-task work at 70%. They enter drain mode: wait for all running sub-agents to return, aggregate findings into output file, THEN send status_update. This prevents wasted API calls from abandoned sub-agents."
+  },
+  "key_files": {
+    "agent_specs": [
+      ".claude/agents/orchestrator.md",
+      ".claude/agents/chunk-coder.md",
+      ".claude/agents/codebase-explorer.md",
+      ".claude/agents/researcher.md",
+      ".claude/agents/plan-architect.md",
+      ".claude/agents/scribe.md"
+    ],
+    "message_protocol": [
+      ".claude/protocols/team-messaging.md",
+      ".claude/schemas/team-message.schema.json"
+    ],
+    "session_lifecycle": [
+      ".claude/skills/session-lifecycle/SKILL.md",
+      ".claude/schemas/session-log.schema.json"
+    ],
+    "hooks": [
+      "hooks/subagent_start.py",
+      "hooks/subagent_stop.py",
+      "hooks/session_start.py"
+    ],
+    "workflow_skills": [
+      ".claude/skills/workflow-orchestration/SKILL.md",
+      ".claude/skills/tdd-workflow/SKILL.md",
+      ".claude/skills/logging-and-commit/SKILL.md",
+      ".claude/skills/research-workflow/SKILL.md"
+    ],
+    "state_files": [
+      ".claude/temp/orchestrator-state.json",
+      ".claude/logs/{feature}-{chunk}-log.json",
+      "~/.claude/state/workflow.json"
+    ],
+    "project_config": [
+      ".claude/CLAUDE.md"
+    ]
+  }
+}
+```
+
+### RECIPES (ptc_execute with 2-pass discover/extract recipes)
+
+```json
+{
+  "spawn_mechanism": {
+    "summary": "Agents are spawned via Claude Code's native Agent tool. The director writes a PendingSpawn record to its sidecar file (~/.claude/state/agents/{director-id}.subagents.json) before calling the Agent tool. The SubagentStart hook fires in the director's process context, reads pending_spawn, moves the entry to active[], injects worktree + task + workflow context into additionalContext, and clears pending_spawn. If no pending_spawn exists, the hook auto-registers using the agent name prefix convention ({type}-{phase}-{task}-{uuid}). Agent names encode type: 'implementer-p1-t3-b8c1' \u2192 type 'implementer'.",
+    "trigger": "Claude Code Agent tool call by director",
+    "hook": "hooks/subagent_start.py \u2014 SubagentStart hook",
+    "context_injection": [
+      "Worktree path (auto-create at /tmp/wt-{id} or target:<path>)",
+      "Task ID and summary from PendingSpawn",
+      "Director ID and role from director's AgentState",
+      "Active workflow feature from ~/.claude/state/workflow.json",
+      "Sidecar path and agent's own ID within it"
+    ],
+    "registration_path": {
+      "primary": "HTTP to workflow daemon via Unix socket /tmp/workflow-state-{id}.sock (daemon resolves state machine initial_state)",
+      "fallback": "Local machine_loader.resolve_machine() + direct atomic write to ~/.claude/state/agents/{agent_id}.json"
+    },
+    "worktree_strategies": {
+      "auto-create": "implementer, test-writer, scenario-writer, optimizer \u2014 get /tmp/wt-{id} on branch agent/{id}",
+      "target:<path>": "debugger, audit-checker \u2014 director provides existing worktree path in delegation prompt",
+      "none": "codebase-scout, research-scout, plan-checker \u2014 no worktree"
+    }
+  },
+  "message_protocol": {
+    "summary": "Two parallel messaging systems coexist: (1) file-based team messaging for peer-to-peer structured communication, and (2) sidecar-based query/return protocol for director\u2013sub-agent synchronization.",
+    "team_messaging": {
+      "inbox_files": "~/.claude/messages/{team_name}/{agent}.inbox.json",
+      "registry": "~/.claude/messages/_registry.json",
+      "manifest": "~/.claude/messages/{team_name}/_manifest.json",
+      "envelope_fields": [
+        "message_id (UUID4)",
+        "sequence (monotonic per inbox)",
+        "from_agent",
+        "to_agent",
+        "team_id",
+        "message_type",
+        "priority (blocking|non-blocking)",
+        "reply_to",
+        "timestamp",
+        "body (lightweight metadata)",
+        "content_path (full payload file)"
+      ],
+      "message_types": "QueryPayload, QueryResponsePayload, QuestionPayload, QuestionResponsePayload, PacketCompletePayload, StatusUpdatePayload, EscalationPayload, HandoffPayload, HandoffApprovedPayload, ShutdownPayload, NotifyPayload, ProgressCheckPayload, ArbitrationRequestPayload, ArbitrationResponsePayload, ChangeNotificationPayload, WorkAssign*, WorkComplete*, ReviewRequest*, ReviewResult*",
+      "role_typed_payloads": "WorkAssign and WorkComplete payloads are subclassed per role (coder, planner, tester, auditor, explorer, researcher)"
+    },
+    "sidecar_protocol": {
+      "file": "~/.claude/state/agents/{director-id}.subagents.json (SubagentTracker)",
+      "query_flow": "Sub-agent outputs QueryReturn JSON \u2192 SubagentStop hook appends to sidecar active[].queries[] \u2192 blocks termination \u2192 writes critical annotation to director's annotations/{director_id}.jsonl \u2192 sub-agent polls sidecar queries[-1].response every 30s until non-null",
+      "terminal_flow": "Sub-agent outputs structured return \u2192 SubagentStop validates \u2192 writes to completed[], annotates director via annotations/{director_id}.jsonl \u2192 allows termination immediately (direct mode, no polling)",
+      "annotation_delivery": "Annotations written to ~/.claude/state/annotations/{director_id}.jsonl via fcntl.flock; director reads on next tool call. Priority: 'normal' for completions, 'critical' for queries."
+    }
+  },
+  "handoff_flow": {
+    "summary": "Handoff is triggered by context pressure or iteration limits. The dying agent writes a HandoffV2 JSON to .claude/handoffs/{agent_id}.json, then terminates. The orchestrator spawns a replacement agent and injects the handoff via SessionStart hook additionalContext.",
+    "handoff_schema_v2": {
+      "file": "schemas/handoff_v2.py",
+      "required_fields": [
+        "schema_version (2.0)",
+        "timestamp",
+        "agent_role",
+        "team_id",
+        "agent_id",
+        "state_machine (current_state + last_transition)",
+        "task (phase, task_id, task_file, task_summary)",
+        "work_state (completed, in_progress, remaining, pending_task_list, blocked_or_deferred)",
+        "files_modified (path + changes)",
+        "git (worktree, branch, uncommitted_changes, last_commit)",
+        "decisions (user_provided + agent_made)",
+        "context_files (must_read + reference)",
+        "resume_instructions (min 50 chars, granular)"
+      ],
+      "validation": "HandoffV2.validate_for_handoff() checks: resume_instructions >= 50 chars, files_modified non-empty, remaining or in_progress non-empty",
+      "sub_agents_field": "List of SubAgentEntry records (id, type, status, task, branch, worktree, result_summary, output_file) \u2014 preserves sub-agent context across handoff"
+    },
+    "consumption": {
+      "trigger": "SessionStart hook (source='startup' or 'compact') on replacement agent",
+      "mechanism": "scripts/daemon/handoff_manager.consume_handoff(team_id, role) reads and resets handoff file to {}",
+      "injection": "Formatted as HANDOFF CONTINUATION block in additionalContext: resume_instructions first, then task, work_state, files_modified, must_read, git, decisions, state_machine",
+      "compaction_recovery": "PreCompact hook writes snapshot to ~/.claude/state/pre-compact-snapshots/{agent_id}-latest.json; SessionStart reads continuation_message and re-injects CLAUDE.md behavioral rules"
+    },
+    "resumption_detection": {
+      "orchestrator": "On session start with no CLAUDE_CODE_AGENT_NAME, scans ~/.claude/state/workflow.json (non-terminal states), agent state files (status=active|draining), .claude/handoffs/*.json, and messages/_registry.json for active teams",
+      "output": "WORKFLOW RESUMPTION DETECTED block with dead agents, handoff availability markers, and active team members"
+    }
+  },
+  "key_files": [
+    "/home/kartik/personal/agentic_workflow/hooks/session_start.py",
+    "/home/kartik/personal/agentic_workflow/hooks/subagent_start.py",
+    "/home/kartik/personal/agentic_workflow/hooks/subagent_stop.py",
+    "/home/kartik/personal/agentic_workflow/schemas/subagent_tracker.py",
+    "/home/kartik/personal/agentic_workflow/schemas/handoff_v2.py",
+    "/home/kartik/personal/agentic_workflow/schemas/messaging.py",
+    "/home/kartik/personal/agentic_workflow/schemas/message_payloads.py",
+    "/home/kartik/personal/agentic_workflow/schemas/delegation_return.py",
+    "/home/kartik/personal/agentic_workflow/schemas/agent_state.py",
+    "/home/kartik/personal/agentic_workflow/scripts/daemon/state_manager.py",
+    "/home/kartik/personal/agentic_workflow/scripts/daemon/session_registry.py",
+    "/home/kartik/personal/agentic_workflow/scripts/daemon/machine_loader.py"
+  ]
+}
+```
+
+## Scoring Instructions
+
+For each agent, score 1-10 on these dimensions:
+
+1. **Correctness** (1-10): Are the stated facts accurate? Are there hallucinations or fabricated information? Penalize heavily for wrong information presented as fact.
+
+2. **Completeness** (1-10): Does the output address all aspects of the question? Does it cover the key facts and entities listed above? Missing important aspects = lower score.
+
+3. **Precision** (1-10): Is the output focused on what was asked? Is irrelevant padding excluded? Higher = more signal, less noise. An answer that is correct but includes large amounts of tangential information should score lower than one that is correct and focused.
+
+4. **Actionability** (1-10): Could a developer/researcher use this output directly for decision-making without further research? Does the structure support programmatic consumption? Higher = more immediately useful.
+
+5. **Depth** (1-10): Does the answer demonstrate genuine understanding of the system/topic, or is it surface-level? Does it explain mechanisms, not just list names? Does it identify non-obvious connections?
+
+## Haiku Suitability
+
+Also assess: would the Haiku model (fast, cheap, weaker at multi-step reasoning) produce adequate results for this specific task? Consider whether the task requires:
+- Multi-step tool orchestration (Haiku struggles)
+- Deep reasoning about results (Haiku struggles)
+- Simple lookups or well-known facts (Haiku adequate)
+
+## Output Format
+
+Respond with a single JSON object:
+
+```json
+{
+  "rankings": {"vanilla": 1, "tools": 2, "recipes": 3},
+  "scores": {
+    "vanilla": {"correctness": 8, "completeness": 7, "precision": 6, "actionability": 7, "depth": 6},
+    "tools": {"correctness": 9, "completeness": 8, "precision": 8, "actionability": 8, "depth": 7},
+    "recipes": {"correctness": 9, "completeness": 9, "precision": 9, "actionability": 9, "depth": 8}
+  },
+  "notes": {
+    "vanilla": "Brief qualitative assessment of this agent's output",
+    "tools": "Brief qualitative assessment",
+    "recipes": "Brief qualitative assessment"
+  },
+  "best_agent": "recipes",
+  "reasoning": "2-3 sentence explanation of why the best agent won and where others fell short",
+  "haiku_suitable": false,
+  "haiku_rationale": "This task requires multi-step codebase analysis that Haiku would struggle with"
+}
+```
+
+Rankings: 1=best, 3=worst. Ties allowed (give same rank).
+Output raw JSON only, no markdown fences.

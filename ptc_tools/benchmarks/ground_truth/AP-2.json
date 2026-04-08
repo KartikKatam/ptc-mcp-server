@@ -1,0 +1,22 @@
+{
+  "facts": [
+    "AsyncClient",
+    "get",
+    "post",
+    "Timeout",
+    "Transport",
+    "HTTP2",
+    "follow_redirects",
+    "connection pool",
+    "request",
+    "response"
+  ],
+  "entities": [
+    "AsyncClient",
+    "Client",
+    "Timeout",
+    "HTTPTransport",
+    "Response",
+    "httpx"
+  ]
+}

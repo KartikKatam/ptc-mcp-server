@@ -1,0 +1,765 @@
+{
+  "task_id": "PP-5",
+  "agent_outputs": {
+    "vanilla": {
+      "output": {
+        "models": [
+          {
+            "name": "SpatialVLM",
+            "org": "Google",
+            "year": 2024,
+            "approach": "Automatic 3D spatial VQA data generation framework scaling to 2B VQA examples on 10M real-world images. Trains VLM on Internet-scale 3D spatial data in metric space for quantitative distance/size reasoning.",
+            "strengths": [
+              "quantitative metric estimation (distances, size ratios)",
+              "chain-of-thought spatial reasoning",
+              "downstream robotics applications"
+            ],
+            "notes": "CVPR 2024; first Internet-scale 3D spatial reasoning dataset"
+          },
+          {
+            "name": "SpatialBot",
+            "org": "Community/Open",
+            "year": 2024,
+            "approach": "Feeds both RGB and depth images; includes SpatialQA dataset for multi-level depth-related questions. Pairs with SpatialBench for evaluation.",
+            "strengths": [
+              "depth-aware spatial reasoning",
+              "multi-level spatial QA"
+            ],
+            "notes": "arXiv 2406.13642"
+          },
+          {
+            "name": "VLM2 (Vision-Language Memory)",
+            "org": "Spatial AI & Robotics Lab",
+            "year": 2025,
+            "approach": "Constructs view-consistent 3D-aware representations via adaptive 3D position injection. Maintains representations over time with dual-memory module (sliding-window working memory + episodic memory).",
+            "strengths": [
+              "video-domain spatial reasoning",
+              "state-of-the-art among video-only models",
+              "temporal consistency"
+            ],
+            "notes": "Targets dynamic 3D understanding across frames"
+          },
+          {
+            "name": "EagleVision",
+            "org": "Research community",
+            "year": 2025,
+            "approach": "Dual-stage framework with BEV (Bird's Eye View) grounding-based chain-of-thought for spatial intelligence (SpatialCoT + coordinate alignment).",
+            "strengths": [
+              "BEV grounding",
+              "explicit coordinate alignment",
+              "structured spatial CoT"
+            ],
+            "notes": "Appears in 2025 ICCV-era research compilations"
+          },
+          {
+            "name": "Grounding DINO",
+            "org": "IDEA-Research",
+            "year": 2023,
+            "approach": "Marries DINO detector with grounded pre-training for open-set object detection via free-form text queries (category names or referring expressions).",
+            "strengths": [
+              "zero-shot open-set detection",
+              "referring expression comprehension",
+              "outperforms GLIP on RefCOCO/+/g"
+            ],
+            "notes": "ECCV 2024; remains a top specialized grounding backbone"
+          },
+          {
+            "name": "InternVL3",
+            "org": "OpenGVLab / Shanghai AI Lab",
+            "year": 2025,
+            "approach": "Scaled vision-language model with explicit grounding training on RefCOCO/+/g. Bounding box regression architecture enables precise localization.",
+            "strengths": [
+              "RefCOCO avg 86.7 (2B), 85.6% at 38B (surpasses GPT-4o and Gemini 2.0)",
+              "strong REC performance"
+            ],
+            "notes": "arXiv 2504.10479; best open-source grounding at scale"
+          },
+          {
+            "name": "Qwen2.5-VL / Qwen3-VL",
+            "org": "Alibaba Cloud / Qwen Team",
+            "year": 2025,
+            "approach": "Direct bounding box and point coordinate representation. Training amalgamates numerous grounding datasets including synthetic pointing data. Judges object positions, viewpoints, occlusions.",
+            "strengths": [
+              "2D grounding",
+              "3D grounding for embodied AI",
+              "strong semantic+spatial sensitivity"
+            ],
+            "notes": "Qwen3-VL extends to 3D grounding; direct coordinate regression"
+          },
+          {
+            "name": "Gemini 2.x / 3 Pro",
+            "org": "Google DeepMind",
+            "year": 2025,
+            "approach": "General-purpose VLM with strong spatial layout understanding. Ranked #1 on LMArena Vision leaderboard (Dec 2025) for spatial reasoning.",
+            "strengths": [
+              "chart/diagram layout reasoning",
+              "schema and flowchart spatial understanding",
+              "strong MMMU score"
+            ],
+            "notes": "ViewSpatial-Bench: Gemini-2.0-Flash only 32.56% \u2014 near random chance on perspective tasks"
+          },
+          {
+            "name": "GPT-4o / GPT-5.x",
+            "org": "OpenAI",
+            "year": 2025,
+            "approach": "General-purpose VLM. Leads MMMU at 84.2%.",
+            "strengths": [
+              "high MMMU multimodal understanding",
+              "narrative synthesis"
+            ],
+            "notes": "ViewSpatial-Bench: GPT-4o only 34.98% \u2014 near random chance on perspective-dependent spatial tasks"
+          },
+          {
+            "name": "FALCON (From Spatial to Actions)",
+            "org": "Research community",
+            "year": 2025,
+            "approach": "Injects rich 3D spatial tokens into VLA action head. Leverages spatial foundation model priors from RGB only to bridge the 2D-encoder/3D-world gap in robotics.",
+            "strengths": [
+              "robotics action grounding",
+              "geometric priors from monocular RGB",
+              "generalizable spatial tokens"
+            ],
+            "notes": "arXiv 2510.17439; specifically targets VLA spatial gap for embodied AI"
+          }
+        ],
+        "benchmarks": [
+          {
+            "name": "VSR (Visual Spatial Reasoning)",
+            "year": 2023,
+            "source": "Cambridge LTL \u2014 TACL 2023",
+            "focus": "Probing spatial understanding of VLMs on binary true/false statements about spatial relations between object pairs",
+            "results": "Human accuracy >95%; top VLMs 70\u201374% \u2014 >25% absolute gap",
+            "url": "https://github.com/cambridgeltl/visual-spatial-reasoning"
+          },
+          {
+            "name": "VSI-Bench (Visual Spatial Intelligence Benchmark)",
+            "year": 2024,
+            "source": "Emergent Mind / community",
+            "focus": "Physical spatial reasoning, relational judgment, navigation in 3D visual environments",
+            "results": "Best proprietary/fine-tuned models ~49%; most general-purpose VLMs <40%",
+            "notes": "Part of SITE's video dataset collection"
+          },
+          {
+            "name": "SpatialBench",
+            "year": 2024,
+            "source": "arXiv 2511.21471",
+            "focus": "Fine-grained 3D spatial reasoning for embodied AI; fixed test-only split for fair comparison",
+            "results": "Evaluated at multiple cognitive levels; proprietary models still show large gaps",
+            "url": "https://arxiv.org/html/2511.21471v1"
+          },
+          {
+            "name": "MINDCUBE",
+            "year": 2025,
+            "source": "MLL-Lab-NU / NeurIPS submission",
+            "focus": "Spatial mental model formation from limited viewpoints: position representation (cognitive mapping), orientation understanding (perspective-taking), dynamic simulation (mental simulation)",
+            "task_count": "17,530 questions across 2,919 images",
+            "results": "Baseline VLMs ~38.3% (near random). Chain-of-thought map generation \u2192 61.7%. With RL \u2192 76.1%",
+            "url": "https://mind-cube.github.io/"
+          },
+          {
+            "name": "ViewSpatial-Bench",
+            "year": 2025,
+            "source": "ZJU-REAL",
+            "focus": "Multi-perspective spatial localization; camera-centric vs human-centric frames of reference across ScanNet and MS-COCO scenes",
+            "task_count": "5,700+ QA pairs across 1,000+ 3D scenes",
+            "results": "Random chance baseline: 26.33%. GPT-4o: 34.98%. Gemini-2.0-Flash: 32.56% \u2014 near random for all frontier models",
+            "url": "https://arxiv.org/html/2505.21500v2"
+          },
+          {
+            "name": "CAPTURE",
+            "year": 2025,
+            "source": "ICCV 2025",
+            "focus": "Spatial reasoning via occluded object understanding; measures mean occluded and total objects",
+            "results": "Current VLMs fail on occluded spatial scenes; specific numbers not disclosed in abstracts reviewed",
+            "url": "https://openaccess.thecvf.com/content/ICCV2025/papers/Pothiraj_CAPTURE_Evaluating_Spatial_Reasoning_in_Vision_Language_Models_via_Occluded_ICCV_2025_paper.pdf"
+          },
+          {
+            "name": "SITE (Spatial Intelligence Thorough Evaluation)",
+            "year": 2025,
+            "source": "ICCV 2025",
+            "focus": "Comprehensive spatial evaluation curated from 22 image datasets and 8 video datasets (includes VSR, CV-Bench for images; VSI-Bench, VideoMME for videos)",
+            "results": "Exposes breadth of spatial failure modes across static and dynamic scenes",
+            "url": "https://openaccess.thecvf.com/content/ICCV2025/papers/Wang_SITE_towards_Spatial_Intelligence_Thorough_Evaluation_ICCV_2025_paper.pdf"
+          },
+          {
+            "name": "SIBench",
+            "year": 2025,
+            "source": "song2yu / GitHub",
+            "focus": "Aggregates ~20 spatial reasoning datasets across 23 task settings; categorizes into three cognitive levels: basic perception, spatial understanding, planning",
+            "url": "https://github.com/song2yu/SIBench-VSR"
+          },
+          {
+            "name": "GEOBench-VLM",
+            "year": 2025,
+            "source": "ICCV 2025",
+            "focus": "Geospatial tasks: 31 fine-grained tasks across 8 categories (scene/object classification, detection, segmentation, captioning, event detection, non-optical and temporal understanding)",
+            "url": "https://openaccess.thecvf.com/content/ICCV2025/papers/Danish_GEOBench-VLM_Benchmarking_Vision-Language_Models_for_Geospatial_Tasks_ICCV_2025_paper.pdf"
+          },
+          {
+            "name": "3ViewSense",
+            "year": 2026,
+            "source": "arXiv 2603.07751",
+            "focus": "Spatial and mental perspective reasoning from orthographic views; transforms implicit mental rotation to explicit geometric computation",
+            "url": "https://arxiv.org/html/2603.07751"
+          },
+          {
+            "name": "RefCOCO / RefCOCO+ / RefCOCOg",
+            "year": "2016\u20132019 (ongoing standard)",
+            "focus": "Referring expression comprehension \u2014 localize region described by natural language expression",
+            "results": "InternVL3-38B: 85.6% avg (surpasses GPT-4o, Gemini 2.0). GDINO and Qwen2.5-VL: top open-source performers. LLaVA/DeepSeek: below baseline (lack BBox regression architecture)"
+          }
+        ],
+        "failure_modes": [
+          {
+            "category": "Allocentric vs. Egocentric Confusion",
+            "description": "VLMs default to camera-egocentric spatial frames and fail when asked to adopt an entity's perspective (allocentric). Performance near random chance on ViewSpatial-Bench even for GPT-4o (34.98%) and Gemini-2.0-Flash (32.56%) vs. 26.33% random baseline.",
+            "evidence": "Qwen2.5VL-7B: removing visual input caused -14.80% on egocentric but +1.12% on allocentric \u2014 model's visual processing actively harms allocentric reasoning.",
+            "mechanism": "Bell-shaped accuracy vs. perspective angle: near-perfect at 0\u00b0 (egocentric), rapid decline as angle magnitude increases."
+          },
+          {
+            "category": "Qualitative Relation Errors (left/right, above/below, in front of/behind)",
+            "description": "Models consistently fail on simple spatial predicates. 'In front of' and 'behind' show lowest confidence; 'left'/'right' perform better but still far below human accuracy. VSR gap: humans >95%, top models 70\u201374%.",
+            "evidence": "Multiple studies (ACL 2025, Unveiling Spatial Blind Spots) document that VLMs correctly identify objects but misrepresent their arrangement.",
+            "mechanism": "Spatial relations are underrepresented in web-scale training data relative to object identity/category labels."
+          },
+          {
+            "category": "Mental Spatial Modeling (Beyond Immediate View)",
+            "description": "VLMs cannot form robust spatial mental models of unobserved space. MINDCUBE: near-random performance (38.3%) on position representation, perspective-taking, and mental simulation tasks from limited viewpoints.",
+            "mechanism": "No persistent scene representation; models reason over visible pixels only, not implicit 3D structure."
+          },
+          {
+            "category": "Systematic Coordinate Prediction Bias",
+            "description": "Models misclick approximately 50% of the time, targeting locations exactly one patch below the correct target despite high confidence. Model simultaneously maintains accurate representations of both correct and incorrect locations but systematically outputs wrong coordinates.",
+            "mechanism": "Biased late-layer feature selection \u2014 the visual representation is correct but the decoding pathway is miscalibrated.",
+            "source": "arXiv 2509.10345 \u2014 Interpreting Visual Grounding in VLMs"
+          },
+          {
+            "category": "Quantitative Distance and Size Estimation",
+            "description": "VLMs cannot reliably estimate metric quantities (distances, size ratios, depth differences). SpatialVLM was specifically built to address this gap, which was pervasive before 2024.",
+            "mechanism": "2D image encoders lack depth cues; training objectives emphasize semantic correctness over metric accuracy."
+          },
+          {
+            "category": "Occluded Object Spatial Reasoning",
+            "description": "Models fail to reason about spatial relationships involving occluded objects (CAPTURE benchmark). Cannot infer position of an object whose region is not directly visible.",
+            "mechanism": "Pure appearance-based attention cannot represent hidden spatial structure; requires scene completion or 3D prior."
+          },
+          {
+            "category": "Attention Misallocation on Spatial Queries",
+            "description": "When processing spatial relation questions, VLMs do not attend to the correct image regions. Confirmed by attention mechanism analysis (OpenReview k7vcuqLK4X).",
+            "mechanism": "Attention heads trained on visual grounding data do not generalize to relational spatial queries; models attend to salient objects rather than the relational context."
+          },
+          {
+            "category": "Predefined Category Constraints",
+            "description": "Specialized grounding systems remain constrained by predefined object categories, limiting generalization to novel objects or fine-grained spatial configurations.",
+            "mechanism": "Architectural: detection heads trained on closed-vocabulary datasets; multi-stage pipelines add computational overhead and error propagation."
+          },
+          {
+            "category": "Temporal / Dynamic Spatial Reasoning",
+            "description": "Appearance order and temporal spatial reasoning remain weak even for spatially tuned models. Route planning subtasks are comparatively stronger than temporal ordering tasks.",
+            "source": "SITE benchmark evaluation; VLM2 partially addresses via episodic memory"
+          }
+        ],
+        "papers": [
+          {
+            "title": "SpatialVLM: Endowing Vision-Language Models with Spatial Reasoning Capabilities",
+            "venue": "CVPR 2024",
+            "url": "https://arxiv.org/abs/2401.12168",
+            "key_contribution": "2B-scale 3D spatial VQA dataset from real-world images; metric-space quantitative spatial reasoning; unlocks robotics chain-of-thought downstream use"
+          },
+          {
+            "title": "SpatialBot: Precise Spatial Understanding with Vision Language Models",
+            "venue": "arXiv 2024",
+            "url": "https://arxiv.org/abs/2406.13642",
+            "key_contribution": "RGB+depth dual input; SpatialQA dataset; SpatialBench evaluation suite"
+          },
+          {
+            "title": "From Spatial to Actions: Grounding Vision-Language-Action Model in Spatial Foundation Priors (FALCON)",
+            "venue": "arXiv 2025",
+            "url": "https://arxiv.org/abs/2510.17439",
+            "key_contribution": "Bridges 2D VLA encoder gap with 3D spatial token injection from monocular RGB; embodied AI focus"
+          },
+          {
+            "title": "CAPTURE: Evaluating Spatial Reasoning in Vision Language Models via Occluded Objects",
+            "venue": "ICCV 2025",
+            "url": "https://openaccess.thecvf.com/content/ICCV2025/papers/Pothiraj_CAPTURE_Evaluating_Spatial_Reasoning_in_Vision_Language_Models_via_Occluded_ICCV_2025_paper.pdf",
+            "key_contribution": "Occlusion-aware spatial benchmark exposing VLM failure on hidden-object spatial reasoning"
+          },
+          {
+            "title": "SITE: towards Spatial Intelligence Thorough Evaluation",
+            "venue": "ICCV 2025",
+            "url": "https://openaccess.thecvf.com/content/ICCV2025/papers/Wang_SITE_towards_Spatial_Intelligence_Thorough_Evaluation_ICCV_2025_paper.pdf",
+            "key_contribution": "Unified benchmark from 22 image + 8 video datasets covering full spatial reasoning spectrum"
+          },
+          {
+            "title": "Spatial Mental Modeling from Limited Views (MindCube)",
+            "venue": "NeurIPS 2025 (under review)",
+            "url": "https://mind-cube.github.io/",
+            "key_contribution": "17,530-question benchmark for spatial mental models; map-generation CoT lifts accuracy 38.3%\u219261.7%; RL reaches 76.1%"
+          },
+          {
+            "title": "ViewSpatial-Bench: Evaluating Multi-perspective Spatial Localization in Vision-Language Models",
+            "venue": "arXiv 2025",
+            "url": "https://arxiv.org/html/2505.21500v2",
+            "key_contribution": "5,700+ QA pairs; reveals frontier models (GPT-4o 34.98%, Gemini 32.56%) near random chance (26.33%) on perspective-dependent spatial tasks"
+          },
+          {
+            "title": "Towards Understanding Visual Grounding in Vision-Language Models",
+            "venue": "arXiv 2025",
+            "url": "https://arxiv.org/pdf/2509.10345",
+            "key_contribution": "Discovers systematic one-patch-below bias in coordinate prediction; traces failure to late-layer biased feature selection"
+          },
+          {
+            "title": "Beyond Semantics: Rediscovering Spatial Awareness in Vision-Language Models",
+            "venue": "arXiv 2025",
+            "url": "https://arxiv.org/html/2503.17349",
+            "key_contribution": "Analysis of spatial awareness degradation in CLIP-based encoders; proposes spatial awareness re-injection"
+          },
+          {
+            "title": "Allocentric Perceiver: Disentangling Allocentric Reasoning from Egocentric Visual Priors via Frame Instantiation",
+            "venue": "arXiv 2026",
+            "url": "https://arxiv.org/html/2602.05789v1",
+            "key_contribution": "Geometric frame instantiation to decouple allocentric from egocentric reasoning; addresses core perspective-taking failure"
+          },
+          {
+            "title": "Perspective-Aware Reasoning in Vision-Language Models",
+            "venue": "Preprint 2025",
+            "url": "https://apc-vlm.github.io/static/Perspective_Aware_Reasoning_Preprint.pdf",
+            "key_contribution": "Studies VLM perspective-taking limitations; proposes perspective-conditioning approaches"
+          },
+          {
+            "title": "Why Is Spatial Reasoning Hard for VLMs? An Attention Mechanism Perspective",
+            "venue": "OpenReview 2025",
+            "url": "https://openreview.net/forum?id=k7vcuqLK4X",
+            "key_contribution": "Attention-level diagnosis: VLMs attend to salient objects rather than relational spatial context when processing spatial queries"
+          },
+          {
+            "title": "Enhancing Spatial Reasoning in Vision-Language Models via Chain-of-Thought Annotation and RL",
+            "venue": "ACL 2025",
+            "url": "https://aclanthology.org/2025.acl-long.387.pdf",
+            "key_contribution": "Structured CoT annotation + RL training loop to improve spatial reasoning; demonstrates generalizable gains"
+          },
+          {
+            "title": "Referring Expressions as a Lens into Spatial Language Grounding in VLMs",
+            "venue": "arXiv 2025",
+            "url": "https://arxiv.org/html/2511.06146",
+            "key_contribution": "Investigates how VLMs use referring expressions for spatial grounding; identifies spatial complexity as key challenge for LLaVA/DeepSeek class models"
+          },
+          {
+            "title": "Unveiling Spatial Blind Spots in Vision-Language Models",
+            "venue": "ACL 2025",
+            "url": "https://aclanthology.org/2025.acl-long.568.pdf",
+            "key_contribution": "Systematic characterization of relational spatial blind spots; low-confidence handling of 'in front of'/'behind' vs. 'left'/'right'"
+          },
+          {
+            "title": "3ViewSense: Spatial and Mental Perspective Reasoning from Orthographic Views",
+            "venue": "arXiv 2026",
+            "url": "https://arxiv.org/html/2603.07751",
+            "key_contribution": "Reformulates spatial perspective as explicit geometric computation from orthographic projections, bypassing implicit mental rotation failure mode"
+          },
+          {
+            "title": "Grounding DINO: Marrying DINO with Grounded Pre-Training for Open-Set Object Detection",
+            "venue": "ECCV 2024",
+            "url": "https://arxiv.org/pdf/2303.05499",
+            "key_contribution": "State-of-the-art open-set grounding backbone; outperforms GLIP on RefCOCO/+/g; widely used as grounding component in downstream VLMs"
+          },
+          {
+            "title": "Towards Visual Grounding: A Survey",
+            "venue": "TPAMI 2025",
+            "url": "https://github.com/linhuixiao/Awesome-Visual-Grounding",
+            "key_contribution": "Comprehensive survey covering REC and phrase grounding; recent advances: LoRA-based conditional adaptation, end-to-end coordinate regression transformers, diffusion-based iterative refinement"
+          },
+          {
+            "title": "InternVL3: Exploring Advanced Training and Test-Time Scaling",
+            "venue": "arXiv 2025",
+            "url": "https://arxiv.org/pdf/2504.10479",
+            "key_contribution": "InternVL3-38B achieves 85.6% on RefCOCO avg, surpassing GPT-4o and Gemini 2.0; strong open-source grounding baseline"
+          },
+          {
+            "title": "MindJourney: Test-Time Scaling with World Models for Spatial Reasoning",
+            "venue": "arXiv 2025",
+            "url": "https://arxiv.org/html/2507.12508",
+            "key_contribution": "Test-time scaling via world model rollouts to improve spatial reasoning without additional training"
+          }
+        ]
+      },
+      "total_tokens": 11695,
+      "tool_uses": 12,
+      "duration_ms": 167091,
+      "error": null
+    },
+    "tools": {
+      "output": {
+        "models": [
+          {
+            "name": "GPT-4V / GPT-4o",
+            "type": "Closed-source MLLM",
+            "spatial_approach": "Large-scale pretraining with vision encoder; spatial reasoning via chain-of-thought prompting. Set-of-Mark (SoM) prompting significantly boosts spatial grounding by overlaying region marks on images.",
+            "grounding_capability": "Strong 2D referring expression comprehension and object localization via SoM; limited native 3D spatial reasoning",
+            "notes": "Evaluated in MULTIMODAL REASONING BENCHMARKS AND LIMITATIONS (2025) alongside Gemini Pro Vision and Claude-3; consistently outperforms open models on spatial benchmarks but still far below human performance"
+          },
+          {
+            "name": "Gemini Pro Vision / Gemini 1.5",
+            "type": "Closed-source MLLM",
+            "spatial_approach": "Multimodal pretraining with long-context; tested extensively on spatial QA tasks",
+            "grounding_capability": "Competitive 2D spatial understanding; weak on metric 3D distance/size estimation",
+            "notes": "Co-evaluated in multiple spatial benchmarks; strong on language-bias-exploitable tasks, weaker on view-invariant spatial relations"
+          },
+          {
+            "name": "LLaVA / LLaVA-1.5 / LLaVA-NeXT",
+            "type": "Open-source MLLM",
+            "spatial_approach": "CLIP vision encoder + LLM decoder with instruction tuning; no explicit spatial auxiliary supervision",
+            "grounding_capability": "Moderate 2D spatial relationship understanding; poor metric depth and 3D reasoning",
+            "notes": "Common baseline in VSR, SpatialEval, SpatialMQA benchmarks"
+          },
+          {
+            "name": "Cambrian-1",
+            "type": "Open-source, vision-centric MLLM",
+            "spatial_approach": "Aggregates multiple visual encoders (CLIP, DINOv2, OpenCLIP, ConvNeXt) via Spatial Vision Aggregator (SVA) to preserve high-res spatial features; introduced Cambrian-7M instruction dataset",
+            "grounding_capability": "State-of-the-art open model on spatial benchmarks at time of release (2024); outperforms prior open models on CV-Bench, MMVP",
+            "notes": "Vision-centric design explicitly motivated by spatial grounding failures in CLIP-only pipelines"
+          },
+          {
+            "name": "N3D-VLM",
+            "type": "Research model \u2014 3D-native VLM",
+            "spatial_approach": "Native 3D object perception integrated with 3D-aware visual reasoning; takes RGB/RGB-D input, produces 3D grounding + spatial Q&A via unified framework",
+            "grounding_capability": "Precise 3D bounding box prediction + interpretable spatial relationship reasoning; significant improvement over 2D-only models on 3D QA",
+            "notes": "2025; directly addresses gap that 2D image models lack intrinsic depth cues for 3D spatial comprehension"
+          },
+          {
+            "name": "MM-Spatial (Apple, 2025)",
+            "type": "Research model \u2014 fine-tuned MLLM",
+            "spatial_approach": "SFT on Cubify Anything VQA (CA-VQA) dataset derived from large-scale 3D scene scans; tasks cover spatial relationship prediction, metric size/distance estimation, 3D grounding",
+            "grounding_capability": "Strong indoor 3D spatial QA; metric estimation notably improved over base MLLMs",
+            "notes": "Introduces CA-VQA as both training data and evaluation benchmark; highlights that 2D-only training is the bottleneck"
+          },
+          {
+            "name": "Spatial-ViLT",
+            "type": "Research model \u2014 multi-task spatial VLM",
+            "spatial_approach": "Adds depth maps, 3D coordinates, and edge maps as auxiliary spatial features through multi-task learning; full and masked variants (SpatialViLT, MaskedSpatialViLT)",
+            "grounding_capability": "Improved spatial reasoning on 3D and complex object configurations relative to vanilla VLMs",
+            "notes": "2025; demonstrates that explicit spatial feature injection improves over end-to-end RGB-only training"
+          },
+          {
+            "name": "Grounded SAM / DINO-X",
+            "type": "Open-vocabulary detection + segmentation",
+            "spatial_approach": "Grounding DINO for open-vocab detection combined with SAM for segmentation; enables zero-shot spatial grounding via text queries",
+            "grounding_capability": "Strong 2D referring segmentation and localization; not designed for relational spatial reasoning",
+            "notes": "Often used as a spatial grounding backbone in downstream VLM pipelines"
+          },
+          {
+            "name": "Reinforcing Spatial Reasoning VLM (2025)",
+            "type": "Research model \u2014 reasoning-augmented VLM",
+            "spatial_approach": "Interwoven thinking + visual drawing: model sketches spatial diagrams as intermediate reasoning steps; addresses text-centric reasoning bottleneck",
+            "grounding_capability": "Improved multi-step spatial reasoning by externalizing geometric intermediate states",
+            "notes": "Approach mirrors chain-of-thought but adds a visual scratchpad for spatial transformations"
+          }
+        ],
+        "benchmarks": [
+          {
+            "name": "VSR (Visual Spatial Reasoning)",
+            "year": 2022,
+            "focus": "Binary spatial relation classification between object pairs in real images (left/right, above/below, in front/behind, etc.)",
+            "scale": "~7K image-text pairs, 65 spatial relation types",
+            "key_finding": "Even large VLMs struggle far below human accuracy (~80%) on directional and topological relations",
+            "source": "Expanded in 'Expand VSR Benchmark for VLLM to Expertize in Spatial Rules' (2024)"
+          },
+          {
+            "name": "SpatialEval",
+            "year": 2024,
+            "focus": "Diverse spatial tasks: relationship understanding, navigation, counting; tests both LLMs (text only) and VLMs",
+            "scale": "Multi-task benchmark with templated and free-form questions",
+            "key_finding": "VLMs underperform humans significantly; text-only spatial questions often answered correctly via priors without image grounding (language bias)",
+            "source": "Is A Picture Worth A Thousand Words? Delving Into Spatial Reasoning for Vision Language Models (2024)"
+          },
+          {
+            "name": "SpatialMQA",
+            "year": 2025,
+            "focus": "Human-annotated spatial relation reasoning on COCO2017 images; designed to eliminate language bias by ensuring images are necessary for correct answers; includes perspective substitutions",
+            "scale": "Human-annotated, multi-choice QA",
+            "key_finding": "MLLMs perform poorly when bounding-box shortcuts and prior-knowledge shortcuts are removed",
+            "source": "Can Multimodal Large Language Models Understand Spatial Relations? (2025)"
+          },
+          {
+            "name": "Spatial-DISE",
+            "year": 2025,
+            "focus": "Cognitively grounded taxonomy: 4 quadrants \u2014 Intrinsic-Static, Intrinsic-Dynamic, Extrinsic-Static, Extrinsic-Dynamic spatial reasoning",
+            "scale": "Unified benchmark covering view-dependent and object-centric spatial relations",
+            "key_finding": "Intrinsic-dynamic spatial reasoning (reasoning about object orientation changes) is the hardest category for current VLMs",
+            "source": "Spatial-DISE: A Unified Benchmark for Evaluating Spatial Reasoning in Vision-Language Models (2025)"
+          },
+          {
+            "name": "MM-Spatial / CA-VQA (Cubify Anything VQA)",
+            "year": 2025,
+            "focus": "Indoor 3D scenes: spatial relationship prediction, metric size estimation, metric distance estimation, 3D grounding",
+            "scale": "Large-scale, high-quality 3D scene annotations from Apple's Cubify Anything dataset",
+            "key_finding": "MLLMs excel at 2D understanding but are severely limited at 3D metric reasoning even after fine-tuning",
+            "source": "MM-Spatial: Exploring 3D Spatial Understanding in Multimodal LLMs (2025)"
+          },
+          {
+            "name": "iVISPAR",
+            "year": 2025,
+            "focus": "Interactive multi-step spatial reasoning as sliding-tile puzzle agent; tests planning, spatial awareness, and sequential reasoning across 3D, 2D, and text modalities",
+            "scale": "Broad suite of VLMs evaluated as interactive agents",
+            "key_finding": "VLMs struggle with multi-step spatial planning even when individual step reasoning is feasible; 3D visual input often does not help over 2D",
+            "source": "iVISPAR - An Interactive Visual-Spatial Reasoning Benchmark for VLMs (2025)"
+          },
+          {
+            "name": "Open3DVQA",
+            "year": 2025,
+            "focus": "Embodied spatial concept reasoning in open 3D spaces; goes beyond indoor scenes",
+            "scale": "Comprehensive outdoor and open-space 3D scenes",
+            "key_finding": "Open-space 3D reasoning exposes large gaps in VLMs trained primarily on indoor data",
+            "source": "Open3DVQA: A Benchmark for Comprehensive Spatial Reasoning with Multimodal LLM in Open Space (2025)"
+          },
+          {
+            "name": "FlipSet (Egocentric Bias Benchmark)",
+            "year": 2026,
+            "focus": "Level-2 visual perspective taking: inferring how scenes appear from another agent's rotated viewpoint; 2D character string rotation task",
+            "scale": "103 VLMs evaluated",
+            "key_finding": "Systematic egocentric bias: 75%+ of errors reproduce camera viewpoint; most VLMs perform below chance",
+            "source": "Egocentric Bias in Vision-Language Models (2026)"
+          },
+          {
+            "name": "CV-Bench / MMVP / MMBench",
+            "year": "2023-2024",
+            "focus": "General multimodal capability benchmarks including spatial subtasks (counting, depth ordering, spatial Q&A)",
+            "scale": "Thousands of VQA items across diverse tasks",
+            "key_finding": "Spatial sub-tasks are systematically among the lowest-scoring categories for all open models",
+            "source": "Cambrian-1 (2024) uses CV-Bench as primary spatial evaluation"
+          },
+          {
+            "name": "Expanded VSR / Spatial Rules",
+            "year": 2024,
+            "focus": "Extended VSR dataset with more spatial relation types and harder negative examples; also includes training split for fine-tuning VLLMs",
+            "scale": "Larger than original VSR; targeted at positional reasoning specifically",
+            "key_finding": "Existing benchmarks undercount failures; fine-tuning on targeted spatial data yields gains but does not close the gap to human performance",
+            "source": "Expand VSR Benchmark for VLLM to Expertize in Spatial Rules (2024)"
+          }
+        ],
+        "failure_modes": [
+          {
+            "category": "Language / Prior Bias",
+            "description": "VLMs answer spatial questions using statistical language priors (e.g., 'the cat is on the mat') without genuinely grounding in the image. SpatialEval and SpatialMQA both document this: models score well on questions answerable from text priors alone, fail when image grounding is required.",
+            "severity": "High \u2014 contaminates benchmark scores, masks true spatial understanding"
+          },
+          {
+            "category": "Egocentric Perspective Bias",
+            "description": "VLMs systematically adopt the camera/model viewpoint rather than simulating another agent's perspective. FlipSet (2026) shows 75%+ of errors reproduce camera viewpoint across 103 VLMs; performance falls below chance on perspective-taking tasks.",
+            "severity": "High \u2014 fundamental failure in allocentric vs. egocentric reasoning"
+          },
+          {
+            "category": "3D / Metric Reasoning Failure",
+            "description": "Models trained on 2D images cannot intrinsically estimate depth, metric distances, or object sizes in 3D. MM-Spatial and N3D-VLM both identify this: MLLMs excel at 2D spatial labels but fail at metric estimation (e.g., 'how far is the chair from the table in meters?').",
+            "severity": "High \u2014 critical for robotics, AR, navigation applications"
+          },
+          {
+            "category": "Dynamic / Orientation Reasoning",
+            "description": "Intrinsic-dynamic spatial tasks (reasoning about object poses after rotation/transformation) are the hardest category in Spatial-DISE. Models trained on static scene datasets generalize poorly to orientation-change queries.",
+            "severity": "Medium-High \u2014 affects manipulation and embodied reasoning"
+          },
+          {
+            "category": "Multi-Step Spatial Planning",
+            "description": "iVISPAR demonstrates VLMs fail at sequential spatial reasoning even when single-step reasoning is feasible. Planning over multiple spatial transformations (e.g., navigating a tile puzzle) is disproportionately hard.",
+            "severity": "High \u2014 blocks agentic and navigation tasks"
+          },
+          {
+            "category": "Fine-Grained Spatial Distinctions",
+            "description": "Models conflate coarse categorical relations (left/right) with fine-grained configurations, especially when multiple objects are present. VSR benchmark: accuracy degrades sharply with scene complexity and with near-miss spatial relations (e.g., 'just left of' vs. 'far left of').",
+            "severity": "Medium \u2014 limits precise instruction following"
+          },
+          {
+            "category": "Spatial Reasoning Without Explicit Grounding Supervision",
+            "description": "Text-only reasoning (chain-of-thought) on spatial tasks fails because models cannot externalize geometric intermediate states. Reinforcing Spatial Reasoning (2025) shows adding a visual scratchpad (drawing intermediate diagrams) is necessary for reliable multi-step spatial inference.",
+            "severity": "Medium \u2014 architectural limitation of pure text CoT for geometry"
+          },
+          {
+            "category": "Open-Space / Out-of-Distribution Generalization",
+            "description": "VLMs fine-tuned on indoor 3D scenes (ScanNet, etc.) fail on open outdoor spaces. Open3DVQA (2025) demonstrates that spatial concept generalization across scene types is poor.",
+            "severity": "Medium \u2014 limits deployment outside lab/indoor settings"
+          },
+          {
+            "category": "Data Imbalance and Distribution Shift in Fine-Tuning",
+            "description": "RLS3 (2025) shows VLM fine-tuning for spatial grounding is heavily sensitive to dataset quality and balance. Insufficient or imbalanced spatial training data causes systematic under-performance on underrepresented relation types.",
+            "severity": "Medium \u2014 practical fine-tuning challenge"
+          },
+          {
+            "category": "Occlusion and Partial Visibility",
+            "description": "'Beyond the Visible: Benchmarking Occlusion Perception in MLLMs' (2025) shows models fail to infer occluded object spatial relationships, relying on visible-region heuristics rather than geometric inference.",
+            "severity": "Medium \u2014 affects real-world cluttered scenes"
+          }
+        ],
+        "papers": [
+          {
+            "title": "How Far are VLMs from Visual Spatial Intelligence? A Benchmark-Driven Perspective",
+            "year": 2025,
+            "contribution": "Systematic survey of VLM spatial reasoning capability; identifies gap between current model performance and human-level visual spatial reasoning (VSR); provides benchmark-driven analysis across multiple VSR dimensions",
+            "relevance": "Primary survey paper \u2014 broad coverage of VSR landscape"
+          },
+          {
+            "title": "Is A Picture Worth A Thousand Words? Delving Into Spatial Reasoning for Vision Language Models",
+            "year": 2024,
+            "contribution": "Introduces SpatialEval benchmark covering relationship understanding, navigation, counting; comprehensive evaluation of LLMs vs VLMs; identifies language bias as a major confounder",
+            "relevance": "Foundational benchmark + analysis paper for spatial reasoning in VLMs"
+          },
+          {
+            "title": "Can Multimodal Large Language Models Understand Spatial Relations?",
+            "year": 2025,
+            "contribution": "Introduces SpatialMQA (human-annotated COCO-based); specifically designed to remove bounding-box shortcuts and language priors; evaluates perspective substitutions",
+            "relevance": "Rigorous benchmark design; exposes language-bias failure mode"
+          },
+          {
+            "title": "Spatial-DISE: A Unified Benchmark for Evaluating Spatial Reasoning in Vision-Language Models",
+            "year": 2025,
+            "contribution": "Cognitive taxonomy of spatial reasoning into 4 quadrants (intrinsic/extrinsic x static/dynamic); most comprehensive taxonomic benchmark to date",
+            "relevance": "Identifies dynamic orientation reasoning as hardest failure category"
+          },
+          {
+            "title": "MM-Spatial: Exploring 3D Spatial Understanding in Multimodal LLMs",
+            "year": 2025,
+            "contribution": "Apple Research; introduces CA-VQA dataset from 3D scene scans; SFT model for metric distance/size estimation and 3D grounding in indoor scenes",
+            "relevance": "Key paper on 3D spatial grounding; shows 2D training is the primary bottleneck"
+          },
+          {
+            "title": "N3D-VLM: Native 3D Grounding Enables Accurate Spatial Reasoning in Vision-Language Models",
+            "year": 2025,
+            "contribution": "Unified RGB/RGB-D framework for native 3D object perception + spatial QA; provides 3D bounding box predictions with interpretable reasoning",
+            "relevance": "Architecture-level solution to 3D spatial grounding gap"
+          },
+          {
+            "title": "Cambrian-1: A Fully Open, Vision-Centric Exploration of Multimodal LLMs",
+            "year": 2024,
+            "contribution": "Spatial Vision Aggregator (SVA) aggregates multiple visual encoders to preserve spatial features; Cambrian-7M dataset; SOTA open model on CV-Bench and MMVP at release",
+            "relevance": "Demonstrates multi-encoder approach improves spatial grounding over CLIP-only"
+          },
+          {
+            "title": "iVISPAR - An Interactive Visual-Spatial Reasoning Benchmark for VLMs",
+            "year": 2025,
+            "contribution": "Sliding-tile puzzle benchmark for sequential spatial planning; tests VLMs as agents across 3D/2D/text modalities; identifies multi-step planning as critical failure",
+            "relevance": "Highlights agentic/planning dimension of spatial reasoning failures"
+          },
+          {
+            "title": "Set-of-Mark Prompting Unleashes Extraordinary Visual Grounding in GPT-4V",
+            "year": 2023,
+            "contribution": "Prompting technique: overlay numbered/lettered region marks on images to enable GPT-4V to refer to and reason about specific image regions; significant improvement on visual grounding tasks",
+            "relevance": "Key prompting innovation; widely adopted for VLM spatial grounding"
+          },
+          {
+            "title": "Reinforcing Spatial Reasoning in Vision-Language Models with Interwoven Thinking and Visual Drawing",
+            "year": 2025,
+            "contribution": "Adds visual scratchpad (drawing intermediate spatial diagrams) to VLM reasoning; shows that pure text chain-of-thought is insufficient for geometric/spatial inference",
+            "relevance": "Architectural insight: spatial reasoning needs visual intermediate representations"
+          },
+          {
+            "title": "Egocentric Bias in Vision-Language Models",
+            "year": 2026,
+            "contribution": "Introduces FlipSet benchmark for Level-2 visual perspective taking; evaluates 103 VLMs; documents systematic below-chance egocentric bias in perspective simulation",
+            "relevance": "Strongest evidence for egocentric bias as a fundamental VLM spatial failure"
+          },
+          {
+            "title": "Spatial-ViLT: Enhancing Visual Spatial Reasoning through Multi-Task Learning",
+            "year": 2025,
+            "contribution": "Integrates depth maps, 3D coordinates, edge maps via multi-task learning; MaskedSpatialViLT variant; enriches multimodal embeddings with explicit spatial signals",
+            "relevance": "Supervised spatial feature injection approach"
+          },
+          {
+            "title": "RLS3: RL-Based Synthetic Sample Selection to Enhance Spatial Reasoning in VLMs for Indoor Autonomous Perception",
+            "year": 2025,
+            "contribution": "RL-based approach to select high-quality synthetic training samples for spatial grounding fine-tuning; addresses data imbalance in spatial instruction tuning",
+            "relevance": "Practical fine-tuning methodology for spatial VLMs"
+          },
+          {
+            "title": "MULTIMODAL REASONING IN VISION-LANGUAGE MODELS: BENCHMARKS AND LIMITATIONS",
+            "year": 2025,
+            "contribution": "Comprehensive evaluation of GPT-4V, Gemini Pro Vision, Claude-3 across spatial, temporal, causal, and compositional reasoning; introduces novel evaluation framework",
+            "relevance": "Cross-model comparison identifying spatial reasoning as consistently weakest dimension"
+          },
+          {
+            "title": "Expand VSR Benchmark for VLLM to Expertize in Spatial Rules",
+            "year": 2024,
+            "contribution": "Extends VSR to more relation types and harder negatives; adds training split for VLLM fine-tuning; diagnoses failure cases in positional reasoning",
+            "relevance": "Benchmark expansion + training resource for spatial relation understanding"
+          },
+          {
+            "title": "Open3DVQA: A Benchmark for Comprehensive Spatial Reasoning with Multimodal LLM in Open Space",
+            "year": 2025,
+            "contribution": "First benchmark targeting open-space 3D spatial reasoning beyond indoor scenes; highlights generalization gap",
+            "relevance": "Tests distribution shift in spatial reasoning from indoor to open outdoor settings"
+          },
+          {
+            "title": "Imagine in Space: Exploring the Frontier of Spatial Intelligence and Reasoning Efficiency in Vision Language Models",
+            "year": 2025,
+            "contribution": "Surveys spatial intelligence dimensions in VLMs; focuses on reasoning efficiency vs. accuracy tradeoffs",
+            "relevance": "Efficiency dimension of spatial reasoning \u2014 token cost vs. accuracy tradeoffs"
+          }
+        ]
+      },
+      "total_tokens": 18684,
+      "tool_uses": 32,
+      "duration_ms": 748022,
+      "error": null
+    },
+    "recipes": {
+      "output": null,
+      "total_tokens": 14766,
+      "tool_uses": 32,
+      "duration_ms": 701398,
+      "error": "Failed to extract JSON"
+    }
+  },
+  "judge_verdict": {
+    "best_agent": "vanilla",
+    "reasoning": "VANILLA produced the most detailed, numerically grounded, and mechanistically deep survey with specific benchmark scores, paper venues, and failure mode explanations referencing primary sources. TOOLS was competitive with good structure and severity labels but lacked the granular numbers and cutting-edge 2025-2026 sources. RECIPES failed entirely, returning an empty object with no useful content.",
+    "rankings": {
+      "vanilla": 1,
+      "tools": 2,
+      "recipes": 3
+    },
+    "scores": {
+      "vanilla": {
+        "correctness": 8,
+        "completeness": 9,
+        "precision": 7,
+        "actionability": 8,
+        "depth": 9
+      },
+      "tools": {
+        "correctness": 8,
+        "completeness": 8,
+        "precision": 8,
+        "actionability": 8,
+        "depth": 8
+      },
+      "recipes": {
+        "correctness": 2,
+        "completeness": 1,
+        "precision": 1,
+        "actionability": 1,
+        "depth": 1
+      }
+    },
+    "notes": {
+      "vanilla": "Richest and most current output. Covers CVPR/ICCV 2024-2026 papers with precise benchmark numbers, specific failure mode mechanisms (e.g., ViewSpatial-Bench near-random scores, coordinate prediction bias, attention misallocation), and ground-truth entities (GroundingDINO, GPT-4V, Qwen). Slight precision penalty for including some tangential robotics/embodied AI material (FALCON, VLM2) that is adjacent rather than core to VLM spatial grounding. Depth is the highest of the three agents.",
+      "tools": "Solid, well-structured output covering core models (LLaVA, GPT-4V, Cambrian-1, Grounded SAM), relevant benchmarks (VSR, SpatialEval, SpatialMQA, iVISPAR, FlipSet), and clearly categorized failure modes with severity ratings. Covers ground-truth entities including CLIP-family models via Cambrian discussion. Slightly less current and granular than VANILLA on specific numbers, but broader in benchmark taxonomy. Good actionability due to severity labels and structured schema.",
+      "recipes": "Empty output ({}). No data produced. Cannot be scored on content dimensions."
+    },
+    "haiku_suitable": false,
+    "haiku_rationale": "This task requires multi-step web research synthesis, identifying current benchmark results across dozens of papers, and structuring nuanced failure mode analysis with mechanistic explanations \u2014 all areas where Haiku struggles relative to more capable models.",
+    "usage": {
+      "vanilla": {
+        "tokens": 11695,
+        "duration_ms": 167091,
+        "tool_uses": 12
+      },
+      "tools": {
+        "tokens": 18684,
+        "duration_ms": 748022,
+        "tool_uses": 32
+      },
+      "recipes": {
+        "tokens": 14766,
+        "duration_ms": 701398,
+        "tool_uses": 32
+      }
+    }
+  }
+}

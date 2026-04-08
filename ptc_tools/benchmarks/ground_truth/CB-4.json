@@ -1,0 +1,22 @@
+{
+  "facts": [
+    "middleware",
+    "dependency injection",
+    "Depends",
+    "Request",
+    "Response",
+    "ASGI",
+    "Starlette",
+    "lifespan",
+    "call_next",
+    "yield dependency"
+  ],
+  "entities": [
+    "Depends",
+    "APIRouter",
+    "FastAPI",
+    "Request",
+    "Response",
+    "Middleware"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "facts": [
+    "import breakage",
+    "schema references",
+    "agents",
+    "skills",
+    "Pydantic models",
+    "validation",
+    "hooks",
+    "cross-module dependency",
+    "rename",
+    "refactor"
+  ],
+  "entities": [
+    "schemas",
+    "annotation.py",
+    "subagent_tracker.py",
+    "hooks",
+    "validators.py",
+    "state-machines"
+  ]
+}

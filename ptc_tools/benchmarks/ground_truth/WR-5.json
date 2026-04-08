@@ -1,0 +1,21 @@
+{
+  "facts": [
+    "model_validator",
+    "field_validator",
+    "ConfigDict",
+    "model_dump",
+    "BaseSettings",
+    "migration",
+    "V1 compatibility",
+    "json_schema",
+    "computed_field"
+  ],
+  "entities": [
+    "model_validator",
+    "field_validator",
+    "ConfigDict",
+    "model_dump",
+    "BaseSettings",
+    "BaseModel"
+  ]
+}

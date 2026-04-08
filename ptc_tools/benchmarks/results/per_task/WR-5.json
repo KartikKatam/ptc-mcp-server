@@ -1,0 +1,920 @@
+{
+  "task_id": "WR-5",
+  "agent_outputs": {
+    "vanilla": {
+      "output": {
+        "breaking_changes": {
+          "field_validator": [
+            {
+              "id": "fv-01",
+              "title": "@validator removed, replaced by @field_validator",
+              "description": "@validator is deprecated and removed in V2. The new @field_validator requires explicit @classmethod decorator and uses a ValidationInfo parameter instead of field/config keyword arguments.",
+              "severity": "breaking"
+            },
+            {
+              "id": "fv-02",
+              "title": "each_item parameter removed",
+              "description": "The each_item=True keyword argument on @validator no longer exists. Per-item validation must be expressed via Annotated type annotations on the collection's inner type.",
+              "severity": "breaking"
+            },
+            {
+              "id": "fv-03",
+              "title": "field and config kwargs removed from validator signature",
+              "description": "V1 validators could receive field (FieldInfo) and config (model Config class) as keyword arguments. These are removed. Access field name via info.field_name, config via info.config, and sibling field values via info.data.",
+              "severity": "breaking"
+            },
+            {
+              "id": "fv-04",
+              "title": "always=True replaced by validate_default on Field",
+              "description": "The always=True decorator argument is deprecated. Use validate_default=True inside Field(...) instead.",
+              "severity": "breaking"
+            },
+            {
+              "id": "fv-05",
+              "title": "pre=True replaced by mode='before'",
+              "description": "The pre=True argument on @validator is replaced by mode='before' on @field_validator. Default mode is 'after'.",
+              "severity": "breaking"
+            },
+            {
+              "id": "fv-06",
+              "title": "TypeError no longer wrapped as ValidationError",
+              "description": "In V1, TypeError raised inside a validator was automatically converted to a ValidationError. In V2, TypeError propagates as-is. Only ValueError and AssertionError are wrapped.",
+              "severity": "breaking"
+            }
+          ],
+          "model_validator": [
+            {
+              "id": "mv-01",
+              "title": "@root_validator removed, replaced by @model_validator",
+              "description": "@root_validator is deprecated. The replacement @model_validator requires an explicit mode argument: 'before', 'after', or 'wrap'. mode='after' receives the model instance (Self), not a dict of values.",
+              "severity": "breaking"
+            },
+            {
+              "id": "mv-02",
+              "title": "mode='after' receives model instance, not values dict",
+              "description": "V1 root_validator always received a dict of field values. V2 model_validator with mode='after' receives the fully-constructed model instance (Self). Mutate via self.field = value, then return self.",
+              "severity": "breaking"
+            },
+            {
+              "id": "mv-03",
+              "title": "skip_on_failure removed",
+              "description": "V1 @root_validator(skip_on_failure=False) allowed validators to run even when field validation had errors. This parameter does not exist in V2. mode='before' is the closest equivalent for pre-field-validation logic.",
+              "severity": "breaking"
+            },
+            {
+              "id": "mv-04",
+              "title": "@classmethod required on mode='before' and mode='wrap'",
+              "description": "model_validator(mode='before') and model_validator(mode='wrap') must be decorated with @classmethod. mode='after' does NOT use @classmethod \u2014 it is a regular instance method.",
+              "severity": "breaking"
+            }
+          ],
+          "configdict": [
+            {
+              "id": "cd-01",
+              "title": "Inner Config class replaced by model_config = ConfigDict(...)",
+              "description": "The nested class Config pattern is deprecated. Replace with a class-level attribute model_config assigned to a ConfigDict instance.",
+              "severity": "breaking"
+            },
+            {
+              "id": "cd-02",
+              "title": "Multiple config keys renamed",
+              "description": "Many Config keys were renamed. Using old names silently has no effect in V2 (they are unknown keys and ignored unless extra='forbid').",
+              "severity": "breaking",
+              "renamed_keys": {
+                "orm_mode": "from_attributes",
+                "allow_mutation": "frozen (inverted: allow_mutation=False becomes frozen=True)",
+                "allow_population_by_field_name": "populate_by_name",
+                "anystr_lower": "str_to_lower",
+                "anystr_strip_whitespace": "str_strip_whitespace",
+                "max_anystr_length": "str_max_length",
+                "min_anystr_length": "str_min_length",
+                "schema_extra": "json_schema_extra",
+                "validate_all": "validate_default",
+                "keep_untouched": "ignored_types"
+              }
+            },
+            {
+              "id": "cd-03",
+              "title": "Several Config options fully removed",
+              "description": "These V1 Config options have no V2 equivalent and must be replaced with alternative patterns: error_msg_templates, fields (use Annotated Field instead), getter_dict (use custom __get_pydantic_core_schema__), json_loads / json_dumps (use custom serializers), copy_on_model_validation.",
+              "severity": "breaking"
+            }
+          ],
+          "model_dump": [
+            {
+              "id": "md-01",
+              "title": "dict() method removed, replaced by model_dump()",
+              "description": "Model.dict() is deprecated and removed. The replacement is Model.model_dump(). The json() method is similarly replaced by model_dump_json().",
+              "severity": "breaking"
+            },
+            {
+              "id": "md-02",
+              "title": "mode parameter added \u2014 behavior differs from V1 dict()",
+              "description": "model_dump(mode='python') (default) returns Python objects. model_dump(mode='json') returns JSON-compatible types (e.g., datetime \u2192 ISO string) but as a Python dict, not a JSON string. V1 had no equivalent.",
+              "severity": "new_behavior"
+            },
+            {
+              "id": "md-03",
+              "title": "Subclass fields excluded by default",
+              "description": "When a field is typed as BaseClass but the actual value is a Subclass, model_dump() only serializes fields declared on BaseClass, not the subclass extras. Use model_dump(mode='python') with a custom serializer or type the field as the subclass explicitly.",
+              "severity": "breaking"
+            },
+            {
+              "id": "md-04",
+              "title": "Non-string dict keys stringified in JSON mode",
+              "description": "model_dump_json() and model_dump(mode='json') coerce non-string dict keys to strings (e.g., None \u2192 'None', 1 \u2192 '1'). V1 preserved key types in dict().",
+              "severity": "breaking"
+            },
+            {
+              "id": "md-05",
+              "title": "round_trip parameter added",
+              "description": "model_dump(round_trip=True) ensures the output can be passed back to model_validate() and produce an identical model. No V1 equivalent. Useful for serialization testing.",
+              "severity": "new_feature"
+            }
+          ],
+          "other": [
+            {
+              "id": "ot-01",
+              "title": "__get_validators__ removed for custom types",
+              "description": "V1 custom types defined __get_validators__() as a classmethod returning a generator of validator callables. This hook is entirely removed in V2. Use __get_pydantic_core_schema__() with pydantic_core.core_schema instead.",
+              "severity": "breaking"
+            },
+            {
+              "id": "ot-02",
+              "title": "Optional[T] no longer implies default=None",
+              "description": "In V1, Optional[str] was treated as Optional[str] = None (not required). In V2, Optional[str] means the field is required but accepts None. Must add explicit = None to make it optional.",
+              "severity": "breaking"
+            },
+            {
+              "id": "ot-03",
+              "title": "parse_obj / from_orm removed",
+              "description": "parse_obj() \u2192 model_validate(). from_orm() \u2192 model_validate(obj, from_attributes=True) (requires from_attributes=True in ConfigDict).",
+              "severity": "breaking"
+            },
+            {
+              "id": "ot-04",
+              "title": "__fields__ replaced by model_fields",
+              "description": "__fields__ returned V1 ModelField objects. model_fields returns V2 FieldInfo objects with a different API. Code inspecting __fields__ must be rewritten.",
+              "severity": "breaking"
+            }
+          ]
+        },
+        "migration_steps": [
+          {
+            "step": 1,
+            "action": "Replace @validator with @field_validator",
+            "detail": "Add @classmethod decorator. Remove pre=True (use mode='before'). Remove always=True (use Field(validate_default=True)). Remove each_item=True (use Annotated inner type). Replace (cls, v, field, values, config) signature with (cls, v, info: ValidationInfo). Access siblings via info.data, field name via info.field_name, config via info.config."
+          },
+          {
+            "step": 2,
+            "action": "Replace @root_validator with @model_validator",
+            "detail": "For pre-validation (pre=True or skip_on_failure=False equivalent): use mode='before' + @classmethod, signature (cls, data: Any) -> Any. For post-validation: use mode='after', no @classmethod, signature (self) -> Self. Return self, not a dict."
+          },
+          {
+            "step": 3,
+            "action": "Replace inner Config class with model_config = ConfigDict(...)",
+            "detail": "Create a class-level attribute model_config. Rename all config keys per the renamed_keys table. Remove keys with no V2 equivalent. Import ConfigDict from pydantic."
+          },
+          {
+            "step": 4,
+            "action": "Replace .dict() and .json() calls",
+            "detail": ".dict() \u2192 .model_dump(). .json() \u2192 .model_dump_json(). parse_obj() \u2192 model_validate(). from_orm() \u2192 model_validate(obj) with from_attributes=True. construct() \u2192 model_construct(). copy() \u2192 model_copy()."
+          },
+          {
+            "step": 5,
+            "action": "Fix Optional field defaults",
+            "detail": "Audit all Optional[T] fields that have no explicit default. Add = None where the field should remain optional. Otherwise the field becomes required-but-nullable."
+          },
+          {
+            "step": 6,
+            "action": "Replace __get_validators__ on custom types",
+            "detail": "Implement __get_pydantic_core_schema__(cls, source_type, handler) returning a core_schema from pydantic_core.core_schema. This is the only supported hook in V2."
+          },
+          {
+            "step": 7,
+            "action": "Run bump-pydantic for automated codemods",
+            "detail": "pip install bump-pydantic && bump-pydantic <source_dir> handles most mechanical renames (validator\u2192field_validator, Config\u2192ConfigDict, dict()\u2192model_dump(), etc.). Always review the diff \u2014 it misses validator signature internals."
+          }
+        ],
+        "code_examples": {
+          "field_validator": {
+            "basic_after": {
+              "description": "Simple field validation (default mode)",
+              "v1": "from pydantic import BaseModel, validator\n\nclass Model(BaseModel):\n    name: str\n\n    @validator('name')\n    def name_must_be_uppercase(cls, v):\n        return v.upper()",
+              "v2": "from pydantic import BaseModel, field_validator\n\nclass Model(BaseModel):\n    name: str\n\n    @field_validator('name')\n    @classmethod\n    def name_must_be_uppercase(cls, v: str) -> str:\n        return v.upper()"
+            },
+            "pre_validation": {
+              "description": "Run validator before Pydantic coerces the type",
+              "v1": "from pydantic import BaseModel, validator\n\nclass Model(BaseModel):\n    age: int\n\n    @validator('age', pre=True)\n    def coerce_age(cls, v):\n        if isinstance(v, str):\n            return int(v.strip())\n        return v",
+              "v2": "from pydantic import BaseModel, field_validator\n\nclass Model(BaseModel):\n    age: int\n\n    @field_validator('age', mode='before')\n    @classmethod\n    def coerce_age(cls, v) -> int:\n        if isinstance(v, str):\n            return int(v.strip())\n        return v"
+            },
+            "access_siblings": {
+              "description": "Access other field values during validation",
+              "v1": "from pydantic import BaseModel, validator\n\nclass Model(BaseModel):\n    password: str\n    confirm: str\n\n    @validator('confirm')\n    def passwords_match(cls, v, values):\n        if v != values.get('password'):\n            raise ValueError('passwords do not match')\n        return v",
+              "v2": "from pydantic import BaseModel, field_validator, ValidationInfo\n\nclass Model(BaseModel):\n    password: str\n    confirm: str\n\n    @field_validator('confirm')\n    @classmethod\n    def passwords_match(cls, v: str, info: ValidationInfo) -> str:\n        if v != info.data.get('password'):\n            raise ValueError('passwords do not match')\n        return v"
+            },
+            "each_item": {
+              "description": "Validate individual items within a collection",
+              "v1": "from pydantic import BaseModel, validator\n\nclass Model(BaseModel):\n    scores: list[int]\n\n    @validator('scores', each_item=True)\n    def score_must_be_positive(cls, v):\n        if v < 0:\n            raise ValueError('score must be non-negative')\n        return v",
+              "v2": "from typing import Annotated\nfrom pydantic import BaseModel, AfterValidator\n\ndef check_positive(v: int) -> int:\n    if v < 0:\n        raise ValueError('score must be non-negative')\n    return v\n\nPositiveInt = Annotated[int, AfterValidator(check_positive)]\n\nclass Model(BaseModel):\n    scores: list[PositiveInt]"
+            },
+            "always_validate": {
+              "description": "Validate a field even when it takes its default value",
+              "v1": "from pydantic import BaseModel, validator, Field\n\nclass Model(BaseModel):\n    tag: str = 'default'\n\n    @validator('tag', always=True)\n    def normalize_tag(cls, v):\n        return v.lower()",
+              "v2": "from pydantic import BaseModel, field_validator, Field\n\nclass Model(BaseModel):\n    tag: str = Field(default='default', validate_default=True)\n\n    @field_validator('tag')\n    @classmethod\n    def normalize_tag(cls, v: str) -> str:\n        return v.lower()"
+            },
+            "wrap_mode": {
+              "description": "Intercept validation before and after, with ability to short-circuit",
+              "v1": "# No direct V1 equivalent \u2014 closest was pre=True + post validator combination",
+              "v2": "from pydantic import BaseModel, field_validator\nfrom pydantic import ValidatorFunctionWrapHandler, ValidationInfo\n\nclass Model(BaseModel):\n    value: int\n\n    @field_validator('value', mode='wrap')\n    @classmethod\n    def wrap_value(cls, v, handler: ValidatorFunctionWrapHandler, info: ValidationInfo) -> int:\n        if v == -1:\n            return 0  # short-circuit: skip inner validation\n        result = handler(v)  # run normal pydantic validation\n        return result * 2   # post-process"
+            }
+          },
+          "model_validator": {
+            "post_validation": {
+              "description": "Cross-field validation after all fields are set",
+              "v1": "from pydantic import BaseModel, root_validator\n\nclass Interval(BaseModel):\n    start: int\n    end: int\n\n    @root_validator\n    def check_order(cls, values):\n        if values.get('start', 0) >= values.get('end', 0):\n            raise ValueError('start must be less than end')\n        return values",
+              "v2": "from typing_extensions import Self\nfrom pydantic import BaseModel, model_validator\n\nclass Interval(BaseModel):\n    start: int\n    end: int\n\n    @model_validator(mode='after')\n    def check_order(self) -> Self:\n        if self.start >= self.end:\n            raise ValueError('start must be less than end')\n        return self"
+            },
+            "pre_validation": {
+              "description": "Transform or validate raw input dict before field parsing",
+              "v1": "from pydantic import BaseModel, root_validator\n\nclass Model(BaseModel):\n    name: str\n    age: int\n\n    @root_validator(pre=True)\n    def normalize_input(cls, values):\n        if 'full_name' in values:\n            values['name'] = values.pop('full_name')\n        return values",
+              "v2": "from pydantic import BaseModel, model_validator\nfrom typing import Any\n\nclass Model(BaseModel):\n    name: str\n    age: int\n\n    @model_validator(mode='before')\n    @classmethod\n    def normalize_input(cls, data: Any) -> Any:\n        if isinstance(data, dict) and 'full_name' in data:\n            data['name'] = data.pop('full_name')\n        return data"
+            },
+            "wrap_mode": {
+              "description": "Intercept entire model validation with error recovery",
+              "v1": "# No direct V1 equivalent",
+              "v2": "from typing import Any\nfrom typing_extensions import Self\nfrom pydantic import BaseModel, model_validator, ValidationError\nfrom pydantic import ModelWrapValidatorHandler\n\nclass Model(BaseModel):\n    x: int\n    y: int\n\n    @model_validator(mode='wrap')\n    @classmethod\n    def wrap_with_fallback(cls, data: Any, handler: ModelWrapValidatorHandler[Self]) -> Self:\n        try:\n            return handler(data)\n        except ValidationError:\n            # Return a safe default model on validation failure\n            return cls.model_construct(x=0, y=0)"
+            }
+          },
+          "configdict": {
+            "basic_rename": {
+              "description": "Standard ORM + immutability config migration",
+              "v1": "from pydantic import BaseModel\n\nclass User(BaseModel):\n    id: int\n    name: str\n\n    class Config:\n        orm_mode = True\n        allow_mutation = False\n        allow_population_by_field_name = True\n        schema_extra = {'example': {'id': 1, 'name': 'Alice'}}",
+              "v2": "from pydantic import BaseModel, ConfigDict\n\nclass User(BaseModel):\n    model_config = ConfigDict(\n        from_attributes=True,\n        frozen=True,\n        populate_by_name=True,\n        json_schema_extra={'example': {'id': 1, 'name': 'Alice'}},\n    )\n    id: int\n    name: str"
+            },
+            "string_constraints": {
+              "description": "String normalization config migration",
+              "v1": "class Config:\n    anystr_lower = True\n    anystr_strip_whitespace = True\n    max_anystr_length = 100\n    min_anystr_length = 1",
+              "v2": "model_config = ConfigDict(\n    str_to_lower=True,\n    str_strip_whitespace=True,\n    str_max_length=100,\n    str_min_length=1,\n)"
+            },
+            "extra_fields": {
+              "description": "Controlling extra field behavior",
+              "v1": "class Config:\n    extra = 'forbid'  # or 'allow', 'ignore'",
+              "v2": "model_config = ConfigDict(extra='forbid')  # same values, same semantics"
+            }
+          },
+          "model_dump": {
+            "basic": {
+              "description": "Basic serialization to dict",
+              "v1": "model = MyModel(x=1)\ndata = model.dict()\njson_str = model.json()",
+              "v2": "model = MyModel(x=1)\ndata = model.model_dump()\njson_str = model.model_dump_json()"
+            },
+            "exclude_unset": {
+              "description": "Serialize only fields explicitly set by caller (common for PATCH endpoints)",
+              "v1": "model.dict(exclude_unset=True)",
+              "v2": "model.model_dump(exclude_unset=True)  # identical semantics"
+            },
+            "json_mode": {
+              "description": "Get JSON-compatible dict (e.g., datetime as ISO string) without stringifying to JSON",
+              "v1": "import json\njson.loads(model.json())  # roundabout approach",
+              "v2": "model.model_dump(mode='json')  # returns dict with JSON-safe scalar types"
+            },
+            "include_exclude": {
+              "description": "Selective field inclusion/exclusion",
+              "v1": "model.dict(include={'field_a', 'field_b'})\nmodel.dict(exclude={'secret_field'})",
+              "v2": "model.model_dump(include={'field_a', 'field_b'})\nmodel.model_dump(exclude={'secret_field'})\n# Also supports nested: exclude={'nested': {'inner_field'}}"
+            },
+            "round_trip": {
+              "description": "Serialize in a way guaranteed to deserialize back to the same model",
+              "v1": "# No equivalent",
+              "v2": "data = model.model_dump(round_trip=True)\nreconstructed = MyModel.model_validate(data)\nassert reconstructed == model"
+            }
+          }
+        },
+        "gotchas": [
+          {
+            "id": "g-01",
+            "title": "@classmethod placement matters",
+            "detail": "@field_validator and @model_validator(mode='before'/'wrap') MUST have @classmethod. @model_validator(mode='after') must NOT use @classmethod \u2014 it is an instance method. Wrong placement causes a silent wrong-behavior or RuntimeError.",
+            "example": "# WRONG \u2014 mode='after' with @classmethod\n@model_validator(mode='after')\n@classmethod\ndef check(cls, values): ...  # receives dict in some builds, crashes in others\n\n# CORRECT\n@model_validator(mode='after')\ndef check(self) -> Self: ..."
+          },
+          {
+            "id": "g-02",
+            "title": "info.data only contains already-validated siblings",
+            "detail": "In field_validator, info.data holds only the fields that have been validated before the current field (in field declaration order). If a sibling field failed validation, it will not appear in info.data \u2014 it will be absent, not None. Use info.data.get('field') with a fallback.",
+            "example": "@field_validator('confirm')\n@classmethod\ndef check(cls, v, info: ValidationInfo) -> str:\n    # info.data.get('password') is None if password failed validation\n    pw = info.data.get('password')  # safe\n    # info.data['password']  # KeyError if password invalid\n    return v"
+          },
+          {
+            "id": "g-03",
+            "title": "frozen=True replaces allow_mutation=False with inverted logic",
+            "detail": "V1 Config: allow_mutation=False \u2192 V2: frozen=True. V1 Config: allow_mutation=True (default) \u2192 V2: frozen=False (default, so omit it). The logic is inverted. Setting frozen=False and allow_mutation=False both in a V1/V2 compat layer will not behave as expected.",
+            "example": "# V1: mutable model (default)\nclass Config:\n    allow_mutation = True\n\n# V2: mutable model (default, omit frozen)\nmodel_config = ConfigDict()\n\n# V1: immutable model\nclass Config:\n    allow_mutation = False\n\n# V2: immutable model\nmodel_config = ConfigDict(frozen=True)"
+          },
+          {
+            "id": "g-04",
+            "title": "TypeError propagates raw \u2014 no longer a ValidationError",
+            "detail": "If a validator calls a method on the wrong type (e.g., str.lower(42)), V1 converted the TypeError into a ValidationError. V2 lets it propagate as a raw TypeError, which bypasses Pydantic's error collection and crashes the caller unexpectedly. Wrap risky operations in try/except ValueError.",
+            "example": "@field_validator('name')\n@classmethod\ndef normalize(cls, v: str) -> str:\n    # If caller passes an int, this raises TypeError in V2 (not ValidationError)\n    return v.lower()\n\n# Safe version:\n@field_validator('name', mode='before')\n@classmethod\ndef normalize(cls, v) -> str:\n    if not isinstance(v, str):\n        raise ValueError(f'expected str, got {type(v).__name__}')\n    return v.lower()"
+          },
+          {
+            "id": "g-05",
+            "title": "Optional[T] is no longer implicitly Optional[T] = None",
+            "detail": "V1 treated Optional[str] as 'not required, defaults to None'. V2 treats it as 'required, but None is an allowed value'. Any model with Optional fields and no explicit default that relied on implicit None defaults will raise ValidationError on construction without that field.",
+            "example": "# V1 \u2014 f not required, defaults to None\nclass Model(BaseModel):\n    f: Optional[str]\n\nModel()  # OK in V1, ValidationError in V2\n\n# V2 fix: add explicit default\nclass Model(BaseModel):\n    f: Optional[str] = None\n\nModel()  # OK"
+          },
+          {
+            "id": "g-06",
+            "title": "model_dump with nested subclasses only includes declared fields",
+            "detail": "If a field is typed as Base but holds a Subclass instance with extra fields, model_dump() only serializes fields declared on Base. This silently drops subclass-specific data. Use model_dump(mode='python') and check that field types are precise, or use Union types.",
+            "example": "class Base(BaseModel):\n    x: int\n\nclass Sub(Base):\n    y: int\n\nclass Container(BaseModel):\n    item: Base  # typed as Base\n\nc = Container(item=Sub(x=1, y=2))\nprint(c.model_dump())  # {'item': {'x': 1}}  \u2014 y is DROPPED"
+          },
+          {
+            "id": "g-07",
+            "title": "model_config keys that don't exist in V2 are silently ignored by default",
+            "detail": "If extra='forbid' is not set on a model using ConfigDict, passing unknown config keys (like old V1 keys) will not raise an error \u2014 they will be silently ignored. This means misconfigured models that appear correct can have no actual effect. Always set extra='forbid' on infrastructure/config models.",
+            "example": "# Silent bug: orm_mode has no effect in V2\nmodel_config = ConfigDict(orm_mode=True)  # should be from_attributes=True\n# No error raised, but from_attributes is False \u2014 model_validate(orm_obj) fails"
+          },
+          {
+            "id": "g-08",
+            "title": "model_validator(mode='before') receives raw input \u2014 may not be a dict",
+            "detail": "mode='before' receives the raw input before any Pydantic parsing. This could be a dict, a model instance (if model_validate(existing_model) is called), or any other type. Always isinstance-check before treating it as a dict.",
+            "example": "@model_validator(mode='before')\n@classmethod\ndef normalize(cls, data: Any) -> Any:\n    if isinstance(data, dict):\n        data['name'] = data.get('name', '').strip()\n    # if data is already a Model instance, return as-is\n    return data"
+          },
+          {
+            "id": "g-09",
+            "title": "bump-pydantic misses validator signature internals",
+            "detail": "The automated codemod tool (bump-pydantic) handles decorator renames and Config\u2192ConfigDict conversions, but does NOT rewrite validator function signatures. You must manually update (cls, v, values, field, config) \u2192 (cls, v, info: ValidationInfo) and update all info.data accesses.",
+            "example": "# bump-pydantic will rename @validator \u2192 @field_validator but leave this broken:\n@field_validator('confirm')\n@classmethod\ndef check(cls, v, values, field, config):  # still V1 signature \u2014 crashes at runtime\n    ..."
+          },
+          {
+            "id": "g-10",
+            "title": "Wildcard field_validator with '*' validates all fields independently",
+            "detail": "@field_validator('*') runs once per field, not once with all fields. In mode='after' it receives each field's value one at a time. In mode='before' it receives the raw value for each field. info.field_name tells you which field is currently being validated.",
+            "example": "@field_validator('*', mode='after')\n@classmethod\ndef strip_strings(cls, v, info: ValidationInfo):\n    if isinstance(v, str):\n        return v.strip()\n    return v"
+          }
+        ]
+      },
+      "total_tokens": 9003,
+      "tool_uses": 9,
+      "duration_ms": 182060,
+      "error": null
+    },
+    "tools": {
+      "output": {
+        "breaking_changes": {
+          "model_validator": [
+            {
+              "change": "@root_validator deprecated; replaced by @model_validator",
+              "detail": "@root_validator(pre=True) \u2192 @model_validator(mode='before'); @root_validator(pre=False) \u2192 @model_validator(mode='after'). After-mode validators now receive the model instance (Self), not a dict of values. Before-mode validators receive raw input and must be @classmethod."
+            },
+            {
+              "change": "skip_on_failure behavior changed",
+              "detail": "In V1, @root_validator(skip_on_failure=False) was the default and allowed. In V2 with the deprecated @root_validator, skip_on_failure=False is no longer permitted \u2014 it must be set to True explicitly or migrate to @model_validator."
+            },
+            {
+              "change": "After-mode validator receives model instance, not values dict",
+              "detail": "In V1, @root_validator received cls + values (dict). In V2, @model_validator(mode='after') is an instance method receiving self (the validated model). Must return Self."
+            },
+            {
+              "change": "Assignment validation edge case",
+              "detail": "Under validate_assignment=True, @model_validator(mode='before') may receive an already-instantiated model instance rather than a dict. Code must handle both."
+            }
+          ],
+          "field_validator": [
+            {
+              "change": "@validator deprecated; replaced by @field_validator",
+              "detail": "@validator('field') \u2192 @field_validator('field', mode='after'). Must be decorated with @classmethod. Signature changed: no field or config keyword arguments."
+            },
+            {
+              "change": "each_item keyword argument removed",
+              "detail": "V1 @validator('items', each_item=True) no longer exists. Use Annotated validators on the item type instead: list[Annotated[int, AfterValidator(fn)]]."
+            },
+            {
+              "change": "field and config arguments removed from validator signature",
+              "detail": "V1 validators could accept field (ModelField) and config as kwargs. In V2, use info: ValidationInfo \u2014 info.field_name indexes cls.model_fields, info.config gives config dict."
+            },
+            {
+              "change": "TypeError no longer converted to ValidationError",
+              "detail": "V1 wrapped TypeError raised inside a validator into ValidationError. V2 lets TypeError propagate directly."
+            },
+            {
+              "change": "always=True behavior subtly changed",
+              "detail": "With @validator(always=True), standard type validators also run on defaults, not just the custom validator. Use Field(validate_default=True) as the V2 equivalent."
+            },
+            {
+              "change": "allow_reuse argument no longer needed",
+              "detail": "V1 required allow_reuse=True to reuse validator functions. V2 only errors for redefinition within a single class \u2014 simply remove allow_reuse."
+            },
+            {
+              "change": "New mode parameter controls when validator runs",
+              "detail": "V2 adds explicit mode='before'|'after'|'wrap'|'plain'. Default is 'after'. V1 had only pre=True/False."
+            }
+          ],
+          "ConfigDict": [
+            {
+              "change": "Inner class Config replaced by model_config = ConfigDict(...)",
+              "detail": "V1: class Config: orm_mode = True. V2: model_config = ConfigDict(from_attributes=True). The inner class pattern is deprecated and emits warnings."
+            },
+            {
+              "change": "Multiple config keys renamed",
+              "detail": "orm_mode\u2192from_attributes, allow_population_by_field_name\u2192populate_by_name, schema_extra\u2192json_schema_extra, anystr_lower\u2192str_to_lower, anystr_upper\u2192str_to_upper, anystr_strip_whitespace\u2192str_strip_whitespace, max_anystr_length\u2192str_max_length, min_anystr_length\u2192str_min_length, validate_all\u2192validate_default, keep_untouched\u2192ignored_types."
+            },
+            {
+              "change": "Multiple config keys removed entirely",
+              "detail": "allow_mutation (use frozen), error_msg_templates, fields, getter_dict, smart_union (V2 default is smart), underscore_attrs_are_private (V2 behaves as if always True), json_loads, json_dumps, copy_on_model_validation, post_init_call."
+            },
+            {
+              "change": "json_encoders deprecated",
+              "detail": "V1's json_encoders config for custom serialization is deprecated. Use @field_serializer or @model_serializer decorators instead."
+            },
+            {
+              "change": "extra='allow' behavior refined",
+              "detail": "Extra field behavior is consistent but extra='allow' for Pydantic dataclasses is no longer supported (only BaseModel). Extra fields with extra='ignore' are silently discarded and not stored."
+            }
+          ],
+          "model_dump": [
+            {
+              "change": ".dict() renamed to .model_dump()",
+              "detail": ".dict() is deprecated. Use .model_dump(). .json() is deprecated. Use .model_dump_json()."
+            },
+            {
+              "change": "Subclass fields excluded by default during nested serialization",
+              "detail": "V1 serialized all fields from subclass instances in nested fields. V2 only serializes fields declared on the annotated type, preventing accidental data leakage. Use model_dump(mode='python') or configure explicit serializers to include extra fields."
+            },
+            {
+              "change": "model_dump_json output is compacted (no spaces)",
+              "detail": "V2 model_dump_json() produces compact JSON without spaces after separators. V1 json() matched json.dumps() defaults. Use json.dumps(m.model_dump(), separators=(',', ':')) to compare."
+            },
+            {
+              "change": "None key serialization in JSON changed",
+              "detail": "V1 json() serialized None dict keys as 'null'. V2 model_dump_json() serializes them as 'None' (str(key) behavior)."
+            },
+            {
+              "change": "New mode parameter: 'python' vs 'json'",
+              "detail": "model_dump(mode='json') forces JSON-compatible types (e.g. tuples become lists). Default mode='python' preserves Python types."
+            },
+            {
+              "change": "parse_obj / parse_raw / parse_file removed",
+              "detail": "V1 Model.parse_obj(data) \u2192 V2 Model.model_validate(data). V1 Model.parse_raw(json_str) \u2192 V2 Model.model_validate_json(json_str). parse_file deprecated \u2014 load file manually then call model_validate."
+            },
+            {
+              "change": "from_orm removed",
+              "detail": "V1 Model.from_orm(obj) \u2192 V2 Model.model_validate(obj) with from_attributes=True in model_config."
+            },
+            {
+              "change": "construct() renamed to model_construct()",
+              "detail": "Skips validation. V1: Model.construct(**data) \u2192 V2: Model.model_construct(**data)."
+            },
+            {
+              "change": "copy() renamed to model_copy()",
+              "detail": "V1 Model.copy(update={...}) \u2192 V2 Model.model_copy(update={...}). Semantics largely preserved."
+            }
+          ]
+        },
+        "migration_steps": [
+          {
+            "step": 1,
+            "action": "Install bump-pydantic migration tool",
+            "command": "pip install bump-pydantic && bump-pydantic my_package",
+            "note": "Automates many mechanical renames. Still requires manual review."
+          },
+          {
+            "step": 2,
+            "action": "Replace inner Config class with model_config = ConfigDict(...)",
+            "priority": "high"
+          },
+          {
+            "step": 3,
+            "action": "Rename config keys",
+            "renames": {
+              "orm_mode": "from_attributes",
+              "allow_population_by_field_name": "populate_by_name",
+              "schema_extra": "json_schema_extra",
+              "validate_all": "validate_default",
+              "anystr_lower": "str_to_lower",
+              "anystr_upper": "str_to_upper",
+              "anystr_strip_whitespace": "str_strip_whitespace",
+              "max_anystr_length": "str_max_length",
+              "min_anystr_length": "str_min_length"
+            }
+          },
+          {
+            "step": 4,
+            "action": "Migrate @validator \u2192 @field_validator",
+            "rules": [
+              "Add @classmethod decorator",
+              "Remove pre=True/False; use mode='before'/'after' (default 'after')",
+              "Remove each_item=True; annotate item type with AfterValidator/BeforeValidator",
+              "Remove field and config from signature; use info: ValidationInfo",
+              "Remove always=True; use Field(validate_default=True)",
+              "Remove allow_reuse=True"
+            ]
+          },
+          {
+            "step": 5,
+            "action": "Migrate @root_validator \u2192 @model_validator",
+            "rules": [
+              "pre=True \u2192 mode='before', add @classmethod, signature: (cls, data: Any) -> Any",
+              "pre=False \u2192 mode='after', instance method, signature: (self) -> Self",
+              "Return self in after-mode validators",
+              "Handle case where before-mode may receive model instance under validate_assignment"
+            ]
+          },
+          {
+            "step": 6,
+            "action": "Rename BaseModel methods",
+            "renames": {
+              ".dict()": ".model_dump()",
+              ".json()": ".model_dump_json()",
+              ".copy()": ".model_copy()",
+              ".construct()": ".model_construct()",
+              "Model.parse_obj()": "Model.model_validate()",
+              "Model.parse_raw()": "Model.model_validate_json()",
+              "Model.from_orm()": "Model.model_validate() + from_attributes=True",
+              "Model.schema()": "Model.model_json_schema()",
+              "Model.update_forward_refs()": "Model.model_rebuild()"
+            }
+          },
+          {
+            "step": 7,
+            "action": "Replace Field arguments that were removed",
+            "renames": {
+              "regex=": "pattern=",
+              "allow_mutation=False": "frozen=True (on Field or model_config)",
+              "min_items=": "min_length=",
+              "max_items=": "max_length=",
+              "const=True": "use typing.Literal[value]"
+            }
+          },
+          {
+            "step": 8,
+            "action": "Replace json_encoders with @field_serializer / @model_serializer",
+            "priority": "medium"
+          },
+          {
+            "step": 9,
+            "action": "Replace ConstrainedX types with Annotated[X, Field(...)]",
+            "example": "ConstrainedInt(ge=0) \u2192 Annotated[int, Field(ge=0)]"
+          },
+          {
+            "step": 10,
+            "action": "Replace __get_validators__ custom types with __get_pydantic_core_schema__",
+            "note": "Also replace __modify_schema__ with __get_pydantic_json_schema__"
+          },
+          {
+            "step": 11,
+            "action": "Move pydantic.BaseSettings import to pydantic_settings.BaseSettings",
+            "note": "pip install pydantic-settings required"
+          },
+          {
+            "step": 12,
+            "action": "Replace parse_obj_as / schema_of with TypeAdapter",
+            "example": "TypeAdapter(list[int]).validate_python(data)"
+          }
+        ],
+        "code_examples": {
+          "model_validator": {
+            "before_v1_pre_true": {
+              "description": "@root_validator(pre=True) \u2014 runs before field validation",
+              "code": "from pydantic import BaseModel, root_validator\n\nclass UserModel(BaseModel):\n    username: str\n    card_number: str = None\n\n    @root_validator(pre=True)\n    @classmethod\n    def check_no_card(cls, values: dict) -> dict:\n        if 'card_number' in values:\n            raise ValueError(\"card_number should not be provided\")\n        return values"
+            },
+            "after_v2_before": {
+              "description": "@model_validator(mode='before') \u2014 equivalent to pre=True",
+              "code": "from typing import Any\nfrom pydantic import BaseModel, model_validator\n\nclass UserModel(BaseModel):\n    username: str\n\n    @model_validator(mode='before')\n    @classmethod\n    def check_no_card(cls, data: Any) -> Any:\n        if isinstance(data, dict) and 'card_number' in data:\n            raise ValueError(\"card_number should not be provided\")\n        return data"
+            },
+            "before_v1_post_false": {
+              "description": "@root_validator(pre=False) \u2014 runs after field validation",
+              "code": "from pydantic import BaseModel, root_validator\n\nclass UserModel(BaseModel):\n    password: str\n    password_repeat: str\n\n    @root_validator\n    @classmethod\n    def check_passwords_match(cls, values: dict) -> dict:\n        if values.get('password') != values.get('password_repeat'):\n            raise ValueError('Passwords do not match')\n        return values"
+            },
+            "after_v2_after": {
+              "description": "@model_validator(mode='after') \u2014 receives model instance, returns Self",
+              "code": "from typing_extensions import Self\nfrom pydantic import BaseModel, model_validator\n\nclass UserModel(BaseModel):\n    password: str\n    password_repeat: str\n\n    @model_validator(mode='after')\n    def check_passwords_match(self) -> Self:\n        if self.password != self.password_repeat:\n            raise ValueError('Passwords do not match')\n        return self"
+            },
+            "v2_wrap_mode": {
+              "description": "@model_validator(mode='wrap') \u2014 most flexible, can intercept exceptions",
+              "code": "import logging\nfrom typing import Any\nfrom typing_extensions import Self\nfrom pydantic import BaseModel, ModelWrapValidatorHandler, ValidationError, model_validator\n\nclass UserModel(BaseModel):\n    username: str\n\n    @model_validator(mode='wrap')\n    @classmethod\n    def log_failed_validation(cls, data: Any, handler: ModelWrapValidatorHandler[Self]) -> Self:\n        try:\n            return handler(data)\n        except ValidationError:\n            logging.error('Model %s failed to validate with data %s', cls, data)\n            raise"
+            }
+          },
+          "field_validator": {
+            "before_v1": {
+              "description": "@validator in V1 \u2014 old style",
+              "code": "from pydantic import BaseModel, validator\n\nclass Model(BaseModel):\n    name: str\n    age: int\n\n    @validator('name')\n    @classmethod\n    def name_must_be_upper(cls, v: str) -> str:\n        return v.upper()\n\n    @validator('age', pre=True, always=True)\n    @classmethod\n    def age_must_be_positive(cls, v) -> int:\n        if v < 0:\n            raise ValueError('age must be positive')\n        return v\n\n    # V1: access field metadata via 'field' kwarg\n    @validator('name')\n    @classmethod\n    def check_with_config(cls, v, field, config):\n        print(field.name, config)\n        return v"
+            },
+            "after_v2_basic": {
+              "description": "@field_validator in V2 \u2014 new style with mode parameter",
+              "code": "from pydantic import BaseModel, ValidationInfo, field_validator\n\nclass Model(BaseModel):\n    name: str\n    age: int\n\n    @field_validator('name', mode='after')  # 'after' is default, can omit\n    @classmethod\n    def name_must_be_upper(cls, v: str) -> str:\n        return v.upper()\n\n    @field_validator('age', mode='before')  # replaces pre=True\n    @classmethod\n    def age_must_be_positive(cls, v) -> int:\n        if int(v) < 0:\n            raise ValueError('age must be positive')\n        return v\n\n    # V2: access field metadata via ValidationInfo\n    @field_validator('name', mode='after')\n    @classmethod\n    def check_with_info(cls, v: str, info: ValidationInfo) -> str:\n        print(info.field_name)          # 'name'\n        print(info.config.get('title')) # model title\n        print(cls.model_fields[info.field_name].is_required())\n        return v"
+            },
+            "before_v1_each_item": {
+              "description": "V1: each_item=True to validate list items",
+              "code": "from pydantic import BaseModel, validator\n\nclass Model(BaseModel):\n    items: list[int]\n\n    @validator('items', each_item=True)\n    @classmethod\n    def items_must_be_positive(cls, v: int) -> int:\n        if v < 0:\n            raise ValueError('must be positive')\n        return v"
+            },
+            "after_v2_annotated_items": {
+              "description": "V2: use Annotated validators for list items (replaces each_item)",
+              "code": "from typing import Annotated\nfrom pydantic import AfterValidator, BaseModel\n\ndef must_be_positive(v: int) -> int:\n    if v < 0:\n        raise ValueError('must be positive')\n    return v\n\nclass Model(BaseModel):\n    items: list[Annotated[int, AfterValidator(must_be_positive)]]"
+            },
+            "v2_multi_field": {
+              "description": "V2: Apply same validator to multiple fields",
+              "code": "from pydantic import BaseModel, field_validator\n\nclass Model(BaseModel):\n    first_name: str\n    last_name: str\n\n    @field_validator('first_name', 'last_name', mode='before')\n    @classmethod\n    def capitalize(cls, v: str) -> str:\n        return v.capitalize()\n\n    # Apply to ALL fields including subclasses:\n    @field_validator('*', mode='after')\n    @classmethod\n    def strip_strings(cls, v):\n        if isinstance(v, str):\n            return v.strip()\n        return v"
+            },
+            "v2_wrap_mode": {
+              "description": "V2: wrap mode for interception",
+              "code": "from typing import Any\nfrom pydantic import BaseModel, Field, ValidationError, ValidatorFunctionWrapHandler, field_validator\n\nclass Model(BaseModel):\n    my_string: str = Field(max_length=5)\n\n    @field_validator('my_string', mode='wrap')\n    @classmethod\n    def truncate(cls, value: Any, handler: ValidatorFunctionWrapHandler) -> str:\n        try:\n            return handler(value)\n        except ValidationError as err:\n            if err.errors()[0]['type'] == 'string_too_long':\n                return handler(value[:5])\n            raise"
+            }
+          },
+          "ConfigDict": {
+            "before_v1": {
+              "description": "V1: inner Config class",
+              "code": "from pydantic import BaseModel\n\nclass UserModel(BaseModel):\n    id: int\n    name: str\n\n    class Config:\n        orm_mode = True\n        allow_population_by_field_name = True\n        validate_all = True\n        anystr_strip_whitespace = True\n        schema_extra = {'example': {'id': 1, 'name': 'Alice'}}\n        allow_mutation = False\n        min_anystr_length = 1\n        max_anystr_length = 100"
+            },
+            "after_v2": {
+              "description": "V2: model_config = ConfigDict(...) class attribute",
+              "code": "from pydantic import BaseModel, ConfigDict\n\nclass UserModel(BaseModel):\n    model_config = ConfigDict(\n        from_attributes=True,\n        populate_by_name=True,\n        validate_default=True,\n        str_strip_whitespace=True,\n        json_schema_extra={'example': {'id': 1, 'name': 'Alice'}},\n        frozen=True,\n        str_min_length=1,\n        str_max_length=100,\n    )\n\n    id: int\n    name: str"
+            },
+            "before_v1_json_encoders": {
+              "description": "V1: custom serialization via json_encoders",
+              "code": "from datetime import datetime\nfrom pydantic import BaseModel\n\nclass Model(BaseModel):\n    dt: datetime\n\n    class Config:\n        json_encoders = {datetime: lambda v: v.strftime('%Y/%m/%d')}"
+            },
+            "after_v2_field_serializer": {
+              "description": "V2: custom serialization via @field_serializer",
+              "code": "from datetime import datetime\nfrom pydantic import BaseModel, field_serializer\n\nclass Model(BaseModel):\n    dt: datetime\n\n    @field_serializer('dt')\n    def serialize_dt(self, v: datetime) -> str:\n        return v.strftime('%Y/%m/%d')"
+            },
+            "v2_extra_forbid": {
+              "description": "V2 ConfigDict extra='forbid' pattern (Pydantic best practice)",
+              "code": "from pydantic import BaseModel, ConfigDict\n\nclass StrictModel(BaseModel):\n    model_config = ConfigDict(extra='forbid')\n\n    name: str\n    age: int\n# StrictModel(name='Alice', age=30, unknown='x') \u2192 ValidationError"
+            }
+          },
+          "model_dump": {
+            "before_v1_dict": {
+              "description": "V1: .dict() method and variants",
+              "code": "from pydantic import BaseModel\n\nclass User(BaseModel):\n    id: int\n    name: str\n    password: str\n\nu = User(id=1, name='Alice', password='secret')\ndata = u.dict()\ndata = u.dict(exclude={'password'})\ndata = u.dict(include={'id', 'name'})\njson_str = u.json()\nu2 = u.copy(update={'name': 'Bob'})\nu3 = User.construct(id=2, name='Carol', password='x')\nu4 = User.parse_obj({'id': 3, 'name': 'Dave', 'password': 'y'})\nu5 = User.parse_raw('{\"id\": 4, \"name\": \"Eve\", \"password\": \"z\"}')\nu6 = User.from_orm(some_orm_object)"
+            },
+            "after_v2_model_dump": {
+              "description": "V2: .model_dump() and equivalent methods",
+              "code": "from pydantic import BaseModel, ConfigDict\n\nclass User(BaseModel):\n    id: int\n    name: str\n    password: str\n\nu = User(id=1, name='Alice', password='secret')\ndata = u.model_dump()\ndata = u.model_dump(exclude={'password'})\ndata = u.model_dump(include={'id', 'name'})\ndata = u.model_dump(mode='json')\njson_str = u.model_dump_json()\nu2 = u.model_copy(update={'name': 'Bob'})\nu3 = User.model_construct(id=2, name='Carol', password='x')\nu4 = User.model_validate({'id': 3, 'name': 'Dave', 'password': 'y'})\nu5 = User.model_validate_json('{\"id\": 4, \"name\": \"Eve\", \"password\": \"z\"}')\n\nclass UserORM(BaseModel):\n    model_config = ConfigDict(from_attributes=True)\n    id: int\n    name: str\n\nu6 = UserORM.model_validate(some_orm_object)"
+            },
+            "v2_subclass_serialization": {
+              "description": "V2 behavior: nested subclass fields only serialize annotated-type fields",
+              "code": "from pydantic import BaseModel\n\nclass Animal(BaseModel):\n    name: str\n\nclass Dog(Animal):\n    breed: str\n\nclass Owner(BaseModel):\n    pet: Animal\n\nowner = Owner(pet=Dog(name='Rex', breed='Lab'))\nprint(owner.model_dump())\n# V2: {'pet': {'name': 'Rex'}}  \u2190 breed excluded (not on Animal)\n# V1: {'pet': {'name': 'Rex', 'breed': 'Lab'}}  \u2190 breed included"
+            },
+            "v2_exclude_defaults_none": {
+              "description": "V2: exclude_defaults and exclude_none",
+              "code": "from typing import Optional\nfrom pydantic import BaseModel\n\nclass Config(BaseModel):\n    host: str = 'localhost'\n    port: int = 8080\n    debug: Optional[bool] = None\n\nc = Config()\nprint(c.model_dump())                          # {'host': 'localhost', 'port': 8080, 'debug': None}\nprint(c.model_dump(exclude_defaults=True))     # {}\nprint(c.model_dump(exclude_none=True))         # {'host': 'localhost', 'port': 8080}"
+            },
+            "v2_type_adapter_replaces_parse_obj_as": {
+              "description": "V2: TypeAdapter replaces parse_obj_as / schema_of for non-BaseModel types",
+              "code": "# V1:\nfrom pydantic import parse_obj_as\nresult = parse_obj_as(list[int], ['1', '2', '3'])\n\n# V2:\nfrom pydantic import TypeAdapter\nta = TypeAdapter(list[int])\nresult = ta.validate_python(['1', '2', '3'])  # [1, 2, 3]\njson_schema = ta.json_schema()\njson_str = ta.dump_json([1, 2, 3])"
+            }
+          }
+        },
+        "gotchas": [
+          {
+            "topic": "Optional[T] is no longer implicitly non-required",
+            "detail": "In V1, Optional[str] implied default=None (field was not required). In V2, Optional[str] means the field accepts None but is still REQUIRED unless a default is set. f: Optional[str] \u2192 required, can be None. f: Optional[str] = None \u2192 not required, defaults to None.",
+            "fix": "Audit all Optional fields \u2014 add = None explicitly if the field should be optional."
+          },
+          {
+            "topic": "model_validator(mode='after') must return self",
+            "detail": "Forgetting to return self from an after-mode model validator returns None, breaking the model silently or causing a TypeError.",
+            "fix": "Always end with 'return self' and annotate return type as Self (from typing_extensions)."
+          },
+          {
+            "topic": "field_validator must be @classmethod",
+            "detail": "V2 requires @classmethod on @field_validator. Forgetting it causes a runtime error, not a type error at definition time.",
+            "fix": "Always stack @field_validator above @classmethod."
+          },
+          {
+            "topic": "model_validator(mode='before') may receive a model instance",
+            "detail": "Under validate_assignment=True, before-mode model validators can receive an already-instantiated model instead of a dict. Code that unconditionally does data['key'] will KeyError on model instances.",
+            "fix": "Guard with isinstance(data, dict) before dict access."
+          },
+          {
+            "topic": "Regex engine changed from Python re to Rust regex crate",
+            "detail": "Rust regex does not support lookaheads, lookbehinds, or backreferences. Patterns using these will fail at schema build time.",
+            "fix": "Rewrite patterns to avoid lookarounds. Or set model_config = ConfigDict(regex_engine='python-re') to fall back to Python's re."
+          },
+          {
+            "topic": "float \u2192 int coercion is now strict",
+            "detail": "V1 accepted any float for int fields (10.5 \u2192 10). V2 only accepts floats with no fractional part (10.0 \u2192 10, 10.5 \u2192 ValidationError).",
+            "fix": "Use float fields where non-integer floats are valid input, or add a before-validator to truncate explicitly."
+          },
+          {
+            "topic": "Union type short-circuiting changed",
+            "detail": "V1 Union[int, str] coerced '1' to int (left-to-right). V2 preserves '1' as str since it already matches str. This changes behavior for Union[int, str] inputs that are valid strings.",
+            "fix": "Use Field(union_mode='left_to_right') to restore V1 behavior, or reorder the union."
+          },
+          {
+            "topic": ".dict() and .json() still work but emit DeprecationWarnings",
+            "detail": "They are not removed, just deprecated. Production code should migrate, but existing code won't hard-break immediately.",
+            "fix": "Replace with model_dump() and model_dump_json() respectively."
+          },
+          {
+            "topic": "BaseSettings moved to pydantic-settings package",
+            "detail": "from pydantic import BaseSettings raises ImportError in V2.",
+            "fix": "pip install pydantic-settings && from pydantic_settings import BaseSettings"
+          },
+          {
+            "topic": "json_encoders config is deprecated, not removed",
+            "detail": "Existing json_encoders still work with a deprecation warning. However, mixing json_encoders with new serializer decorators on the same field is undefined.",
+            "fix": "Migrate to @field_serializer for custom per-field serialization."
+          },
+          {
+            "topic": "ConstrainedX types are removed (not deprecated)",
+            "detail": "ConstrainedInt, ConstrainedStr, etc. are entirely gone. Code importing them will ImportError immediately.",
+            "fix": "Replace with Annotated[X, Field(...)] or use StringConstraints for strings."
+          },
+          {
+            "topic": "Nested model serialization strips subclass fields",
+            "detail": "If a field is typed as BaseClass but receives a SubClass instance, model_dump() only includes BaseClass fields. This is a security feature but a behavioral break.",
+            "fix": "Type the field as the concrete subclass, use Union types, or add a @field_serializer that calls model_dump() on the subclass directly."
+          },
+          {
+            "topic": "__root__ models removed; use RootModel",
+            "detail": "V1: class MyModel(BaseModel): __root__: list[int]. V2: class MyModel(RootModel[list[int]]): pass. Access via my_model.root instead of my_model.__root__.",
+            "fix": "Migrate __root__ fields to RootModel[T] subclass."
+          },
+          {
+            "topic": "Generic models no longer need GenericModel base class",
+            "detail": "V1 required from pydantic.generics import GenericModel. V2: class MyModel(BaseModel, Generic[T]) works directly.",
+            "fix": "Remove GenericModel import and base class; keep Generic[T] in bases."
+          }
+        ]
+      },
+      "total_tokens": 19708,
+      "tool_uses": 17,
+      "duration_ms": 312516,
+      "error": null
+    },
+    "recipes": {
+      "output": {
+        "breaking_changes": {
+          "model_validator": [
+            "@root_validator is deprecated \u2014 replace with @model_validator",
+            "Allowed signatures have changed: @model_validator must use mode='before' or mode='after' explicitly",
+            "Under validate_assignment=True, @model_validator may receive a model instance instead of a dict \u2014 handle both cases",
+            "skip_on_failure=False (the default in V1 @root_validator) is no longer supported \u2014 must explicitly set skip_on_failure=True if keeping @root_validator temporarily",
+            "Return type annotation is now required for @model_validator(mode='after') \u2014 must return Self or the model type"
+          ],
+          "field_validator": [
+            "@validator is deprecated \u2014 replace with @field_validator",
+            "each_item keyword argument removed \u2014 use Annotated type arguments instead: list[Annotated[int, Field(ge=0)]]",
+            "config and field keyword arguments removed from validator function signatures \u2014 use info.config and info.field_name / cls.model_fields[info.field_name] via ValidationInfo",
+            "allow_reuse keyword argument no longer needed \u2014 reuse detection now scoped to single class only",
+            "always=True behavior changed: standard type validators also run on defaults, not just custom validators \u2014 use Field(validate_default=True) instead",
+            "TypeError raised inside a validator is no longer wrapped in ValidationError \u2014 it propagates as-is",
+            "Validator functions must be decorated with @classmethod \u2014 V2 enforces this strictly",
+            "mode parameter is new and required conceptually: 'before' (runs pre-coercion on raw input), 'after' (runs post-coercion on typed value), 'wrap' (manual wrap)"
+          ],
+          "ConfigDict": [
+            "Config inner class is deprecated \u2014 replace with model_config = ConfigDict(...) class attribute",
+            "Removed config keys: allow_mutation (use frozen), error_msg_templates, fields, getter_dict, smart_union, underscore_attrs_are_private, json_loads, json_dumps, copy_on_model_validation, post_init_call",
+            "Renamed config keys: allow_population_by_field_name \u2192 populate_by_name, anystr_lower \u2192 str_to_lower, anystr_strip_whitespace \u2192 str_strip_whitespace, anystr_upper \u2192 str_to_upper, keep_untouched \u2192 ignored_types, max_anystr_length \u2192 str_max_length, min_anystr_length \u2192 str_min_length, orm_mode \u2192 from_attributes, schema_extra \u2192 json_schema_extra, validate_all \u2192 validate_default",
+            "Config is now a plain dict (not a class object) \u2014 accessing it in validators via info.config returns a dict, not a class",
+            "json_encoders in model config is deprecated \u2014 use @field_serializer or @model_serializer instead",
+            "model_config is inherited by subclasses and merged on multiple inheritance (last parent wins for conflicts)"
+          ],
+          "model_dump": [
+            "dict() method renamed to model_dump() \u2014 old name deprecated",
+            "json() method renamed to model_dump_json() \u2014 old name deprecated",
+            "parse_obj() renamed to model_validate() \u2014 old name deprecated",
+            "parse_raw() and parse_file() deprecated \u2014 use model_validate_json() instead",
+            "from_orm() deprecated \u2014 use model_validate() with from_attributes=True in config",
+            "copy() renamed to model_copy() \u2014 old name deprecated",
+            "construct() renamed to model_construct() \u2014 old name deprecated",
+            "Subclass serialization changed: only fields defined on the annotated type are serialized by default (not all subclass fields) \u2014 opt in per-field if needed",
+            "model_dump_json() output is compacted (no spaces after separators) \u2014 differs from json.dumps() default",
+            "Non-string dict keys are serialized with str() \u2014 None key becomes 'None', not 'null' as in V1"
+          ]
+        },
+        "migration_steps": {
+          "model_validator": [
+            "1. Replace @root_validator(pre=True) with @model_validator(mode='before') \u2014 receives raw dict",
+            "2. Replace @root_validator(pre=False) or @root_validator with @model_validator(mode='after') \u2014 receives model instance",
+            "3. Add @classmethod decorator explicitly",
+            "4. For mode='before': function signature is cls, values: Any -> Any",
+            "5. For mode='after': function signature is self -> Self (return the model instance)"
+          ],
+          "field_validator": [
+            "1. Replace @validator('field') with @field_validator('field')",
+            "2. Add mode='before' if the old validator ran pre-coercion, mode='after' (default) otherwise",
+            "3. Replace each_item=True validators with Annotated type validators on the container element",
+            "4. Replace config/field kwarg access with ValidationInfo: use info.config (dict), info.field_name, cls.model_fields[info.field_name]",
+            "5. Remove allow_reuse=True \u2014 no longer needed",
+            "6. Replace always=True with Field(validate_default=True) on the field definition",
+            "7. Ensure @classmethod is present"
+          ],
+          "ConfigDict": [
+            "1. Delete inner Config class",
+            "2. Add model_config = ConfigDict(...) at class level",
+            "3. Rename all config keys per the mapping above",
+            "4. Remove deleted config keys and find alternatives (e.g., frozen for immutability)",
+            "5. Replace json_encoders with @field_serializer decorators",
+            "6. Run bump-pydantic tool to automate most renames: pip install bump-pydantic && bump-pydantic my_package"
+          ],
+          "model_dump": [
+            "1. Replace .dict() calls with .model_dump()",
+            "2. Replace .json() calls with .model_dump_json()",
+            "3. Replace .parse_obj(data) with MyModel.model_validate(data)",
+            "4. Replace .parse_raw(json_str) with MyModel.model_validate_json(json_str)",
+            "5. Replace .from_orm(obj) with MyModel.model_validate(obj) + from_attributes=True in model_config",
+            "6. Replace .copy() with .model_copy()",
+            "7. Replace .construct() with .model_construct()",
+            "8. If relying on subclass field serialization, use model_serializer or explicit field annotations"
+          ]
+        },
+        "code_examples": {
+          "model_validator": {
+            "before": "from pydantic import BaseModel, root_validator\n\nclass UserV1(BaseModel):\n    username: str\n    password: str\n    password_confirm: str\n\n    @root_validator\n    @classmethod\n    def passwords_match(cls, values):\n        pw = values.get('password')\n        pw2 = values.get('password_confirm')\n        if pw != pw2:\n            raise ValueError('passwords do not match')\n        return values\n\n    @root_validator(pre=True)\n    @classmethod\n    def normalize_username(cls, values):\n        if 'username' in values:\n            values['username'] = values['username'].lower()\n        return values",
+            "after": "from typing import Self\nfrom pydantic import BaseModel, model_validator\n\nclass UserV2(BaseModel):\n    username: str\n    password: str\n    password_confirm: str\n\n    @model_validator(mode='after')\n    def passwords_match(self) -> Self:\n        if self.password != self.password_confirm:\n            raise ValueError('passwords do not match')\n        return self\n\n    @model_validator(mode='before')\n    @classmethod\n    def normalize_username(cls, values: dict) -> dict:\n        if 'username' in values:\n            values['username'] = values['username'].lower()\n        return values"
+          },
+          "field_validator": {
+            "before": "from pydantic import BaseModel, validator\n\nclass ProductV1(BaseModel):\n    name: str\n    prices: list[float]\n\n    @validator('name')\n    @classmethod\n    def name_must_not_be_empty(cls, v):\n        if not v.strip():\n            raise ValueError('name must not be empty')\n        return v.strip()\n\n    @validator('prices', each_item=True)\n    @classmethod\n    def price_must_be_positive(cls, v):\n        if v <= 0:\n            raise ValueError('price must be positive')\n        return v\n\n    @validator('name', always=True)\n    @classmethod\n    def name_always(cls, v, field, config):\n        print(field.name, config.title)\n        return v",
+            "after": "from typing import Annotated\nfrom pydantic import BaseModel, Field, ValidationInfo, field_validator\n\nclass ProductV2(BaseModel):\n    name: str\n    # each_item replaced by Annotated constraint on list element\n    prices: list[Annotated[float, Field(gt=0)]]\n\n    @field_validator('name')\n    @classmethod\n    def name_must_not_be_empty(cls, v: str) -> str:\n        if not v.strip():\n            raise ValueError('name must not be empty')\n        return v.strip()\n\n    @field_validator('name')\n    @classmethod\n    def name_with_info(cls, v: str, info: ValidationInfo) -> str:\n        # info.config is a dict, not a class\n        print(info.field_name, info.config.get('title') if info.config else None)\n        return v"
+          },
+          "ConfigDict": {
+            "before": "from pydantic import BaseModel\n\nclass SettingsV1(BaseModel):\n    name: str\n    value: int\n\n    class Config:\n        orm_mode = True\n        allow_population_by_field_name = True\n        allow_mutation = False\n        anystr_strip_whitespace = True\n        schema_extra = {'example': {'name': 'foo', 'value': 1}}\n        json_encoders = {datetime: lambda v: v.isoformat()}",
+            "after": "from pydantic import BaseModel, ConfigDict, field_serializer\nfrom datetime import datetime\n\nclass SettingsV2(BaseModel):\n    model_config = ConfigDict(\n        from_attributes=True,           # was orm_mode\n        populate_by_name=True,          # was allow_population_by_field_name\n        frozen=True,                    # was allow_mutation=False (inverted)\n        str_strip_whitespace=True,      # was anystr_strip_whitespace\n        json_schema_extra={'example': {'name': 'foo', 'value': 1}},  # was schema_extra\n        # json_encoders removed \u2014 use @field_serializer instead\n    )\n    name: str\n    value: int\n    created_at: datetime | None = None\n\n    @field_serializer('created_at')\n    def serialize_dt(self, dt: datetime | None) -> str | None:\n        return dt.isoformat() if dt else None"
+          },
+          "model_dump": {
+            "before": "from pydantic import BaseModel\n\nclass ItemV1(BaseModel):\n    name: str\n    price: float\n\nitem = ItemV1(name='widget', price=9.99)\n\n# Serialization\nd = item.dict()                         # -> {'name': 'widget', 'price': 9.99}\nj = item.json()                         # -> '{\"name\": \"widget\", \"price\": 9.99}'\nd_exclude = item.dict(exclude={'price'})\n\n# Deserialization\nobj = ItemV1.parse_obj({'name': 'x', 'price': 1.0})\nobj2 = ItemV1.parse_raw('{\"name\": \"x\", \"price\": 1.0}')\n\n# ORM\nclass DBRow:\n    name = 'db_item'\n    price = 5.0\n\norm_obj = ItemV1.from_orm(DBRow())",
+            "after": "from pydantic import BaseModel, ConfigDict\n\nclass ItemV2(BaseModel):\n    model_config = ConfigDict(from_attributes=True)  # needed for model_validate(orm_obj)\n    name: str\n    price: float\n\nitem = ItemV2(name='widget', price=9.99)\n\n# Serialization\nd = item.model_dump()                          # -> {'name': 'widget', 'price': 9.99}\nj = item.model_dump_json()                     # -> '{\"name\":\"widget\",\"price\":9.99}' (no spaces)\nd_exclude = item.model_dump(exclude={'price'})\n\n# Deserialization\nobj = ItemV2.model_validate({'name': 'x', 'price': 1.0})   # was parse_obj\nobj2 = ItemV2.model_validate_json('{\"name\": \"x\", \"price\": 1.0}')  # was parse_raw\n\n# ORM (from_attributes=True required in config)\nclass DBRow:\n    name = 'db_item'\n    price = 5.0\n\norm_obj = ItemV2.model_validate(DBRow())  # was from_orm"
+          }
+        },
+        "gotchas": [
+          "Optional[str] now means REQUIRED field that CAN be None \u2014 it is no longer equivalent to Optional[str] = None. Add = None explicitly if you want the field to be optional.",
+          "model_dump_json() output is compact (no spaces) \u2014 '{\"a\":1}' not '{\"a\": 1}'. Don't compare string outputs directly with V1 json().",
+          "TypeError in validators no longer becomes ValidationError \u2014 it propagates raw. This can surface in FastAPI as 500s instead of 422s if you relied on this.",
+          "Union types now short-circuit on type match: Union[int, str] passed '1' (a str) stays '1', not coerced to 1 as in V1. Use Field(union_mode='left_to_right') to restore V1 behavior.",
+          "float-to-int coercion now requires zero decimal part: Model(x=10.2) raises ValidationError in V2, but was silently accepted in V1.",
+          "Subclass fields are NOT included in model_dump() by default when the field is annotated as the parent type \u2014 only parent fields are serialized. This is a security-by-default change.",
+          "model_copy() (was copy()) deep-copies by default unlike the shallow-copy default of V1 copy(). Check update= kwarg instead of the removed deep= kwarg.",
+          "model_construct() (was construct()) skips validation \u2014 same semantics, but now named model_construct.",
+          "json_encoders config is deprecated with no direct replacement in ConfigDict \u2014 must migrate to @field_serializer per field.",
+          "Regex engine changed from Python re to Rust regex crate: lookaheads/lookbehinds and backreferences are NOT supported. Use regex_engine='python' in ConfigDict to restore if needed.",
+          "BaseSettings moved to pydantic-settings package \u2014 add pydantic-settings to your dependencies.",
+          "bump-pydantic tool (pip install bump-pydantic) automates most mechanical renames \u2014 run it first before manual changes.",
+          "V1 API still importable via pydantic.v1 for incremental migration: from pydantic.v1 import BaseModel"
+        ]
+      },
+      "total_tokens": 11628,
+      "tool_uses": 18,
+      "duration_ms": 201780,
+      "error": null
+    }
+  },
+  "judge_verdict": {
+    "best_agent": "recipes",
+    "reasoning": "RECIPES wins on depth and completeness: it is the only agent to document the regex engine change (re\u2192Rust, lookahead/backreference removal), the Union short-circuit behavior change, and float-to-int strict coercion \u2014 all genuine breaking changes that would cause silent regressions. Its per-category migration steps and gotchas section make the output immediately actionable. TOOLS is nearly as complete but lacks gotchas and has slightly lower precision due to structural redundancy. VANILLA is well-written but misses several breaking changes in the Field API and the gotchas entirely.",
+    "rankings": {
+      "vanilla": 2,
+      "tools": 3,
+      "recipes": 1
+    },
+    "scores": {
+      "vanilla": {
+        "correctness": 9,
+        "completeness": 8,
+        "precision": 7,
+        "actionability": 8,
+        "depth": 8
+      },
+      "tools": {
+        "correctness": 9,
+        "completeness": 9,
+        "precision": 7,
+        "actionability": 8,
+        "depth": 8
+      },
+      "recipes": {
+        "correctness": 9,
+        "completeness": 9,
+        "precision": 9,
+        "actionability": 9,
+        "depth": 9
+      }
+    },
+    "notes": {
+      "vanilla": "Strong coverage with well-structured breaking changes including severity annotations. Good code examples with before/after pairs across all four categories. Misses some details (e.g., regex engine change, allow_mutation/frozen rename, Field argument renames like regex->pattern) and doesn't mention BaseSettings or TypeAdapter. Gotchas section absent.",
+      "tools": "Comprehensive breadth \u2014 includes Field argument renames (regex, min_items, max_items, const), BaseSettings move to pydantic-settings, TypeAdapter replacing parse_obj_as, json_encoders deprecation, and the validate_assignment edge case for model_validator. Gotchas section absent. Code examples are good but slightly more verbose than needed. Precision suffers due to the flat list structure for breaking_changes mixed with migration_steps that partially duplicate content.",
+      "recipes": "Best overall. Covers all four required areas plus gotchas. The gotchas section adds unique high-value entries: Union short-circuit behavior change, float-to-int coercion change, regex engine change (re->Rust, lookaheads removed), model_copy deep-copy default change, and pydantic.v1 compat shim. Code examples are concise and paired cleanly. Migration steps are per-category, making them directly actionable. Structured for programmatic consumption. Depth is demonstrated by the non-obvious entries (regex engine, Union mode, float coercion)."
+    },
+    "haiku_suitable": false,
+    "haiku_rationale": "This task requires synthesizing precise technical details across multiple API surfaces from documentation, then structuring them into a multi-key schema with code examples. The non-obvious gotchas (regex engine, Union mode change, float coercion) require deep knowledge retrieval and accurate multi-step reasoning that Haiku would likely miss or hallucinate.",
+    "usage": {
+      "vanilla": {
+        "tokens": 9003,
+        "duration_ms": 182060,
+        "tool_uses": 9
+      },
+      "tools": {
+        "tokens": 19708,
+        "duration_ms": 312516,
+        "tool_uses": 17
+      },
+      "recipes": {
+        "tokens": 11628,
+        "duration_ms": 201780,
+        "tool_uses": 18
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "facts": [
+    "retrieval",
+    "generation",
+    "faithfulness",
+    "relevance",
+    "RAGAS",
+    "hallucination",
+    "context",
+    "embedding",
+    "chunk",
+    "vector store"
+  ],
+  "entities": [
+    "RAGAS",
+    "LangChain",
+    "LlamaIndex",
+    "FAISS",
+    "Chroma",
+    "RAG"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "facts": [
+    "BaseModel",
+    "field_validator",
+    "model_validator",
+    "ConfigDict",
+    "Field",
+    "extra",
+    "frozen",
+    "strict",
+    "before",
+    "after",
+    "wrap"
+  ],
+  "entities": [
+    "BaseModel",
+    "Field",
+    "field_validator",
+    "model_validator",
+    "ConfigDict",
+    "ValidationError"
+  ]
+}

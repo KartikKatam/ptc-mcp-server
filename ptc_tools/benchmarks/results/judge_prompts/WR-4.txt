@@ -1,0 +1,791 @@
+# Benchmark Judge
+
+You are evaluating 3 AI agents that answered the same question with different tool access.
+Your job is to compare their outputs and score each on multiple dimensions.
+
+## Original Question
+
+CUDA out of memory in PyTorch with large batch training: what are all the solutions? Cover gradient checkpointing, mixed precision, gradient accumulation, model sharding, and DeepSpeed.
+
+## Expected Output Keys
+
+['solutions', 'comparison', 'when_to_use', 'code_examples']
+
+## Ground Truth Hints
+
+These are key facts and entities a correct answer should cover (not exhaustive):
+- Facts: ['gradient checkpointing', 'mixed precision', 'DeepSpeed', 'gradient accumulation', 'model sharding', 'offloading', 'batch size', 'VRAM', 'ZeRO', 'activation checkpointing']
+- Key entities: ['DeepSpeed', 'FSDP', 'ZeRO', 'bitsandbytes', 'torch.cuda', 'Accelerate']
+
+## Agent Outputs
+
+### VANILLA (WebSearch + Read only, no code execution)
+
+```json
+{
+  "solutions": {
+    "gradient_checkpointing": {
+      "description": "Trade compute for memory by recomputing activations during backward pass instead of storing them. Only stores activations at checkpoint boundaries; intermediate activations are recomputed on demand.",
+      "memory_savings": "60-70% activation memory reduction (activations are typically the dominant memory consumer during training)",
+      "compute_overhead": "~30-40% increase in forward pass compute (each segment recomputed once during backward)",
+      "pytorch_api": "torch.utils.checkpoint.checkpoint() for manual, model.gradient_checkpointing_enable() for HuggingFace models",
+      "mechanism": "During forward: run segment, discard intermediate activations, save only inputs at checkpoint. During backward: re-run forward segment to regenerate activations, then compute gradients.",
+      "limitations": [
+        "Does not reduce parameter or optimizer state memory",
+        "Incompatible with some modules that have side effects in forward()",
+        "Slight numerical differences possible due to recomputation order"
+      ]
+    },
+    "mixed_precision": {
+      "description": "Store parameters and compute in FP16/BF16 instead of FP32. Maintain a FP32 master copy for optimizer updates to preserve numerical stability.",
+      "memory_savings": "~50% reduction in activation and parameter memory; optimizer states also halved if using FP16 params",
+      "compute_overhead": "Net speedup (2x on Tensor Core GPUs like A100, V100); no meaningful overhead for memory savings",
+      "pytorch_api": "torch.cuda.amp.autocast() context manager + torch.cuda.amp.GradScaler() for loss scaling",
+      "mechanism": "Forward and backward in FP16/BF16. GradScaler multiplies loss to prevent FP16 underflow in gradients, then unscales before optimizer step. FP32 master copy updated by optimizer.",
+      "bf16_vs_fp16": {
+        "fp16": "5-bit exponent, 10-bit mantissa; needs GradScaler; risk of overflow/underflow",
+        "bf16": "8-bit exponent, 7-bit mantissa (same range as FP32); no GradScaler needed; available on Ampere+ GPUs and TPUs; preferred for LLMs"
+      },
+      "limitations": [
+        "FP16 can cause NaN/inf without careful loss scaling",
+        "BF16 requires Ampere+ GPU (A100, RTX 30xx+) or TPU",
+        "Some ops (e.g., batch norm) forced to FP32 in autocast by default"
+      ]
+    },
+    "gradient_accumulation": {
+      "description": "Simulate large batch sizes by accumulating gradients over multiple micro-batches before performing a single optimizer step. No extra memory beyond a single micro-batch.",
+      "memory_savings": "Enables effective batch size N*k with only 1/k the activation memory vs full batch",
+      "compute_overhead": "Minimal; N forward+backward passes per effective step (same total compute as full batch)",
+      "pytorch_api": "Manual: accumulate loss / accumulation_steps, call optimizer.step() every k steps; zero_grad() only after optimizer step",
+      "mechanism": "Run forward+backward for micro-batch, do NOT call optimizer.step() or zero_grad(). Repeat k times. Gradients accumulate in .grad buffers. After k steps, call optimizer.step() then zero_grad().",
+      "limitations": [
+        "Does not reduce peak memory for a single forward pass (individual sample size still constrained)",
+        "BatchNorm statistics computed per micro-batch, not effective batch (SyncBatchNorm needed for correctness)",
+        "Training throughput same as equivalent single-step, but latency per step increases"
+      ]
+    },
+    "model_sharding": {
+      "description": "Split model parameters, gradients, and/or optimizer states across multiple GPUs so each GPU holds only a fraction of the full model.",
+      "variants": {
+        "data_parallel_dp": "Each GPU holds full model copy; batch split across GPUs; gradients all-reduced. Memory: N full copies.",
+        "tensor_parallelism": "Individual layers split across GPUs (e.g., columns of weight matrix). Requires intra-layer communication. Megatron-LM style.",
+        "pipeline_parallelism": "Model layers assigned to different GPUs in pipeline stages. Micro-batches flow through. GPipe/PipeDream style.",
+        "ZeRO_stage1": "Optimizer states sharded across GPUs. Parameters + gradients replicated. Memory: 4x reduction vs DDP for optimizer states.",
+        "ZeRO_stage2": "Optimizer states + gradients sharded. Parameters replicated. Combines with stage 1.",
+        "ZeRO_stage3": "Optimizer states + gradients + parameters all sharded. Full O(1/N) scaling. Parameters gathered on-demand via all-gather.",
+        "FSDP": "PyTorch native ZeRO-3 equivalent. Shards parameters, gradients, optimizer states. Built into PyTorch 1.11+."
+      },
+      "pytorch_api_fsdp": "torch.distributed.fsdp.FullyShardedDataParallel, wrapping model or submodules",
+      "memory_savings": "ZeRO-3/FSDP: near-linear scaling with GPU count for model state memory",
+      "limitations": [
+        "Requires multiple GPUs",
+        "FSDP adds all-gather communication overhead before each forward layer",
+        "Pipeline parallelism introduces pipeline bubbles (idle GPU time)",
+        "Tensor parallelism requires model architecture changes for non-transformer models"
+      ]
+    },
+    "deepspeed": {
+      "description": "Microsoft's training optimization library implementing ZeRO (Zero Redundancy Optimizer) stages 1/2/3, plus offloading, sparse attention, and 1-bit Adam.",
+      "memory_savings": {
+        "ZeRO_1": "4x optimizer state memory reduction vs DDP",
+        "ZeRO_2": "8x reduction (adds gradient sharding)",
+        "ZeRO_3": "Linear scaling with N GPUs for all model states",
+        "ZeRO_infinity": "CPU and NVMe offload; can train 1T+ parameter models on commodity hardware"
+      },
+      "key_features": [
+        "ZeRO-1/2/3: Partition optimizer states, gradients, parameters across data parallel ranks",
+        "CPU offload (ZeRO-Offload): Move optimizer states and gradients to CPU RAM during forward/backward",
+        "NVMe offload (ZeRO-Infinity): Spill parameters to NVMe SSD",
+        "Mixed precision with BF16/FP16 built-in",
+        "Gradient checkpointing integration",
+        "Sparse attention kernels",
+        "1-bit Adam / 1-bit LAMB for communication compression"
+      ],
+      "pytorch_api": "deepspeed.initialize(model, optimizer, config=ds_config); config is JSON specifying ZeRO stage, offload, precision",
+      "hf_integration": "Trainer(..., deepspeed='ds_config.json') in HuggingFace Transformers",
+      "limitations": [
+        "ZeRO-3 adds significant all-gather/reduce-scatter communication overhead",
+        "CPU offload trades GPU memory for CPU memory + PCIe bandwidth (slower iteration time)",
+        "NVMe offload is extremely slow; only viable for inference or very slow training",
+        "Config complexity; not as ergonomic as native PyTorch FSDP",
+        "Incompatible with some PyTorch features (e.g., compile() has limitations with DS)"
+      ]
+    },
+    "additional_techniques": {
+      "optimizer_memory_reduction": {
+        "8bit_adam": "bitsandbytes library: quantize optimizer states to INT8. ~75% optimizer state memory reduction. Near-identical convergence.",
+        "adafactor": "Factorized second moment estimate; O(n) memory vs O(n^2) for dense Adam. Default in T5/PaLM training.",
+        "lion_optimizer": "Sign-based update rule; only needs momentum (1 state vector vs Adam's 2). 33% less optimizer state memory."
+      },
+      "activation_memory": {
+        "flash_attention": "Recompute attention scores tile-by-tile; O(N) memory instead of O(N^2) for attention matrix. Also faster on hardware.",
+        "in_place_ops": "Use inplace=True on ReLU, dropout etc. Marginal savings; risky with autograd.",
+        "del_and_empty_cache": "Explicitly delete tensors no longer needed; torch.cuda.empty_cache() returns memory to OS allocator (does not help peak usage)."
+      },
+      "batch_size_finding": "Use torch's built-in batch size finder or manually binary search largest batch that fits. Combined with gradient accumulation to hit target effective batch size.",
+      "cpu_offload_manual": "For inference: move layers to CPU before forward of next layer (llama.cpp style). Impractical for training except with DeepSpeed.",
+      "quantization_training": {
+        "qlora": "Quantize base model to 4-bit NF4 (bitsandbytes NF4), train low-rank adapters in FP16. Enables fine-tuning 65B model on single 48GB GPU.",
+        "fp8_training": "Transformer Engine (NVIDIA) on H100: FP8 forward/backward, FP16/BF16 accumulation. ~50% additional savings over BF16."
+      }
+    }
+  },
+  "comparison": {
+    "table": [
+      {
+        "technique": "Mixed Precision (BF16)",
+        "memory_reduction": "~50%",
+        "gpus_required": 1,
+        "speed_impact": "+20-100% faster",
+        "complexity": "Low",
+        "works_with": "All models",
+        "primary_target": "Activations + params"
+      },
+      {
+        "technique": "Gradient Accumulation",
+        "memory_reduction": "Proportional to micro-batch fraction",
+        "gpus_required": 1,
+        "speed_impact": "Neutral (same compute)",
+        "complexity": "Low",
+        "works_with": "All models",
+        "primary_target": "Activation memory (effective batch)"
+      },
+      {
+        "technique": "Gradient Checkpointing",
+        "memory_reduction": "60-70% activation memory",
+        "gpus_required": 1,
+        "speed_impact": "-30-40% slower",
+        "complexity": "Low-Medium",
+        "works_with": "Most models",
+        "primary_target": "Activations"
+      },
+      {
+        "technique": "8-bit Adam (bitsandbytes)",
+        "memory_reduction": "75% optimizer states",
+        "gpus_required": 1,
+        "speed_impact": "Neutral or slight slowdown",
+        "complexity": "Low",
+        "works_with": "All models",
+        "primary_target": "Optimizer states"
+      },
+      {
+        "technique": "FlashAttention",
+        "memory_reduction": "Quadratic \u2192 linear for attention",
+        "gpus_required": 1,
+        "speed_impact": "+2-4x for attention layers",
+        "complexity": "Low (drop-in)",
+        "works_with": "Transformers only",
+        "primary_target": "Attention activation memory"
+      },
+      {
+        "technique": "DeepSpeed ZeRO-2",
+        "memory_reduction": "~8x over DDP for model state",
+        "gpus_required": "2+",
+        "speed_impact": "Small overhead vs DDP",
+        "complexity": "Medium",
+        "works_with": "Most models",
+        "primary_target": "Optimizer states + gradients"
+      },
+      {
+        "technique": "FSDP / DeepSpeed ZeRO-3",
+        "memory_reduction": "Linear with GPU count",
+        "gpus_required": "2+",
+        "speed_impact": "10-30% overhead vs DDP (comm)",
+        "complexity": "High",
+        "works_with": "Most models",
+        "primary_target": "Params + grads + optimizer states"
+      },
+      {
+        "technique": "QLoRA (4-bit + LoRA)",
+        "memory_reduction": "~75% param memory",
+        "gpus_required": 1,
+        "speed_impact": "Slower (quantized compute)",
+        "complexity": "Medium",
+        "works_with": "Fine-tuning only",
+        "primary_target": "Parameter memory"
+      },
+      {
+        "technique": "DeepSpeed ZeRO-Offload",
+        "memory_reduction": "Near-unlimited (CPU RAM bound)",
+        "gpus_required": "1+",
+        "speed_impact": "-2-5x slower",
+        "complexity": "Medium",
+        "works_with": "Most models",
+        "primary_target": "All model state \u2192 CPU"
+      }
+    ],
+    "memory_breakdown_typical_llm": {
+      "note": "For a 7B parameter model in FP32 full training:",
+      "parameters": "28 GB (4 bytes/param)",
+      "gradients": "28 GB",
+      "optimizer_states_adam": "56 GB (momentum + variance in FP32)",
+      "activations": "Batch-size dependent; can be 10-100+ GB",
+      "total_fp32": "112+ GB just for model state",
+      "with_bf16_mixed": "Params: 14GB FP16 + 28GB FP32 master = 42GB; Grads: 14GB; Adam states: 56GB \u2192 ~112GB (optimizer still FP32)",
+      "with_ZeRO3_8gpu": "Each GPU: ~14GB total model state"
+    }
+  },
+  "when_to_use": {
+    "single_gpu_first_steps": [
+      "Always enable mixed precision (BF16 if Ampere+, else FP16 with GradScaler) \u2014 free speedup and memory reduction",
+      "Reduce batch size + enable gradient accumulation to reach target effective batch size",
+      "Enable gradient checkpointing if activations dominate (large sequence length, deep model)",
+      "Switch Adam \u2192 8-bit Adam or Adafactor to cut optimizer state memory"
+    ],
+    "single_gpu_large_model_finetuning": [
+      "Use QLoRA: 4-bit NF4 quantization + LoRA adapters; enables 7B-70B fine-tuning on 24-48GB GPU",
+      "Combine with gradient checkpointing and mixed precision"
+    ],
+    "multi_gpu_moderate_model": [
+      "DDP (PyTorch DistributedDataParallel) if model fits on one GPU \u2014 maximum throughput",
+      "Add DeepSpeed ZeRO-1 or ZeRO-2 if optimizer state memory is the bottleneck",
+      "FSDP with NO_SHARD if you just want DDP equivalence with FSDP API"
+    ],
+    "multi_gpu_large_model": [
+      "FSDP (torch.distributed.fsdp) with FULL_SHARD for models that don't fit per-GPU",
+      "Or DeepSpeed ZeRO-3 \u2014 equivalent capability, more features (offload), more complex config",
+      "Add CPU offload (ZeRO-Offload) only if GPU memory still insufficient \u2014 accept training slowdown",
+      "Combine with mixed precision and gradient checkpointing"
+    ],
+    "very_large_model_research": [
+      "Tensor parallelism (Megatron-LM) for maximum throughput at scale (100B+ params)",
+      "Pipeline parallelism for inter-node when NVLink not available",
+      "3D parallelism (data + tensor + pipeline) for frontier training runs",
+      "DeepSpeed ZeRO-Infinity for NVMe offload if memory truly insufficient"
+    ],
+    "decision_tree": {
+      "step1": "Does model fit in GPU memory at batch_size=1? No \u2192 go to step2; Yes \u2192 tune batch size, add GA",
+      "step2": "Do you have multiple GPUs? No \u2192 QLoRA or ZeRO-Offload; Yes \u2192 go to step3",
+      "step3": "Does model fit on one GPU? Yes \u2192 DDP + ZeRO-2; No \u2192 FSDP/ZeRO-3",
+      "step4": "Still OOM after ZeRO-3? \u2192 CPU offload (slow) or reduce sequence length or QLoRA"
+    }
+  },
+  "code_examples": {
+    "mixed_precision_amp": "import torch\nfrom torch.cuda.amp import autocast, GradScaler\n\nscaler = GradScaler()  # Not needed for BF16\n\nfor batch in dataloader:\n    optimizer.zero_grad()\n    \n    # BF16 (Ampere+): just use autocast, no scaler\n    with autocast(dtype=torch.bfloat16):\n        outputs = model(batch)\n        loss = criterion(outputs, targets)\n    \n    # FP16: use scaler to prevent underflow\n    scaler.scale(loss).backward()\n    scaler.unscale_(optimizer)  # Optional: gradient clipping\n    torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)\n    scaler.step(optimizer)\n    scaler.update()",
+    "gradi
+... [truncated]
+```
+
+### TOOLS (ptc_execute with raw ptc_tools functions)
+
+```json
+{
+  "solutions": {
+    "gradient_checkpointing": {
+      "description": "Trade compute for memory by not storing intermediate activations during the forward pass. Instead, recompute them on-demand during backprop. Applied to any nn.Module subgraph via torch.utils.checkpoint.checkpoint().",
+      "memory_savings": "Reduces activation memory from O(layers) to O(sqrt(layers)) with uniform checkpointing. Practically 40-60% activation memory reduction.",
+      "compute_overhead": "~33% more compute (each forward pass recomputed once during backward).",
+      "api": "torch.utils.checkpoint.checkpoint(fn, *args, use_reentrant=False)",
+      "scope": "Single GPU or multi-GPU. No distributed setup required.",
+      "caveats": [
+        "RNG state handling required for dropout reproducibility (use_reentrant=False is preferred and handles this correctly).",
+        "Does not reduce optimizer or parameter memory \u2014 only activation memory.",
+        "Incompatible with some gradient-capturing hooks when use_reentrant=True."
+      ]
+    },
+    "mixed_precision": {
+      "description": "Train with float16 or bfloat16 for weights and activations where numerically safe, keeping float32 master weights for optimizer updates. Uses CUDA Tensor Cores for 2-8x throughput on Volta/Turing/Ampere+ GPUs.",
+      "memory_savings": "~50% reduction in activation and weight memory (fp32\u2192fp16). Optimizer states remain fp32.",
+      "compute_overhead": "Negative overhead \u2014 typically 2-3x speedup on Tensor Core GPUs.",
+      "api": {
+        "autocast": "torch.autocast(device_type='cuda', dtype=torch.float16)",
+        "grad_scaler": "torch.cuda.amp.GradScaler() \u2014 scales loss to prevent fp16 underflow, auto-unscales before optimizer.step()"
+      },
+      "scope": "Single GPU or multi-GPU. Minimal code changes.",
+      "caveats": [
+        "bfloat16 has better dynamic range than float16 (no GradScaler needed) but requires Ampere+ GPU.",
+        "Some ops (log, exp, softmax) stay in fp32 automatically via autocast op list.",
+        "GradScaler's skip_step behavior means optimizer.step() may be a no-op on inf/nan \u2014 check scaler.get_scale() to detect this."
+      ]
+    },
+    "gradient_accumulation": {
+      "description": "Simulate larger effective batch sizes by accumulating gradients over K micro-batches before calling optimizer.step(). Optimizer state and parameter updates happen only every K steps, but gradients accumulate in .grad buffers.",
+      "memory_savings": "Zero additional memory cost for the larger logical batch. Each micro-batch uses the same GPU memory as a single real batch.",
+      "compute_overhead": "None. Forward+backward per micro-batch is identical to normal training.",
+      "api": "Manual: call loss.backward() for K steps, optimizer.zero_grad() only at step K. Loss must be divided by K to match true batch gradient magnitude.",
+      "scope": "Single GPU, or multi-GPU (DDP/FSDP) with sync_gradients only at accumulation boundary.",
+      "caveats": [
+        "With DDP, gradient sync at every micro-batch wastes bandwidth. Use model.no_sync() context manager for accumulation steps.",
+        "BatchNorm statistics are computed per micro-batch, not per logical batch \u2014 can cause train/eval stat mismatch.",
+        "Loss scaling must account for accumulation steps to keep gradient magnitudes equivalent to true large-batch training."
+      ]
+    },
+    "model_sharding_fsdp": {
+      "description": "PyTorch's FullyShardedDataParallel (FSDP) shards model parameters, gradients, and optimizer states across all data parallel ranks. Inspired by ZeRO Stage 3. Each rank holds only 1/N of each tensor; all-gather collects full tensors transiently during forward/backward.",
+      "memory_savings": "Linear in number of GPUs: 8 GPUs \u2192 ~8x reduction in per-GPU model memory. Peak memory includes one unsharded layer at a time during compute.",
+      "compute_overhead": "All-gather and reduce-scatter communication per layer. Overlapped with compute via backward_prefetch. Near-linear scaling efficiency on fast interconnects (NVLink).",
+      "api": {
+        "basic": "from torch.distributed.fsdp import FullyShardedDataParallel as FSDP\nsharded = FSDP(model, auto_wrap_policy=transformer_auto_wrap_policy)",
+        "sharding_strategies": "FULL_SHARD (ZeRO-3), SHARD_GRAD_OP (ZeRO-2), NO_SHARD (DDP), HYBRID_SHARD (intra-node shard + inter-node replicate)"
+      },
+      "scope": "Multi-GPU only. Requires torch.distributed setup.",
+      "caveats": [
+        "auto_wrap_policy must be set correctly (transformer_auto_wrap_policy for transformers) to avoid wrapping too large or too small units.",
+        "Mixed precision in FSDP is configured via MixedPrecision dataclass, not torch.autocast directly.",
+        "Checkpoint saving requires special handling (FULL_STATE_DICT or SHARDED_STATE_DICT) \u2014 regular state_dict() returns sharded tensors.",
+        "Optimizer must be initialized AFTER wrapping with FSDP since FSDP replaces parameter tensors."
+      ]
+    },
+    "deepspeed_zero": {
+      "description": "DeepSpeed ZeRO (Zero Redundancy Optimizer) partitions training state across GPUs in three progressive stages. No model code changes required \u2014 controlled via JSON config.",
+      "stages": {
+        "stage_1": "Partition optimizer states only (32-bit weights, Adam moments). Each GPU updates only its partition. 4x optimizer memory reduction for Adam.",
+        "stage_2": "Stage 1 + partition gradients. Each GPU holds only gradients for its optimizer partition. 8x combined reduction.",
+        "stage_3": "Stage 2 + partition model parameters. Full 16-bit weights sharded. Enables trillion-parameter models. All-gather params transiently during forward/backward.",
+        "zero_infinity": "Stage 3 + offload parameters/optimizer states to CPU RAM or NVMe SSD. Enables models far exceeding aggregate GPU memory."
+      },
+      "memory_savings": "Stage 1: 4x optimizer state reduction. Stage 2: 8x total. Stage 3: near-linear with GPU count. ZeRO-Infinity: bounded only by CPU RAM/NVMe.",
+      "api": {
+        "init": "model_engine, optimizer, _, _ = deepspeed.initialize(args=args, model=model, model_parameters=params, config=ds_config)",
+        "config_stage2": {
+          "zero_optimization": {
+            "stage": 2,
+            "allgather_partitions": true,
+            "reduce_scatter": true,
+            "overlap_comm": true
+          }
+        },
+        "config_stage3": {
+          "zero_optimization": {
+            "stage": 3,
+            "offload_optimizer": {
+              "device": "cpu"
+            },
+            "offload_param": {
+              "device": "cpu"
+            }
+          }
+        }
+      },
+      "scope": "Multi-GPU (distributed training). Single-GPU: ZeRO Stage 1/2 still reduces optimizer/gradient memory.",
+      "caveats": [
+        "Stage 3 has higher communication overhead than Stage 2 \u2014 only beneficial when model doesn't fit per-GPU memory.",
+        "CPU offload (ZeRO-Infinity) requires fast PCIe bandwidth; bottleneck shifts from GPU memory to CPU-GPU transfer.",
+        "DeepSpeed wraps the optimizer \u2014 standard PyTorch LR schedulers must be called via deepspeed engine or replaced with DeepSpeed schedulers.",
+        "Incompatible with torch.compile in some configurations \u2014 check version compatibility.",
+        "Parameter gathering in Stage 3 makes gradient inspection and custom backward hooks more complex."
+      ]
+    },
+    "cpu_offloading": {
+      "description": "Offload tensors (optimizer states, parameters, gradients) from GPU to CPU RAM between uses. FSDP supports cpu_offload=CPUOffload(offload_params=True). DeepSpeed ZeRO-Infinity extends to NVMe.",
+      "memory_savings": "Can offload optimizer states (8 bytes/param for Adam) and parameters \u2014 4-16x GPU memory reduction at cost of PCIe bandwidth.",
+      "compute_overhead": "Significant \u2014 CPU\u2194GPU transfers dominate if compute is fast. Best when model is communication-bound anyway.",
+      "scope": "FSDP (cpu_offload parameter) or DeepSpeed ZeRO-3 (offload_optimizer/offload_param config keys)."
+    },
+    "tensor_parallelism": {
+      "description": "Split individual layer weight matrices across GPUs (intra-layer sharding). Each GPU holds columns or rows of a weight matrix and computes a partial result; an all-reduce combines. Used in Megatron-LM style training.",
+      "memory_savings": "Linear in degree of tensor parallelism for weight matrices. Does not shard optimizer states without ZeRO.",
+      "scope": "Multi-GPU. Requires model-specific code changes (split Linear layers). PyTorch native: torch.distributed.tensor (DTensor). Usually combined with pipeline parallelism for very large models.",
+      "caveats": [
+        "High communication frequency \u2014 requires NVLink or fast interconnect.",
+        "Requires model architecture changes, unlike FSDP/ZeRO."
+      ]
+    },
+    "pipeline_parallelism": {
+      "description": "Partition model layers across GPUs sequentially. GPU 0 runs layers 0-N, GPU 1 runs layers N-2N, etc. Micro-batching (GPipe) or interleaved schedules reduce pipeline bubbles.",
+      "memory_savings": "Each GPU holds only its layer partition. 4-way pipeline = ~4x parameter memory reduction per GPU.",
+      "scope": "Multi-GPU. PyTorch: torch.distributed.pipeline or Megatron-LM. High pipeline bubble overhead without micro-batching.",
+      "caveats": [
+        "Pipeline bubble (idle time) can be 20-40% without careful scheduling.",
+        "Activation memory at pipeline boundaries can be large."
+      ]
+    },
+    "reduce_batch_size": {
+      "description": "Simplest fix: halve batch size until OOM resolves, then use gradient accumulation to recover effective batch size.",
+      "memory_savings": "Linear \u2014 halve batch \u2192 halve activation memory.",
+      "scope": "Single or multi-GPU. No code infrastructure needed."
+    },
+    "memory_profiling_and_cleanup": {
+      "description": "Diagnostic and hygiene steps before applying heavier solutions.",
+      "techniques": [
+        "torch.cuda.empty_cache() \u2014 releases cached but unused memory from PyTorch allocator (does not free live tensors).",
+        "del tensor; gc.collect() \u2014 explicit deletion of large tensors no longer needed.",
+        "torch.cuda.memory_summary() \u2014 breakdown of allocated vs reserved memory by type.",
+        "torch.cuda.memory_snapshot() \u2014 full allocator state for debugging leaks.",
+        "PYTORCH_NO_CUDA_MEMORY_CACHING=1 env var \u2014 disable caching allocator (slow but leak-diagnostic).",
+        "Check for retained computation graphs: ensure loss.backward() is called and .detach() used on stored tensors."
+      ]
+    }
+  },
+  "comparison": {
+    "table": [
+      {
+        "technique": "Mixed Precision (AMP)",
+        "memory_reduction": "~2x activations + weights",
+        "compute_cost": "Negative (2-3x speedup)",
+        "gpu_count": "1+",
+        "code_changes": "Minimal (2 lines)",
+        "priority": "Always apply first"
+      },
+      {
+        "technique": "Gradient Accumulation",
+        "memory_reduction": "None (enables larger logical batch)",
+        "compute_cost": "None",
+        "gpu_count": "1+",
+        "code_changes": "Minimal (loop restructure)",
+        "priority": "Apply when batch size is the constraint"
+      },
+      {
+        "technique": "Gradient Checkpointing",
+        "memory_reduction": "40-60% activation memory",
+        "compute_cost": "+33% compute",
+        "gpu_count": "1+",
+        "code_changes": "Moderate (wrap forward blocks)",
+        "priority": "Apply when activations dominate memory"
+      },
+      {
+        "technique": "FSDP (ZeRO-3 equivalent)",
+        "memory_reduction": "~N\u00d7 (N GPUs) for all states",
+        "compute_cost": "Minimal with overlap",
+        "gpu_count": "2+",
+        "code_changes": "Moderate (wrap model, fix checkpointing)",
+        "priority": "Model doesn't fit on 1 GPU"
+      },
+      {
+        "technique": "DeepSpeed ZeRO Stage 2",
+        "memory_reduction": "8x optimizer+gradient states",
+        "compute_cost": "Low",
+        "gpu_count": "2+ (1 GPU partial benefit)",
+        "code_changes": "Low (JSON config + initialize())",
+        "priority": "Multi-GPU, optimizer states dominating"
+      },
+      {
+        "technique": "DeepSpeed ZeRO Stage 3",
+        "memory_reduction": "Near-linear with GPU count",
+        "compute_cost": "Moderate (more all-gathers)",
+        "gpu_count": "2+",
+        "code_changes": "Low (JSON config change)",
+        "priority": "Model parameters don't fit aggregated GPU memory"
+      },
+      {
+        "technique": "DeepSpeed ZeRO-Infinity",
+        "memory_reduction": "Bounded by CPU RAM + NVMe",
+        "compute_cost": "High (PCIe bottleneck)",
+        "gpu_count": "1+",
+        "code_changes": "Low (JSON config)",
+        "priority": "Extreme model sizes, memory >> compute bound"
+      },
+      {
+        "technique": "CPU Offloading",
+        "memory_reduction": "4-16x GPU memory for offloaded states",
+        "compute_cost": "High (PCIe transfers)",
+        "gpu_count": "1+",
+        "code_changes": "Minimal (config flag)",
+        "priority": "Last resort before NVMe offload"
+      }
+    ]
+  },
+  "when_to_use": {
+    "single_gpu_model_fits": [
+      "Apply AMP first \u2014 always beneficial on Tensor Core GPUs, near-zero risk.",
+      "Apply gradient accumulation if you need larger effective batch size.",
+      "Apply gradient checkpointing if activations are the bottleneck (long sequences, large image batches).",
+      "Profile with torch.cuda.memory_summary() to identify which component (activations vs parameters vs optimizer) dominates."
+    ],
+    "single_gpu_model_too_large": [
+      "AMP + gradient checkpointing together to squeeze maximum model size onto one GPU.",
+      "DeepSpeed ZeRO Stage 1/2 with CPU offload for optimizer states even on 1 GPU.",
+      "ZeRO-Infinity if model is truly too large for GPU memory \u2014 expect slow training.",
+      "Consider model quantization (8-bit via bitsandbytes) for inference-mode components."
+    ],
+    "multi_gpu_scale_out": [
+      "FSDP (ShardingStrategy.FULL_SHARD) for PyTorch-native ZeRO-3 equivalent \u2014 good HuggingFace/torchvision integration.",
+      "DeepSpeed ZeRO Stage 2 for optimizer + gradient memory reduction with minimal code changes \u2014 JSON config only.",
+      "DeepSpeed ZeRO Stage 3 when model parameters themselves don't fit per-GPU \u2014 enables trillion-parameter training.",
+      "Combine ZeRO Stage 3 + gradient checkpointing for maximum memory efficiency.",
+      "Tensor parallelism + pipeline parallelism (Megatron-style) for models too large even for ZeRO-3 communication overhead."
+    ],
+    "decision_flowchart": [
+      "OOM? \u2192 Apply AMP (fp16/bf16) \u2192 Still OOM?",
+      "\u2192 Reduce batch size + gradient accumulation \u2192 Still OOM?",
+      "\u2192 Add gradient checkpointin
+... [truncated]
+```
+
+### RECIPES (ptc_execute with 2-pass discover/extract recipes)
+
+```json
+{
+  "solutions": [
+    {
+      "name": "Gradient Checkpointing (Activation Checkpointing)",
+      "mechanism": "Trades compute for memory: during the forward pass, activations are not stored. Instead they are recomputed on-the-fly during the backward pass. Reduces activation memory from O(n) to O(sqrt(n)) layers.",
+      "memory_reduction": "Can reduce activation memory by 60-70% at a ~33% compute overhead (one extra forward pass per backward).",
+      "pytorch_api": "torch.utils.checkpoint.checkpoint() for custom modules; model.gradient_checkpointing_enable() for HuggingFace models.",
+      "constraints": [
+        "Adds ~33% compute overhead per training step",
+        "Incompatible with some custom autograd functions unless use_reentrant=False is set",
+        "Does not reduce parameter/optimizer state memory \u2014 only activations"
+      ],
+      "sources": [
+        "deepspeed_training (activation checkpointing section)",
+        "pytorch documentation"
+      ]
+    },
+    {
+      "name": "Mixed Precision Training (AMP)",
+      "mechanism": "Runs forward and backward passes in float16 or bfloat16 (half precision), storing a float32 master copy of weights for the optimizer update. Ops like linear layers and convolutions are 2-8x faster in fp16 and use half the memory.",
+      "memory_reduction": "~50% reduction in activation and gradient memory. Model weights at full precision for optimizer state but activations/gradients at half.",
+      "pytorch_api": "torch.amp.autocast('cuda') context manager + torch.amp.GradScaler('cuda') for gradient scaling (required for fp16, not bfloat16).",
+      "constraints": [
+        "torch.cuda.amp.autocast and torch.cuda.amp.GradScaler are deprecated \u2014 use torch.amp.autocast('cuda') and torch.amp.GradScaler('cuda') in modern PyTorch",
+        "autocast should wrap only forward pass + loss computation, NOT backward",
+        "bfloat16 does not require GradScaler (wider dynamic range than fp16); fp16 requires GradScaler to prevent underflow",
+        "Some ops (reductions, softmax, log) still run in float32 even inside autocast \u2014 PyTorch handles this automatically"
+      ],
+      "sources": [
+        "pytorch.org/docs/stable/amp.html",
+        "pytorch.org/blog mixed precision",
+        "stackoverflow_cuda_oom"
+      ]
+    },
+    {
+      "name": "Gradient Accumulation",
+      "mechanism": "Simulate a larger effective batch size by accumulating gradients across N micro-batches before calling optimizer.step(). Keeps peak GPU memory at micro-batch size while achieving the statistical properties of large batches.",
+      "memory_reduction": "Reduces peak activation memory proportionally to the accumulation factor. E.g. accumulate over 4 steps with batch_size=8 \u2192 effective batch of 32, memory of batch_size=8.",
+      "pytorch_api": "Manual: call loss.backward() every step, only call optimizer.step() + optimizer.zero_grad() every N steps. With AMP: scaler.scale(loss).backward() every step, scaler.step(optimizer) every N steps.",
+      "constraints": [
+        "BatchNorm statistics are computed per micro-batch, not the effective batch \u2014 can cause training instability; use SyncBN or replace with LayerNorm",
+        "Does not reduce parameter or optimizer state memory \u2014 only activations",
+        "Loss must be divided by accumulation steps before backward to keep gradient magnitude consistent",
+        "When combined with AMP, call scaler.update() only after the optimizer step"
+      ],
+      "sources": [
+        "stackoverflow_cuda_oom",
+        "pytorch_discuss_grad_accum",
+        "deepspeed_training (Smart Gradient Accumulation)"
+      ]
+    },
+    {
+      "name": "Model Sharding (FSDP \u2014 Fully Sharded Data Parallel)",
+      "mechanism": "Shards model parameters, gradients, and optimizer states across all data-parallel ranks (GPUs). Each GPU holds only 1/N of each tensor. At forward/backward time, an all_gather reconstructs the full tensor, then parameters are discarded after use. Reduce-scatter syncs gradients.",
+      "memory_reduction": "Linear reduction with number of GPUs: 8 GPUs \u2192 ~8x reduction in per-GPU parameter + optimizer memory. Enables models that don't fit on a single GPU or even a single node.",
+      "pytorch_api": "torch.distributed.fsdp.FullyShardedDataParallel. Wrap model or submodules: model = FSDP(model, auto_wrap_policy=size_based_auto_wrap_policy). Note: FSDP1 is deprecated; use FSDP2 API.",
+      "constraints": [
+        "Requires distributed environment (torch.distributed, NCCL backend)",
+        "Increases communication volume vs DDP (all_gather + reduce_scatter vs all_reduce) \u2014 overlapped with compute but still adds latency",
+        "auto_wrap_policy must be set correctly; wrapping at wrong granularity (e.g. entire model as one unit) negates sharding benefits",
+        "FSDP1 is deprecated as of recent PyTorch \u2014 migrate to FSDP2",
+        "CPUOffload option can further reduce GPU memory by offloading parameters to CPU between uses (at throughput cost)"
+      ],
+      "sources": [
+        "pytorch_fsdp_tutorial"
+      ]
+    },
+    {
+      "name": "DeepSpeed ZeRO (Zero Redundancy Optimizer)",
+      "mechanism": "Partitions optimizer states (Stage 1), gradients (Stage 2), and model parameters (Stage 3) across data-parallel GPUs \u2014 eliminating the redundancy where every rank holds a full copy of all three. ZeRO-Offload additionally moves optimizer states and compute to CPU. ZeRO-Infinity offloads to NVMe.",
+      "memory_reduction": "Stage 1: 4x optimizer state reduction. Stage 2: 8x (optimizer + gradient). Stage 3: scales linearly with GPU count for parameters too. ZeRO-Offload: up to 13B parameters on a single V100 GPU.",
+      "pytorch_api": "pip install deepspeed. Wrap model: model_engine, optimizer, _, _ = deepspeed.initialize(model=model, config=ds_config). Training loop: model_engine(batch) \u2192 model_engine.backward(loss) \u2192 model_engine.step(). Config via JSON file with zero_optimization.stage.",
+      "constraints": [
+        "Requires DeepSpeed installation and configuration JSON file",
+        "Stage 3 has higher communication overhead than Stage 1/2 \u2014 benchmark to pick the right stage",
+        "ZeRO-Offload (CPU offload) trades GPU memory for CPU bandwidth; beneficial only when CPU memory is the bottleneck",
+        "HuggingFace Transformers has native --deepspeed flag for easy integration",
+        "Less flexible than raw PyTorch for custom training loops compared to FSDP"
+      ],
+      "sources": [
+        "deepspeed_training",
+        "deepspeed_getting_started",
+        "pytorch_deepspeed_blog"
+      ]
+    },
+    {
+      "name": "Reduce Batch Size",
+      "mechanism": "Directly reduces the number of samples processed simultaneously, linearly reducing activation memory. Often combined with gradient accumulation to preserve effective batch size.",
+      "memory_reduction": "Linear with batch size. Halving batch size halves activation memory.",
+      "pytorch_api": "Change DataLoader(batch_size=...). Pair with gradient accumulation to keep effective batch size constant.",
+      "constraints": [
+        "Alone, reduces effective batch size which can hurt convergence (learning rate may need re-tuning)",
+        "Does not address parameter or optimizer state memory \u2014 ineffective for very large models"
+      ],
+      "sources": [
+        "stackoverflow_cuda_oom"
+      ]
+    },
+    {
+      "name": "CPU Offloading",
+      "mechanism": "Move parameters, optimizer states, or activations from GPU VRAM to CPU RAM between uses. DeepSpeed ZeRO-Offload does this automatically. PyTorch Accelerate and FSDP's CPUOffload option also support it.",
+      "memory_reduction": "Can reduce GPU memory to near-zero for model parameters at the cost of CPU\u2194GPU transfer bandwidth.",
+      "pytorch_api": "FSDP: FSDP(model, cpu_offload=CPUOffload(offload_params=True)). DeepSpeed: zero_optimization.offload_optimizer.device = 'cpu' in config.",
+      "constraints": [
+        "PCIe bandwidth becomes the bottleneck (typically 16 GB/s vs NVLINK 600 GB/s) \u2014 can reduce throughput by 2-5x",
+        "Requires sufficient CPU RAM",
+        "Best combined with ZeRO-Offload which optimizes the offload schedule"
+      ],
+      "sources": [
+        "pytorch_fsdp_tutorial",
+        "deepspeed_training"
+      ]
+    }
+  ],
+  "comparison": {
+    "by_memory_target": {
+      "activations_only": [
+        "gradient_checkpointing",
+        "gradient_accumulation",
+        "reduce_batch_size"
+      ],
+      "weights_and_optimizer_states": [
+        "FSDP",
+        "DeepSpeed_ZeRO"
+      ],
+      "activations_and_weights": [
+        "mixed_precision (activations/gradients)",
+        "DeepSpeed_ZeRO_Stage3 (all)"
+      ]
+    },
+    "gpu_count_required": {
+      "single_gpu": [
+        "gradient_checkpointing",
+        "mixed_precision",
+        "gradient_accumulation",
+        "reduce_batch_size",
+        "cpu_offloading",
+        "DeepSpeed_ZeRO_Offload"
+      ],
+      "multi_gpu": [
+        "FSDP",
+        "DeepSpeed_ZeRO_Stage1_2_3 (full benefit)"
+      ]
+    },
+    "complexity": {
+      "low": [
+        "reduce_batch_size",
+        "gradient_accumulation",
+        "mixed_precision (with autocast)"
+      ],
+      "medium": [
+        "gradient_checkpointing",
+        "FSDP"
+      ],
+      "high": [
+        "DeepSpeed_ZeRO (config-driven but many knobs)",
+        "cpu_offloading"
+      ]
+    },
+    "throughput_impact": {
+      "neutral_or_positive": [
+        "mixed_precision (fp16 on Tensor Cores is faster)",
+        "gradient_accumulation (no per-step overhead)"
+      ],
+      "small_overhead": [
+        "FSDP (communication overlapped with compute)",
+        "DeepSpeed_ZeRO_Stage1_2"
+      ],
+      "significant_overhead": [
+        "gradient_checkpointing (~33% extra compute)",
+        "cpu_offloading (PCIe bandwidth)",
+        "DeepSpeed_ZeRO_Stage3 (highest communication)"
+      ]
+    },
+    "memory_reduction_magnitude": {
+      "gradient_checkpointing": "60-70% activation memory",
+      "mixed_precision_fp16": "~50% activation/gradient memory",
+      "gradient_accumulation": "proportional to accumulation steps (activations only)",
+      "FSDP": "linear with GPU count for params+optimizer+gradients",
+      "DeepSpeed_ZeRO_Stage2": "8x reduction in optimizer+gradient states",
+      "DeepSpeed_ZeRO_Stage3": "linear with GPU count for all model states",
+      "DeepSpeed_ZeRO_Offload": "13B params on single V100"
+    }
+  },
+  "when_to_use": {
+    "gradient_checkpointing": [
+      "Model has deep layers with large activations (transformers, ResNets with many layers)",
+      "Single GPU with limited VRAM",
+      "Willing to pay 33% compute overhead to fit larger model or batch",
+      "HuggingFace model: call model.gradient_checkpointing_enable() before training"
+    ],
+    "mixed_precision": [
+      "Almost always \u2014 enable by default on modern NVIDIA GPUs (Volta+, Ampere+)",
+      "Prefer bfloat16 on Ampere+ (A100, RTX 30/40 series) \u2014 numerically stabler, no GradScaler needed",
+      "Use fp16 on older GPUs (Turing, Pascal) \u2014 requires GradScaler",
+      "First optimization to try: minimal code change, often 2x speedup + 50% memory reduction"
+    ],
+    "gradient_accumulation": [
+      "Need large effective batch size but GPU can only hold small batches",
+      "Training is bottlenecked by batch size, not by model size",
+      "Combine with mixed precision for best result",
+      "Avoid with BatchNorm \u2014 use LayerNorm or SyncBN instead"
+    ],
+    "FSDP": [
+      "Model is too large to fit on a single GPU even with other techniques",
+      "Have access to multiple GPUs (2-8+) on one or multiple nodes",
+      "Prefer native PyTorch solution without external dependencies",
+      "Use FSDP2 (torch >= 2.4) \u2014 FSDP1 is deprecated"
+    ],
+    "DeepSpeed_ZeRO": [
+      "Training billion-parameter models and need maximum memory efficiency",
+      "ZeRO Stage 1/2: good starting point, lower communication overhead than Stage 3",
+      "ZeRO Stage 3: model parameters don't fit per-GPU even with Stage 2",
+      "ZeRO-Offload: single GPU but very large model (up to ~13B with 32GB CPU RAM)",
+      "Already using HuggingFace Trainer: --deepspeed flag with config JSON is trivial to enable",
+      "Need advanced features: pipeline parallelism, 1-bit Adam, 3D parallelism"
+    ],
+    "cpu_offloading": [
+      "Have large CPU RAM (256GB+) but limited GPU VRAM",
+      "Throughput is not the primary concern (research, fine-tuning)",
+      "Use as last resort after other techniques are exhausted"
+    ],
+    "combination_strategies": [
+      "Mixed precision + gradient accumulation: baseline for most single-GPU training",
+      "Mixed precision + gradient checkpointing: for large models on single GPU",
+      "FSDP + mixed precision + gradient checkpointing: large-scale multi-GPU training",
+      "DeepSpeed ZeRO Stage 2 + mixed precision: common for 1B-10B model training",
+      "DeepSpeed ZeRO Stage 3 + gradient checkpointing + mixed precision: 100B+ parameter territory"
+    ]
+  },
+  "code_examples": {
+    "mixed_precision_amp": "# Modern PyTorch AMP (torch >= 2.0)\nfrom torch import amp\n\nscaler = amp.GradScaler('cuda')  # Not needed for bfloat16\nmodel = MyModel().cuda()\noptimizer = torch.optim.AdamW(model.parameters(), lr=1e-4)\n\nfor batch in dataloader:\n    inputs, targets = batch[0].cuda(), batch[1].cuda()\n    optimizer.zero_grad()\n    \n    with amp.autocast('cuda', dtype=torch.float16):  # or bfloat16\n        outputs = model(inputs)\n        loss = criterion(outputs, targets)\n    \n    scaler.scale(loss).backward()\n    scaler.step(optimizer)   # unscales + updates weights if no inf/nan\n    scaler.update()          # adjusts scale factor for next iter",
+    "gradient_accumulation": "accumulation_steps = 4  # effective batch = batch_size * 4\noptimizer.zero_grad()\n\nfor step, (inputs, targets) in enumerate(dataloader):\n    inputs, targets = inputs.cuda(), targets.cuda()\n    \n    with amp.autocast('cuda'):\n        outputs = model(inputs)\n        loss = criterion(outputs, targets) / accumulation_steps  # normalize\n    \n    scaler.scale(loss).backward()  # accumulates scaled gradients\n    \n    if (step + 1) % accumulation_steps == 0:\n        scaler.step(optimizer)\n        scaler.update()\n        optimizer.zero_grad()",
+    "gradient_checkpointing": "import torch\nfrom torch.utils.checkpoint import checkpoint\n\n# Option 1: Manual wrapping of a module's forward\nclass CheckpointedBlock(nn.Module):\n    def forward(self, x):\n        # Recomputes activations during backward instead of storing them\n        return checkpoint(self._forward_impl, x, use_reentrant=False)\n    \n    def _forward_impl(self, x):\n        return self.layers(x)\n\n# Option 2: HuggingFace models\nfrom transformers import AutoModelForCausalLM\nmodel = AutoModelForCausalLM.from_pretrained('gpt2')\nmodel.gradient_checkpointing_enabl
+... [truncated]
+```
+
+## Scoring Instructions
+
+For each agent, score 1-10 on these dimensions:
+
+1. **Correctness** (1-10): Are the stated facts accurate? Are there hallucinations or fabricated information? Penalize heavily for wrong information presented as fact.
+
+2. **Completeness** (1-10): Does the output address all aspects of the question? Does it cover the key facts and entities listed above? Missing important aspects = lower score.
+
+3. **Precision** (1-10): Is the output focused on what was asked? Is irrelevant padding excluded? Higher = more signal, less noise. An answer that is correct but includes large amounts of tangential information should score lower than one that is correct and focused.
+
+4. **Actionability** (1-10): Could a developer/researcher use this output directly for decision-making without further research? Does the structure support programmatic consumption? Higher = more immediately useful.
+
+5. **Depth** (1-10): Does the answer demonstrate genuine understanding of the system/topic, or is it surface-level? Does it explain mechanisms, not just list names? Does it identify non-obvious connections?
+
+## Haiku Suitability
+
+Also assess: would the Haiku model (fast, cheap, weaker at multi-step reasoning) produce adequate results for this specific task? Consider whether the task requires:
+- Multi-step tool orchestration (Haiku struggles)
+- Deep reasoning about results (Haiku struggles)
+- Simple lookups or well-known facts (Haiku adequate)
+
+## Output Format
+
+Respond with a single JSON object:
+
+```json
+{
+  "rankings": {"vanilla": 1, "tools": 2, "recipes": 3},
+  "scores": {
+    "vanilla": {"correctness": 8, "completeness": 7, "precision": 6, "actionability": 7, "depth": 6},
+    "tools": {"correctness": 9, "completeness": 8, "precision": 8, "actionability": 8, "depth": 7},
+    "recipes": {"correctness": 9, "completeness": 9, "precision": 9, "actionability": 9, "depth": 8}
+  },
+  "notes": {
+    "vanilla": "Brief qualitative assessment of this agent's output",
+    "tools": "Brief qualitative assessment",
+    "recipes": "Brief qualitative assessment"
+  },
+  "best_agent": "recipes",
+  "reasoning": "2-3 sentence explanation of why the best agent won and where others fell short",
+  "haiku_suitable": false,
+  "haiku_rationale": "This task requires multi-step codebase analysis that Haiku would struggle with"
+}
+```
+
+Rankings: 1=best, 3=worst. Ties allowed (give same rank).
+Output raw JSON only, no markdown fences.

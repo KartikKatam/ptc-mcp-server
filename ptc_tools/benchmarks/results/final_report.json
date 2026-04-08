@@ -1,0 +1,1690 @@
+{
+  "summary": {
+    "total_tasks": 25,
+    "successful_judgments": 25,
+    "failed_judgments": 0,
+    "model": "sonnet"
+  },
+  "agent_averages": {
+    "vanilla": {
+      "correctness": 8.08,
+      "completeness": 7.92,
+      "precision": 6.88,
+      "actionability": 7.52,
+      "depth": 7.8
+    },
+    "tools": {
+      "correctness": 8.88,
+      "completeness": 8.44,
+      "precision": 7.8,
+      "actionability": 8.32,
+      "depth": 8.04
+    },
+    "recipes": {
+      "correctness": 8.4,
+      "completeness": 7.92,
+      "precision": 7.88,
+      "actionability": 7.84,
+      "depth": 7.36
+    }
+  },
+  "win_rates": {
+    "vanilla": {
+      "rank_1": 7,
+      "rank_2": 14,
+      "rank_3": 4
+    },
+    "tools": {
+      "rank_1": 7,
+      "rank_2": 14,
+      "rank_3": 4
+    },
+    "recipes": {
+      "rank_1": 11,
+      "rank_2": 8,
+      "rank_3": 6
+    }
+  },
+  "usage": {
+    "vanilla": {
+      "avg_tokens": 5374,
+      "avg_duration_ms": 105540,
+      "avg_tool_uses": 12.1
+    },
+    "tools": {
+      "avg_tokens": 9580,
+      "avg_duration_ms": 230927,
+      "avg_tool_uses": 15.2
+    },
+    "recipes": {
+      "avg_tokens": 9164,
+      "avg_duration_ms": 209663,
+      "avg_tool_uses": 17.2
+    }
+  },
+  "domain_averages": {
+    "AP": {
+      "vanilla": {
+        "correctness": 8.8,
+        "completeness": 9.0,
+        "precision": 7.6,
+        "actionability": 8.4,
+        "depth": 8.2
+      },
+      "tools": {
+        "correctness": 8.8,
+        "completeness": 8.0,
+        "precision": 7.2,
+        "actionability": 7.6,
+        "depth": 6.8
+      },
+      "recipes": {
+        "correctness": 9.2,
+        "completeness": 8.4,
+        "precision": 8.6,
+        "actionability": 8.4,
+        "depth": 7.6
+      }
+    },
+    "CB": {
+      "vanilla": {
+        "correctness": 7.17,
+        "completeness": 6.17,
+        "precision": 6.5,
+        "actionability": 6.17,
+        "depth": 6.17
+      },
+      "tools": {
+        "correctness": 8.83,
+        "completeness": 8.0,
+        "precision": 7.83,
+        "actionability": 8.17,
+        "depth": 8.0
+      },
+      "recipes": {
+        "correctness": 8.5,
+        "completeness": 8.17,
+        "precision": 7.83,
+        "actionability": 7.67,
+        "depth": 7.5
+      }
+    },
+    "IM": {
+      "vanilla": {
+        "correctness": 7.5,
+        "completeness": 7.75,
+        "precision": 6.25,
+        "actionability": 7.75,
+        "depth": 7.75
+      },
+      "tools": {
+        "correctness": 9.0,
+        "completeness": 9.0,
+        "precision": 7.75,
+        "actionability": 8.75,
+        "depth": 8.25
+      },
+      "recipes": {
+        "correctness": 8.25,
+        "completeness": 7.75,
+        "precision": 7.75,
+        "actionability": 7.75,
+        "depth": 7.25
+      }
+    },
+    "PP": {
+      "vanilla": {
+        "correctness": 8.0,
+        "completeness": 8.2,
+        "precision": 6.6,
+        "actionability": 7.2,
+        "depth": 8.4
+      },
+      "tools": {
+        "correctness": 8.6,
+        "completeness": 8.4,
+        "precision": 8.0,
+        "actionability": 8.4,
+        "depth": 8.4
+      },
+      "recipes": {
+        "correctness": 7.2,
+        "completeness": 7.0,
+        "precision": 6.8,
+        "actionability": 7.2,
+        "depth": 6.8
+      }
+    },
+    "WR": {
+      "vanilla": {
+        "correctness": 9.0,
+        "completeness": 8.8,
+        "precision": 7.4,
+        "actionability": 8.4,
+        "depth": 8.8
+      },
+      "tools": {
+        "correctness": 9.2,
+        "completeness": 9.0,
+        "precision": 8.2,
+        "actionability": 8.8,
+        "depth": 8.8
+      },
+      "recipes": {
+        "correctness": 8.8,
+        "completeness": 8.2,
+        "precision": 8.4,
+        "actionability": 8.2,
+        "depth": 7.6
+      }
+    }
+  },
+  "haiku_suitability": {
+    "suitable_tasks": 1,
+    "total_assessed": 25,
+    "per_task": {
+      "AP-1": {
+        "suitable": false,
+        "rationale": "This task requires multi-step tool orchestration (discovering config options, enumerating validators, extracting signatures), cross-referencing multiple API surfaces, and synthesizing structured output \u2014 all areas where Haiku's weaker multi-step reasoning would produce incomplete or shallow results."
+      },
+      "AP-2": {
+        "suitable": false,
+        "rationale": "This task requires synthesizing multiple dimensions of an async API (methods, timeout phases, transport layering, SSL options) from documentation or source inspection, then structuring them coherently. Haiku would likely produce incomplete or shallow coverage and miss non-obvious details like the async event hook constraint or the distinction between transport= and mounts=."
+      },
+      "AP-3": {
+        "suitable": false,
+        "rationale": "This task requires multi-step tool orchestration (discover then extract passes), reasoning about which methods belong to which classes, and synthesizing structured output across groupby/aggregation/window domains. Haiku would likely produce incomplete coverage and miss the two-pass introspection pattern needed for accurate signature extraction."
+      },
+      "AP-4": {
+        "suitable": false,
+        "rationale": "This task requires synthesizing information across multiple scikit-learn modules (sklearn.pipeline, sklearn.compose, sklearn.base), understanding protocol contracts, and producing a structured multi-key output with precise signatures. That level of multi-faceted synthesis and accuracy on API details would be unreliable with Haiku."
+      },
+      "AP-5": {
+        "suitable": true,
+        "rationale": "This task is essentially a well-known Python standard library reference lookup. The pathlib API is stable, extensively documented, and Haiku has sufficient knowledge to list and categorize it accurately without multi-step reasoning or complex tool orchestration."
+      },
+      "CB-1": {
+        "suitable": false,
+        "rationale": "This task requires multi-step code reading across 11 files, synthesis of inter-module dependency patterns, identification of non-obvious architectural constraints (like the SimulationApp import ordering requirement), and structured JSON generation \u2014 all demanding multi-step reasoning and cross-file synthesis that Haiku would handle poorly."
+      },
+      "CB-2": {
+        "suitable": false,
+        "rationale": "This task requires tracing a multi-layer request path across six or more interdependent files, understanding concurrency control (multiple asyncio locks with different scopes), and synthesizing lifecycle semantics (creation, persistence, recovery, cleanup). Haiku would likely produce a shallow or partially incorrect trace and miss non-obvious details like the three-tier routing priority, per-container vs. per-agent lock distinction, and crash recovery semantics."
+      },
+      "CB-3": {
+        "suitable": false,
+        "rationale": "This task requires reading and synthesizing across ~10+ files spanning behavioral specs, schemas, hooks, and skill docs, then mapping relationships between systems. Haiku struggles with multi-file cross-referencing and would likely miss the distinction between V1 team messaging and V2 sidecar protocols, or conflate the two architectures."
+      },
+      "CB-4": {
+        "suitable": false,
+        "rationale": "This task requires multi-step codebase traversal across several interdependent files (applications.py, routing.py, dependencies/utils.py, dependencies/models.py, params.py) plus synthesizing how compile-time graph construction relates to runtime resolution. Haiku struggles with the multi-hop reasoning needed to correctly describe the two-exit-stack lifecycle and generator scope semantics."
+      },
+      "CB-5": {
+        "suitable": false,
+        "rationale": "This task requires multi-step codebase traversal (reading large source files, following call chains across 8+ files, resolving class hierarchies) and synthesis of a coherent end-to-end pipeline. Haiku lacks the multi-step tool orchestration and deep reasoning needed to produce accurate line-level citations and identify non-obvious connections like JoinPromoter semantics or EmptyResultSet short-circuiting."
+      },
+      "CB-6": {
+        "suitable": false,
+        "rationale": "This task requires multi-step codebase exploration, routing architecture analysis across ~647 TypeScript files, and understanding of Express/controller patterns \u2014 all of which demand multi-step tool orchestration and deep reasoning that Haiku would struggle with."
+      },
+      "IM-1": {
+        "suitable": false,
+        "rationale": "This task requires multi-step codebase traversal (imports, cross-project consumers, test discovery), synthesis of static analysis with architectural reasoning, and identification of non-obvious coupling like the ServerSession monkey-patch. Haiku would likely miss cross-project connections and produce shallow blast radius analysis."
+      },
+      "IM-2": {
+        "suitable": false,
+        "rationale": "This task requires multi-step codebase traversal \u2014 discovering all import sites, enumerating schema modules, and reasoning about cross-module dependency chains \u2014 which demands multi-step tool orchestration and synthesis that Haiku handles poorly."
+      },
+      "IM-3": {
+        "suitable": false,
+        "rationale": "This task requires multi-step codebase traversal \u2014 finding all call sites, distinguishing real calls from mocked patches and string mentions, and reasoning about transitive blast radius through wrapper functions. Haiku would likely miss the mocked test file distinction, conflate string mentions with real calls, and produce incomplete caller lists without the line-level precision demonstrated here."
+      },
+      "IM-4": {
+        "suitable": false,
+        "rationale": "This task requires multi-step codebase traversal, cross-referencing markdown behavioral specs against Python schema implementations, and identifying non-obvious architectural divergence (V1 JSON vs V2 Pydantic) \u2014 all of which demand sustained multi-step reasoning that Haiku would struggle to execute reliably."
+      },
+      "PP-1": {
+        "suitable": false,
+        "rationale": "This task requires multi-step tool orchestration (paper search, citation retrieval, cross-referencing), synthesis of technical architectural details across five papers, and construction of a coherent improvement timeline \u2014 all of which require strong multi-step reasoning that Haiku would handle poorly."
+      },
+      "PP-2": {
+        "suitable": false,
+        "rationale": "This task requires multi-step tool orchestration (web search, paper lookup, citation retrieval, synthesis across sources), cross-paper comparison to identify non-obvious patterns in the sim-to-real literature, and structured extraction of nuanced technical distinctions (e.g., DR vs ADR, tactile sim fidelity vs visual domain gap). Haiku would likely produce a shallower list without the citation metadata or the less-famous but important papers."
+      },
+      "PP-3": {
+        "suitable": false,
+        "rationale": "This task requires synthesizing across many protocols, identifying nuanced algorithmic differences (e.g., Raft leader completeness constraint vs Paxos phase 1 amortization), citing specific papers with accurate findings, and structuring multi-dimensional comparisons \u2014 all of which require strong multi-step reasoning that Haiku would handle poorly."
+      },
+      "PP-4": {
+        "suitable": false,
+        "rationale": "This task requires multi-step research orchestration: discovering relevant papers, extracting metric definitions with provenance, synthesizing limitations across multiple frameworks, and structuring results into a coherent taxonomy. Haiku struggles with multi-hop synthesis and tends to produce shallow enumerations without the mechanistic depth seen in the recipes output."
+      },
+      "PP-5": {
+        "suitable": false,
+        "rationale": "This task requires multi-step web research synthesis, identifying current benchmark results across dozens of papers, and structuring nuanced failure mode analysis with mechanistic explanations \u2014 all areas where Haiku struggles relative to more capable models."
+      },
+      "WR-1": {
+        "suitable": false,
+        "rationale": "This task requires synthesizing multiple benchmark sources, assessing data credibility, reasoning about async concurrency models at a mechanistic level, and making nuanced framework selection recommendations \u2014 all areas where Haiku's weaker multi-step reasoning and shallower domain knowledge would produce noticeably lower quality output."
+      },
+      "WR-2": {
+        "suitable": false,
+        "rationale": "This task requires synthesizing accurate, version-specific technical detail across multiple interconnected asyncio subsystems (structured concurrency, cancellation internals, timeout scoping, PEP references), identifying non-obvious pitfalls like the CPython timeout(0) bug, and producing well-structured multi-key JSON with code examples. Haiku would likely produce surface-level facts without the mechanistic depth or awareness of subtle production pitfalls."
+      },
+      "WR-3": {
+        "suitable": false,
+        "rationale": "This task requires synthesizing information across multiple runtimes, distinguishing framework vs runtime distinctions, and producing accurate quantitative performance claims \u2014 all areas where Haiku's weaker multi-step reasoning and hallucination risk would likely yield less reliable results."
+      },
+      "WR-4": {
+        "suitable": false,
+        "rationale": "This task requires synthesizing multiple interacting memory-management techniques with accurate quantitative claims, API-level specifics, and nuanced tradeoff reasoning (e.g., when ZeRO-3 hurts throughput more than it helps memory). Haiku would likely produce surface-level lists without the mechanistic depth or accurate numerical claims seen in all three outputs here."
+      },
+      "WR-5": {
+        "suitable": false,
+        "rationale": "This task requires synthesizing precise technical details across multiple API surfaces from documentation, then structuring them into a multi-key schema with code examples. The non-obvious gotchas (regex engine, Union mode change, float coercion) require deep knowledge retrieval and accurate multi-step reasoning that Haiku would likely miss or hallucinate."
+      }
+    }
+  },
+  "task_details": {
+    "AP-1": {
+      "best_agent": "recipes",
+      "reasoning": "RECIPES provides the most complete and actionable output \u2014 it covers all major config options with types/descriptions and all validator/serializer types with rich parameter schemas, including validate_call which others missed. VANILLA is close but omits serializer decorators. TOOLS has accurate runtime signatures but the flat config list and raw docstring fragments make it the least useful for direct developer consumption.",
+      "rankings": {
+        "vanilla": 2,
+        "tools": 3,
+        "recipes": 1
+      },
+      "scores": {
+        "vanilla": {
+          "correctness": 9,
+          "completeness": 8,
+          "precision": 8,
+          "actionability": 8,
+          "depth": 8
+        },
+        "tools": {
+          "correctness": 9,
+          "completeness": 7,
+          "precision": 6,
+          "actionability": 6,
+          "depth": 5
+        },
+        "recipes": {
+          "correctness": 9,
+          "completeness": 9,
+          "precision": 9,
+          "actionability": 9,
+          "depth": 9
+        }
+      },
+      "notes": {
+        "vanilla": "Excellent structured output with full config options including types, defaults, and descriptions. Validator coverage is solid with mode explanations and function signatures. Slightly missing serializer decorators (field_serializer, model_serializer, validate_call) that recipes covers.",
+        "tools": "Factually accurate with real runtime-introspected signatures, and uniquely includes deprecated v1 validators (validator, root_validator) and serializers. However config_options is a flat list with no types, defaults, or descriptions \u2014 much less useful for decision-making. The raw inspect output (description truncated to docstring fragments) reduces readability.",
+        "recipes": "Most complete output: structured config with types and descriptions, validators with detailed parameter schemas covering both validation and serialization decorators plus validate_call. Includes annotated metadata validators with function signature guidance. Well-organized for direct programmatic consumption or developer reference."
+      },
+      "haiku_suitable": false,
+      "haiku_rationale": "This task requires multi-step tool orchestration (discovering config options, enumerating validators, extracting signatures), cross-referencing multiple API surfaces, and synthesizing structured output \u2014 all areas where Haiku's weaker multi-step reasoning would produce incomplete or shallow results.",
+      "usage": {
+        "vanilla": {
+          "tokens": 9797,
+          "duration_ms": 136860,
+          "tool_uses": 10
+        },
+        "tools": {
+          "tokens": 963,
+          "duration_ms": 52332,
+          "tool_uses": 3
+        },
+        "recipes": {
+          "tokens": 14634,
+          "duration_ms": 211151,
+          "tool_uses": 13
+        }
+      }
+    },
+    "AP-2": {
+      "best_agent": "vanilla",
+      "reasoning": "Vanilla produced the most comprehensive answer covering every aspect of the question: all async methods with signatures, response streaming methods, event hook constraints, async backend options, all transport types with correct caveats, SSL env vars, auth classes, and the full AsyncClient.__init__ signature. Tools came close with accurate source-derived signatures and added socket_options, but was less complete on response-level async API and context. Recipes traded completeness for structure \u2014 the flat method name list without signatures is a direct failure to answer the core ask.",
+      "rankings": {
+        "vanilla": 1,
+        "tools": 2,
+        "recipes": 3
+      },
+      "scores": {
+        "vanilla": {
+          "correctness": 9,
+          "completeness": 10,
+          "precision": 7,
+          "actionability": 9,
+          "depth": 9
+        },
+        "tools": {
+          "correctness": 9,
+          "completeness": 9,
+          "precision": 8,
+          "actionability": 9,
+          "depth": 8
+        },
+        "recipes": {
+          "correctness": 9,
+          "completeness": 7,
+          "precision": 9,
+          "actionability": 7,
+          "depth": 6
+        }
+      },
+      "notes": {
+        "vanilla": "Most complete output: covers all HTTP methods, streaming, lifecycle methods, response streaming helpers, event hook async requirement, async backends (asyncio/trio/anyio), SSL options with environment variables, all auth classes, and full AsyncClient.__init__ signature. Slightly lower precision due to breadth, but breadth is warranted given the question scope. Correct on all details including the WSGITransport caveat (not for AsyncClient).",
+        "tools": "Strong output with accurate signatures directly from source inspection. Includes the trust_env and socket_options params on AsyncHTTPTransport that vanilla missed. Slightly less complete on response streaming methods and async backend info. Minor: Limits defaults shown as None in signature but 100/20 in defaults dict \u2014 minor inconsistency from raw introspection. Good actionability with structured per-method array.",
+        "recipes": "Accurate and precise, but async_methods is a flat name list with no signatures \u2014 that's a significant completeness gap given the question explicitly asked for signatures. Transport constructor_params section is well-structured and adds trust_env detail. Missing response streaming methods, auth classes, async backend info, and build_request from async_methods list."
+      },
+      "haiku_suitable": false,
+      "haiku_rationale": "This task requires synthesizing multiple dimensions of an async API (methods, timeout phases, transport layering, SSL options) from documentation or source inspection, then structuring them coherently. Haiku would likely produce incomplete or shallow coverage and miss non-obvious details like the async event hook constraint or the distinction between transport= and mounts=.",
+      "usage": {
+        "vanilla": {
+          "tokens": 1883,
+          "duration_ms": 90024,
+          "tool_uses": 10
+        },
+        "tools": {
+          "tokens": 4884,
+          "duration_ms": 71125,
+          "tool_uses": 5
+        },
+        "recipes": {
+          "tokens": 5479,
+          "duration_ms": 89384,
+          "tool_uses": 20
+        }
+      }
+    },
+    "AP-3": {
+      "best_agent": "recipes",
+      "reasoning": "RECIPES wins on precision and actionability: its output consists of exact source-level type-annotated signatures in a flat, programmatically consumable format with no padding. VANILLA is more readable and has richer descriptions but is more verbose and relies on documentation rather than live introspection. TOOLS also uses live introspection but its groupby_methods is a list of objects rather than a lookup dict, the output was truncated for window functions, and it lacks the groupby constructor signature.",
+      "rankings": {
+        "vanilla": 2,
+        "tools": 3,
+        "recipes": 1
+      },
+      "scores": {
+        "vanilla": {
+          "correctness": 8,
+          "completeness": 9,
+          "precision": 6,
+          "actionability": 7,
+          "depth": 7
+        },
+        "tools": {
+          "correctness": 9,
+          "completeness": 8,
+          "precision": 7,
+          "actionability": 7,
+          "depth": 6
+        },
+        "recipes": {
+          "correctness": 10,
+          "completeness": 9,
+          "precision": 9,
+          "actionability": 9,
+          "depth": 7
+        }
+      },
+      "notes": {
+        "vanilla": "Well-structured, human-readable output with parameter descriptions and defaults. Broad coverage including helpers (Grouper, NamedAgg), Series.groupby, and window sub-methods. Slight verbosity with nested categorization reduces precision. Minor risk of doc-sourced inaccuracies (e.g., observed=True default changed in v3.0 \u2014 correctly noted). Does not surface actual source type annotations.",
+        "tools": "Direct pandas introspection yields real signatures with actual type annotations. Includes methods vanilla missed (shift, boxplot, hist, corrwith as groupby method). Window functions section was truncated in the output. Missing the groupby constructor signature itself. Flat list format for groupby_methods is less convenient for lookup than a dict. Slightly weaker organization than vanilla or recipes.",
+        "recipes": "Two-pass introspection produces the most compact, machine-readable format with full PEP 484 type annotations from source (Literal types, union types, return annotations). Flat key\u2192signature dicts are maximally programmatically consumable. Covers all groupby methods, aggregation functions, and window functions with precise signatures. Minor omission: groupby constructor signature not explicitly in groupby_methods (only DataFrameGroupBy methods shown), and aggregation_functions conflates groupby-level methods with top-level DataFrame methods without clear separation."
+      },
+      "haiku_suitable": false,
+      "haiku_rationale": "This task requires multi-step tool orchestration (discover then extract passes), reasoning about which methods belong to which classes, and synthesizing structured output across groupby/aggregation/window domains. Haiku would likely produce incomplete coverage and miss the two-pass introspection pattern needed for accurate signature extraction.",
+      "usage": {
+        "vanilla": {
+          "tokens": 9895,
+          "duration_ms": 118315,
+          "tool_uses": 14
+        },
+        "tools": {
+          "tokens": 14600,
+          "duration_ms": 171541,
+          "tool_uses": 8
+        },
+        "recipes": {
+          "tokens": 9737,
+          "duration_ms": 109196,
+          "tool_uses": 4
+        }
+      }
+    },
+    "AP-4": {
+      "best_agent": "vanilla",
+      "reasoning": "Vanilla produced the most thorough and precise output across all four expected keys, covering design principles, naming conventions, validation utilities, and a wider set of Pipeline method signatures than either tool-using agent. Tools and Recipes are close in quality \u2014 both are accurate and actionable \u2014 but neither matches vanilla's depth on the transformer protocol or the completeness of the signatures section. Vanilla's only weakness is slightly more verbosity, but the extra content is relevant rather than padding.",
+      "rankings": {
+        "vanilla": 1,
+        "tools": 2,
+        "recipes": 2
+      },
+      "scores": {
+        "vanilla": {
+          "correctness": 9,
+          "completeness": 9,
+          "precision": 8,
+          "actionability": 9,
+          "depth": 9
+        },
+        "tools": {
+          "correctness": 9,
+          "completeness": 8,
+          "precision": 8,
+          "actionability": 8,
+          "depth": 8
+        },
+        "recipes": {
+          "correctness": 9,
+          "completeness": 8,
+          "precision": 8,
+          "actionability": 8,
+          "depth": 8
+        }
+      },
+      "notes": {
+        "vanilla": "Most comprehensive output: covers all four expected keys with rich detail, includes naming conventions, design principles, validation utilities, pipeline compatibility rules, post-fit attributes, and full method signatures including less common ones (score_samples, decision_function, set_score_request). Depth on the transformer protocol \u2014 contracting requirements, mutable default warning, method chaining rationale \u2014 exceeds the other two agents. Minor: verbose_feature_names_out described as accepting a Callable which is accurate but not universally documented.",
+        "tools": "Accurate and well-structured. Adds FunctionTransformer and _BaseComposition which are genuinely useful context. Splits TransformerMixin-provided vs BaseEstimator-provided methods clearly. Includes tags/metadata routing section. Slightly less coverage of design principles and validation utilities than vanilla. The force_int_remainder_cols='deprecated' in the ColumnTransformer signature is a precise real-world detail the other two omit.",
+        "recipes": "Accurate and clean. Includes TransformedTargetRegressor constructor parameters in detail (unique among the three). custom_transformer_pattern code snippet is directly actionable. predict_protocol section clearly separates transformer vs predictor roles. However, verbose_feature_names_out is described only as bool (missing str/Callable variant), and fewer Pipeline methods are listed than vanilla. make_union missing verbose_feature_names_out in some places. Overall depth is slightly behind vanilla."
+      },
+      "haiku_suitable": false,
+      "haiku_rationale": "This task requires synthesizing information across multiple scikit-learn modules (sklearn.pipeline, sklearn.compose, sklearn.base), understanding protocol contracts, and producing a structured multi-key output with precise signatures. That level of multi-faceted synthesis and accuracy on API details would be unreliable with Haiku.",
+      "usage": {
+        "vanilla": {
+          "tokens": 7516,
+          "duration_ms": 122059,
+          "tool_uses": 10
+        },
+        "tools": {
+          "tokens": 8101,
+          "duration_ms": 116309,
+          "tool_uses": 7
+        },
+        "recipes": {
+          "tokens": 11567,
+          "duration_ms": 325881,
+          "tool_uses": 16
+        }
+      }
+    },
+    "AP-5": {
+      "best_agent": "vanilla",
+      "reasoning": "Vanilla produced the most complete and precise output, correctly capturing newer API additions (walk, with_segments, is_junction), accurate keyword-only arguments (follow_symlinks on exists, chmod, glob, stat), and full type-annotated signatures. Its categorization is the most semantically coherent. Recipes was close but missed several newer members and some signature details. Tools had the weakest signatures (no type annotations) and the most questionable categorization choices.",
+      "rankings": {
+        "vanilla": 1,
+        "tools": 3,
+        "recipes": 2
+      },
+      "scores": {
+        "vanilla": {
+          "correctness": 9,
+          "completeness": 9,
+          "precision": 9,
+          "actionability": 9,
+          "depth": 8
+        },
+        "tools": {
+          "correctness": 8,
+          "completeness": 8,
+          "precision": 7,
+          "actionability": 8,
+          "depth": 7
+        },
+        "recipes": {
+          "correctness": 9,
+          "completeness": 9,
+          "precision": 8,
+          "actionability": 9,
+          "depth": 8
+        }
+      },
+      "notes": {
+        "vanilla": "Excellent categorization with accurate, complete signatures including type annotations and default values. Correctly distinguishes properties vs methods. Includes newer API members (walk, with_segments, is_junction, follow_symlinks kwargs). Categorization is thoughtful \u2014 name/stem/suffix placed in query rather than navigation, matching their read-only nature.",
+        "tools": "Accurate runtime-introspected signatures but lacks return type annotations. Mixes properties into navigation (name, stem, suffix, suffixes, as_posix, as_uri belong more naturally elsewhere). Includes deprecated link_to. Signatures are less informative (no type hints on most params). Some categorization choices are questionable (match in navigation, as_posix/as_uri in navigation).",
+        "recipes": "Strong output with good return type annotations and clear property labeling. Includes link_to (deprecated but real). Categorization is reasonable but places with_name/with_stem/with_suffix in modification rather than navigation, which is debatable. Slightly less complete than vanilla (missing walk, with_segments, is_junction, follow_symlinks kwargs on exists/glob)."
+      },
+      "haiku_suitable": true,
+      "haiku_rationale": "This task is essentially a well-known Python standard library reference lookup. The pathlib API is stable, extensively documented, and Haiku has sufficient knowledge to list and categorize it accurately without multi-step reasoning or complex tool orchestration.",
+      "usage": {
+        "vanilla": {
+          "tokens": 1789,
+          "duration_ms": 24425,
+          "tool_uses": 2
+        },
+        "tools": {
+          "tokens": 2501,
+          "duration_ms": 45309,
+          "tool_uses": 4
+        },
+        "recipes": {
+          "tokens": 2486,
+          "duration_ms": 41611,
+          "tool_uses": 8
+        }
+      }
+    },
+    "CB-1": {
+      "best_agent": "tools",
+      "reasoning": "TOOLS produced the most architecturally insightful output: it identified the deferred Isaac/pxr import constraint as a first-class design driver shaping module boundaries \u2014 a non-obvious but critical fact that RECIPES omitted entirely. TOOLS also explicitly mapped ROS 2 topic flows between modules, providing the clearest picture of runtime coupling. RECIPES is excellent and more concise, but its depth on the 'why' behind design decisions is shallower. VANILLA failed completely due to an incorrect path resolution.",
+      "rankings": {
+        "vanilla": 3,
+        "tools": 1,
+        "recipes": 2
+      },
+      "scores": {
+        "vanilla": {
+          "correctness": 1,
+          "completeness": 1,
+          "precision": 3,
+          "actionability": 1,
+          "depth": 1
+        },
+        "tools": {
+          "correctness": 9,
+          "completeness": 9,
+          "precision": 8,
+          "actionability": 9,
+          "depth": 10
+        },
+        "recipes": {
+          "correctness": 9,
+          "completeness": 8,
+          "precision": 9,
+          "actionability": 8,
+          "depth": 8
+        }
+      },
+      "notes": {
+        "vanilla": "Completely failed \u2014 returned empty arrays and an error because it looked in the wrong directory path. Zero usable output. The precision score of 3 reflects that the error message was at least honest about the failure rather than hallucinating.",
+        "tools": "Exceptional output. Covered all 11 files with precise role descriptions, correctly identified the deferred-import architectural constraint (a non-obvious but critical design decision), mapped ROS 2 topic flows explicitly, and surfaced the dual-entry-point pattern. Depth is outstanding \u2014 explains *why* design decisions exist (SimulationApp segfault constraint), not just what they are. Slightly verbose but the extra detail is substantive.",
+        "recipes": "Strong output with clean structure. Correctly identified all key modules, dependency graph, and abstractions. The CircularOrbitFollower and MapSaver descriptions are accurate. Slightly weaker on depth than TOOLS \u2014 the deferred-import constraint is absent, ROS 2 topic flow is not mapped, and the 'implicit synthetic data pipeline' abstraction is less illuminating than TOOLS' equivalents. More concise but trades some genuine insight for brevity."
+      },
+      "haiku_suitable": false,
+      "haiku_rationale": "This task requires multi-step code reading across 11 files, synthesis of inter-module dependency patterns, identification of non-obvious architectural constraints (like the SimulationApp import ordering requirement), and structured JSON generation \u2014 all demanding multi-step reasoning and cross-file synthesis that Haiku would handle poorly.",
+      "usage": {
+        "vanilla": {
+          "tokens": 619,
+          "duration_ms": 15266,
+          "tool_uses": 5
+        },
+        "tools": {
+          "tokens": 8609,
+          "duration_ms": 149739,
+          "tool_uses": 9
+        },
+        "recipes": {
+          "tokens": 6276,
+          "duration_ms": 104967,
+          "tool_uses": 8
+        }
+      }
+    },
+    "CB-2": {
+      "best_agent": "recipes",
+      "reasoning": "RECIPES edges out TOOLS by covering two additional key files (event_logger.py, pulse_cleanup.py), surfacing the namespace eviction threshold, and explicitly documenting the exec_count=-1 namespace-loss signal \u2014 details the other agents omit. TOOLS is a close second with superior per-step method attribution that aids code navigation. VANILLA is accurate and deep but slightly less structured and misses the same details as TOOLS.",
+      "rankings": {
+        "vanilla": 2,
+        "tools": 2,
+        "recipes": 1
+      },
+      "scores": {
+        "vanilla": {
+          "correctness": 9,
+          "completeness": 9,
+          "precision": 7,
+          "actionability": 8,
+          "depth": 9
+        },
+        "tools": {
+          "correctness": 9,
+          "completeness": 9,
+          "precision": 8,
+          "actionability": 9,
+          "depth": 9
+        },
+        "recipes": {
+          "correctness": 9,
+          "completeness": 10,
+          "precision": 9,
+          "actionability": 9,
+          "depth": 9
+        }
+      },
+      "notes": {
+        "vanilla": "Highly accurate and detailed \u2014 covers all key entities and facts correctly, including the three-tier routing, per-container/per-agent locks, IPC protocol, namespace persistence, recovery, cleanup, and handoff mechanics. Slightly lower precision due to prose-heavy descriptions in some fields and some redundancy across sections. No hallucinations detected.",
+        "tools": "Structured with 14 discrete steps and explicit file/method attribution per step \u2014 excellent for code navigation. Matches ground truth on all key facts. Concurrency section is well-organized. Slightly more verbose than needed in some steps but the structured format justifies the length. Marginally better precision than vanilla due to method-level citations.",
+        "recipes": "Most complete of the three \u2014 includes event_logger.py and pulse_cleanup.py in key_files (the others omit these), covers namespace eviction threshold (512MB\u2192256MB), and explicitly notes exec_count=-1 as the namespace-loss signal to MCP clients. Lock hierarchy is clearly named and explained. The flat string-array format for request_path reduces navigability slightly compared to TOOLS but is still actionable. Highest information density."
+      },
+      "haiku_suitable": false,
+      "haiku_rationale": "This task requires tracing a multi-layer request path across six or more interdependent files, understanding concurrency control (multiple asyncio locks with different scopes), and synthesizing lifecycle semantics (creation, persistence, recovery, cleanup). Haiku would likely produce a shallow or partially incorrect trace and miss non-obvious details like the three-tier routing priority, per-container vs. per-agent lock distinction, and crash recovery semantics.",
+      "usage": {
+        "vanilla": {
+          "tokens": 904,
+          "duration_ms": 69281,
+          "tool_uses": 10
+        },
+        "tools": {
+          "tokens": 3445,
+          "duration_ms": 77672,
+          "tool_uses": 8
+        },
+        "recipes": {
+          "tokens": 6548,
+          "duration_ms": 132260,
+          "tool_uses": 22
+        }
+      }
+    },
+    "CB-3": {
+      "best_agent": "tools",
+      "reasoning": "TOOLS produced the most complete, accurate, and actionable answer \u2014 it correctly describes both the V1 team-based orchestration (the primary workflow) and the V2 hook infrastructure, covers all ground truth entities, and structures each section for direct programmatic use. VANILLA is close but less thorough on hook internals and lifecycle categories. RECIPES diverges significantly toward V2 daemon internals that, while present in the repo, are not the primary answer to the question asked, and introduces correctness risk with references to schemas and scripts that may not exist as described.",
+      "rankings": {
+        "vanilla": 2,
+        "tools": 2,
+        "recipes": 1
+      },
+      "scores": {
+        "vanilla": {
+          "correctness": 8,
+          "completeness": 8,
+          "precision": 7,
+          "actionability": 8,
+          "depth": 8
+        },
+        "tools": {
+          "correctness": 9,
+          "completeness": 9,
+          "precision": 8,
+          "actionability": 9,
+          "depth": 9
+        },
+        "recipes": {
+          "correctness": 7,
+          "completeness": 8,
+          "precision": 6,
+          "actionability": 7,
+          "depth": 8
+        }
+      },
+      "notes": {
+        "vanilla": "Accurate and well-structured description of the V1 workflow system. Covers all key entities (orchestrator, teammates, SendMessage, handoff, context pressure, session lifecycle) with correct detail. Slightly less precise than TOOLS due to some padding in the steps list. Key files are complete and correctly pathed.",
+        "tools": "Most precise and complete answer. Correctly identifies both V1 behavioral specs and V2 hook infrastructure (subagent_start.py, sidecar tracking). Covers model dispatch, lifecycle categories (ephemeral/persistent/on-demand), all 5 message types with key fields, full replacement flow with 11 numbered steps, session log schema fields, and background drain protocol. Highest actionability \u2014 a developer could implement from this output directly.",
+        "recipes": "Describes a different system than what VANILLA and TOOLS describe \u2014 focuses on the V2 state-machine / sidecar / daemon architecture (HandoffV2, SubagentTracker, annotation delivery, worktree strategies). While this reflects real code in the repo (hooks/, schemas/), it conflates V1 behavioral specs with V2 infrastructure in ways that introduce confusion. The spawn mechanism describes the V2 hook internals rather than the team-based orchestration pattern that is the primary workflow. Several fields (HandoffV2.validate_for_handoff, scripts/daemon/handoff_manager, machine_loader) may not match the actual current codebase state, reducing correctness confidence. Lower precision due to scope creep into tangential infrastructure details."
+      },
+      "haiku_suitable": false,
+      "haiku_rationale": "This task requires reading and synthesizing across ~10+ files spanning behavioral specs, schemas, hooks, and skill docs, then mapping relationships between systems. Haiku struggles with multi-file cross-referencing and would likely miss the distinction between V1 team messaging and V2 sidecar protocols, or conflate the two architectures.",
+      "usage": {
+        "vanilla": {
+          "tokens": 1350,
+          "duration_ms": 73501,
+          "tool_uses": 14
+        },
+        "tools": {
+          "tokens": 3098,
+          "duration_ms": 66150,
+          "tool_uses": 5
+        },
+        "recipes": {
+          "tokens": 6704,
+          "duration_ms": 116965,
+          "tool_uses": 20
+        }
+      }
+    },
+    "CB-4": {
+      "best_agent": "vanilla",
+      "reasoning": "VANILLA produced the deepest mechanistic analysis: it uniquely explains the sync vs async generator wrapping difference (contextmanager_in_threadpool vs asynccontextmanager), provides exact source line numbers for key functions, and delivers a synthesized end-to-end execution flow summary. TOOLS and RECIPES are functionally tied in quality \u2014 both accurate, complete, and actionable \u2014 but neither reaches vanilla's level of implementation detail. The line numbers suggest vanilla read the actual source rather than relying on general knowledge, resulting in higher verifiable precision.",
+      "rankings": {
+        "vanilla": 1,
+        "tools": 2,
+        "recipes": 2
+      },
+      "scores": {
+        "vanilla": {
+          "correctness": 9,
+          "completeness": 9,
+          "precision": 8,
+          "actionability": 9,
+          "depth": 10
+        },
+        "tools": {
+          "correctness": 9,
+          "completeness": 9,
+          "precision": 8,
+          "actionability": 9,
+          "depth": 9
+        },
+        "recipes": {
+          "correctness": 9,
+          "completeness": 9,
+          "precision": 8,
+          "actionability": 9,
+          "depth": 9
+        }
+      },
+      "notes": {
+        "vanilla": "Exceptional depth \u2014 uniquely identifies the two-exit-stack distinction (fastapi_inner_astack vs fastapi_function_astack) with correct scoping semantics, names exact line numbers and function signatures (e.g., get_dependant() at utils.py:286, solve_dependencies() at utils.py:598), and explains the cache_key tuple structure. The execution_flow_summary is a high-value single-paragraph synthesis not present in the other outputs. Covers all ground-truth facts including lifespan, call_next context, and generator lifecycle differences between sync/async. Line number references may be version-specific but demonstrate genuine source-level analysis.",
+        "tools": "Accurate and well-structured. Strong on dependency_types (enumerates no_cache, scope_function, scope_request variants explicitly), clearly distinguishes compile-time vs runtime phases, and names all key files with correct roles. The resolution_steps list is clear and actionable. Slightly less precise than vanilla on generator lifecycle mechanics (sync vs async wrapping difference not called out), and the cache_key description omits the computed_scope component detail. No line number references, reducing verifiability.",
+        "recipes": "Comparable to TOOLS in coverage and accuracy. Adds a useful note about DependencyScopeError raised at registration time when scope ordering is violated \u2014 a non-obvious correctness detail neither other agent mentioned. The solve_dependencies_steps are slightly more verbose without adding proportionally more signal. The Dependant_model field listing is thorough. Misses the sync generator threadpool wrapping detail that vanilla covers. No line number references."
+      },
+      "haiku_suitable": false,
+      "haiku_rationale": "This task requires multi-step codebase traversal across several interdependent files (applications.py, routing.py, dependencies/utils.py, dependencies/models.py, params.py) plus synthesizing how compile-time graph construction relates to runtime resolution. Haiku struggles with the multi-hop reasoning needed to correctly describe the two-exit-stack lifecycle and generator scope semantics.",
+      "usage": {
+        "vanilla": {
+          "tokens": 4754,
+          "duration_ms": 97789,
+          "tool_uses": 24
+        },
+        "tools": {
+          "tokens": 7274,
+          "duration_ms": 136099,
+          "tool_uses": 25
+        },
+        "recipes": {
+          "tokens": 8146,
+          "duration_ms": 174526,
+          "tool_uses": 25
+        }
+      }
+    },
+    "CB-5": {
+      "best_agent": "recipes",
+      "reasoning": "RECIPES covers the most ground with the fewest gaps \u2014 it is the only output that includes RegisterLookupMixin, NothingNode, EmptyResultSet/FullResultSet short-circuit, and per-file line counts, all of which are relevant to a developer tracing the compilation path. TOOLS is close but omits RegisterLookupMixin and the _fetch_all trigger detail. VANILLA is accurate but the least complete of the three, missing ModelIterable and several supporting classes entirely.",
+      "rankings": {
+        "vanilla": 2,
+        "tools": 2,
+        "recipes": 1
+      },
+      "scores": {
+        "vanilla": {
+          "correctness": 9,
+          "completeness": 8,
+          "precision": 8,
+          "actionability": 8,
+          "depth": 8
+        },
+        "tools": {
+          "correctness": 9,
+          "completeness": 9,
+          "precision": 8,
+          "actionability": 9,
+          "depth": 9
+        },
+        "recipes": {
+          "correctness": 9,
+          "completeness": 10,
+          "precision": 8,
+          "actionability": 9,
+          "depth": 9
+        }
+      },
+      "notes": {
+        "vanilla": "Highly accurate with precise line numbers and correct method signatures throughout. Covers all key classes and files. Slightly less complete than the others \u2014 missing ModelIterable, RegisterLookupMixin, JoinPromoter explanation of update_join_types, and the _fetch_all lazy evaluation trigger detail. Structure is clean and consistent.",
+        "tools": "Matches VANILLA in accuracy and adds important details: ModelIterable, BaseExpression, backend_base_operations/features files, EmptyResultSet/FullResultSet short-circuit semantics, and get_db_prep_value. The 11-step pipeline is more complete than VANILLA's 9-step version. Precision is slightly reduced by the inclusion of backend files that are peripheral to the core question.",
+        "recipes": "Most complete output. Includes everything TOOLS covers plus RegisterLookupMixin, JoinPromoter update_join_types, NothingNode/ExtraWhere in where.py, ValuesIterable, and line counts for key files. The numbered step format for both queryset_pipeline and sql_compilation is the most navigable structure. Minor precision cost from slightly more verbose key_files entries, but the added context (line counts, richer purpose descriptions) is genuinely useful."
+      },
+      "haiku_suitable": false,
+      "haiku_rationale": "This task requires multi-step codebase traversal (reading large source files, following call chains across 8+ files, resolving class hierarchies) and synthesis of a coherent end-to-end pipeline. Haiku lacks the multi-step tool orchestration and deep reasoning needed to produce accurate line-level citations and identify non-obvious connections like JoinPromoter semantics or EmptyResultSet short-circuiting.",
+      "usage": {
+        "vanilla": {
+          "tokens": 4472,
+          "duration_ms": 129148,
+          "tool_uses": 35
+        },
+        "tools": {
+          "tokens": 9626,
+          "duration_ms": 197345,
+          "tool_uses": 28
+        },
+        "recipes": {
+          "tokens": 10446,
+          "duration_ms": 243390,
+          "tool_uses": 25
+        }
+      }
+    },
+    "CB-6": {
+      "best_agent": "recipes",
+      "reasoning": "All three agents failed to answer the actual question because the firefly repository was not present in the environment. RECIPES edges out the others by returning a fully structured response with explicit null values for all expected output keys and the clearest diagnosis of the environment mismatch, making it most useful for automated pipeline handling. TOOLS is a close second for correctly distinguishing the sandbox path; VANILLA loses points for not clarifying the path discrepancy as clearly.",
+      "rankings": {
+        "vanilla": 2,
+        "tools": 2,
+        "recipes": 1
+      },
+      "scores": {
+        "vanilla": {
+          "correctness": 7,
+          "completeness": 2,
+          "precision": 6,
+          "actionability": 3,
+          "depth": 1
+        },
+        "tools": {
+          "correctness": 8,
+          "completeness": 3,
+          "precision": 7,
+          "actionability": 4,
+          "depth": 2
+        },
+        "recipes": {
+          "correctness": 8,
+          "completeness": 4,
+          "precision": 7,
+          "actionability": 4,
+          "depth": 2
+        }
+      },
+      "notes": {
+        "vanilla": "Correctly identifies that the repository does not exist at the expected path and lists what is available, but provides no routing analysis. Fails to meet the task's requirements due to environment mismatch.",
+        "tools": "Uses sandbox execution to confirm the missing repository and lists available repos accurately. Slightly more precise than vanilla in identifying the mismatch (sandbox vs. local path distinction), but still produces no useful routing information.",
+        "recipes": "Most complete error response \u2014 includes a structured JSON with explicit null fields for all expected output keys, clearly distinguishes the sandbox environment issue, and notes the absence of TypeScript files. Marginally better structured for programmatic consumption."
+      },
+      "haiku_suitable": false,
+      "haiku_rationale": "This task requires multi-step codebase exploration, routing architecture analysis across ~647 TypeScript files, and understanding of Express/controller patterns \u2014 all of which demand multi-step tool orchestration and deep reasoning that Haiku would struggle with.",
+      "usage": {
+        "vanilla": {
+          "tokens": 506,
+          "duration_ms": 12423,
+          "tool_uses": 4
+        },
+        "tools": {
+          "tokens": 1165,
+          "duration_ms": 25384,
+          "tool_uses": 6
+        },
+        "recipes": {
+          "tokens": 3327,
+          "duration_ms": 68636,
+          "tool_uses": 18
+        }
+      }
+    },
+    "IM-1": {
+      "best_agent": "tools",
+      "reasoning": "The tools agent produced the only output that correctly identified the full cross-project blast radius including 27 test files across agentic_workflow and both session_start hooks, covering all ground truth facts and key entities with the deepest mechanistic explanation. The vanilla agent was strong but missed cross-project consumers. The recipes agent critically underperformed by producing near-empty structural fields due to apparent filesystem access limitations in the sandbox, and its /workspace paths confirm it was not operating on the real codebase.",
+      "rankings": {
+        "vanilla": 2,
+        "tools": 1,
+        "recipes": 3
+      },
+      "scores": {
+        "vanilla": {
+          "correctness": 8,
+          "completeness": 8,
+          "precision": 7,
+          "actionability": 8,
+          "depth": 8
+        },
+        "tools": {
+          "correctness": 9,
+          "completeness": 10,
+          "precision": 7,
+          "actionability": 9,
+          "depth": 9
+        },
+        "recipes": {
+          "correctness": 7,
+          "completeness": 5,
+          "precision": 8,
+          "actionability": 6,
+          "depth": 6
+        }
+      },
+      "notes": {
+        "vanilla": "Strong analysis covering all key entities (ContainerManager, ReplPool, ptc_execute, ptc_register_parent, ptc_status), correct risk level, good identification of high-risk areas like the ServerSession monkey-patch and module-level singletons. Missing cross-project test files that the tools agent found. Precision docked slightly for including ipc_protocol.py in affected_files without clear justification.",
+        "tools": "Most complete output by far \u2014 correctly identifies 27 cross-project test files, both session_start.py hooks in agentic_workflow, and provides detailed blast radius with cross-project consumer mapping. Covers all ground truth facts and key entities. Precision is lower because the test_files list is very long (some files may not exist), but the completeness and depth justify the tradeoff. Best actionability: a developer can immediately know exactly what to run.",
+        "recipes": "Severely underperforms \u2014 lists only 3 affected_files (missing container_manager.py, ipc_host.py, and all cross-project consumers), has empty direct_dependents and transitive_count=0 which is misleading for an entry-point file. The notes field partially rescues it by acknowledging the entry-point pattern, but the structured fields don't reflect this. Uses /workspace paths instead of actual host paths, suggesting it ran in a sandbox without access to the real filesystem. Misses most key entities."
+      },
+      "haiku_suitable": false,
+      "haiku_rationale": "This task requires multi-step codebase traversal (imports, cross-project consumers, test discovery), synthesis of static analysis with architectural reasoning, and identification of non-obvious coupling like the ServerSession monkey-patch. Haiku would likely miss cross-project connections and produce shallow blast radius analysis.",
+      "usage": {
+        "vanilla": {
+          "tokens": 2575,
+          "duration_ms": 53129,
+          "tool_uses": 17
+        },
+        "tools": {
+          "tokens": 3744,
+          "duration_ms": 66492,
+          "tool_uses": 14
+        },
+        "recipes": {
+          "tokens": 3262,
+          "duration_ms": 68892,
+          "tool_uses": 12
+        }
+      }
+    },
+    "IM-2": {
+      "best_agent": "tools",
+      "reasoning": "TOOLS produced the most complete broken_imports list, capturing over 10 additional schema modules that both VANILLA and RECIPES missed, directly serving the 'what would break' part of the question. It also included practical migration guidance (pyproject.toml, conftest sys.path, CI scripts) and identified schema_validator.py as the highest-risk file \u2014 demonstrating genuine system understanding. RECIPES was clean but incomplete on imports; VANILLA had the weakest completeness and some formatting imprecision.",
+      "rankings": {
+        "vanilla": 3,
+        "tools": 1,
+        "recipes": 2
+      },
+      "scores": {
+        "vanilla": {
+          "correctness": 7,
+          "completeness": 6,
+          "precision": 6,
+          "actionability": 7,
+          "depth": 6
+        },
+        "tools": {
+          "correctness": 9,
+          "completeness": 9,
+          "precision": 8,
+          "actionability": 9,
+          "depth": 8
+        },
+        "recipes": {
+          "correctness": 8,
+          "completeness": 8,
+          "precision": 7,
+          "actionability": 8,
+          "depth": 7
+        }
+      },
+      "notes": {
+        "vanilla": "Covers the core affected files and broken imports but misses several schema modules that TOOLS found (audit_report, context_packet_*, design_document, phase_report, plan, planning_log, quality_gate_result, research_index, research_output, scenario_result, test_plan). Migration steps are reasonable but slightly redundant and include speculative items (step 9 about benchmark repo is noise). The 'tests/conftest.py (daemon)' entry with parenthetical is imprecise formatting.",
+        "tools": "Most complete broken_imports list \u2014 captures modules VANILLA and RECIPES both missed. Affected file list matches RECIPES closely. Migration steps are well-structured and include the highest-value practical note (schema_validator.py as highest-risk file). Step 4 (pyproject.toml check) and step 5 (conftest sys.path check) show genuine system understanding beyond surface-level renaming.",
+        "recipes": "Accurate and clean, but broken_imports list is shorter than TOOLS \u2014 misses audit_report, context_packet_*, design_document, phase_report, plan, planning_log, quality_gate_result, research_index, research_output, scenario_result, test_plan. Adds rules/workflow-state.md and commands/send-message/SKILL.md to affected_files (non-Python, lower-risk) which adds mild noise. Migration steps are concise but step 4 (rules/workflow-state.md update) conflates a documentation file with a broken import."
+      },
+      "haiku_suitable": false,
+      "haiku_rationale": "This task requires multi-step codebase traversal \u2014 discovering all import sites, enumerating schema modules, and reasoning about cross-module dependency chains \u2014 which demands multi-step tool orchestration and synthesis that Haiku handles poorly.",
+      "usage": {
+        "vanilla": {
+          "tokens": 1656,
+          "duration_ms": 52481,
+          "tool_uses": 12
+        },
+        "tools": {
+          "tokens": 1808,
+          "duration_ms": 27599,
+          "tool_uses": 3
+        },
+        "recipes": {
+          "tokens": 1740,
+          "duration_ms": 28347,
+          "tool_uses": 4
+        }
+      }
+    },
+    "IM-3": {
+      "best_agent": "recipes",
+      "reasoning": "RECIPES produces the most accurate and complete structured output: line-precise call sites matching TOOLS, plus explicit separation of broken vs mocked-insulated test files that TOOLS omits entirely. VANILLA covers the most ground narratively but introduces plausible hallucinations (wrong function names in dependencies.py, inflated test count) and heavy padding that reduces precision. RECIPES gives a developer everything needed to scope the migration without requiring follow-up research.",
+      "rankings": {
+        "vanilla": 2,
+        "tools": 2,
+        "recipes": 1
+      },
+      "scores": {
+        "vanilla": {
+          "correctness": 7,
+          "completeness": 9,
+          "precision": 6,
+          "actionability": 8,
+          "depth": 9
+        },
+        "tools": {
+          "correctness": 9,
+          "completeness": 8,
+          "precision": 8,
+          "actionability": 8,
+          "depth": 7
+        },
+        "recipes": {
+          "correctness": 9,
+          "completeness": 9,
+          "precision": 9,
+          "actionability": 9,
+          "depth": 8
+        }
+      },
+      "notes": {
+        "vanilla": "Most verbose and richest in qualitative analysis \u2014 covers mocked call sites, string mentions, mitigation strategy, and test class breakdown that others miss. However, includes likely hallucinations (dependencies.py attributed to detect_cycles/change_impact while TOOLS attributes the same lines to call_graph/get_dependents, and the test count differs: vanilla says 18, others say 14). Precision suffers from extensive prose padding and inclusion of non-call-site noise (benchmark task file, __init__.py catalog mention). The depth on risk mitigation and backward-compat advice is genuinely useful but tips into over-answering.",
+        "tools": "Line-precise call sites with accurate context labels. Correctly identifies 14 test call sites (more plausible than vanilla's 18). Notes public API surface in __init__.py without treating it as a real call site. Misses the mocked test files entirely (test_codebase_recipes.py, test_impact_recipes.py) which is a meaningful completeness gap \u2014 those files are part of the blast radius picture even if insulated. Structure is clean and developer-actionable.",
+        "recipes": "Matches TOOLS on line-level accuracy while also covering the mocked test files as explicitly insulated \u2014 the best of both worlds. Cleanly separates broken vs insulated test files in blast_radius, making the risk picture immediately actionable. Hits all ground-truth entities (generate_map, codebase.py, impact.py, codebase_discover implied by recipe layer, impact_discover implied). Slightly less narrative depth than vanilla on mitigation paths, but the structured output is more programmatically consumable and the facts are tighter."
+      },
+      "haiku_suitable": false,
+      "haiku_rationale": "This task requires multi-step codebase traversal \u2014 finding all call sites, distinguishing real calls from mocked patches and string mentions, and reasoning about transitive blast radius through wrapper functions. Haiku would likely miss the mocked test file distinction, conflate string mentions with real calls, and produce incomplete caller lists without the line-level precision demonstrated here.",
+      "usage": {
+        "vanilla": {
+          "tokens": 1681,
+          "duration_ms": 53661,
+          "tool_uses": 12
+        },
+        "tools": {
+          "tokens": 609,
+          "duration_ms": 31457,
+          "tool_uses": 5
+        },
+        "recipes": {
+          "tokens": 3110,
+          "duration_ms": 45249,
+          "tool_uses": 14
+        }
+      }
+    },
+    "IM-4": {
+      "best_agent": "tools",
+      "reasoning": "The TOOLS agent uniquely identified the critical architectural fact that team-message.schema.json (V1, 5-type) is already diverged from the V2 Python Pydantic layer (19-type), and that V2 tests explicitly reject V1 types \u2014 meaning a change to the JSON schema does NOT propagate to the Python code layer. This changes the actual scope and risk of a schema change significantly. Vanilla missed this entirely; RECIPES identified V1/V2 duality but blurred the boundary in a way that could mislead. TOOLS also provided the clearest actionability by naming exactly which files are in scope and which are not.",
+      "rankings": {
+        "vanilla": 2,
+        "tools": 1,
+        "recipes": 2
+      },
+      "scores": {
+        "vanilla": {
+          "correctness": 8,
+          "completeness": 8,
+          "precision": 6,
+          "actionability": 8,
+          "depth": 8
+        },
+        "tools": {
+          "correctness": 9,
+          "completeness": 9,
+          "precision": 8,
+          "actionability": 9,
+          "depth": 9
+        },
+        "recipes": {
+          "correctness": 9,
+          "completeness": 9,
+          "precision": 7,
+          "actionability": 8,
+          "depth": 8
+        }
+      },
+      "notes": {
+        "vanilla": "Accurate and thorough, with well-structured per-location risk analysis. However, it lacks the critical insight about V2 Python schemas being a separate, already-diverged layer \u2014 which is the most important architectural nuance for decision-making. Precision suffers from verbose per-entry descriptions that repeat information.",
+        "tools": "Best overall. Uniquely identifies the V1/V2 schema divergence (JSON schema vs 19-type Python Pydantic layer), correctly notes that V2 tests explicitly reject V1 types, and calls out that scripts/daemon/messaging.py consumes V2 not V1. This is actionable intelligence that changes the risk calculus. Covers all key entities including new_claude/ agents.",
+        "recipes": "Matches tools on agent/skill coverage and correctly identifies the hooks and async_writes runtime risk. However, the protocol_changes list conflates V1 and V2 concerns without clearly explaining that they are decoupled, which could cause a developer to over-scope changes. Less precise than tools on the V1/V2 boundary."
+      },
+      "haiku_suitable": false,
+      "haiku_rationale": "This task requires multi-step codebase traversal, cross-referencing markdown behavioral specs against Python schema implementations, and identifying non-obvious architectural divergence (V1 JSON vs V2 Pydantic) \u2014 all of which demand sustained multi-step reasoning that Haiku would struggle to execute reliably.",
+      "usage": {
+        "vanilla": {
+          "tokens": 2701,
+          "duration_ms": 47238,
+          "tool_uses": 13
+        },
+        "tools": {
+          "tokens": 1829,
+          "duration_ms": 53594,
+          "tool_uses": 17
+        },
+        "recipes": {
+          "tokens": 1759,
+          "duration_ms": 38354,
+          "tool_uses": 10
+        }
+      }
+    },
+    "PP-1": {
+      "best_agent": "recipes",
+      "reasoning": "RECIPES produces the most programmatically consumable output \u2014 ordered arrays with consistent schema, accurate citation counts from authoritative sources, and concise abstract summaries that add context without padding. TOOLS is nearly equivalent in accuracy and depth but uses a keyed-object timeline that is less uniform. VANILLA has strong narrative depth but materially incorrect citation counts and misses the top paper entirely, which is a significant factual error for a citation-ranking task.",
+      "rankings": {
+        "vanilla": 3,
+        "tools": 2,
+        "recipes": 1
+      },
+      "scores": {
+        "vanilla": {
+          "correctness": 7,
+          "completeness": 6,
+          "precision": 6,
+          "actionability": 7,
+          "depth": 8
+        },
+        "tools": {
+          "correctness": 8,
+          "completeness": 8,
+          "precision": 8,
+          "actionability": 8,
+          "depth": 8
+        },
+        "recipes": {
+          "correctness": 8,
+          "completeness": 8,
+          "precision": 9,
+          "actionability": 9,
+          "depth": 8
+        }
+      },
+      "notes": {
+        "vanilla": "Strong depth and narrative quality \u2014 the architectural convergence section and quarterly breakdown are genuinely insightful. However, citation counts appear to be underestimates (e.g., Llama 2 at 7774 vs actual ~16K), suggesting the agent used stale or web-scraped approximations rather than authoritative sources. Also misses LLaMA 1 entirely, ranking Llama 2 at #1 when LLaMA 1 has nearly 3x the citations. Ground truth entities like Linformer, Performer, Longformer, BigBird are absent. Precision suffers slightly from verbose prose in key_contributions.",
+        "tools": "Accurate citation counts pulled directly from Semantic Scholar. Correctly identifies LLaMA 1 as the most-cited paper. Includes a useful runner-up (Mixtral) in the timeline. Key contributions are well-structured with clear separation of architectural changes vs improvement narrative. Minor gap: ground truth hints (Linformer, Performer, Longformer, BigBird, linear attention, sparse attention) still not addressed, reflecting the question's bias toward pre-2023 efficiency work that the 2023 papers naturally supersede.",
+        "recipes": "Best citation fidelity and most structured output. Includes RWKV as rank-5 instead of GQA standalone paper, which is a defensible choice (RWKV is a distinct architectural direction vs GQA being absorbed into Llama 2). Timeline as an ordered array rather than keyed object is more programmatically consumable. Abstract summaries add immediate context without bloat. Slightly lower coverage of the ground truth hint entities (same limitation as tools), but the structured array format for improvement_timeline is superior for downstream processing."
+      },
+      "haiku_suitable": false,
+      "haiku_rationale": "This task requires multi-step tool orchestration (paper search, citation retrieval, cross-referencing), synthesis of technical architectural details across five papers, and construction of a coherent improvement timeline \u2014 all of which require strong multi-step reasoning that Haiku would handle poorly.",
+      "usage": {
+        "vanilla": {
+          "tokens": 2865,
+          "duration_ms": 133938,
+          "tool_uses": 17
+        },
+        "tools": {
+          "tokens": 8896,
+          "duration_ms": 391423,
+          "tool_uses": 15
+        },
+        "recipes": {
+          "tokens": 8685,
+          "duration_ms": 371119,
+          "tool_uses": 20
+        }
+      }
+    },
+    "PP-2": {
+      "best_agent": "recipes",
+      "reasoning": "RECIPES covers the most papers (14+) with the most consistent structure \u2014 arxiv IDs, citation counts, gap/method/result per entry \u2014 and surfaces several important papers (Visual Dexterity, TriFinger, tactile sim work) missed by both competitors. TOOLS is close and edges VANILLA on structure and actionability, but RECIPES' breadth and consistent machine-readable format gives it the edge. VANILLA wins on narrative depth but loses on completeness and programmatic utility.",
+      "rankings": {
+        "vanilla": 2,
+        "tools": 2,
+        "recipes": 1
+      },
+      "scores": {
+        "vanilla": {
+          "correctness": 8,
+          "completeness": 8,
+          "precision": 7,
+          "actionability": 7,
+          "depth": 9
+        },
+        "tools": {
+          "correctness": 9,
+          "completeness": 8,
+          "precision": 8,
+          "actionability": 9,
+          "depth": 8
+        },
+        "recipes": {
+          "correctness": 8,
+          "completeness": 9,
+          "precision": 8,
+          "actionability": 9,
+          "depth": 8
+        }
+      },
+      "notes": {
+        "vanilla": "Strongest on depth and narrative explanation of mechanisms \u2014 clearly articulates why each challenge is hard and what the key insight of each approach is. Missing citation counts and arxiv IDs on several entries, and the paper list conflates the two Dactyl papers under slightly inconsistent metadata. Less structured for programmatic use. Covers all ground-truth entities well including MuJoCo, Shadow Hand, PPO explicitly.",
+        "tools": "Solid structured output with citation counts, arxiv IDs, and per-paper gap/approach/result fields. Introduces DrEureka and ASID which VANILLA misses \u2014 both are important 2024 papers. Challenges section includes 'affected_scenarios' which adds actionable context. Minor truncation in the challenges/open_problems section limits completeness assessment slightly. Correctly identifies Isaac Gym and commodity hardware angle via DeXtreme.",
+        "recipes": "Broadest paper coverage \u2014 includes Visual Dexterity (Chen et al., Science Robotics 2023), TriFinger GPU transfer, multiple tactile sim papers, piano playing, and ManipTrans that no other agent covered. All papers have arxiv IDs and citation counts. Merges OpenAI Dactyl and Rubik's cube into a single entry which slightly misattributes ADR (ADR is Rubik's cube, not block reorientation). Challenges section is thorough with affected_tasks. Best programmatic structure and breadth."
+      },
+      "haiku_suitable": false,
+      "haiku_rationale": "This task requires multi-step tool orchestration (web search, paper lookup, citation retrieval, synthesis across sources), cross-paper comparison to identify non-obvious patterns in the sim-to-real literature, and structured extraction of nuanced technical distinctions (e.g., DR vs ADR, tactile sim fidelity vs visual domain gap). Haiku would likely produce a shallower list without the citation metadata or the less-famous but important papers.",
+      "usage": {
+        "vanilla": {
+          "tokens": 13530,
+          "duration_ms": 148611,
+          "tool_uses": 10
+        },
+        "tools": {
+          "tokens": 22914,
+          "duration_ms": 723406,
+          "tool_uses": 25
+        },
+        "recipes": {
+          "tokens": 17204,
+          "duration_ms": 379728,
+          "tool_uses": 14
+        }
+      }
+    },
+    "PP-3": {
+      "best_agent": "tools",
+      "reasoning": "TOOLS produced the most complete and actionable output: structured per-protocol fields with known weaknesses, production deployments, and cited papers with arxiv IDs and citation counts make it directly usable for research and decision-making. It uniquely covers CURP, NOPaxos, and PigPaxos \u2014 relevant newer protocols \u2014 and its Paxos-vs-Raft comparison explicitly cites the key 2020 result with accurate characterization. VANILLA is strong on depth and Raft variants but slightly less structured and missing a usable papers section. RECIPES is solid but shallower than TOOLS on mechanism-level detail.",
+      "rankings": {
+        "vanilla": 2,
+        "tools": 1,
+        "recipes": 2
+      },
+      "scores": {
+        "vanilla": {
+          "correctness": 9,
+          "completeness": 9,
+          "precision": 7,
+          "actionability": 8,
+          "depth": 9
+        },
+        "tools": {
+          "correctness": 9,
+          "completeness": 10,
+          "precision": 8,
+          "actionability": 9,
+          "depth": 10
+        },
+        "recipes": {
+          "correctness": 9,
+          "completeness": 8,
+          "precision": 8,
+          "actionability": 8,
+          "depth": 8
+        }
+      },
+      "notes": {
+        "vanilla": "Excellent depth and breadth \u2014 covers Raft variants (Dynatune, Praft, KRaft, Cabinet, W-Raft, C-Raft), WPaxos, EPaxos, PBFT, HotStuff, Nezha, ZAB, VR with concrete performance numbers. The comparison sections are thorough and the tradeoffs well-articulated. Slight precision penalty for including a large number of Raft variants that dilute focus on the core Raft/Multi-Paxos/newer protocols comparison asked for. Papers section is truncated/missing from visible output.",
+        "tools": "Most complete output \u2014 covers all core protocols plus NOPaxos, CURP, PigPaxos, WPaxos, Flexible Paxos with structured per-protocol fields including known weaknesses, production deployments, and paper citations. The paxos_vs_raft comparison directly cites Howard & Mortier 2020 with accurate findings. Tradeoffs section covers read scalability, reconfiguration, and Raft-specific improvements at a mechanism level. Papers section with arxiv IDs and citation counts is highly actionable for researchers. Best combination of correctness, structure, and depth.",
+        "recipes": "Good coverage of main protocols with clean structured format. Includes HotStuff-2, Fast Raft, Nezha, Baxos \u2014 good breadth. EPaxos entry correctly notes the EPaxos* 2021 correctness bug fixes. Tradeoffs section is practical and geo-distribution recommendations are concrete. However slightly shallower on Raft improvement variants compared to VANILLA, and the comparison section lacks the same richness as TOOLS. Papers section (truncated) appeared to have arxiv IDs which is a plus."
+      },
+      "haiku_suitable": false,
+      "haiku_rationale": "This task requires synthesizing across many protocols, identifying nuanced algorithmic differences (e.g., Raft leader completeness constraint vs Paxos phase 1 amortization), citing specific papers with accurate findings, and structuring multi-dimensional comparisons \u2014 all of which require strong multi-step reasoning that Haiku would handle poorly.",
+      "usage": {
+        "vanilla": {
+          "tokens": 15184,
+          "duration_ms": 177490,
+          "tool_uses": 14
+        },
+        "tools": {
+          "tokens": 18693,
+          "duration_ms": 712822,
+          "tool_uses": 24
+        },
+        "recipes": {
+          "tokens": 15857,
+          "duration_ms": 371256,
+          "tool_uses": 17
+        }
+      }
+    },
+    "PP-4": {
+      "best_agent": "recipes",
+      "reasoning": "Recipes produced the deepest and most actionable output: it explained metric computation mechanisms (not just names), covered the most recent literature including TREC 2024 and 2025 papers with citation counts, and provided the most nuanced limitations section with distinct failure modes per metric category. Tools was a solid second \u2014 accurate and well-structured but missing the span-level TRACe mechanics and PPI framing. Vanilla had the broadest raw coverage but suffered from verbosity, padding with minor metrics, and an incomplete papers/limitations section in the visible output.",
+      "rankings": {
+        "vanilla": 3,
+        "tools": 2,
+        "recipes": 1
+      },
+      "scores": {
+        "vanilla": {
+          "correctness": 8,
+          "completeness": 9,
+          "precision": 6,
+          "actionability": 6,
+          "depth": 7
+        },
+        "tools": {
+          "correctness": 9,
+          "completeness": 8,
+          "precision": 8,
+          "actionability": 8,
+          "depth": 8
+        },
+        "recipes": {
+          "correctness": 9,
+          "completeness": 9,
+          "precision": 8,
+          "actionability": 9,
+          "depth": 9
+        }
+      },
+      "notes": {
+        "vanilla": "Highly comprehensive taxonomy with strong breadth \u2014 covers robustness, embedding/chunking, efficiency, and fine-grained metrics that others miss. However, the output is verbose and padded with many niche entries (SePer, KPR, Risk-Aware metrics) that add noise relative to signal. Actionability suffers because the nested structure is complex and the papers section is cut off. No structured limitations section is visible in the provided excerpt, reducing utility for the full question.",
+        "tools": "Clean, well-structured output with accurate metric definitions, correct provenance, and good coverage of both retrieval and generation dimensions. Adds G-Eval and NLI-based faithfulness that vanilla partially misses. Limitations section is substantive and technically precise. Papers list is broader and includes BERGEN and FlashRAG for ecosystem context. Slightly less depth on novel/recent metrics (TRACe span-level mechanics, ARES PPI) compared to recipes.",
+        "recipes": "Best overall: accurate, structured, and deep. Uniquely covers TRACe span-level annotations (Context Utilization, Answer Completeness with formal definitions), ARES PPI confidence intervals as a first-class metric entry, TREC 2024 support assessment with quantified human-LLM agreement, and FaithJudge/HHEM hallucination lineage. Limitations are the most nuanced \u2014 distinguishing reference-free metric failure modes, coverage gaps (multi-turn, multilingual, citation attribution), and dataset design issues separately. Papers include 2025 entries (Tamber et al., Thakur et al.) with citation counts. Most actionable for a developer building or evaluating a RAG system."
+      },
+      "haiku_suitable": false,
+      "haiku_rationale": "This task requires multi-step research orchestration: discovering relevant papers, extracting metric definitions with provenance, synthesizing limitations across multiple frameworks, and structuring results into a coherent taxonomy. Haiku struggles with multi-hop synthesis and tends to produce shallow enumerations without the mechanistic depth seen in the recipes output.",
+      "usage": {
+        "vanilla": {
+          "tokens": 12013,
+          "duration_ms": 186386,
+          "tool_uses": 11
+        },
+        "tools": {
+          "tokens": 17977,
+          "duration_ms": 380807,
+          "tool_uses": 31
+        },
+        "recipes": {
+          "tokens": 17021,
+          "duration_ms": 360520,
+          "tool_uses": 38
+        }
+      }
+    },
+    "PP-5": {
+      "best_agent": "vanilla",
+      "reasoning": "VANILLA produced the most detailed, numerically grounded, and mechanistically deep survey with specific benchmark scores, paper venues, and failure mode explanations referencing primary sources. TOOLS was competitive with good structure and severity labels but lacked the granular numbers and cutting-edge 2025-2026 sources. RECIPES failed entirely, returning an empty object with no useful content.",
+      "rankings": {
+        "vanilla": 1,
+        "tools": 2,
+        "recipes": 3
+      },
+      "scores": {
+        "vanilla": {
+          "correctness": 8,
+          "completeness": 9,
+          "precision": 7,
+          "actionability": 8,
+          "depth": 9
+        },
+        "tools": {
+          "correctness": 8,
+          "completeness": 8,
+          "precision": 8,
+          "actionability": 8,
+          "depth": 8
+        },
+        "recipes": {
+          "correctness": 2,
+          "completeness": 1,
+          "precision": 1,
+          "actionability": 1,
+          "depth": 1
+        }
+      },
+      "notes": {
+        "vanilla": "Richest and most current output. Covers CVPR/ICCV 2024-2026 papers with precise benchmark numbers, specific failure mode mechanisms (e.g., ViewSpatial-Bench near-random scores, coordinate prediction bias, attention misallocation), and ground-truth entities (GroundingDINO, GPT-4V, Qwen). Slight precision penalty for including some tangential robotics/embodied AI material (FALCON, VLM2) that is adjacent rather than core to VLM spatial grounding. Depth is the highest of the three agents.",
+        "tools": "Solid, well-structured output covering core models (LLaVA, GPT-4V, Cambrian-1, Grounded SAM), relevant benchmarks (VSR, SpatialEval, SpatialMQA, iVISPAR, FlipSet), and clearly categorized failure modes with severity ratings. Covers ground-truth entities including CLIP-family models via Cambrian discussion. Slightly less current and granular than VANILLA on specific numbers, but broader in benchmark taxonomy. Good actionability due to severity labels and structured schema.",
+        "recipes": "Empty output ({}). No data produced. Cannot be scored on content dimensions."
+      },
+      "haiku_suitable": false,
+      "haiku_rationale": "This task requires multi-step web research synthesis, identifying current benchmark results across dozens of papers, and structuring nuanced failure mode analysis with mechanistic explanations \u2014 all areas where Haiku struggles relative to more capable models.",
+      "usage": {
+        "vanilla": {
+          "tokens": 11695,
+          "duration_ms": 167091,
+          "tool_uses": 12
+        },
+        "tools": {
+          "tokens": 18684,
+          "duration_ms": 748022,
+          "tool_uses": 32
+        },
+        "recipes": {
+          "tokens": 14766,
+          "duration_ms": 701398,
+          "tool_uses": 32
+        }
+      }
+    },
+    "WR-1": {
+      "best_agent": "tools",
+      "reasoning": "TOOLS provides the most credible and actionable benchmark data \u2014 citing specific sources, hardware, and methodology while surfacing non-obvious findings like the 17x ASGI overhead for sync Django views and the 14% async adoption stat from a 4000-respondent survey. It covers all required key entities and goes deeper on async mechanisms (pool starvation, sync_to_async overhead, event loop behavior) than the other two. VANILLA is close but relies more on aggregate/composite numbers with less source transparency; RECIPES uses some outdated 2022 benchmark data that undermines its '2026' framing.",
+      "rankings": {
+        "vanilla": 2,
+        "tools": 1,
+        "recipes": 2
+      },
+      "scores": {
+        "vanilla": {
+          "correctness": 8,
+          "completeness": 8,
+          "precision": 7,
+          "actionability": 8,
+          "depth": 8
+        },
+        "tools": {
+          "correctness": 9,
+          "completeness": 9,
+          "precision": 8,
+          "actionability": 9,
+          "depth": 9
+        },
+        "recipes": {
+          "correctness": 8,
+          "completeness": 8,
+          "precision": 7,
+          "actionability": 8,
+          "depth": 7
+        }
+      },
+      "notes": {
+        "vanilla": "Solid composite benchmark figures with clear sourcing disclaimers. Covers all key entities and architectural differences well. Includes concrete RPS numbers and relative comparisons. Slightly verbose in places but generally signal-dense. Hybrid pattern advice and avoid-patterns section add practical value. Some numbers (e.g., 40,000+ concurrent connections for FastAPI) feel inflated without rigorous sourcing.",
+        "tools": "Best overall. Cites specific sources with methodological transparency (TechEmpower round numbers, LinkedIn benchmark with hardware specs, Django forum test with exact latency numbers). Includes the critical stat that only 14% of Django devs use async views \u2014 a non-obvious, high-signal data point. The ASGI-vs-WSGI Django latency finding (~17x overhead for sync views on ASGI) is concrete and actionable. DB-bound benchmark section with pool sizing caveats is uniquely useful. Pydantic v2 speedup quantified. Covers all key entities and mechanisms with genuine depth.",
+        "recipes": "Good structural coverage but benchmark data leans on older sources (py_bench 2022, informal github benchmark flagged as unreliable). The wrk benchmark (1000 concurrent connections, 4 workers) is thorough and provides actual latency numbers across test types, which is valuable. However the 2022 py_bench data weakens the '2026' framing. Flask absent from ASGI benchmarks noted but not compensated with WSGI numbers. Ecosystem maturity section is surface-level. Less depth than TOOLS on async mechanisms."
+      },
+      "haiku_suitable": false,
+      "haiku_rationale": "This task requires synthesizing multiple benchmark sources, assessing data credibility, reasoning about async concurrency models at a mechanistic level, and making nuanced framework selection recommendations \u2014 all areas where Haiku's weaker multi-step reasoning and shallower domain knowledge would produce noticeably lower quality output.",
+      "usage": {
+        "vanilla": {
+          "tokens": 4132,
+          "duration_ms": 113714,
+          "tool_uses": 10
+        },
+        "tools": {
+          "tokens": 13156,
+          "duration_ms": 286765,
+          "tool_uses": 21
+        },
+        "recipes": {
+          "tokens": 10255,
+          "duration_ms": 215174,
+          "tool_uses": 15
+        }
+      }
+    },
+    "WR-2": {
+      "best_agent": "vanilla",
+      "reasoning": "Vanilla produced the highest-depth output with accurate, version-tagged information covering all required entities plus production-critical non-obvious details (CPython timeout(0) bug, task.cancelling() semantics, PEP 789 enforcement timeline, anyio backend portability). Tools was a close second with excellent structure and completeness but lacked the deepest mechanistic detail. Recipes was accurate for fundamentals but noticeably shallower and missing several key entities.",
+      "rankings": {
+        "vanilla": 1,
+        "tools": 2,
+        "recipes": 3
+      },
+      "scores": {
+        "vanilla": {
+          "correctness": 10,
+          "completeness": 10,
+          "precision": 8,
+          "actionability": 9,
+          "depth": 10
+        },
+        "tools": {
+          "correctness": 10,
+          "completeness": 9,
+          "precision": 9,
+          "actionability": 9,
+          "depth": 9
+        },
+        "recipes": {
+          "correctness": 9,
+          "completeness": 8,
+          "precision": 9,
+          "actionability": 8,
+          "depth": 7
+        }
+      },
+      "notes": {
+        "vanilla": "Exceptional depth and precision. Covers every required entity with accurate version-tagged details. Stands out for including non-obvious production-relevant facts: the CPython asyncio.timeout(0) bug (issue #134471), task.cancelling() semantics, PEP 789 context, asyncio.timeout() vs wait_for() with reschedule() detail, and the anyio/trio backend portability angle. Code examples are complete and directly usable. Slightly penalized on precision for breadth \u2014 but the breadth is substantive rather than padded.",
+        "tools": "Strong, well-structured output covering all key entities. Best practice entries are clear and actionable with concise rationale. Correctly identifies ExceptionGroup/except* pattern, fire-and-forget tracking, ContextVar propagation, and asyncio.timeout() reschedule. Slightly less depth than vanilla \u2014 misses the CPython timeout(0) bug, task.cancelling() internals, and asyncio.timeout() vs wait_for() nuance. Pitfalls section is solid. Overall very usable for production decision-making.",
+        "recipes": "Competent and well-organized. Covers the core practices accurately. However, depth is noticeably shallower \u2014 patterns read as introductory rather than production-hardened. Missing: task.cancelling(), the CPython timeout(0) bug, PEP 789 yield-inside-scope enforcement timeline, anyio/trio portability, and asyncio.shield() nuance. Pitfalls section includes the useful 'sequential await instead of concurrent scheduling' entry not found in the others. The 'ExceptionGroup as single exception' pitfall is partially truncated. Least depth of the three."
+      },
+      "haiku_suitable": false,
+      "haiku_rationale": "This task requires synthesizing accurate, version-specific technical detail across multiple interconnected asyncio subsystems (structured concurrency, cancellation internals, timeout scoping, PEP references), identifying non-obvious pitfalls like the CPython timeout(0) bug, and producing well-structured multi-key JSON with code examples. Haiku would likely produce surface-level facts without the mechanistic depth or awareness of subtle production pitfalls.",
+      "usage": {
+        "vanilla": {
+          "tokens": 2347,
+          "duration_ms": 203435,
+          "tool_uses": 13
+        },
+        "tools": {
+          "tokens": 18910,
+          "duration_ms": 351472,
+          "tool_uses": 24
+        },
+        "recipes": {
+          "tokens": 16198,
+          "duration_ms": 282418,
+          "tool_uses": 21
+        }
+      }
+    },
+    "WR-3": {
+      "best_agent": "vanilla",
+      "reasoning": "Vanilla edges out tools by combining the broadest mechanistic depth with concrete quantitative evidence (pystone benchmarks, exact file sizes, JSPI stage/version details) while maintaining tighter scope than tools. Tools is nearly tied \u2014 it covers more alternative runtimes but adds some out-of-scope entries (Skulpt, PyPy.js) that dilute precision. Recipes is accurate but measurably shallower in performance analysis and misses several relevant alternatives that both other agents cover.",
+      "rankings": {
+        "vanilla": 1,
+        "tools": 2,
+        "recipes": 3
+      },
+      "scores": {
+        "vanilla": {
+          "correctness": 9,
+          "completeness": 9,
+          "precision": 8,
+          "actionability": 9,
+          "depth": 9
+        },
+        "tools": {
+          "correctness": 9,
+          "completeness": 9,
+          "precision": 8,
+          "actionability": 9,
+          "depth": 9
+        },
+        "recipes": {
+          "correctness": 9,
+          "completeness": 8,
+          "precision": 9,
+          "actionability": 8,
+          "depth": 8
+        }
+      },
+      "notes": {
+        "vanilla": "Highly accurate and comprehensive. Includes py2wasm and CPython/WASI which others miss, concrete benchmark numbers (pystones, exact MB sizes), and JSPI context. Explains mechanisms not just names \u2014 e.g., AOT vs interpreter distinction, why MicroPython startup matters. The performance section with pystone baseline numbers adds hard evidence most answers lack. Slight padding in some areas but overall excellent signal density.",
+        "tools": "Equally strong factually. Adds Brython, Skulpt, Transcrypt, PyPy.js, and SPy \u2014 broader coverage of the alternative landscape. Strong use-case matrix and CPython compatibility ranking table. SPy 100x figure is present and attributed. Minor issue: Skulpt and PyPy.js are arguably out of scope noise for the question asked, reducing precision slightly. Performance section is solid but lacks pystone numbers that vanilla provides.",
+        "recipes": "Accurate and well-structured. Covers the core runtimes clearly with URLs and architectural notes. Includes SPy and CPython_WASM raw builds. Benchmark reference (Lukasz Langa's Genuary 2025 marching squares) is concrete and credible. However, misses Brython/Transcrypt/Skulpt entirely, and the performance section lacks the quantitative rigor of vanilla (no pystone figures, no explicit slowdown percentages for the interpreter path). Comparison section is shallower than the other two."
+      },
+      "haiku_suitable": false,
+      "haiku_rationale": "This task requires synthesizing information across multiple runtimes, distinguishing framework vs runtime distinctions, and producing accurate quantitative performance claims \u2014 all areas where Haiku's weaker multi-step reasoning and hallucination risk would likely yield less reliable results.",
+      "usage": {
+        "vanilla": {
+          "tokens": 5086,
+          "duration_ms": 121272,
+          "tool_uses": 13
+        },
+        "tools": {
+          "tokens": 14026,
+          "duration_ms": 311389,
+          "tool_uses": 31
+        },
+        "recipes": {
+          "tokens": 9886,
+          "duration_ms": 217290,
+          "tool_uses": 17
+        }
+      }
+    },
+    "WR-4": {
+      "best_agent": "tools",
+      "reasoning": "TOOLS produces the tightest signal-to-noise ratio while matching VANILLA on depth and correctness. Its comparison table uses consistent columns with explicit priority guidance, making it immediately actionable for decision-making. VANILLA is equally deep but slightly less focused, including many bonus techniques that dilute the core answer. RECIPES is accurate and adds the useful FSDP1 deprecation note, but its comparison section is structurally weaker and the mechanism explanations are shallower than TOOLS.",
+      "rankings": {
+        "vanilla": 2,
+        "tools": 1,
+        "recipes": 3
+      },
+      "scores": {
+        "vanilla": {
+          "correctness": 9,
+          "completeness": 9,
+          "precision": 7,
+          "actionability": 8,
+          "depth": 9
+        },
+        "tools": {
+          "correctness": 9,
+          "completeness": 9,
+          "precision": 9,
+          "actionability": 9,
+          "depth": 9
+        },
+        "recipes": {
+          "correctness": 9,
+          "completeness": 8,
+          "precision": 8,
+          "actionability": 8,
+          "depth": 7
+        }
+      },
+      "notes": {
+        "vanilla": "Comprehensive and technically accurate with strong depth on mechanisms, memory math, and tradeoffs. Includes excellent bonus content (QLoRA, FlashAttention, 8-bit Adam, FP8) and a detailed decision tree. Slightly lower precision due to breadth beyond the core five techniques. Code examples present but truncated in file.",
+        "tools": "Best balance of correctness, depth, and precision. Covers all required techniques with crisp mechanism explanations, accurate API callouts (including the use_reentrant=False nuance and FSDP sharding strategies), and clear priority guidance in the comparison table. Includes cpu_offloading, tensor parallelism, and pipeline parallelism as relevant extras without excessive padding. Decision flowchart is actionable.",
+        "recipes": "Solid coverage of all five required techniques with good source attribution. Correctly flags FSDP1 deprecation and modern torch.amp API (deprecated torch.cuda.amp). Comparison section is less tabular and harder to scan than the other agents. Slightly less depth on mechanism internals compared to TOOLS. Code examples truncated but what is shown is accurate."
+      },
+      "haiku_suitable": false,
+      "haiku_rationale": "This task requires synthesizing multiple interacting memory-management techniques with accurate quantitative claims, API-level specifics, and nuanced tradeoff reasoning (e.g., when ZeRO-3 hurts throughput more than it helps memory). Haiku would likely produce surface-level lists without the mechanistic depth or accurate numerical claims seen in all three outputs here.",
+      "usage": {
+        "vanilla": {
+          "tokens": 6388,
+          "duration_ms": 108910,
+          "tool_uses": 1
+        },
+        "tools": {
+          "tokens": 14281,
+          "duration_ms": 266416,
+          "tool_uses": 12
+        },
+        "recipes": {
+          "tokens": 12379,
+          "duration_ms": 342079,
+          "tool_uses": 20
+        }
+      }
+    },
+    "WR-5": {
+      "best_agent": "recipes",
+      "reasoning": "RECIPES wins on depth and completeness: it is the only agent to document the regex engine change (re\u2192Rust, lookahead/backreference removal), the Union short-circuit behavior change, and float-to-int strict coercion \u2014 all genuine breaking changes that would cause silent regressions. Its per-category migration steps and gotchas section make the output immediately actionable. TOOLS is nearly as complete but lacks gotchas and has slightly lower precision due to structural redundancy. VANILLA is well-written but misses several breaking changes in the Field API and the gotchas entirely.",
+      "rankings": {
+        "vanilla": 2,
+        "tools": 3,
+        "recipes": 1
+      },
+      "scores": {
+        "vanilla": {
+          "correctness": 9,
+          "completeness": 8,
+          "precision": 7,
+          "actionability": 8,
+          "depth": 8
+        },
+        "tools": {
+          "correctness": 9,
+          "completeness": 9,
+          "precision": 7,
+          "actionability": 8,
+          "depth": 8
+        },
+        "recipes": {
+          "correctness": 9,
+          "completeness": 9,
+          "precision": 9,
+          "actionability": 9,
+          "depth": 9
+        }
+      },
+      "notes": {
+        "vanilla": "Strong coverage with well-structured breaking changes including severity annotations. Good code examples with before/after pairs across all four categories. Misses some details (e.g., regex engine change, allow_mutation/frozen rename, Field argument renames like regex->pattern) and doesn't mention BaseSettings or TypeAdapter. Gotchas section absent.",
+        "tools": "Comprehensive breadth \u2014 includes Field argument renames (regex, min_items, max_items, const), BaseSettings move to pydantic-settings, TypeAdapter replacing parse_obj_as, json_encoders deprecation, and the validate_assignment edge case for model_validator. Gotchas section absent. Code examples are good but slightly more verbose than needed. Precision suffers due to the flat list structure for breaking_changes mixed with migration_steps that partially duplicate content.",
+        "recipes": "Best overall. Covers all four required areas plus gotchas. The gotchas section adds unique high-value entries: Union short-circuit behavior change, float-to-int coercion change, regex engine change (re->Rust, lookaheads removed), model_copy deep-copy default change, and pydantic.v1 compat shim. Code examples are concise and paired cleanly. Migration steps are per-category, making them directly actionable. Structured for programmatic consumption. Depth is demonstrated by the non-obvious entries (regex engine, Union mode, float coercion)."
+      },
+      "haiku_suitable": false,
+      "haiku_rationale": "This task requires synthesizing precise technical details across multiple API surfaces from documentation, then structuring them into a multi-key schema with code examples. The non-obvious gotchas (regex engine, Union mode change, float coercion) require deep knowledge retrieval and accurate multi-step reasoning that Haiku would likely miss or hallucinate.",
+      "usage": {
+        "vanilla": {
+          "tokens": 9003,
+          "duration_ms": 182060,
+          "tool_uses": 9
+        },
+        "tools": {
+          "tokens": 19708,
+          "duration_ms": 312516,
+          "tool_uses": 17
+        },
+        "recipes": {
+          "tokens": 11628,
+          "duration_ms": 201780,
+          "tool_uses": 18
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+[project]
+name = "ptc-tools"
+version = "0.3.1"
+description = "Composable codebase analysis tools for AI agents in PTC containers"
+requires-python = ">=3.11"
+# All deps are pre-installed in the container image.
+# Listed here only for local dev installs.
+dependencies = [
+    "tree-sitter>=0.23",
+    "tree-sitter-python",
+    "tree-sitter-javascript",
+    "networkx>=3.0",
+    "tiktoken",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "tree-sitter-typescript",
+    "pyan3",
+    "griffe",
+    "importlab",
+    "gitpython",
+    "pydriller",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"

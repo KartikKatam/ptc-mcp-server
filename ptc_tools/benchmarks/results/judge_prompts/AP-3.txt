@@ -1,0 +1,1102 @@
+# Benchmark Judge
+
+You are evaluating 3 AI agents that answered the same question with different tool access.
+Your job is to compare their outputs and score each on multiple dimensions.
+
+## Original Question
+
+Analyze pandas' DataFrame aggregation API. List all groupby methods, aggregation functions (agg, transform, apply), and their parameter signatures. Include window functions.
+
+## Expected Output Keys
+
+['groupby_methods', 'aggregation_functions', 'window_functions', 'signatures']
+
+## Ground Truth Hints
+
+These are key facts and entities a correct answer should cover (not exhaustive):
+- Facts: ['DataFrame', 'groupby', 'agg', 'transform', 'apply', 'rolling', 'ewm', 'resample', 'window', 'aggregation']
+- Key entities: ['DataFrame', 'GroupBy', 'Rolling', 'Resampler', 'Series', 'pandas']
+
+## Agent Outputs
+
+### VANILLA (WebSearch + Read only, no code execution)
+
+```json
+{
+  "groupby_methods": {
+    "constructor": {
+      "DataFrame.groupby": {
+        "signature": "DataFrame.groupby(by=None, level=None, *, as_index=True, sort=True, group_keys=True, observed=True, dropna=True)",
+        "parameters": {
+          "by": {
+            "type": "mapping | function | label | pd.Grouper | list",
+            "default": null,
+            "description": "Determines groups"
+          },
+          "level": {
+            "type": "int | level name | sequence",
+            "default": null,
+            "description": "MultiIndex level(s) to group by"
+          },
+          "as_index": {
+            "type": "bool",
+            "default": true,
+            "description": "Return group labels as index"
+          },
+          "sort": {
+            "type": "bool",
+            "default": true,
+            "description": "Sort group keys"
+          },
+          "group_keys": {
+            "type": "bool",
+            "default": true,
+            "description": "Include group keys in apply output index"
+          },
+          "observed": {
+            "type": "bool",
+            "default": true,
+            "description": "Show only observed values for Categoricals (changed to True in v3.0)"
+          },
+          "dropna": {
+            "type": "bool",
+            "default": true,
+            "description": "Drop NA group keys"
+          }
+        },
+        "returns": "DataFrameGroupBy | SeriesGroupBy"
+      },
+      "Series.groupby": {
+        "signature": "Series.groupby(by=None, level=None, *, as_index=True, sort=True, group_keys=True, observed=True, dropna=True)",
+        "note": "Same parameters as DataFrame.groupby; returns SeriesGroupBy"
+      }
+    },
+    "helpers": {
+      "Grouper": {
+        "signature": "pd.Grouper(*args, **kwargs)",
+        "description": "Specify groupby instruction for an axis of an object"
+      },
+      "NamedAgg": {
+        "signature": "pd.NamedAgg(column, aggfunc, *args, **kwargs)",
+        "description": "Helper for column-specific aggregation with controlled output column names; used in DataFrameGroupBy.agg(**named_aggs)"
+      }
+    },
+    "indexing_and_iteration": [
+      "__iter__()",
+      "groups",
+      "indices",
+      "get_group(name)"
+    ],
+    "function_application": {
+      "apply": "apply(func, *args, **kwargs)",
+      "agg": "agg([func, engine, engine_kwargs])",
+      "aggregate": "aggregate([func, engine, engine_kwargs])",
+      "transform": "transform(func, *args[, engine, engine_kwargs])",
+      "pipe": "pipe(func, *args, **kwargs)",
+      "filter": "filter(func[, dropna])"
+    },
+    "dataframe_groupby_computations": {
+      "boolean": [
+        "all([skipna])",
+        "any([skipna])"
+      ],
+      "fill": [
+        "bfill([limit])",
+        "ffill([limit])"
+      ],
+      "statistical": [
+        "corr([method, min_periods])",
+        "cov([min_periods, ddof])",
+        "corrwith(other[, drop]) [DEPRECATED]"
+      ],
+      "counting": [
+        "count()",
+        "cumcount([ascending])",
+        "nunique([dropna])",
+        "value_counts([subset])"
+      ],
+      "cumulative": [
+        "cummax([numeric_only])",
+        "cummin([numeric_only])",
+        "cumprod([numeric_only])",
+        "cumsum([numeric_only])"
+      ],
+      "positional": [
+        "first([numeric_only])",
+        "last([numeric_only])",
+        "head([n])",
+        "tail([n])",
+        "nth()",
+        "take(indices, **kwargs)"
+      ],
+      "index": [
+        "idxmax([skipna, numeric_only])",
+        "idxmin([skipna, numeric_only])"
+      ],
+      "aggregation": [
+        "min([numeric_only])",
+        "max([numeric_only])",
+        "sum([numeric_only])",
+        "mean([numeric_only])",
+        "median([numeric_only, skipna])",
+        "prod([numeric_only])",
+        "std([ddof, engine])",
+        "var([ddof, engine])",
+        "sem([ddof, numeric_only])"
+      ],
+      "distribution": [
+        "describe([percentiles])",
+        "skew([skipna, numeric_only])",
+        "kurt([skipna, numeric_only])",
+        "quantile([q])"
+      ],
+      "change": [
+        "diff([periods])",
+        "pct_change([periods])",
+        "rank([method, ascending])"
+      ],
+      "window_accessors": [
+        "rolling(window[, min_periods, ...])",
+        "expanding([min_periods, method])",
+        "ewm([com, span, halflife, ...])",
+        "resample(rule, *args)"
+      ],
+      "sampling": [
+        "sample([n, frac, replace])",
+        "ohlc()",
+        "ngroup([ascending])",
+        "size()"
+      ]
+    },
+    "series_groupby_extras": [
+      "nlargest([n, keep])",
+      "nsmallest([n, keep])",
+      "unique()",
+      "is_monotonic_increasing",
+      "is_monotonic_decreasing"
+    ]
+  },
+  "aggregation_functions": {
+    "DataFrame.agg": {
+      "aliases": [
+        "DataFrame.aggregate"
+      ],
+      "signature": "DataFrame.agg(func=None, axis=0, *args, **kwargs)",
+      "parameters": {
+        "func": {
+          "type": "function | str | list | dict | None",
+          "default": null,
+          "accepted_forms": {
+            "single_function": "df.agg(np.sum)",
+            "string_name": "df.agg('mean')",
+            "list_of_functions": "df.agg(['sum', 'min'])",
+            "dict_column_to_funcs": "df.agg({'A': ['sum', 'min'], 'B': 'max'})",
+            "named_aggregation": "df.agg(x=('A', 'max'), y=('B', 'min'))"
+          }
+        },
+        "axis": {
+          "type": "int | str",
+          "default": 0,
+          "values": [
+            0,
+            "index",
+            1,
+            "columns"
+          ]
+        },
+        "args": "Positional arguments forwarded to func",
+        "kwargs": "Keyword arguments forwarded to func"
+      },
+      "returns": "scalar | Series | DataFrame"
+    },
+    "DataFrame.transform": {
+      "signature": "DataFrame.transform(func, axis=0, *args, **kwargs)",
+      "parameters": {
+        "func": {
+          "type": "function | str | list | dict",
+          "accepted_forms": {
+            "function": "callable compatible with DataFrame or apply()",
+            "string": "'sqrt', 'exp', etc.",
+            "list": "[np.exp, 'sqrt']",
+            "dict": "{'A': np.sqrt, 'B': 'exp'}"
+          }
+        },
+        "axis": {
+          "type": "int | str",
+          "default": 0,
+          "values": [
+            0,
+            "index",
+            1,
+            "columns"
+          ]
+        },
+        "args": "Positional arguments forwarded to func",
+        "kwargs": "Keyword arguments forwarded to func"
+      },
+      "returns": "DataFrame with same shape as input",
+      "constraint": "func must produce same-length output as input (no reduction allowed)"
+    },
+    "DataFrame.apply": {
+      "signature": "DataFrame.apply(func, axis=0, raw=False, result_type=None, args=(), by_row='compat', engine=None, engine_kwargs=None, **kwargs)",
+      "parameters": {
+        "func": {
+          "type": "callable",
+          "default": null,
+          "description": "Applied to each column (axis=0) or row (axis=1)"
+        },
+        "axis": {
+          "type": "int | str",
+          "default": 0,
+          "values": [
+            0,
+            "index",
+            1,
+            "columns"
+          ]
+        },
+        "raw": {
+          "type": "bool",
+          "default": false,
+          "description": "If True, pass ndarray instead of Series"
+        },
+        "result_type": {
+          "type": "str | None",
+          "default": null,
+          "values": [
+            "expand",
+            "reduce",
+            "broadcast",
+            null
+          ],
+          "description": "Controls return shape when axis=1"
+        },
+        "args": {
+          "type": "tuple",
+          "default": "()",
+          "description": "Positional arguments for func"
+        },
+        "by_row": {
+          "type": "bool | str",
+          "default": "compat",
+          "description": "Controls behavior for listlike/dictlike func"
+        },
+        "engine": {
+          "type": "str | None",
+          "default": null,
+          "values": [
+            "python",
+            "numba",
+            null
+          ]
+        },
+        "engine_kwargs": {
+          "type": "dict | None",
+          "default": null
+        },
+        "kwargs": "Additional keyword arguments for func"
+      },
+      "returns": "scalar | Series | DataFrame"
+    },
+    "DataFrameGroupBy.agg": {
+      "signature": "DataFrameGroupBy.agg(func=None, engine=None, engine_kwargs=None, **kwargs)",
+      "parameters": {
+        "func": {
+          "type": "function | str | list | dict | None",
+          "accepted_forms": {
+            "string": "'sum', 'mean', 'min', 'max', 'std', 'var', 'count', 'first', 'last', 'median', 'sem', 'prod', 'ohlc', 'size'",
+            "list": "['sum', 'mean']",
+            "dict": "{'col': 'sum', 'col2': ['min', 'max']}",
+            "named": "DataFrameGroupBy.agg(result_col=pd.NamedAgg(column='col', aggfunc='sum'))"
+          }
+        },
+        "engine": {
+          "type": "str | None",
+          "default": null,
+          "values": [
+            "cython",
+            "numba",
+            null
+          ]
+        },
+        "engine_kwargs": {
+          "type": "dict | None",
+          "default": null
+        }
+      },
+      "note": "aggregate is an alias"
+    },
+    "DataFrameGroupBy.transform": {
+      "signature": "DataFrameGroupBy.transform(func, *args, engine=None, engine_kwargs=None, **kwargs)",
+      "parameters": {
+        "func": {
+          "type": "function | str",
+          "description": "Applied per group; must return same-length output"
+        },
+        "args": "Positional arguments for func",
+        "engine": {
+          "type": "str | None",
+          "default": null,
+          "values": [
+            "cython",
+            "numba",
+            null
+          ]
+        },
+        "engine_kwargs": {
+          "type": "dict | None",
+          "default": null
+        },
+        "kwargs": "Keyword arguments for func"
+      },
+      "returns": "DataFrame | Series same shape as input"
+    },
+    "DataFrameGroupBy.apply": {
+      "signature": "DataFrameGroupBy.apply(func, *args, include_groups=True, **kwargs)",
+      "parameters": {
+        "func": {
+          "type": "callable",
+          "description": "Applied to each group DataFrame"
+        },
+        "args": "Positional arguments for func",
+        "include_groups": {
+          "type": "bool",
+          "default": true,
+          "description": "Whether to include grouping columns in func argument"
+        },
+        "kwargs": "Keyword arguments for func"
+      },
+      "returns": "scalar | Series | DataFrame (shape depends on func output)"
+    },
+    "built_in_agg_functions": {
+      "string_aliases_for_groupby_agg": [
+        "sum",
+        "mean",
+        "median",
+        "min",
+        "max",
+        "std",
+        "var",
+        "sem",
+        "prod",
+        "count",
+        "size",
+        "nunique",
+        "first",
+        "last",
+        "ohlc",
+        "quantile",
+        "cumsum",
+        "cummin",
+        "cummax",
+        "cumprod",
+        "rank",
+        "diff",
+        "pct_change",
+        "corr",
+        "cov",
+        "skew",
+        "kurt",
+        "describe"
+      ]
+    }
+  },
+  "window_functions": {
+    "rolling": {
+      "constructor": {
+        "signature": "DataFrame.rolling(window, min_periods=None, center=False, win_type=None, on=None, closed=None, step=None, method='single')",
+        "parameters": {
+          "window": {
+            "type": "int | timedelta | str | offset | BaseIndexer",
+            "default": null,
+            "required": true,
+            "description": "Size of the moving window"
+          },
+          "min_periods": {
+            "type": "int | None",
+            "default": null,
+            "description": "Minimum observations required; defaults to window size if int, 1 if offset"
+          },
+          "center": {
+            "type": "bool",
+            "default": false,
+            "description": "Center window labels"
+          },
+          "win_type": {
+            "type": "str | None",
+            "default": null,
+            "description": "Scipy window type name (e.g., 'gaussian', 'triang'); None = rectangular"
+          },
+          "on": {
+            "type": "str | None",
+            "default": null,
+            "description": "Column or Index level for datetime-based windows"
+          },
+          "closed": {
+            "type": "str | None",
+            "default": null,
+            "values": [
+              "right",
+              "left",
+              "both",
+              "neither"
+            ],
+            "description": "Endpoint inclusivity"
+          },
+          "step": {
+            "type": "int | None",
+            "default": null,
+            "description": "Evaluate window at every nth result"
+          },
+          "method": {
+            "type": "str",
+            "default": "single",
+            "values": [
+              "single",
+              "table"
+            ],
+            "description": "Per-column ('single') or whole object ('table', numba only)"
+          }
+        },
+        "returns": "Rolling | Window (Window if win_type set)"
+      },
+      "methods": {
+        "count": "count([numeric_only])",
+        "sum": "sum([numeric_only, engine, engine_kwargs])",
+        "mean": "mean([numeric_only, engine, engine_kwargs])",
+        "median": "median([numeric_only, engine, engine_kwargs])",
+        "var": "var([ddof=1, numeric_only, engine, engine_kwargs])",
+        "std": "std([ddof=1, numeric_only, engine, engine_kwargs])",
+        "min": "min([numeric_only, engine, engine_kwargs])",
+        "max": "max([numeric_only, engine, engine_kwargs])",
+        "first": "first([numeric_only])",
+        "last": "last([numeric_only])",
+        "corr": "corr([other, pairwise, ddof, numeric_only])",
+        "cov": "cov([other, pairwise, ddof, numeric_only])",
+        "skew": "skew([numeric_only])",
+        "kurt": "kurt([numeric_only])",
+        "apply": "apply(func[, raw=False, engine, engine_kwargs, args, kwargs])",
+        "pipe": "pipe(func, *args, **kwargs)",
+        "aggregate": "aggregate([func])",
+        "quantile": "quantile(q[, interpolation='linear', numeric_only])",
+        "sem": "sem([ddof=1, numeric_only])",
+        "rank": "rank([method='average', ascending=True, pct=False, numeric_only])",
+        "nunique": "nunique([numeric_only])"
+      },
+      "weighted_window_methods": {
+        "note": "Available when win_type is set (returns Window object)",
+        "mean": "mean([numeric_only])",
+        "sum": "sum([numeric_only])",
+        "var": "var([ddof=1, numeric_only])",
+        "std": "std([ddof=1, numeric_only])"
+      }
+    },
+    "expanding": {
+      "constructor": {
+        "signature": "DataFrame.expanding(min_periods=1, method='single')",
+        "parameters": {
+          "min_periods": {
+            "type": "int",
+            "default": 1,
+            "description": "Minimum observations required to produce a 
+... [truncated]
+```
+
+### TOOLS (ptc_execute with raw ptc_tools functions)
+
+```json
+{
+  "groupby_methods": [
+    {
+      "name": "all",
+      "signature": "(self, skipna: bool = True) -> NDFrameT",
+      "description": "Return True if all values in group are True"
+    },
+    {
+      "name": "any",
+      "signature": "(self, skipna: bool = True) -> NDFrameT",
+      "description": "Return True if any value in group is True"
+    },
+    {
+      "name": "apply",
+      "signature": "(self, func, *args, include_groups: bool = False, **kwargs) -> NDFrameT",
+      "description": "Apply function group-wise"
+    },
+    {
+      "name": "bfill",
+      "signature": "(self, limit: int | None = None)",
+      "description": "Backward fill NA values within groups"
+    },
+    {
+      "name": "boxplot",
+      "signature": "(grouped, subplots: bool = True, column=None, ...)",
+      "description": "Make box plots from grouped data"
+    },
+    {
+      "name": "corr",
+      "signature": "(self, method='pearson', min_periods: int = 1, numeric_only: bool = False) -> DataFrame",
+      "description": "Compute pairwise correlation within groups"
+    },
+    {
+      "name": "corrwith",
+      "signature": "(self, other, drop: bool = False, method='pearson', numeric_only: bool = False) -> DataFrame",
+      "description": "Compute correlation with another DataFrame"
+    },
+    {
+      "name": "count",
+      "signature": "(self) -> NDFrameT",
+      "description": "Count non-NA values per group"
+    },
+    {
+      "name": "cov",
+      "signature": "(self, min_periods: int | None = None, ddof: int | None = 1, numeric_only: bool = False) -> DataFrame",
+      "description": "Compute covariance matrix within groups"
+    },
+    {
+      "name": "cumcount",
+      "signature": "(self, ascending: bool = True)",
+      "description": "Cumulative count within each group"
+    },
+    {
+      "name": "cummax",
+      "signature": "(self, numeric_only: bool = False, **kwargs) -> NDFrameT",
+      "description": "Cumulative maximum within groups"
+    },
+    {
+      "name": "cummin",
+      "signature": "(self, numeric_only: bool = False, **kwargs) -> NDFrameT",
+      "description": "Cumulative minimum within groups"
+    },
+    {
+      "name": "cumprod",
+      "signature": "(self, numeric_only: bool = False, *args, **kwargs) -> NDFrameT",
+      "description": "Cumulative product within groups"
+    },
+    {
+      "name": "cumsum",
+      "signature": "(self, numeric_only: bool = False, *args, **kwargs) -> NDFrameT",
+      "description": "Cumulative sum within groups"
+    },
+    {
+      "name": "describe",
+      "signature": "(self, percentiles=None, include=None, exclude=None) -> NDFrameT",
+      "description": "Descriptive statistics per group"
+    },
+    {
+      "name": "diff",
+      "signature": "(self, periods: int = 1) -> NDFrameT",
+      "description": "First discrete difference within groups"
+    },
+    {
+      "name": "ewm",
+      "signature": "(self, com=None, span=None, halflife=None, alpha=None, min_periods=0, adjust=True, ignore_na=False, times=None, method='single') -> ExponentialMovingWindowGroupby",
+      "description": "Exponential weighted functions on groups"
+    },
+    {
+      "name": "expanding",
+      "signature": "(self, min_periods: int = 1, method: str = 'single') -> ExpandingGroupby",
+      "description": "Expanding window calculations on groups"
+    },
+    {
+      "name": "ffill",
+      "signature": "(self, limit: int | None = None)",
+      "description": "Forward fill NA values within groups"
+    },
+    {
+      "name": "filter",
+      "signature": "(self, func, dropna: bool = True, *args, **kwargs) -> DataFrame",
+      "description": "Filter groups by applying a function"
+    },
+    {
+      "name": "first",
+      "signature": "(self, numeric_only: bool = False, min_count: int = -1, skipna: bool = True) -> NDFrameT",
+      "description": "First non-NA value in each group"
+    },
+    {
+      "name": "get_group",
+      "signature": "(self, name) -> DataFrame | Series",
+      "description": "Retrieve a single group by key"
+    },
+    {
+      "name": "head",
+      "signature": "(self, n: int = 5) -> NDFrameT",
+      "description": "Return first n rows of each group"
+    },
+    {
+      "name": "hist",
+      "signature": "(self, column=None, by=None, grid=True, ...)",
+      "description": "Histogram of grouped data"
+    },
+    {
+      "name": "idxmax",
+      "signature": "(self, skipna: bool = True, numeric_only: bool = False) -> DataFrame",
+      "description": "Index of maximum value in each group"
+    },
+    {
+      "name": "idxmin",
+      "signature": "(self, skipna: bool = True, numeric_only: bool = False) -> DataFrame",
+      "description": "Index of minimum value in each group"
+    },
+    {
+      "name": "kurt",
+      "signature": "(self, skipna: bool = True, numeric_only: bool = False, **kwargs) -> DataFrame",
+      "description": "Kurtosis per group"
+    },
+    {
+      "name": "last",
+      "signature": "(self, numeric_only: bool = False, min_count: int = -1, skipna: bool = True) -> NDFrameT",
+      "description": "Last non-NA value in each group"
+    },
+    {
+      "name": "max",
+      "signature": "(self, numeric_only: bool = False, min_count: int = -1, skipna: bool = True, engine=None, engine_kwargs=None)",
+      "description": "Maximum value per group"
+    },
+    {
+      "name": "mean",
+      "signature": "(self, numeric_only: bool = False, skipna: bool = True, engine=None, engine_kwargs=None)",
+      "description": "Mean per group"
+    },
+    {
+      "name": "median",
+      "signature": "(self, numeric_only: bool = False, skipna: bool = True) -> NDFrameT",
+      "description": "Median per group"
+    },
+    {
+      "name": "min",
+      "signature": "(self, numeric_only: bool = False, min_count: int = -1, skipna: bool = True, engine=None, engine_kwargs=None)",
+      "description": "Minimum value per group"
+    },
+    {
+      "name": "ngroup",
+      "signature": "(self, ascending: bool = True)",
+      "description": "Number each group from 0 to number_of_groups-1"
+    },
+    {
+      "name": "nunique",
+      "signature": "(self, dropna: bool = True) -> DataFrame",
+      "description": "Number of unique values per group"
+    },
+    {
+      "name": "ohlc",
+      "signature": "(self) -> DataFrame",
+      "description": "Open/High/Low/Close values per group"
+    },
+    {
+      "name": "pct_change",
+      "signature": "(self, periods: int = 1, fill_method=None, freq=None)",
+      "description": "Percent change within groups"
+    },
+    {
+      "name": "pipe",
+      "signature": "(self, func, *args, **kwargs) -> T",
+      "description": "Apply chainable function to grouped data"
+    },
+    {
+      "name": "prod",
+      "signature": "(self, numeric_only: bool = False, min_count: int = 0, skipna: bool = True) -> NDFrameT",
+      "description": "Product per group"
+    },
+    {
+      "name": "quantile",
+      "signature": "(self, q: float | AnyArrayLike = 0.5, interpolation='linear', numeric_only: bool = False)",
+      "description": "Quantile per group"
+    },
+    {
+      "name": "rank",
+      "signature": "(self, method: str = 'average', ascending: bool = True, na_option: str = 'keep', pct: bool = False) -> NDFrameT",
+      "description": "Rank values within each group"
+    },
+    {
+      "name": "resample",
+      "signature": "(self, rule, *args, include_groups: bool = False, **kwargs) -> Resampler",
+      "description": "Resample time-series within groups"
+    },
+    {
+      "name": "rolling",
+      "signature": "(self, window, min_periods=None, center=False, win_type=None, on=None, closed=None, method='single') -> RollingGroupby",
+      "description": "Rolling window calculations on groups"
+    },
+    {
+      "name": "sample",
+      "signature": "(self, n=None, frac=None, replace=False, weights=None, random_state=None)",
+      "description": "Random sample from each group"
+    },
+    {
+      "name": "sem",
+      "signature": "(self, ddof: int = 1, numeric_only: bool = False, skipna: bool = True) -> NDFrameT",
+      "description": "Standard error of mean per group"
+    },
+    {
+      "name": "shift",
+      "signature": "(self, periods: int | Sequence[int] = 1, freq=None, fill_value=<no_default>, suffix=None)",
+      "description": "Shift values within groups"
+    },
+    {
+      "name": "size",
+      "signature": "(self) -> DataFrame | Series",
+      "description": "Number of rows per group"
+    },
+    {
+      "name": "skew",
+      "signature": "(self, skipna: bool = True, numeric_only: bool = False, **kwargs) -> DataFrame",
+      "description": "Skewness per group"
+    },
+    {
+      "name": "std",
+      "signature": "(self, ddof: int = 1, engine=None, engine_kwargs=None, numeric_only: bool = False, skipna: bool = True)",
+      "description": "Standard deviation per group"
+    },
+    {
+      "name": "sum",
+      "signature": "(self, numeric_only: bool = False, min_count: int = 0, skipna: bool = True, engine=None, engine_kwargs=None)",
+      "description": "Sum per group"
+    },
+    {
+      "name": "tail",
+      "signature": "(self, n: int = 5) -> NDFrameT",
+      "description": "Return last n rows of each group"
+    },
+    {
+      "name": "take",
+      "signature": "(self, indices: TakeIndexer, **kwargs) -> DataFrame",
+      "description": "Select elements along axis using positional indices"
+    },
+    {
+      "name": "transform",
+      "signature": "(self, func, *args, engine=None, engine_kwargs=None, **kwargs)",
+      "description": "Apply function that returns same-indexed result"
+    },
+    {
+      "name": "value_counts",
+      "signature": "(self, subset=None, normalize: bool = False, sort: bool = True, ascending: bool = False, dropna: bool = True) -> DataFrame | Series",
+      "description": "Frequency of unique value combinations within groups"
+    },
+    {
+      "name": "var",
+      "signature": "(self, ddof: int = 1, engine=None, engine_kwargs=None, numeric_only: bool = False, skipna: bool = True)",
+      "description": "Variance per group"
+    },
+    {
+      "name": "agg",
+      "signature": "(self, func=None, *args, engine=None, engine_kwargs=None, **kwargs)",
+      "description": "Aggregate using one or more operations"
+    },
+    {
+      "name": "aggregate",
+      "signature": "(self, func=None, *args, engine=None, engine_kwargs=None, **kwargs)",
+      "description": "Alias for agg"
+    }
+  ],
+  "aggregation_functions": {
+    "DataFrame.groupby.agg": {
+      "signature": "(self, func=None, *args, engine=None, engine_kwargs=None, **kwargs)",
+      "description": "Aggregate using one or more operations over the specified axis",
+      "func_types": [
+        "string alias",
+        "function",
+        "list of functions",
+        "dict of column->function(s)",
+        "NamedAgg"
+      ],
+      "string_aliases": [
+        "sum",
+        "mean",
+        "min",
+        "max",
+        "count",
+        "std",
+        "var",
+        "sem",
+        "median",
+        "first",
+        "last",
+        "nunique",
+        "size",
+        "prod",
+        "ohlc",
+        "all",
+        "any",
+        "skew",
+        "kurt",
+        "idxmin",
+        "idxmax",
+        "quantile",
+        "describe",
+        "rank"
+      ]
+    },
+    "DataFrame.groupby.aggregate": {
+      "signature": "(self, func=None, *args, engine=None, engine_kwargs=None, **kwargs)",
+      "description": "Alias for agg"
+    },
+    "DataFrame.groupby.transform": {
+      "signature": "(self, func, *args, engine=None, engine_kwargs=None, **kwargs)",
+      "description": "Apply function that returns same-indexed result (broadcast back to original index)",
+      "func_types": [
+        "string alias",
+        "function",
+        "list of functions"
+      ],
+      "string_aliases": [
+        "sum",
+        "mean",
+        "min",
+        "max",
+        "count",
+        "std",
+        "var",
+        "sem",
+        "median",
+        "first",
+        "last",
+        "nunique",
+        "rank",
+        "cumsum",
+        "cummax",
+        "cummin",
+        "cumprod",
+        "bfill",
+        "ffill",
+        "shift",
+        "diff",
+        "pct_change"
+      ]
+    },
+    "DataFrame.groupby.apply": {
+      "signature": "(self, func, *args, include_groups: bool = False, **kwargs) -> NDFrameT",
+      "description": "Apply function group-wise, inferring return shape. include_groups=False excludes grouping columns from func input.",
+      "return_types": [
+        "scalar (reduced)",
+        "same-shape DataFrame (transform-like)",
+        "different-shape (arbitrary)"
+      ]
+    },
+    "DataFrame.agg": {
+      "signature": "(self, func=None, axis: Axis = 0, *args, **kwargs)",
+      "description": "Aggregate using one or more operations. axis=0 aggregates over rows (per column), axis=1 aggregates over columns (per row)."
+    },
+    "DataFrame.aggregate": {
+      "signature": "(self, func=None, axis: Axis = 0, *args, **kwargs)",
+      "description": "Alias for DataFrame.agg"
+    },
+    "DataFrame.transform": {
+      "signature": "(self, func: AggFuncType, axis: Axis = 0, *args, **kwargs) -> DataFrame",
+      "description": "Call func producing a DataFrame with the same axis shape as self"
+    },
+    "DataFrame.apply": {
+      "signature": "(self, func: AggFuncType, axis: Axis = 0, raw: bool = False, result_type: Literal['expand', 'reduce', 'broadcast'] | None = None, args=(), by_row: Literal[False, 'compat'] = 'compat', engine: Callable | None | Literal['python', 'numba'] = None, engine_kwargs: dict[str, bool] | None = None, **kwargs)",
+      "description": "Apply a function along an axis of the DataFrame"
+    },
+    "DataFrame.pipe": {
+      "signature": "(self, func: Callable | tuple[Callable, str], *args, **kwargs) -> T",
+      "description": "Apply chainable functions that expect DataFrames (for method chaining)"
+    },
+    "NamedAgg": {
+      "signature": "NamedAgg(column, aggfunc)",
+      "description": "Specifies column + aggregation function for named aggregation in groupby().agg()"
+    }
+  },
+  "window_functions": {
+    "DataFrame.rolling": {
+      "constructor_signature": "(self, window: int | timedelta | str | BaseOffset | BaseIndexer, min_periods: int | None = None, center: bool = False, win_type: str | None = None, on: str | None = None, closed: IntervalClosedType | None = None, step: int | None = None, method: str = 'single') -> Window | Rolling",
+      "description": "Provide rolling window calculations. win_type enables weighted windows (scipy.signal window names).",
+      "methods": {
+        "agg": "(self, func=None, *args, **kwargs)",
+        "aggregate": "(self, func=None, *args, **kwargs)",
+        "apply": "(self, func, raw: bool = False, engine=None, engine_kwargs=None, args=None, kwargs=None)",
+        "corr": "(self, other=None, pairwise: bool | None = None, ddof: int = 1, numeric_only: bool = False)",
+        "count": "(self, numeric_only: bool = False)",
+        "cov": "(self, other=None, pairwise: bool | None = None, ddof: int = 1, numeric_only: bool = False)",
+        "first": "(self, numeric_only: bool = False)",
+        "kurt": "(self, numeric_only
+... [truncated]
+```
+
+### RECIPES (ptc_execute with 2-pass discover/extract recipes)
+
+```json
+{
+  "groupby_methods": {
+    "agg": "(self, func=None, *args, engine=None, engine_kwargs=None, **kwargs)",
+    "aggregate": "(self, func=None, *args, engine=None, engine_kwargs=None, **kwargs)",
+    "all": "(self, skipna: 'bool' = True) -> 'NDFrameT'",
+    "any": "(self, skipna: 'bool' = True) -> 'NDFrameT'",
+    "apply": "(self, func, *args, include_groups: 'bool' = False, **kwargs) -> 'NDFrameT'",
+    "bfill": "(self, limit: 'int | None' = None)",
+    "boxplot": "(grouped: 'DataFrameGroupBy', subplots: 'bool' = True, column=None, fontsize: 'int | None' = None, rot: 'int' = 0, grid: 'bool' = True, ax=None, figsize: 'tuple[float, float] | None' = None, layout=None, sharex: 'bool' = False, sharey: 'bool' = True, backend=None, **kwargs)",
+    "corr": "(self, method: 'str | Callable[[np.ndarray, np.ndarray], float]' = 'pearson', min_periods: 'int' = 1, numeric_only: 'bool' = False) -> 'DataFrame'",
+    "corrwith": "(self, other: 'DataFrame | Series', drop: 'bool' = False, method: 'CorrelationMethod' = 'pearson', numeric_only: 'bool' = False) -> 'DataFrame'",
+    "count": "(self) -> 'NDFrameT'",
+    "cov": "(self, min_periods: 'int | None' = None, ddof: 'int | None' = 1, numeric_only: 'bool' = False) -> 'DataFrame'",
+    "cumcount": "(self, ascending: 'bool' = True)",
+    "cummax": "(self, numeric_only: 'bool' = False, **kwargs) -> 'NDFrameT'",
+    "cummin": "(self, numeric_only: 'bool' = False, **kwargs) -> 'NDFrameT'",
+    "cumprod": "(self, numeric_only: 'bool' = False, *args, **kwargs) -> 'NDFrameT'",
+    "cumsum": "(self, numeric_only: 'bool' = False, *args, **kwargs) -> 'NDFrameT'",
+    "describe": "(self, percentiles=None, include=None, exclude=None) -> 'NDFrameT'",
+    "diff": "(self, periods: 'int' = 1) -> 'NDFrameT'",
+    "ewm": "(self, com: 'float | None' = None, span: 'float | None' = None, halflife: 'float | str | Timedelta | None' = None, alpha: 'float | None' = None, min_periods: 'int | None' = 0, adjust: 'bool' = True, ignore_na: 'bool' = False, times: 'np.ndarray | Series | None' = None, method: 'str' = 'single') -> 'ExponentialMovingWindowGroupby'",
+    "expanding": "(self, min_periods: 'int' = 1, method: 'str' = 'single') -> 'ExpandingGroupby'",
+    "ffill": "(self, limit: 'int | None' = None)",
+    "filter": "(self, func, dropna: 'bool' = True, *args, **kwargs) -> 'DataFrame'",
+    "first": "(self, numeric_only: 'bool' = False, min_count: 'int' = -1, skipna: 'bool' = True) -> 'NDFrameT'",
+    "get_group": "(self, name) -> 'DataFrame | Series'",
+    "head": "(self, n: 'int' = 5) -> 'NDFrameT'",
+    "hist": "(self, column: 'IndexLabel | None' = None, by=None, grid: 'bool' = True, xlabelsize: 'int | None' = None, xrot: 'float | None' = None, ylabelsize: 'int | None' = None, yrot: 'float | None' = None, ax=None, sharex: 'bool' = False, sharey: 'bool' = False, figsize: 'tuple[float, float] | None' = None, layout: 'tuple[int, int] | None' = None, bins: 'int | Sequence[int]' = 10, backend: 'str | None' = None, legend: 'bool' = False, **kwargs)",
+    "idxmax": "(self, skipna: 'bool' = True, numeric_only: 'bool' = False) -> 'DataFrame'",
+    "idxmin": "(self, skipna: 'bool' = True, numeric_only: 'bool' = False) -> 'DataFrame'",
+    "kurt": "(self, skipna: 'bool' = True, numeric_only: 'bool' = False, **kwargs) -> 'DataFrame'",
+    "last": "(self, numeric_only: 'bool' = False, min_count: 'int' = -1, skipna: 'bool' = True) -> 'NDFrameT'",
+    "max": "(self, numeric_only: 'bool' = False, min_count: 'int' = -1, skipna: 'bool' = True, engine: \"Literal['cython', 'numba'] | None\" = None, engine_kwargs: 'dict[str, bool] | None' = None)",
+    "mean": "(self, numeric_only: 'bool' = False, skipna: 'bool' = True, engine: \"Literal['cython', 'numba'] | None\" = None, engine_kwargs: 'dict[str, bool] | None' = None)",
+    "median": "(self, numeric_only: 'bool' = False, skipna: 'bool' = True) -> 'NDFrameT'",
+    "min": "(self, numeric_only: 'bool' = False, min_count: 'int' = -1, skipna: 'bool' = True, engine: \"Literal['cython', 'numba'] | None\" = None, engine_kwargs: 'dict[str, bool] | None' = None)",
+    "ngroup": "(self, ascending: 'bool' = True)",
+    "nunique": "(self, dropna: 'bool' = True) -> 'DataFrame'",
+    "ohlc": "(self) -> 'DataFrame'",
+    "pct_change": "(self, periods: 'int' = 1, fill_method: 'None' = None, freq=None)",
+    "pipe": "(self, func: 'Callable[Concatenate[Self, P], T] | tuple[Callable[..., T], str]', *args: 'Any', **kwargs: 'Any') -> 'T'",
+    "prod": "(self, numeric_only: 'bool' = False, min_count: 'int' = 0, skipna: 'bool' = True) -> 'NDFrameT'",
+    "quantile": "(self, q: 'float | AnyArrayLike' = 0.5, interpolation: \"Literal['linear', 'lower', 'higher', 'nearest', 'midpoint']\" = 'linear', numeric_only: 'bool' = False)",
+    "rank": "(self, method: 'str' = 'average', ascending: 'bool' = True, na_option: 'str' = 'keep', pct: 'bool' = False) -> 'NDFrameT'",
+    "resample": "(self, rule, *args, include_groups: 'bool' = False, **kwargs) -> 'Resampler'",
+    "rolling": "(self, window: 'int | datetime.timedelta | str | BaseOffset | BaseIndexer', min_periods: 'int | None' = None, center: 'bool' = False, win_type: 'str | None' = None, on: 'str | None' = None, closed: 'IntervalClosedType | None' = None, method: 'str' = 'single') -> 'RollingGroupby'",
+    "sample": "(self, n: 'int | None' = None, frac: 'float | None' = None, replace: 'bool' = False, weights: 'Sequence | Series | None' = None, random_state: 'RandomState | None' = None)",
+    "sem": "(self, ddof: 'int' = 1, numeric_only: 'bool' = False, skipna: 'bool' = True) -> 'NDFrameT'",
+    "shift": "(self, periods: 'int | Sequence[int]' = 1, freq=None, fill_value=<no_default>, suffix: 'str | None' = None)",
+    "size": "(self) -> 'DataFrame | Series'",
+    "skew": "(self, skipna: 'bool' = True, numeric_only: 'bool' = False, **kwargs) -> 'DataFrame'",
+    "std": "(self, ddof: 'int' = 1, engine: \"Literal['cython', 'numba'] | None\" = None, engine_kwargs: 'dict[str, bool] | None' = None, numeric_only: 'bool' = False, skipna: 'bool' = True)",
+    "sum": "(self, numeric_only: 'bool' = False, min_count: 'int' = 0, skipna: 'bool' = True, engine: \"Literal['cython', 'numba'] | None\" = None, engine_kwargs: 'dict[str, bool] | None' = None)",
+    "tail": "(self, n: 'int' = 5) -> 'NDFrameT'",
+    "take": "(self, indices: 'TakeIndexer', **kwargs) -> 'DataFrame'",
+    "transform": "(self, func, *args, engine=None, engine_kwargs=None, **kwargs)",
+    "value_counts": "(self, subset: 'Sequence[Hashable] | None' = None, normalize: 'bool' = False, sort: 'bool' = True, ascending: 'bool' = False, dropna: 'bool' = True) -> 'DataFrame | Series'",
+    "var": "(self, ddof: 'int' = 1, engine: \"Literal['cython', 'numba'] | None\" = None, engine_kwargs: 'dict[str, bool] | None' = None, numeric_only: 'bool' = False, skipna: 'bool' = True)"
+  },
+  "aggregation_functions": {
+    "agg": "(self, func=None, *args, engine=None, engine_kwargs=None, **kwargs)",
+    "aggregate": "(self, func=None, *args, engine=None, engine_kwargs=None, **kwargs)",
+    "transform": "(self, func, *args, engine=None, engine_kwargs=None, **kwargs)",
+    "apply": "(self, func, *args, include_groups: 'bool' = False, **kwargs) -> 'NDFrameT'",
+    "filter": "(self, func, dropna: 'bool' = True, *args, **kwargs) -> 'DataFrame'",
+    "pipe": "(self, func: 'Callable[Concatenate[Self, P], T] | tuple[Callable[..., T], str]', *args: 'Any', **kwargs: 'Any') -> 'T'",
+    "sum": "(self, numeric_only: 'bool' = False, min_count: 'int' = 0, skipna: 'bool' = True, engine: \"Literal['cython', 'numba'] | None\" = None, engine_kwargs: 'dict[str, bool] | None' = None)",
+    "mean": "(self, numeric_only: 'bool' = False, skipna: 'bool' = True, engine: \"Literal['cython', 'numba'] | None\" = None, engine_kwargs: 'dict[str, bool] | None' = None)",
+    "median": "(self, numeric_only: 'bool' = False, skipna: 'bool' = True) -> 'NDFrameT'",
+    "min": "(self, numeric_only: 'bool' = False, min_count: 'int' = -1, skipna: 'bool' = True, engine: \"Literal['cython', 'numba'] | None\" = None, engine_kwargs: 'dict[str, bool] | None' = None)",
+    "max": "(self, numeric_only: 'bool' = False, min_count: 'int' = -1, skipna: 'bool' = True, engine: \"Literal['cython', 'numba'] | None\" = None, engine_kwargs: 'dict[str, bool] | None' = None)",
+    "count": "(self) -> 'NDFrameT'",
+    "size": "(self) -> 'DataFrame | Series'",
+    "std": "(self, ddof: 'int' = 1, engine: \"Literal['cython', 'numba'] | None\" = None, engine_kwargs: 'dict[str, bool] | None' = None, numeric_only: 'bool' = False, skipna: 'bool' = True)",
+    "var": "(self, ddof: 'int' = 1, engine: \"Literal['cython', 'numba'] | None\" = None, engine_kwargs: 'dict[str, bool] | None' = None, numeric_only: 'bool' = False, skipna: 'bool' = True)",
+    "sem": "(self, ddof: 'int' = 1, numeric_only: 'bool' = False, skipna: 'bool' = True) -> 'NDFrameT'",
+    "prod": "(self, numeric_only: 'bool' = False, min_count: 'int' = 0, skipna: 'bool' = True) -> 'NDFrameT'",
+    "first": "(self, numeric_only: 'bool' = False, min_count: 'int' = -1, skipna: 'bool' = True) -> 'NDFrameT'",
+    "last": "(self, numeric_only: 'bool' = False, min_count: 'int' = -1, skipna: 'bool' = True) -> 'NDFrameT'",
+    "nth": null,
+    "cumsum": "(self, numeric_only: 'bool' = False, *args, **kwargs) -> 'NDFrameT'",
+    "cumprod": "(self, numeric_only: 'bool' = False, *args, **kwargs) -> 'NDFrameT'",
+    "cummin": "(self, numeric_only: 'bool' = False, **kwargs) -> 'NDFrameT'",
+    "cummax": "(self, numeric_only: 'bool' = False, **kwargs) -> 'NDFrameT'",
+    "diff": "(self, periods: 'int' = 1) -> 'NDFrameT'",
+    "pct_change": "(self, periods: 'int' = 1, fill_method: 'None' = None, freq=None)",
+    "rank": "(self, method: 'str' = 'average', ascending: 'bool' = True, na_option: 'str' = 'keep', pct: 'bool' = False) -> 'NDFrameT'",
+    "ohlc": "(self) -> 'DataFrame'",
+    "describe": "(self, percentiles=None, include=None, exclude=None) -> 'NDFrameT'",
+    "value_counts": "(self, subset: 'Sequence[Hashable] | None' = None, normalize: 'bool' = False, sort: 'bool' = True, ascending: 'bool' = False, dropna: 'bool' = True) -> 'DataFrame | Series'",
+    "nunique": "(self, dropna: 'bool' = True) -> 'DataFrame'",
+    "idxmin": "(self, skipna: 'bool' = True, numeric_only: 'bool' = False) -> 'DataFrame'",
+    "idxmax": "(self, skipna: 'bool' = True, numeric_only: 'bool' = False) -> 'DataFrame'",
+    "quantile": "(self, q: 'float | AnyArrayLike' = 0.5, interpolation: \"Literal['linear', 'lower', 'higher', 'nearest', 'midpoint']\" = 'linear', numeric_only: 'bool' = False)",
+    "skew": "(self, skipna: 'bool' = True, numeric_only: 'bool' = False, **kwargs) -> 'DataFrame'",
+    "kurt": "(self, skipna: 'bool' = True, numeric_only: 'bool' = False, **kwargs) -> 'DataFrame'",
+    "corrwith": "(self, other: 'DataFrame | Series', drop: 'bool' = False, method: 'CorrelationMethod' = 'pearson', numeric_only: 'bool' = False) -> 'DataFrame'",
+    "corr": "(self, method: 'str | Callable[[np.ndarray, np.ndarray], float]' = 'pearson', min_periods: 'int' = 1, numeric_only: 'bool' = False) -> 'DataFrame'",
+    "cov": "(self, min_periods: 'int | None' = None, ddof: 'int | None' = 1, numeric_only: 'bool' = False) -> 'DataFrame'",
+    "expanding": "(self, min_periods: 'int' = 1, method: 'str' = 'single') -> 'ExpandingGroupby'",
+    "resample": "(self, rule, *args, include_groups: 'bool' = False, **kwargs) -> 'Resampler'",
+    "rolling": "(self, window: 'int | datetime.timedelta | str | BaseOffset | BaseIndexer', min_periods: 'int | None' = None, center: 'bool' = False, win_type: 'str | None' = None, on: 'str | None' = None, closed: 'IntervalClosedType | None' = None, method: 'str' = 'single') -> 'RollingGroupby'",
+    "ewm": "(self, com: 'float | None' = None, span: 'float | None' = None, halflife: 'float | str | Timedelta | None' = None, alpha: 'float | None' = None, min_periods: 'int | None' = 0, adjust: 'bool' = True, ignore_na: 'bool' = False, times: 'np.ndarray | Series | None' = None, method: 'str' = 'single') -> 'ExponentialMovingWindowGroupby'",
+    "shift": "(self, periods: 'int | Sequence[int]' = 1, freq=None, fill_value=<no_default>, suffix: 'str | None' = None)",
+    "bfill": "(self, limit: 'int | None' = None)",
+    "ffill": "(self, limit: 'int | None' = None)",
+    "head": "(self, n: 'int' = 5) -> 'NDFrameT'",
+    "tail": "(self, n: 'int' = 5) -> 'NDFrameT'",
+    "sample": "(self, n: 'int | None' = None, frac: 'float | None' = None, replace: 'bool' = False, weights: 'Sequence | Series | None' = None, random_state: 'RandomState | None' = None)",
+    "take": "(self, indices: 'TakeIndexer', **kwargs) -> 'DataFrame'"
+  },
+  "window_functions": {
+    "rolling": {
+      "agg": "(self, func=None, *args, **kwargs)",
+      "aggregate": "(self, func=None, *args, **kwargs)",
+      "apply": "(self, func: 'Callable[..., Any]', raw: 'bool' = False, engine: \"Literal['cython', 'numba'] | None\" = None, engine_kwargs: 'dict[str, bool] | None' = None, args: 'tuple[Any, ...] | None' = None, kwargs: 'dict[str, Any] | None' = None)",
+      "corr": "(self, other: 'DataFrame | Series | None' = None, pairwise: 'bool | None' = None, ddof: 'int' = 1, numeric_only: 'bool' = False)",
+      "count": "(self, numeric_only: 'bool' = False)",
+      "cov": "(self, other: 'DataFrame | Series | None' = None, pairwise: 'bool | None' = None, ddof: 'int' = 1, numeric_only: 'bool' = False)",
+      "first": "(self, numeric_only: 'bool' = False)",
+      "kurt": "(self, numeric_only: 'bool' = False)",
+      "last": "(self, numeric_only: 'bool' = False)",
+      "max": "(self, numeric_only: 'bool' = False, *args, engine: \"Literal['cython', 'numba'] | None\" = None, engine_kwargs: 'dict[str, bool] | None' = None, **kwargs)",
+      "mean": "(self, numeric_only: 'bool' = False, engine: \"Literal['cython', 'numba'] | None\" = None, engine_kwargs: 'dict[str, bool] | None' = None)",
+      "median": "(self, numeric_only: 'bool' = False, engine: \"Literal['cython', 'numba'] | None\" = None, engine_kwargs: 'dict[str, bool] | None' = None)",
+      "min": "(self, numeric_only: 'bool' = False, engine: \"Literal['cython', 'numba'] | None\" = None, engine_kwargs: 'dict[str, bool] | None' = None)",
+      "nunique": "(self, numeric_only: 'bool' = False)",
+      "pipe": "(self, func: 'Callable[Concatenate[Self, P], T] | tuple[Callable[..., T], str]', *args: 'Any', **kwargs: 'Any') -> 'T'",
+      "quantile": "(self, q: 'float', interpolation: 'QuantileInterpolation' = 'linear', numeric_only: 'bool' = False)",
+      "rank": "(self, method: 'WindowingRankType' = 'average', ascending: 'bool' = True, pct: 'bool' = False, numeric_only: 'bool' = False)",
+      "sem": "(self, ddof: 'int' = 1, numeric_only: 'bool' = False)",
+      "skew": "(self, numeric_only: 'bool' = False)",
+      "std": "(self, ddof: 'int' = 1, numeric_only: 'bool' = False, engine: \"Literal['cython', 'numba'] | None\" = None, engine_kwargs: 'dict[str, bool] | None' = None)",
+      "sum": "(self, numeric_only: 'bool' = False, engine: \"Li
+... [truncated]
+```
+
+## Scoring Instructions
+
+For each agent, score 1-10 on these dimensions:
+
+1. **Correctness** (1-10): Are the stated facts accurate? Are there hallucinations or fabricated information? Penalize heavily for wrong information presented as fact.
+
+2. **Completeness** (1-10): Does the output address all aspects of the question? Does it cover the key facts and entities listed above? Missing important aspects = lower score.
+
+3. **Precision** (1-10): Is the output focused on what was asked? Is irrelevant padding excluded? Higher = more signal, less noise. An answer that is correct but includes large amounts of tangential information should score lower than one that is correct and focused.
+
+4. **Actionability** (1-10): Could a developer/researcher use this output directly for decision-making without further research? Does the structure support programmatic consumption? Higher = more immediately useful.
+
+5. **Depth** (1-10): Does the answer demonstrate genuine understanding of the system/topic, or is it surface-level? Does it explain mechanisms, not just list names? Does it identify non-obvious connections?
+
+## Haiku Suitability
+
+Also assess: would the Haiku model (fast, cheap, weaker at multi-step reasoning) produce adequate results for this specific task? Consider whether the task requires:
+- Multi-step tool orchestration (Haiku struggles)
+- Deep reasoning about results (Haiku struggles)
+- Simple lookups or well-known facts (Haiku adequate)
+
+## Output Format
+
+Respond with a single JSON object:
+
+```json
+{
+  "rankings": {"vanilla": 1, "tools": 2, "recipes": 3},
+  "scores": {
+    "vanilla": {"correctness": 8, "completeness": 7, "precision": 6, "actionability": 7, "depth": 6},
+    "tools": {"correctness": 9, "completeness": 8, "precision": 8, "actionability": 8, "depth": 7},
+    "recipes": {"correctness": 9, "completeness": 9, "precision": 9, "actionability": 9, "depth": 8}
+  },
+  "notes": {
+    "vanilla": "Brief qualitative assessment of this agent's output",
+    "tools": "Brief qualitative assessment",
+    "recipes": "Brief qualitative assessment"
+  },
+  "best_agent": "recipes",
+  "reasoning": "2-3 sentence explanation of why the best agent won and where others fell short",
+  "haiku_suitable": false,
+  "haiku_rationale": "This task requires multi-step codebase analysis that Haiku would struggle with"
+}
+```
+
+Rankings: 1=best, 3=worst. Ties allowed (give same rank).
+Output raw JSON only, no markdown fences.

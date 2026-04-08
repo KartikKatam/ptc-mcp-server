@@ -1,0 +1,528 @@
+{
+  "task_id": "PP-1",
+  "agent_outputs": {
+    "vanilla": {
+      "output": {
+        "papers": [
+          {
+            "rank": 1,
+            "title": "Llama 2: Open Foundation and Fine-Tuned Chat Models",
+            "authors": "Touvron et al. (Meta AI)",
+            "year": 2023,
+            "arxiv": "2307.09288",
+            "citations_approx": 7774,
+            "venue": "arXiv / Meta AI Technical Report"
+          },
+          {
+            "rank": 2,
+            "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+            "authors": "Albert Gu, Tri Dao",
+            "year": 2023,
+            "arxiv": "2312.00752",
+            "citations_approx": 5046,
+            "venue": "arXiv (COLM 2024)"
+          },
+          {
+            "rank": 3,
+            "title": "Mistral 7B",
+            "authors": "Jiang et al. (Mistral AI)",
+            "year": 2023,
+            "arxiv": "2310.06825",
+            "citations_approx": 2915,
+            "venue": "arXiv"
+          },
+          {
+            "rank": 4,
+            "title": "FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning",
+            "authors": "Tri Dao",
+            "year": 2023,
+            "arxiv": "2307.08691",
+            "citations_approx": 2046,
+            "venue": "ICLR 2024"
+          },
+          {
+            "rank": 5,
+            "title": "GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints",
+            "authors": "Ainslie et al. (Google)",
+            "year": 2023,
+            "arxiv": "2305.13245",
+            "citations_approx": 1200,
+            "venue": "EMNLP 2023"
+          }
+        ],
+        "key_contributions": {
+          "Llama 2": {
+            "summary": "Open-weight LLM family (7B\u201370B) with RLHF-tuned chat variants. Introduced GQA into production-scale models, trained on 40% more tokens than LLaMA 1, doubled context length to 4096, and demonstrated that open models can match closed frontier models on reasoning benchmarks.",
+            "improvements_over_original_transformer": [
+              "Grouped-query attention (GQA) replaces multi-head attention to reduce KV cache memory and accelerate inference",
+              "RMSNorm pre-normalization replaces post LayerNorm for stable training at scale",
+              "SwiGLU activation function replaces ReLU for improved expressivity",
+              "Rotary position embeddings (RoPE) replace absolute sinusoidal encodings for better length generalization"
+            ]
+          },
+          "Mamba": {
+            "summary": "Selective state space model (SSM) with input-dependent state transitions, achieving linear-time inference (O(L) vs O(L\u00b2) for transformers). Removes the attention mechanism entirely, using a hardware-aware parallel scan for training and a recurrent loop for inference.",
+            "improvements_over_original_transformer": [
+              "Eliminates quadratic attention complexity: inference scales O(1) in memory w.r.t. sequence length",
+              "Selective state spaces: context gating makes SSM parameters input-dependent, recovering the expressivity lost by prior fixed-parameter SSMs (S4, H3)",
+              "Hardware-aware kernel: fused CUDA scan avoids materializing full state, matching FlashAttention-style IO efficiency",
+              "Matches transformer perplexity at up to 2B params while being 5\u00d7 faster at inference on long sequences"
+            ]
+          },
+          "Mistral 7B": {
+            "summary": "7B-parameter transformer that outperforms Llama 2 13B across all benchmarks and Llama 1 34B on reasoning/math/code, via architectural efficiency improvements rather than more parameters.",
+            "improvements_over_original_transformer": [
+              "Sliding window attention (SWA): each token attends only to the previous W=4096 tokens per layer; information from distance k\u00d7W is accessible through k layers \u2014 reduces attention from O(L\u00b2) to O(L\u00d7W)",
+              "Grouped-query attention (GQA): intermediate KV head count between MHA and MQA, reducing KV cache size by 4\u20138\u00d7 while preserving quality",
+              "Rolling KV cache: enables fixed-size cache with SWA for constant-memory decoding regardless of sequence length"
+            ]
+          },
+          "FlashAttention-2": {
+            "summary": "IO-aware exact attention algorithm that eliminates the quadratic memory bottleneck by computing attention in tiles that fit in SRAM, avoiding round-trips to GPU HBM. FA-2 improves on FA-1 with better thread-block parallelism and reduced non-matmul FLOPs.",
+            "improvements_over_original_transformer": [
+              "Tiled online softmax: fuses Q\u00d7K, softmax, and \u00d7V into a single kernel pass \u2014 memory footprint is O(L) not O(L\u00b2)",
+              "~2\u00d7 speedup over FlashAttention-1, reaching 50\u201373% theoretical peak FLOP/s on A100",
+              "Enables training on 4\u20138\u00d7 longer sequences at the same batch size and cost",
+              "Parallelizes attention across sequence dimension for multi-head cases, improving GPU occupancy",
+              "No approximation: mathematically identical output to standard attention"
+            ]
+          },
+          "GQA": {
+            "summary": "Generalizes multi-query attention (MQA) by grouping query heads to share a smaller set of key-value heads. Provides a smooth Pareto tradeoff between MHA quality and MQA inference speed. Adopted by Llama 2, Mistral, Falcon, and virtually all post-2023 production LLMs.",
+            "improvements_over_original_transformer": [
+              "Multi-head attention (MHA): H query heads, H KV heads \u2014 large KV cache, slow decoding",
+              "Multi-query attention (MQA): 1 KV head shared by all queries \u2014 fast but quality loss",
+              "GQA: G groups (1 < G < H) of KV heads \u2014 matches MHA quality within 1%, achieves near-MQA decoding speed",
+              "KV cache reduced by factor H/G, enabling higher batch sizes at inference",
+              "Checkpoint conversion recipe: uptrain existing MHA models to GQA with minimal additional compute"
+            ]
+          }
+        },
+        "improvement_timeline": {
+          "2023_Q1": {
+            "period": "Early 2023",
+            "developments": [
+              "LLaMA 1 (Feb 2023) establishes open-weight baseline; demonstrates smaller efficient models can match larger proprietary ones via better data",
+              "RoPE adoption accelerates across the field (originally 2021, becomes standard in 2023 production models)"
+            ]
+          },
+          "2023_Q2": {
+            "period": "Mid 2023",
+            "developments": [
+              "GQA paper (May 2023): formalizes grouped-query attention and provides checkpoint conversion; adopted immediately by Llama 2 training",
+              "FlashAttention-2 (Jul 2023): doubles training throughput over FA-1; becomes the default attention kernel for all serious LLM training runs"
+            ]
+          },
+          "2023_Q3_Q4": {
+            "period": "Late 2023",
+            "developments": [
+              "Llama 2 (Jul 2023): first large open model with GQA + RoPE + SwiGLU + RMSNorm combined; sets the architectural template followed by nearly all subsequent open LLMs",
+              "Mistral 7B (Oct 2023): adds sliding window attention to the Llama-style stack; shows quality > params-count scaling by architectural efficiency alone",
+              "Mamba (Dec 2023): first SSM to match transformer quality at scale; introduces selective state spaces as a viable attention-free alternative for sequence modeling"
+            ]
+          },
+          "2024_onward": {
+            "period": "2024\u20132025",
+            "developments": [
+              "Hybrid architectures emerge: Jamba, Zamba, Nemotron interleave Mamba layers with attention layers",
+              "Mamba-2 (mid 2024): theoretical unification of SSMs and attention under structured state space duality (SSD)",
+              "FlashAttention-3 (2024): extends FA-2 to Hopper GPUs (H100) using async warp specialization and FP8 support",
+              "MoE becomes standard: Mixtral, Grok, Qwen-MoE combine sparse expert routing with the Llama-style attention stack",
+              "Context length scaling: RoPE frequency scaling (YaRN, LongRoPE) extends models to 128K\u20131M token contexts without full retraining"
+            ]
+          },
+          "architectural_convergence": {
+            "description": "By 2024, the de-facto standard open LLM architecture combines: RMSNorm pre-norm + SwiGLU FFN + RoPE + GQA + FlashAttention-2 kernel. This stack (exemplified by Llama 2/3, Mistral, Falcon) represents the consolidated answer to the original 2017 transformer's weaknesses in memory efficiency, positional encoding, and inference speed."
+          }
+        }
+      },
+      "total_tokens": 2865,
+      "tool_uses": 17,
+      "duration_ms": 133938,
+      "error": null
+    },
+    "tools": {
+      "output": {
+        "papers": [
+          {
+            "rank": 1,
+            "title": "LLaMA: Open and Efficient Foundation Language Models",
+            "authors": [
+              "Hugo Touvron",
+              "Thibaut Lavril",
+              "Gautier Izacard",
+              "et al."
+            ],
+            "year": 2023,
+            "arxiv_id": "2302.13971",
+            "citation_count": 19083,
+            "url": "https://arxiv.org/abs/2302.13971"
+          },
+          {
+            "rank": 2,
+            "title": "Llama 2: Open Foundation and Fine-Tuned Chat Models",
+            "authors": [
+              "Hugo Touvron",
+              "Louis Martin",
+              "Kevin Stone",
+              "et al."
+            ],
+            "year": 2023,
+            "arxiv_id": "2307.09288",
+            "citation_count": 16244,
+            "url": "https://arxiv.org/abs/2307.09288"
+          },
+          {
+            "rank": 3,
+            "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+            "authors": [
+              "Albert Gu",
+              "Tri Dao"
+            ],
+            "year": 2023,
+            "arxiv_id": "2312.00752",
+            "citation_count": 6252,
+            "url": "https://arxiv.org/abs/2312.00752"
+          },
+          {
+            "rank": 4,
+            "title": "Mistral 7B",
+            "authors": [
+              "Albert Q. Jiang",
+              "Alexandre Sablayrolles",
+              "Arthur Mensch",
+              "et al."
+            ],
+            "year": 2023,
+            "arxiv_id": "2310.06825",
+            "citation_count": 3228,
+            "url": "https://arxiv.org/abs/2310.06825"
+          },
+          {
+            "rank": 5,
+            "title": "FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning",
+            "authors": [
+              "Tri Dao"
+            ],
+            "year": 2023,
+            "arxiv_id": "2307.08691",
+            "citation_count": 2408,
+            "url": "https://arxiv.org/abs/2307.08691"
+          }
+        ],
+        "key_contributions": {
+          "LLaMA": {
+            "core_contribution": "Demonstrated that training on more tokens with smaller models (Chinchilla-optimal) outperforms large underfit models. LLaMA-13B outperforms GPT-3 (175B) on most benchmarks using only public data.",
+            "architectural_changes": [
+              "Pre-normalization using RMSNorm instead of LayerNorm for training stability",
+              "SwiGLU activation function replacing ReLU for improved performance",
+              "Rotary Positional Embeddings (RoPE) replacing absolute position embeddings",
+              "Removed bias from linear layers and attention"
+            ],
+            "improvement_over_original_transformer": "Replaces post-norm with pre-norm, eliminates biases, replaces sinusoidal positions with RoPE, and replaces FFN ReLU with SwiGLU \u2014 all of which became the de facto standard for subsequent LLMs."
+          },
+          "Llama 2": {
+            "core_contribution": "Full open-source release (weights + training details) of 7B\u201370B models with RLHF alignment for chat. Introduced Ghost Attention (GAtt) for multi-turn consistency.",
+            "architectural_changes": [
+              "Grouped-Query Attention (GQA) for 34B and 70B models to reduce KV cache memory",
+              "Extended context window to 4096 tokens (doubled from LLaMA)",
+              "Ghost Attention (GAtt) conditioning technique for long-context instruction following",
+              "RLHF via Rejection Sampling + PPO for safety/helpfulness alignment"
+            ],
+            "improvement_over_original_transformer": "Adds GQA for inference efficiency and demonstrates that RLHF at scale on an open transformer produces chat models competitive with closed-source systems."
+          },
+          "Mamba": {
+            "core_contribution": "First sequence model to match Transformers on language modeling at scale while achieving linear (not quadratic) complexity by making SSM parameters input-dependent (selective).",
+            "architectural_changes": [
+              "Selective State Space Model (S6): SSM parameters (B, C, \u0394) are functions of the input, enabling content-based filtering",
+              "Hardware-aware parallel scan algorithm to compensate for lost convolution efficiency",
+              "Simplified block: no attention, no MLP sublayer \u2014 just selective SSM + linear projections",
+              "5x higher inference throughput than Transformers; O(L) memory vs O(L\u00b2)"
+            ],
+            "improvement_over_original_transformer": "Eliminates the quadratic attention bottleneck entirely via selective recurrence, maintaining Transformer-level language modeling quality at million-length sequences with constant-time inference steps."
+          },
+          "Mistral 7B": {
+            "core_contribution": "7B-parameter model outperforming Llama 2 13B on all benchmarks by combining two efficient attention mechanisms in a single architecture.",
+            "architectural_changes": [
+              "Sliding Window Attention (SWA): each token attends to at most W=4096 previous tokens per layer; effective receptive field expands exponentially with depth",
+              "Grouped-Query Attention (GQA): k key-value groups instead of full multi-head, reducing KV cache size and inference cost",
+              "Rolling buffer KV cache: fixed-size cache of W tokens with position mod W indexing, constant memory for any sequence length",
+              "Pre-fill and chunking for efficient long-prompt processing"
+            ],
+            "improvement_over_original_transformer": "SWA + GQA together make the attention mechanism sub-quadratic in practice and dramatically reduce KV-cache memory, enabling long-context inference at 7B scale that was previously only practical at much larger parameter counts."
+          },
+          "FlashAttention-2": {
+            "core_contribution": "IO-aware exact attention algorithm achieving 2\u20134x speedup over standard attention, 5\u20139x speedup over FlashAttention-1, with better GPU utilization via improved work partitioning.",
+            "architectural_changes": [
+              "Rewrites attention to minimize HBM reads/writes by fusing all attention operations into a single CUDA kernel",
+              "Parallelizes across sequence length dimension in addition to batch and heads (new in v2)",
+              "Better work partitioning between warps within a thread block reduces shared memory synchronization",
+              "Avoids materializing the N\u00d7N attention matrix in HBM \u2014 reduces memory from O(N\u00b2) to O(N)",
+              "Supports causal masking, dropout, and ALiBi with no accuracy loss"
+            ],
+            "improvement_over_original_transformer": "Not an architectural change but an implementation-level optimization that makes standard quadratic attention 5\u20139x faster and memory-linear in practice, unlocking longer context training (64K+) that was previously infeasible. Adopted by virtually every major LLM training stack."
+          }
+        },
+        "improvement_timeline": {
+          "2023-02": {
+            "paper": "LLaMA",
+            "focus": "Efficiency via data scaling + architectural hygiene (RMSNorm, RoPE, SwiGLU)",
+            "key_advance": "Proved smaller models trained longer on public data beat large proprietary models; established template for open LLMs"
+          },
+          "2023-05": {
+            "paper": "GQA (Grouped-Query Attention)",
+            "focus": "Inference memory efficiency",
+            "key_advance": "Interpolates between Multi-Head and Multi-Query attention; reduces KV cache by 8\u201316x with minimal quality loss; adopted by Llama 2, Mistral, Gemma, and most subsequent models"
+          },
+          "2023-07": {
+            "paper": "Llama 2 + FlashAttention-2",
+            "focus": "Open aligned models + hardware-efficient attention",
+            "key_advance": "Llama 2 democratizes RLHF-aligned models; FlashAttention-2 makes long-context training practical at 2\u20134x wall-clock speedup"
+          },
+          "2023-10": {
+            "paper": "Mistral 7B",
+            "focus": "Efficient attention for long context at small scale",
+            "key_advance": "SWA + GQA combination makes 7B model outperform 13B; rolling KV cache enables unbounded sequence inference"
+          },
+          "2023-12": {
+            "paper": "Mamba",
+            "focus": "Replacing attention entirely with selective state spaces",
+            "key_advance": "First attention-free architecture to match Transformers on language at scale; O(1) inference steps; opens post-Transformer research direction"
+          },
+          "2024-01": {
+            "paper": "Mixtral of Experts (notable runner-up, 1726 citations)",
+            "focus": "Sparse Mixture-of-Experts for compute efficiency",
+            "key_advance": "47B total parameters but only 13B active per token; matches GPT-3.5 quality with 3x less active compute; sparsity-as-scaling becomes mainstream"
+          }
+        }
+      },
+      "total_tokens": 8896,
+      "tool_uses": 15,
+      "duration_ms": 391423,
+      "error": null
+    },
+    "recipes": {
+      "output": {
+        "papers": [
+          {
+            "rank": 1,
+            "title": "LLaMA: Open and Efficient Foundation Language Models",
+            "arxiv_id": "2302.13971",
+            "year": 2023,
+            "citation_count": 19083,
+            "authors": [
+              "Hugo Touvron",
+              "Thibaut Lavril",
+              "Gautier Izacard",
+              "Guillaume Lample"
+            ],
+            "url": "https://arxiv.org/abs/2302.13971",
+            "abstract_summary": "Open foundation models (7B-65B params) trained on public data only. LLaMA-13B outperforms GPT-3 (175B) on most benchmarks."
+          },
+          {
+            "rank": 2,
+            "title": "Llama 2: Open Foundation and Fine-Tuned Chat Models",
+            "arxiv_id": "2307.09288",
+            "year": 2023,
+            "citation_count": 16244,
+            "authors": [
+              "Hugo Touvron",
+              "Louis Martin",
+              "Kevin Stone",
+              "Naman Goyal"
+            ],
+            "url": "https://arxiv.org/abs/2307.09288",
+            "abstract_summary": "Improved open LLMs (7B-70B) with Grouped Query Attention, 4096-token context extended via positional interpolation, and RLHF safety fine-tuning."
+          },
+          {
+            "rank": 3,
+            "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+            "arxiv_id": "2312.00752",
+            "year": 2023,
+            "citation_count": 6252,
+            "authors": [
+              "Albert Gu",
+              "Tri Dao"
+            ],
+            "url": "https://arxiv.org/abs/2312.00752",
+            "abstract_summary": "Selective state space model (SSM) with input-dependent parameterization that replaces attention with O(n) sequence processing, matching Transformer quality on language."
+          },
+          {
+            "rank": 4,
+            "title": "Mistral 7B",
+            "arxiv_id": "2310.06825",
+            "year": 2023,
+            "citation_count": 3228,
+            "authors": [
+              "Albert Q. Jiang",
+              "Alexandre Sablayrolles",
+              "Arthur Mensch",
+              "Guillaume Lample"
+            ],
+            "url": "https://arxiv.org/abs/2310.06825",
+            "abstract_summary": "7B model using Sliding Window Attention (SWA, 4096-token window) and Grouped Query Attention (GQA) for efficient long-context inference; outperforms Llama 2 13B."
+          },
+          {
+            "rank": 5,
+            "title": "RWKV: Reinventing RNNs for the Transformer Era",
+            "arxiv_id": "2305.13048",
+            "year": 2023,
+            "citation_count": 960,
+            "authors": [
+              "Bo Peng",
+              "Eric Alcaide",
+              "Quentin Anthony",
+              "Stella Biderman"
+            ],
+            "url": "https://arxiv.org/abs/2305.13048",
+            "abstract_summary": "Linear-complexity recurrent architecture formulated as a transformer at train time and an RNN at inference time, eliminating quadratic attention scaling."
+          }
+        ],
+        "key_contributions": {
+          "LLaMA_2302.13971": {
+            "architectural_changes": [
+              "Pre-normalization with RMSNorm (vs LayerNorm in original transformer) \u2014 more stable, cheaper",
+              "SwiGLU activation (Swish-gated linear units) replacing ReLU in FFN \u2014 better quality",
+              "Rotary Positional Embeddings (RoPE) replacing absolute positional encoding \u2014 relative, extrapolatable",
+              "Removed biases in linear layers \u2014 efficiency + stability at scale"
+            ],
+            "improvement_over_original_transformer": "Eliminates absolute positional encoding, LayerNorm instability, and proprietary data requirements. Demonstrates parameter-efficient scaling: fewer params, more data, Chinchilla scaling law compliance.",
+            "impact": "Catalyzed the open-source LLM ecosystem; RoPE, RMSNorm, SwiGLU became de-facto standard components for all subsequent open models"
+          },
+          "Llama2_2307.09288": {
+            "architectural_changes": [
+              "Grouped Query Attention (GQA): multiple query heads share a single KV head \u2014 reduces KV cache memory proportionally",
+              "Context length extended from 2048 to 4096 tokens via positional interpolation",
+              "Ghost attention for multi-turn instruction following",
+              "RLHF + PPO + rejection sampling safety alignment"
+            ],
+            "improvement_over_original_transformer": "GQA achieves near-MHA quality at ~MQA inference speed, directly reducing memory bandwidth bottleneck at inference. Context doubling without full retraining via RoPE interpolation.",
+            "impact": "GQA became standard in virtually all subsequent open models (Mistral, Falcon, Gemma); established safe open release methodology"
+          },
+          "Mamba_2312.00752": {
+            "architectural_changes": [
+              "Selective State Space Model (S6): SSM parameters (B, C, \u0394) are functions of the input, not fixed \u2014 enables content-based reasoning",
+              "Hardware-aware parallel scan replacing attention \u2014 O(n) compute and memory vs O(n\u00b2)",
+              "No attention mechanism at all \u2014 pure recurrent processing at inference",
+              "Selective copy and selective forgetting via input-gated state transitions"
+            ],
+            "improvement_over_original_transformer": "Breaks the quadratic attention bottleneck entirely. Linear time and memory with sequence length. Matches Transformer quality on language modeling while being 5x faster at 2K sequence length and continuing to improve relative to Transformers at longer contexts.",
+            "impact": "First sub-quadratic model to match Transformer quality on language; spawned Mamba-2, Vision Mamba, Mamba-based multimodal architectures"
+          },
+          "Mistral7B_2310.06825": {
+            "architectural_changes": [
+              "Sliding Window Attention (SWA): each token attends to 4096 preceding tokens only; information propagates via stacked layers to full context",
+              "Grouped Query Attention (GQA): 8 query groups per 1 KV group \u2014 8x KV cache reduction",
+              "Rolling buffer KV cache: fixed 4096-slot ring buffer \u2014 O(1) memory vs O(n) for full attention",
+              "Byte Pair Encoding with expanded 32K vocabulary"
+            ],
+            "improvement_over_original_transformer": "SWA makes inference cost independent of sequence length beyond the window. GQA removes memory bandwidth bottleneck. Together enables efficient deployment without quality loss \u2014 7B model outperforms 13B dense model.",
+            "impact": "SWA + GQA combination proved practical at deployment scale; Mixtral extends this to MoE"
+          },
+          "RWKV_2305.13048": {
+            "architectural_changes": [
+              "WKV operator: time-mixing channel that approximates attention via exponentially weighted moving average \u2014 parallelizable during training via prefix scan",
+              "Channel mixing: token-shift with sigmoid gating replacing FFN",
+              "Dual-mode formulation: transformer-mode (parallel) for training, RNN-mode (sequential) for inference \u2014 O(1) inference memory",
+              "Linear attention with custom decay kernel (no softmax normalization)"
+            ],
+            "improvement_over_original_transformer": "Inference cost is O(1) in sequence length (constant state size), matching GPT-quality NLP performance at much lower inference memory. Training parallelism preserved via scan formulation.",
+            "impact": "Showed RNN architectures can be competitive with transformers when formulated correctly; influenced HGRN, GLA, and other linear recurrent designs"
+          }
+        },
+        "improvement_timeline": [
+          {
+            "period": "Early 2023 (Q1)",
+            "paper": "LLaMA (2302.13971)",
+            "theme": "Efficient scaling + open release",
+            "transformer_delta": "RoPE replaces absolute PE; RMSNorm replaces LayerNorm; SwiGLU replaces ReLU. Same Transformer topology, better components. Proved publicly-trained models competitive with proprietary ones."
+          },
+          {
+            "period": "Mid 2023 (Q2)",
+            "paper": "RWKV (2305.13048)",
+            "theme": "Linear-complexity recurrent alternative",
+            "transformer_delta": "Replaces softmax attention with time-mixing WKV operator. Hybrid train/infer modes eliminate quadratic scaling. First transformer-quality RNN at scale."
+          },
+          {
+            "period": "Mid 2023 (Q3)",
+            "paper": "Llama 2 (2307.09288)",
+            "theme": "Inference efficiency + safety alignment",
+            "transformer_delta": "Grouped Query Attention reduces KV cache memory 8x. Extended context via positional interpolation. Established RLHF methodology for open models."
+          },
+          {
+            "period": "Late 2023 (Q4 Oct)",
+            "paper": "Mistral 7B (2310.06825)",
+            "theme": "Deployment-efficient attention",
+            "transformer_delta": "Sliding Window Attention caps inference memory at constant window. GQA further reduces KV cost. Demonstrated dense 7B outperforming 13B \u2014 efficiency > raw scale."
+          },
+          {
+            "period": "Late 2023 (Q4 Dec)",
+            "paper": "Mamba (2312.00752)",
+            "theme": "Attention-free selective state spaces",
+            "transformer_delta": "Complete replacement of attention with selective SSM. O(n) vs O(n\u00b2) complexity. Input-dependent state selection solves content-based reasoning limitation of prior SSMs. Matched Transformer quality \u2014 first credible post-attention architecture."
+          }
+        ]
+      },
+      "total_tokens": 8685,
+      "tool_uses": 20,
+      "duration_ms": 371119,
+      "error": null
+    }
+  },
+  "judge_verdict": {
+    "best_agent": "recipes",
+    "reasoning": "RECIPES produces the most programmatically consumable output \u2014 ordered arrays with consistent schema, accurate citation counts from authoritative sources, and concise abstract summaries that add context without padding. TOOLS is nearly equivalent in accuracy and depth but uses a keyed-object timeline that is less uniform. VANILLA has strong narrative depth but materially incorrect citation counts and misses the top paper entirely, which is a significant factual error for a citation-ranking task.",
+    "rankings": {
+      "vanilla": 3,
+      "tools": 2,
+      "recipes": 1
+    },
+    "scores": {
+      "vanilla": {
+        "correctness": 7,
+        "completeness": 6,
+        "precision": 6,
+        "actionability": 7,
+        "depth": 8
+      },
+      "tools": {
+        "correctness": 8,
+        "completeness": 8,
+        "precision": 8,
+        "actionability": 8,
+        "depth": 8
+      },
+      "recipes": {
+        "correctness": 8,
+        "completeness": 8,
+        "precision": 9,
+        "actionability": 9,
+        "depth": 8
+      }
+    },
+    "notes": {
+      "vanilla": "Strong depth and narrative quality \u2014 the architectural convergence section and quarterly breakdown are genuinely insightful. However, citation counts appear to be underestimates (e.g., Llama 2 at 7774 vs actual ~16K), suggesting the agent used stale or web-scraped approximations rather than authoritative sources. Also misses LLaMA 1 entirely, ranking Llama 2 at #1 when LLaMA 1 has nearly 3x the citations. Ground truth entities like Linformer, Performer, Longformer, BigBird are absent. Precision suffers slightly from verbose prose in key_contributions.",
+      "tools": "Accurate citation counts pulled directly from Semantic Scholar. Correctly identifies LLaMA 1 as the most-cited paper. Includes a useful runner-up (Mixtral) in the timeline. Key contributions are well-structured with clear separation of architectural changes vs improvement narrative. Minor gap: ground truth hints (Linformer, Performer, Longformer, BigBird, linear attention, sparse attention) still not addressed, reflecting the question's bias toward pre-2023 efficiency work that the 2023 papers naturally supersede.",
+      "recipes": "Best citation fidelity and most structured output. Includes RWKV as rank-5 instead of GQA standalone paper, which is a defensible choice (RWKV is a distinct architectural direction vs GQA being absorbed into Llama 2). Timeline as an ordered array rather than keyed object is more programmatically consumable. Abstract summaries add immediate context without bloat. Slightly lower coverage of the ground truth hint entities (same limitation as tools), but the structured array format for improvement_timeline is superior for downstream processing."
+    },
+    "haiku_suitable": false,
+    "haiku_rationale": "This task requires multi-step tool orchestration (paper search, citation retrieval, cross-referencing), synthesis of technical architectural details across five papers, and construction of a coherent improvement timeline \u2014 all of which require strong multi-step reasoning that Haiku would handle poorly.",
+    "usage": {
+      "vanilla": {
+        "tokens": 2865,
+        "duration_ms": 133938,
+        "tool_uses": 17
+      },
+      "tools": {
+        "tokens": 8896,
+        "duration_ms": 391423,
+        "tool_uses": 15
+      },
+      "recipes": {
+        "tokens": 8685,
+        "duration_ms": 371119,
+        "tool_uses": 20
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "facts": [
+    "Path",
+    "PurePath",
+    "joinpath",
+    "parent",
+    "stem",
+    "suffix",
+    "exists",
+    "is_file",
+    "is_dir",
+    "mkdir",
+    "read_text",
+    "write_text",
+    "glob",
+    "iterdir",
+    "resolve",
+    "relative_to"
+  ],
+  "entities": [
+    "Path",
+    "PurePath",
+    "PureWindowsPath",
+    "PurePosixPath",
+    "WindowsPath",
+    "PosixPath"
+  ]
+}

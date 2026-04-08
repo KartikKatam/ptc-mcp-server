@@ -1,0 +1,21 @@
+{
+  "facts": [
+    "Pyodide",
+    "PyScript",
+    "WebAssembly",
+    "browser",
+    "Emscripten",
+    "CPython",
+    "JavaScript interop",
+    "package loading",
+    "micropip"
+  ],
+  "entities": [
+    "Pyodide",
+    "PyScript",
+    "Emscripten",
+    "WebAssembly",
+    "micropip",
+    "CPython"
+  ]
+}

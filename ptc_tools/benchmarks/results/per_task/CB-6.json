@@ -1,0 +1,102 @@
+{
+  "task_id": "CB-6",
+  "agent_outputs": {
+    "vanilla": {
+      "output": {
+        "routing_structure": "ERROR: The specified repository does not exist at /home/kartik/personal/ptc-mcp/benchmarks/repos/firefly. Available repositories at that path are: agentic_workflow, django, drone_slam, fastapi.",
+        "endpoint_patterns": null,
+        "handler_mapping": null,
+        "key_files": null
+      },
+      "total_tokens": 506,
+      "tool_uses": 4,
+      "duration_ms": 12423,
+      "error": null
+    },
+    "tools": {
+      "output": {
+        "routing_structure": {
+          "error": "Repository not found",
+          "detail": "The path /workspace/benchmarks/repos/firefly does not exist in the sandbox. Available repositories at /workspace/benchmarks/repos/ are: fastapi, django, drone_slam, agentic_workflow \u2014 all Python projects, none matching a 'firefly' TypeScript codebase."
+        },
+        "endpoint_patterns": null,
+        "handler_mapping": null,
+        "key_files": null
+      },
+      "total_tokens": 1165,
+      "tool_uses": 6,
+      "duration_ms": 25384,
+      "error": null
+    },
+    "recipes": {
+      "output": {
+        "error": "repository_not_found",
+        "details": "The path /workspace/benchmarks/repos/firefly does not exist in the sandbox environment. Available repos at /workspace/benchmarks/repos/ are: agentic_workflow, django, drone_slam, fastapi. None contain TypeScript files. The firefly/central project referenced in the task has not been mounted into the container.",
+        "routing_structure": null,
+        "endpoint_patterns": null,
+        "handler_mapping": null,
+        "key_files": null
+      },
+      "total_tokens": 3327,
+      "tool_uses": 18,
+      "duration_ms": 68636,
+      "error": null
+    }
+  },
+  "judge_verdict": {
+    "best_agent": "recipes",
+    "reasoning": "All three agents failed to answer the actual question because the firefly repository was not present in the environment. RECIPES edges out the others by returning a fully structured response with explicit null values for all expected output keys and the clearest diagnosis of the environment mismatch, making it most useful for automated pipeline handling. TOOLS is a close second for correctly distinguishing the sandbox path; VANILLA loses points for not clarifying the path discrepancy as clearly.",
+    "rankings": {
+      "vanilla": 2,
+      "tools": 2,
+      "recipes": 1
+    },
+    "scores": {
+      "vanilla": {
+        "correctness": 7,
+        "completeness": 2,
+        "precision": 6,
+        "actionability": 3,
+        "depth": 1
+      },
+      "tools": {
+        "correctness": 8,
+        "completeness": 3,
+        "precision": 7,
+        "actionability": 4,
+        "depth": 2
+      },
+      "recipes": {
+        "correctness": 8,
+        "completeness": 4,
+        "precision": 7,
+        "actionability": 4,
+        "depth": 2
+      }
+    },
+    "notes": {
+      "vanilla": "Correctly identifies that the repository does not exist at the expected path and lists what is available, but provides no routing analysis. Fails to meet the task's requirements due to environment mismatch.",
+      "tools": "Uses sandbox execution to confirm the missing repository and lists available repos accurately. Slightly more precise than vanilla in identifying the mismatch (sandbox vs. local path distinction), but still produces no useful routing information.",
+      "recipes": "Most complete error response \u2014 includes a structured JSON with explicit null fields for all expected output keys, clearly distinguishes the sandbox environment issue, and notes the absence of TypeScript files. Marginally better structured for programmatic consumption."
+    },
+    "haiku_suitable": false,
+    "haiku_rationale": "This task requires multi-step codebase exploration, routing architecture analysis across ~647 TypeScript files, and understanding of Express/controller patterns \u2014 all of which demand multi-step tool orchestration and deep reasoning that Haiku would struggle with.",
+    "usage": {
+      "vanilla": {
+        "tokens": 506,
+        "duration_ms": 12423,
+        "tool_uses": 4
+      },
+      "tools": {
+        "tokens": 1165,
+        "duration_ms": 25384,
+        "tool_uses": 6
+      },
+      "recipes": {
+        "tokens": 3327,
+        "duration_ms": 68636,
+        "tool_uses": 18
+      }
+    }
+  }
+}

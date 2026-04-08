@@ -1,0 +1,22 @@
+{
+  "facts": [
+    "protocol",
+    "message format",
+    "all agents",
+    "SendMessage",
+    "backward compatibility",
+    "validation",
+    "schema change",
+    "team messaging",
+    "breaking change",
+    "coordination"
+  ],
+  "entities": [
+    "team-message.schema.json",
+    "orchestrator",
+    "chunk-coder",
+    "scribe",
+    "plan-architect",
+    "SendMessage"
+  ]
+}

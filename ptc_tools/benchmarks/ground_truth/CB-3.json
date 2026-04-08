@@ -1,0 +1,23 @@
+{
+  "facts": [
+    "orchestrator",
+    "teammate",
+    "spawn",
+    "SendMessage",
+    "handoff",
+    "context pressure",
+    "Task tool",
+    "team",
+    "delegate",
+    "shutdown",
+    "session lifecycle"
+  ],
+  "entities": [
+    "orchestrator.md",
+    "chunk-coder",
+    "scribe",
+    "plan-architect",
+    "researcher",
+    "codebase-explorer"
+  ]
+}

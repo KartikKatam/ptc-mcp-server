@@ -1,0 +1,24 @@
+{
+  "facts": [
+    "slam",
+    "camera",
+    "imu",
+    "sensor fusion",
+    "odometry",
+    "mapping",
+    "localization",
+    "point cloud",
+    "feature extraction",
+    "pose estimation",
+    "keyframe"
+  ],
+  "entities": [
+    "slam_pipeline",
+    "camera_model",
+    "imu_reader",
+    "sensor_fusion",
+    "odometry",
+    "mapper",
+    "feature_extractor"
+  ]
+}

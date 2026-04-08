@@ -1,0 +1,24 @@
+{
+  "facts": [
+    "MCP protocol",
+    "ptc_execute",
+    "container",
+    "Docker",
+    "namespace",
+    "agent_id",
+    "role",
+    "container selection",
+    "REPL",
+    "persistent namespace",
+    "subprocess",
+    "exec"
+  ],
+  "entities": [
+    "ptc_execute",
+    "server.py",
+    "container_manager",
+    "repl_pool",
+    "Docker",
+    "MCP"
+  ]
+}

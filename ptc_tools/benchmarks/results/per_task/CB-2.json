@@ -1,0 +1,352 @@
+{
+  "task_id": "CB-2",
+  "agent_outputs": {
+    "vanilla": {
+      "output": {
+        "request_path": [
+          {
+            "step": 1,
+            "layer": "MCP transport",
+            "description": "Claude Code sends a ptc_execute(agent_id, role, code, timeout) call over SSE (port 8741) or stdio. FastMCP (server/server.py) receives and dispatches to the @mcp.tool() handler."
+          },
+          {
+            "step": 2,
+            "layer": "ptc_execute handler",
+            "description": "server.py:ptc_execute() checks docker_available, computes effective_timeout from config or argument, then calls container_manager.get_or_create_repl(agent_id, role) followed by container_manager.execute_code_with_recovery(agent_id, code, timeout)."
+          },
+          {
+            "step": 3,
+            "layer": "Routing \u2014 get_or_create_repl()",
+            "description": "ContainerManager.get_or_create_repl() does a fast-path check: if agent_id already in _agent_to_container and the REPL handle exists in the container's .repls dict, it returns immediately. Otherwise it acquires _routing_lock and calls _find_or_create_container()."
+          },
+          {
+            "step": 4,
+            "layer": "Container selection \u2014 _find_or_create_container()",
+            "description": "Under _routing_lock: (1) if agent_id is in _parent_map, use parent's container if it has headroom (<6 REPLs); (2) else take any container with 0 REPLs (idle pool reuse); (3) else call _create_container(role) to spin up a new Docker container (up to max_containers limit from config)."
+          },
+          {
+            "step": 5,
+            "layer": "Container creation \u2014 _create_container()",
+            "description": "Runs 'docker run -d --network bridge --memory Xm --cpus N --tmpfs /tmp ...' with /workspace (project root), /ptc_ipc (socket dir), /ptc_runtime (runtime.py, read-only), /ptc_server (server code, read-only) mounts. The entrypoint is 'sleep infinity' \u2014 container stays alive, REPLs are started separately."
+          },
+          {
+            "step": 6,
+            "layer": "REPL startup \u2014 _start_repl_in_container()",
+            "description": "Allocates repl_index from _repl_counter. Creates socket path: {ipc.socket_dir}/{container_name}/repl-{index}.sock. Starts IpcHost (Unix socket server) on that path. Then runs 'docker exec -d {container_name} python3 /ptc_runtime/runtime.py --socket repl-{index}.sock' which starts the REPL process inside the container. Polls health_check() until the REPL connects to the socket (up to repl_start_timeout_seconds, default 10s). Per-container lock (_container_start_locks) serializes REPL starts within the same container."
+          },
+          {
+            "step": 7,
+            "layer": "Code execution \u2014 execute_code_with_recovery()",
+            "description": "Calls ipc.health_check() first. If unhealthy, stops old REPL and starts fresh one. Then calls execute_code() which acquires a per-agent asyncio.Lock, builds an ExecuteMsg{exec_id, code}, serializes to NDJSON, writes to the Unix socket writer, and awaits a readline() response within the timeout."
+          },
+          {
+            "step": 8,
+            "layer": "Container runtime \u2014 runtime.py + executor.py",
+            "description": "sandbox_runtime/runtime.py runs inside the container. It connects to /ptc_ipc/repl-{index}.sock as a Unix socket client. Its event loop reads NDJSON lines: 'execute' messages are dispatched to Executor.execute(), 'ping' messages get a 'pong' response. Executor.execute() compiles and exec()s code in a persistent dict namespace. Async code (contains 'await') is wrapped in an async def and awaited. stdout/stderr are captured via io.StringIO redirect. Returns (stdout, stderr, rc, namespace_keys, namespace_size_kb)."
+          },
+          {
+            "step": 9,
+            "layer": "Response return",
+            "description": "Container sends CompleteMsg or ErrorMsg back as NDJSON line. IpcHost.send_execute() decodes it, logs timing. server.py reads result['stdout'] + result['stderr'], prepends namespace-lost warning if needed, truncates to max_output_bytes, and returns the string to Claude Code."
+          }
+        ],
+        "key_files": [
+          "/home/kartik/personal/ptc-mcp/server/server.py",
+          "/home/kartik/personal/ptc-mcp/server/container_manager.py",
+          "/home/kartik/personal/ptc-mcp/server/ipc_host.py",
+          "/home/kartik/personal/ptc-mcp/server/ipc_protocol.py",
+          "/home/kartik/personal/ptc-mcp/server/sandbox_runtime/runtime.py",
+          "/home/kartik/personal/ptc-mcp/server/sandbox_runtime/executor.py"
+        ],
+        "routing_mechanism": {
+          "type": "agent_id keyed routing with parent map and idle pool reuse",
+          "details": {
+            "primary_key": "agent_id \u2014 every call carries a string identifier; ContainerManager._agent_to_container maps it to a container_name",
+            "sub_agent_sharing": "ptc_register_parent(sub_id, parent_id) writes to _parent_map; _find_or_create_container() checks this map first and places sub-agent in parent's container if <6 REPLs",
+            "idle_pool_reuse": "Any container with 0 active REPLs is reused regardless of role \u2014 roles are labels only (for logging), not routing criteria. Single unified Docker image.",
+            "new_container_trigger": "No idle containers and no parent container available \u2014 triggers _create_container() up to max_containers (default 20)",
+            "concurrency_control": "_routing_lock (one global asyncio.Lock) serializes the routing decision; _container_start_locks (per-container asyncio.Lock) serializes REPL starts within the same container but allows parallel starts across different containers; _locks (per-agent asyncio.Lock) serializes concurrent execute_code() calls for the same agent"
+          },
+          "role_field_note": "role parameter in ptc_execute is passed through to container label and event log only \u2014 it does NOT affect which container is selected"
+        },
+        "container_lifecycle": {
+          "creation": "docker run -d sleep infinity with bridge network, memory/cpu limits, /workspace (project_root), /ptc_ipc (socket dir), /ptc_runtime (runtime.py ro), /ptc_server (server code ro) mounts. PYTHONPATH includes /workspace, /ptc_server, /home/ptcuser/.local/lib/python3.11/site-packages.",
+          "repl_per_container": "Max 6 REPLs per container. Each REPL is a separate python3 process started via docker exec -d, connecting back to host over a per-REPL Unix socket.",
+          "ipc_transport": "Unix sockets at /tmp/ptc-ipc/{container_name}/repl-{index}.sock, mounted into container at /ptc_ipc/. Protocol is NDJSON over length-delimited lines (readline). Messages: ExecuteMsg, CompleteMsg, ErrorMsg, PingMsg, PongMsg. 1MB max message size.",
+          "persistence": "Namespace persists across ptc_execute calls within the same REPL (single Executor._namespace dict). Container persists across REPL restarts (packages stay installed). State written to /tmp/ptc-server-state.json after every mutation for crash recovery.",
+          "recovery": "On restart, recover_state() reads state file, calls docker ps to find alive ptc-* containers, rebuilds _containers/_agent_to_container/_parent_map. Dead containers are skipped; orphans (running but not in state file) are docker rm -f'd. REPLs are restarted lazily on first ptc_execute.",
+          "cleanup": "stop_repl() kills individual REPL (ipc.stop() + docker exec pkill). stop_container() does docker rm -f. stop_all() stops all containers and resets _repl_counter. Signal handler (SIGTERM/SIGINT) and atexit both call _cleanup_containers_sync() with a _cleanup_done flag. Pulse cleanup loop (every 10 min) removes idle containers via pulse_check(). Idle cleanup threshold: containers with 0 REPLs idle >300s.",
+          "handoff": "handle_handoff(old_agent_id, new_agent_id) kills old REPL, starts fresh REPL for new agent in the same container \u2014 packages survive, namespace is fresh."
+        }
+      },
+      "total_tokens": 904,
+      "tool_uses": 10,
+      "duration_ms": 69281,
+      "error": null
+    },
+    "tools": {
+      "output": {
+        "request_path": [
+          {
+            "step": 1,
+            "layer": "MCP Transport",
+            "description": "Claude Code sends an MCP tool call (ptc_execute) over SSE (port 8741) or stdio. FastMCP (mcp.server.fastmcp) deserializes the JSON-RPC request and invokes the registered async handler.",
+            "file": "/workspace/server/server.py",
+            "entry": "ptc_execute(agent_id, role, code, timeout)"
+          },
+          {
+            "step": 2,
+            "layer": "Docker availability check",
+            "description": "server.py checks container_manager.docker_available. If Docker is not reachable the call returns an error immediately without touching any container.",
+            "file": "/workspace/server/server.py"
+          },
+          {
+            "step": 3,
+            "layer": "REPL routing \u2014 fast path",
+            "description": "container_manager.get_or_create_repl(agent_id, role) first checks _agent_to_container dict (no lock). If a mapping exists and the ReplHandle is present in the ContainerInfo, it is returned immediately.",
+            "file": "/workspace/server/container_manager.py",
+            "method": "get_or_create_repl"
+          },
+          {
+            "step": 4,
+            "layer": "REPL routing \u2014 slow path (routing lock)",
+            "description": "If no existing REPL is found, _routing_lock (asyncio.Lock) is acquired. Under the lock, _find_or_create_container() applies three-tier routing: (1) sub-agent parent mapping via _parent_map, (2) any idle container (0 REPLs), (3) create a new Docker container if under max_containers limit.",
+            "file": "/workspace/server/container_manager.py",
+            "method": "_find_or_create_container"
+          },
+          {
+            "step": 5,
+            "layer": "REPL start (per-container lock)",
+            "description": "_start_repl_in_container acquires a per-container asyncio.Lock (_container_start_locks[container_name]), then calls _start_repl_in_container_locked. This prevents parallel docker exec races on the same container while allowing different containers to start REPLs concurrently.",
+            "file": "/workspace/server/container_manager.py",
+            "method": "_start_repl_in_container"
+          },
+          {
+            "step": 6,
+            "layer": "IPC socket setup",
+            "description": "IpcHost is created for the new REPL. It calls asyncio.start_unix_server on a socket path like /tmp/ptc-ipc/{container_name}/repl-{index}.sock. The socket must exist before the container REPL process tries to connect.",
+            "file": "/workspace/server/ipc_host.py",
+            "method": "start"
+          },
+          {
+            "step": 7,
+            "layer": "REPL process launch",
+            "description": "docker exec -d {container_name} python3 /ptc_runtime/runtime.py --socket repl-{index}.sock is run. The runtime.py inside the container calls asyncio.open_unix_connection on /ptc_ipc/{socket_name} (the same socket mounted via -v {socket_dir}:/ptc_ipc).",
+            "file": "/workspace/server/container_manager.py",
+            "method": "_start_repl_in_container_locked"
+          },
+          {
+            "step": 8,
+            "layer": "Readiness poll",
+            "description": "_wait_for_repl_ready polls IpcHost.health_check (ping/pong over the Unix socket) with exponential backoff (50ms \u2192 200ms cap) until the REPL responds or repl_start_timeout_seconds (default 10s) is exceeded.",
+            "file": "/workspace/server/container_manager.py",
+            "method": "_wait_for_repl_ready"
+          },
+          {
+            "step": 9,
+            "layer": "Health check before execution",
+            "description": "execute_code_with_recovery first calls repl.ipc.health_check(timeout=2.0). If unhealthy the REPL is stopped and restarted (stop_repl + _start_repl_in_container) and a namespace-lost warning is prepended to the output.",
+            "file": "/workspace/server/container_manager.py",
+            "method": "execute_code_with_recovery"
+          },
+          {
+            "step": 10,
+            "layer": "Code dispatch (per-agent lock)",
+            "description": "execute_code acquires an asyncio.Lock keyed by agent_id (_locks dict) to serialize concurrent calls for the same agent. It generates a UUID exec_id and calls IpcHost.send_execute(exec_id, code, timeout).",
+            "file": "/workspace/server/container_manager.py",
+            "method": "execute_code"
+          },
+          {
+            "step": 11,
+            "layer": "IPC send",
+            "description": "IpcHost serializes an ExecuteMsg as NDJSON and writes it to the Unix socket writer. It then reads lines from the reader in a deadline loop, matching exec_id. Mismatched exec_ids are stored in _pending_responses and skipped.",
+            "file": "/workspace/server/ipc_host.py",
+            "method": "send_execute"
+          },
+          {
+            "step": 12,
+            "layer": "Container runtime dispatch",
+            "description": "runtime.py (inside the container) runs a message loop. It decodes NDJSON lines: 'execute' type dispatches to Executor.execute(); 'ping' replies with PongMsg immediately.",
+            "file": "/workspace/server/sandbox_runtime/runtime.py",
+            "method": "run"
+          },
+          {
+            "step": 13,
+            "layer": "Code execution in persistent namespace",
+            "description": "Executor.execute() runs code via exec(compiled, self._namespace) in a persistent dict namespace. If the code contains 'await ', it wraps in an async def and runs via the event loop. stdout/stderr are captured with io.StringIO. Return value is (stdout, stderr, rc, namespace_keys, namespace_size_kb).",
+            "file": "/workspace/server/sandbox_runtime/executor.py",
+            "method": "execute"
+          },
+          {
+            "step": 14,
+            "layer": "Response return",
+            "description": "runtime.py sends CompleteMsg or ErrorMsg as NDJSON back over the Unix socket. IpcHost.send_execute decodes it and returns the dict to container_manager. server.py extracts stdout (+stderr), applies _cap_output (max_output_bytes from config), and returns the string to the MCP client.",
+            "file": "/workspace/server/server.py",
+            "entry": "ptc_execute return path"
+          }
+        ],
+        "key_files": [
+          "/workspace/server/server.py",
+          "/workspace/server/container_manager.py",
+          "/workspace/server/ipc_host.py",
+          "/workspace/server/ipc_protocol.py",
+          "/workspace/server/sandbox_runtime/runtime.py",
+          "/workspace/server/sandbox_runtime/executor.py"
+        ],
+        "routing_mechanism": {
+          "type": "Three-tier container routing under asyncio.Lock",
+          "tiers": [
+            {
+              "priority": 1,
+              "rule": "Sub-agent parent affinity",
+              "detail": "If _parent_map[agent_id] exists and the parent's container has < max_repls (6) REPLs, the sub-agent is placed in the parent's container. Call ptc_register_parent before first ptc_execute to activate this."
+            },
+            {
+              "priority": 2,
+              "rule": "Idle container reuse",
+              "detail": "Any existing ContainerInfo with 0 active REPLs is reused regardless of role. Role is decorative \u2014 there is only one unified Docker image."
+            },
+            {
+              "priority": 3,
+              "rule": "New container creation",
+              "detail": "If no idle container exists and total containers < max_containers (default 20), a new container is created via docker run -d with the configured image, memory/CPU limits, and volume mounts."
+            }
+          ],
+          "concurrency": {
+            "routing_lock": "_routing_lock serializes container selection across all agents",
+            "container_start_lock": "_container_start_locks[container_name] serializes REPL starts within one container; different containers start REPLs in parallel",
+            "agent_exec_lock": "_locks[agent_id] serializes concurrent ptc_execute calls for the same agent"
+          },
+          "agent_to_container_map": "_agent_to_container dict (agent_id -> container_name) is the fast-path lookup; checked without any lock on hot path"
+        },
+        "container_lifecycle": {
+          "creation": "docker run -d --name ptc-{uuid8} --network bridge --memory {mb}m --cpus {n} with /workspace, /ptc_ipc, /ptc_runtime, /ptc_server volumes mounted. Container runs 'sleep infinity' \u2014 it is a long-lived idle process.",
+          "repl_start": "docker exec -d {container} python3 /ptc_runtime/runtime.py --socket repl-{index}.sock. The runtime connects back to the host-side Unix socket at /ptc_ipc/repl-{index}.sock.",
+          "repl_per_container": "Up to 6 REPLs per container (max_repls=6). Each has an isolated Python namespace but shares the container's filesystem and installed packages.",
+          "persistence": "Namespace (Python dict) survives across ptc_execute calls within one REPL session. Server restart kills REPL processes but containers survive; on reconnect, exec_count=-1 signals namespace loss to the caller.",
+          "state_file": "/tmp/ptc-server-state.json \u2014 written on every state mutation (create, stop, register_parent). Read on startup by recover_state() to reconnect to surviving containers.",
+          "recovery": "recover_state() runs on startup: verifies containers via 'docker ps --filter name=ptc-', restores in-memory mappings for alive containers, removes orphans (alive but not in state file). REPLs are lazily restarted on first ptc_execute after recovery.",
+          "cleanup": "ptc_shutdown stops one agent's REPL (IPC stop + docker exec pkill). Container stays alive. ptc_shutdown_all / SIGTERM / atexit runs docker rm -f on all ptc-* containers. Pulse cleanup loop (every 10 min) removes containers idle > 5 min with no active REPLs."
+        }
+      },
+      "total_tokens": 3445,
+      "tool_uses": 8,
+      "duration_ms": 77672,
+      "error": null
+    },
+    "recipes": {
+      "output": {
+        "request_path": [
+          "1. MCP client (Claude Code) calls ptc_execute via SSE transport (port 8741) or stdio. FastMCP (mcp.server.fastmcp) receives the JSON-RPC request and dispatches to the @mcp.tool()-decorated ptc_execute coroutine in server.py.",
+          "2. ptc_execute calls container_manager.get_or_create_repl(agent_id, role). Fast path: if agent_id already maps to a live REPL, return it immediately (no lock). Slow path: acquire _routing_lock, then call _find_or_create_container.",
+          "3. _find_or_create_container (under _routing_lock) applies three-step routing: (a) if agent is a registered sub-agent, try parent's container; (b) find any container with 0 active REPLs (idle pool); (c) if none found and limit not reached, call _create_container to docker run a new container.",
+          "4. _create_container runs 'docker run -d --name ptc-<uuid8> ... sleep infinity' with workspace mount, IPC socket volume (/ptc_ipc), runtime volume (/ptc_runtime:ro), and PYTHONPATH set. Container stays alive, doing nothing, until a REPL is started in it.",
+          "5. Back in get_or_create_repl: _start_repl_in_container_locked is called under a per-container asyncio.Lock. It creates an IpcHost (Unix socket server at /ptc_ipc/<container>/<repl-N>.sock), then runs 'docker exec -d <container> python3 /ptc_runtime/runtime.py --socket repl-N.sock' to start the REPL process inside the container. Waits up to 10s for the REPL to connect back.",
+          "6. Inside the container, runtime.py connects to the Unix socket as a client (asyncio.open_unix_connection), instantiates an Executor, and enters a read loop waiting for NDJSON messages.",
+          "7. ptc_execute calls execute_code_with_recovery: first pings the REPL (IpcHost.health_check sends PingMsg, waits for PongMsg). If unhealthy, stops and restarts the REPL, then calls execute_code.",
+          "8. execute_code acquires a per-agent asyncio.Lock, generates exec_id, calls ipc.send_execute(exec_id, code, timeout). IpcHost encodes an ExecuteMsg as NDJSON and writes it to the Unix socket writer, then polls the reader for a CompleteMsg or ErrorMsg with the matching exec_id.",
+          "9. runtime.py receives the ExecuteMsg line, calls executor.execute(code). Executor compiles and exec()s the code in a persistent dict namespace, captures stdout/stderr via sys.stdout/stderr redirection. If code contains 'await', wraps it in an async def, exec()s that, and merges locals back.",
+          "10. Executor returns (stdout, stderr, rc, namespace_keys, size_kb). runtime.py encodes a CompleteMsg or ErrorMsg and writes it back over the Unix socket.",
+          "11. IpcHost.send_execute receives the NDJSON response, decodes it, logs timing via PtcEventLogger, returns the dict to execute_code, which returns it to execute_code_with_recovery, which returns it to ptc_execute.",
+          "12. ptc_execute extracts stdout, appends stderr if present, caps output to max_output_bytes, and returns the string to FastMCP which sends it back as the MCP tool result over SSE/stdio."
+        ],
+        "key_files": [
+          "/workspace/server/server.py",
+          "/workspace/server/container_manager.py",
+          "/workspace/server/ipc_host.py",
+          "/workspace/server/ipc_protocol.py",
+          "/workspace/server/sandbox_runtime/runtime.py",
+          "/workspace/server/sandbox_runtime/executor.py",
+          "/workspace/server/event_logger.py",
+          "/workspace/server/pulse_cleanup.py"
+        ],
+        "routing_mechanism": {
+          "summary": "Three-tier agent-to-container routing, serialized by two locks.",
+          "lock_hierarchy": {
+            "_routing_lock": "Single asyncio.Lock serializing all container selection decisions. Prevents races where two agents both claim the same idle container or both pass the max-container check.",
+            "_container_start_locks": "Per-container asyncio.Lock (dict keyed by container_name). Serializes REPL starts within the same container; different containers start REPLs in parallel."
+          },
+          "tiers": [
+            "1. Fast path: agent_id already in _agent_to_container and REPL alive \u2014 return immediately, no lock.",
+            "2. Sub-agent affinity: if agent has a registered parent (ptc_register_parent), try to place it in parent's container (up to max_repls=6 per container).",
+            "3. Idle container pool: any container with 0 active REPLs is reused (role-agnostic \u2014 single unified Docker image).",
+            "4. Container creation: if no idle container exists and limit (max_containers, default 20) not reached, docker run a new container."
+          ],
+          "repl_pool": "Each container can host up to max_repls (default 6) concurrent REPL processes. Each REPL is a separate 'docker exec' process with its own Unix socket and persistent Python namespace.",
+          "role_parameter": "role is logging/observability only \u2014 it does NOT affect container selection or image choice. All containers use the same base image.",
+          "state_persistence": "ContainerManager._persist_state() writes agent->container and parent->child mappings to /tmp/ptc-server-state.json after every structural change. recover_state() reads this on startup and verifies containers via 'docker inspect'."
+        },
+        "container_lifecycle": {
+          "creation": "docker run -d --name ptc-<uuid8> with bridge network, memory/cpu limits, workspace volume mount (read-write), /ptc_ipc socket dir volume, /ptc_runtime and /ptc_server as read-only volumes. Container entrypoint is 'sleep infinity' \u2014 it does nothing until a REPL is started.",
+          "repl_start": "docker exec -d <container> python3 /ptc_runtime/runtime.py --socket repl-N.sock. The REPL process connects back to the host's Unix socket at /ptc_ipc/<container>/repl-N.sock. Host waits up to 10 seconds for connection (configurable: repl_start_timeout_seconds).",
+          "ipc_transport": "NDJSON over Unix domain socket (asyncio streams). Messages: ExecuteMsg (host->container), PingMsg (host->container), CompleteMsg/ErrorMsg/PongMsg (container->host). Max message size: 1MB.",
+          "persistent_namespace": "Executor maintains a single dict (_namespace) across all exec() calls for a given agent. Variables survive between ptc_execute calls. Namespace eviction triggers at 512MB, targeting 256MB after eviction.",
+          "health_check": "Before every code execution, execute_code_with_recovery sends a PingMsg and waits up to 2s for PongMsg. On failure, the REPL is stopped (IpcHost.stop + container.repls removal) and restarted fresh in the same container.",
+          "crash_recovery": "On server restart, recover_state() reads persisted JSON, verifies each container via 'docker inspect'. Live containers are re-registered in _containers. Orphaned containers (running but absent from state) are docker rm -f'd. Agents whose REPLs are gone get repl.exec_count=-1 as a signal to warn the MCP client of namespace loss.",
+          "idle_cleanup": "pulse_cleanup.py runs as a background loop (pulse_check). Destroys containers idle longer than idle_timeout_seconds (from config). Triggered from _pulse_cleanup_loop task started lazily on first ptc_execute call.",
+          "shutdown": "SIGTERM/SIGINT handler and atexit both call _cleanup_containers_sync: subprocess docker rm -f on all ptc-* containers. _cleanup_done flag prevents double-run."
+        }
+      },
+      "total_tokens": 6548,
+      "tool_uses": 22,
+      "duration_ms": 132260,
+      "error": null
+    }
+  },
+  "judge_verdict": {
+    "best_agent": "recipes",
+    "reasoning": "RECIPES edges out TOOLS by covering two additional key files (event_logger.py, pulse_cleanup.py), surfacing the namespace eviction threshold, and explicitly documenting the exec_count=-1 namespace-loss signal \u2014 details the other agents omit. TOOLS is a close second with superior per-step method attribution that aids code navigation. VANILLA is accurate and deep but slightly less structured and misses the same details as TOOLS.",
+    "rankings": {
+      "vanilla": 2,
+      "tools": 2,
+      "recipes": 1
+    },
+    "scores": {
+      "vanilla": {
+        "correctness": 9,
+        "completeness": 9,
+        "precision": 7,
+        "actionability": 8,
+        "depth": 9
+      },
+      "tools": {
+        "correctness": 9,
+        "completeness": 9,
+        "precision": 8,
+        "actionability": 9,
+        "depth": 9
+      },
+      "recipes": {
+        "correctness": 9,
+        "completeness": 10,
+        "precision": 9,
+        "actionability": 9,
+        "depth": 9
+      }
+    },
+    "notes": {
+      "vanilla": "Highly accurate and detailed \u2014 covers all key entities and facts correctly, including the three-tier routing, per-container/per-agent locks, IPC protocol, namespace persistence, recovery, cleanup, and handoff mechanics. Slightly lower precision due to prose-heavy descriptions in some fields and some redundancy across sections. No hallucinations detected.",
+      "tools": "Structured with 14 discrete steps and explicit file/method attribution per step \u2014 excellent for code navigation. Matches ground truth on all key facts. Concurrency section is well-organized. Slightly more verbose than needed in some steps but the structured format justifies the length. Marginally better precision than vanilla due to method-level citations.",
+      "recipes": "Most complete of the three \u2014 includes event_logger.py and pulse_cleanup.py in key_files (the others omit these), covers namespace eviction threshold (512MB\u2192256MB), and explicitly notes exec_count=-1 as the namespace-loss signal to MCP clients. Lock hierarchy is clearly named and explained. The flat string-array format for request_path reduces navigability slightly compared to TOOLS but is still actionable. Highest information density."
+    },
+    "haiku_suitable": false,
+    "haiku_rationale": "This task requires tracing a multi-layer request path across six or more interdependent files, understanding concurrency control (multiple asyncio locks with different scopes), and synthesizing lifecycle semantics (creation, persistence, recovery, cleanup). Haiku would likely produce a shallow or partially incorrect trace and miss non-obvious details like the three-tier routing priority, per-container vs. per-agent lock distinction, and crash recovery semantics.",
+    "usage": {
+      "vanilla": {
+        "tokens": 904,
+        "duration_ms": 69281,
+        "tool_uses": 10
+      },
+      "tools": {
+        "tokens": 3445,
+        "duration_ms": 77672,
+        "tool_uses": 8
+      },
+      "recipes": {
+        "tokens": 6548,
+        "duration_ms": 132260,
+        "tool_uses": 22
+      }
+    }
+  }
+}

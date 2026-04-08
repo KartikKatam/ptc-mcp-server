@@ -1,0 +1,685 @@
+# Benchmark Judge
+
+You are evaluating 3 AI agents that answered the same question with different tool access.
+Your job is to compare their outputs and score each on multiple dimensions.
+
+## Original Question
+
+Compare WebAssembly Python runtime options: Pyodide, PyScript, and other alternatives. What are the capabilities, limitations, and performance characteristics of each?
+
+## Expected Output Keys
+
+['runtimes', 'comparison', 'limitations', 'performance']
+
+## Ground Truth Hints
+
+These are key facts and entities a correct answer should cover (not exhaustive):
+- Facts: ['Pyodide', 'PyScript', 'WebAssembly', 'browser', 'Emscripten', 'CPython', 'JavaScript interop', 'package loading', 'micropip']
+- Key entities: ['Pyodide', 'PyScript', 'Emscripten', 'WebAssembly', 'micropip', 'CPython']
+
+## Agent Outputs
+
+### VANILLA (WebSearch + Read only, no code execution)
+
+```json
+{
+  "runtimes": {
+    "pyodide": {
+      "description": "CPython compiled to WebAssembly via Emscripten. Full standard library, genuine CPython semantics.",
+      "version": "0.29.x (as of 2026)",
+      "target_environments": [
+        "browser",
+        "Node.js",
+        "Web Workers"
+      ],
+      "package_ecosystem": "Full PyPI access via micropip; pre-built wheels for NumPy, Pandas, SciPy, Matplotlib, scikit-learn, and ~400+ packages with C/C++/Rust extensions",
+      "python_version": "CPython 3.12+",
+      "ffi": "Bidirectional Python <-> JavaScript FFI with async/await and full error propagation; JSPI (Stage 4, Chrome 137+) enables synchronous-style async",
+      "bundle_size_mb": 6.4,
+      "startup_time_seconds": "4-5 on first load, near-instant from cache",
+      "threading": "Limited; WebWorker-based; GIL-free mode (Python 3.14 No-GIL) enables parallelism in browsers",
+      "use_cases": [
+        "data science dashboards",
+        "scientific computing in browser",
+        "client-side ML inference",
+        "interactive notebooks",
+        "education platforms"
+      ]
+    },
+    "pyscript": {
+      "description": "Framework layered on top of WASM Python interpreters (Pyodide or MicroPython). Provides HTML integration, DOM access, plugin system.",
+      "version": "2026.2.1",
+      "target_environments": [
+        "browser"
+      ],
+      "supported_runtimes": [
+        "Pyodide (default)",
+        "MicroPython"
+      ],
+      "python_version": "Depends on chosen runtime",
+      "ffi": "Unified Python <-> JavaScript FFI abstraction over both Pyodide and MicroPython FFIs; full DOM access via web platform APIs",
+      "dom_integration": true,
+      "web_workers": true,
+      "device_access": [
+        "camera",
+        "video",
+        "file system",
+        "local storage"
+      ],
+      "use_cases": [
+        "browser-native Python apps",
+        "interactive data apps",
+        "GDPR-compliant client-side processing",
+        "educational tools",
+        "lightweight AI apps"
+      ]
+    },
+    "micropython_wasm": {
+      "description": "Lean reimplementation of Python 3 compiled to WebAssembly. Not CPython \u2014 a separate, compatible interpreter.",
+      "bundle_size_kb": 303,
+      "startup_time": "milliseconds (warm cache)",
+      "python_compatibility": "Python 3.4+ syntax subset; async/await supported; standard library subset only",
+      "package_ecosystem": "Minimal; no pip/PyPI access; MicroPython-compatible libraries only",
+      "ffi": "Python <-> JavaScript FFI (compatible with PyScript's abstraction layer)",
+      "use_cases": [
+        "mobile-first apps",
+        "slow connection scenarios",
+        "instant-loading tools",
+        "IoT-style constrained environments in browser"
+      ],
+      "integration": "Available as PyScript runtime option; standalone via micropython-wasm npm package"
+    },
+    "rustpython_wasm": {
+      "description": "Python interpreter written in Rust, compilable to WASM/WASI.",
+      "production_ready": false,
+      "python_compatibility": "Subset of Python syntax; not full CPython compatibility",
+      "status": "Development/experimental; not recommended for production",
+      "use_cases": [
+        "research",
+        "embedding Python in Rust+WASM applications"
+      ],
+      "package_ecosystem": "Very limited"
+    },
+    "py2wasm": {
+      "description": "Python-to-WASM AOT compiler by Wasmer. Uses Nuitka to transpile Python -> C (CPython API calls) -> WebAssembly binary. Not an interpreter \u2014 compiles program to standalone WASM.",
+      "approach": "ahead-of-time compilation (AOT)",
+      "python_version_supported": "3.11 only (as of 2025)",
+      "output_size": "~25 MB for hello_world (large binary)",
+      "use_cases": [
+        "edge computing",
+        "server-side WASM",
+        "backend apps on Wasmer Edge (FastAPI, Django, Streamlit)"
+      ],
+      "limitations": [
+        "Python 3.11 only",
+        "large output binaries",
+        "not suitable for frequently-changing code",
+        "full dynamic Python features not always supported"
+      ]
+    },
+    "cpython_wasi": {
+      "description": "Official CPython compiled to WASI (WebAssembly System Interface). Tier 2 platform since CPython 3.13.",
+      "target_environments": [
+        "WASM runtimes with WASI support: Wasmtime, WasmEdge, Wasmer"
+      ],
+      "browser_support": false,
+      "python_version": "3.11+ (WASI Tier 2 from 3.13)",
+      "limitations": [
+        "no threads",
+        "no sockets",
+        "no subprocesses",
+        "no dynamic library loading (no dlopen)",
+        "no pip (limited socket support)",
+        "no file ownership/permission ops"
+      ],
+      "use_cases": [
+        "sandboxed server-side Python execution",
+        "plugin systems",
+        "secure code evaluation"
+      ]
+    }
+  },
+  "comparison": {
+    "runtime_vs_aot": "Pyodide/MicroPython/RustPython ship the interpreter to the user and execute source code. py2wasm AOT-compiles the program \u2014 no interpreter shipped at runtime, better performance, but no dynamic code execution.",
+    "browser_vs_server": "Pyodide, PyScript, MicroPython WASM target browsers. CPython/WASI and py2wasm/Wasmer Edge target server-side WASM runtimes. Only Pyodide bridges both (browser + Node.js).",
+    "ecosystem_access": {
+      "full_pypi": [
+        "Pyodide",
+        "PyScript(Pyodide mode)"
+      ],
+      "limited": [
+        "MicroPython WASM (MicroPython libs only)",
+        "RustPython WASM (minimal)",
+        "py2wasm (compile-time deps only)"
+      ],
+      "none": [
+        "CPython/WASI (pip not functional without sockets)"
+      ]
+    },
+    "startup_time_ranking": [
+      "MicroPython WASM (<10ms warm)",
+      "py2wasm (standalone binary, fast)",
+      "CPython/WASI (runtime-dependent)",
+      "Pyodide (4-5s cold, cached after)"
+    ],
+    "python_compatibility_ranking": [
+      "Pyodide (genuine CPython \u2014 highest compat)",
+      "CPython/WASI (genuine CPython, WASI constraints)",
+      "py2wasm (CPython 3.11 via Nuitka, most programs work)",
+      "MicroPython WASM (Python 3.4+ subset)",
+      "RustPython WASM (partial, dev-only)"
+    ],
+    "ffi_quality": {
+      "pyodide": "Best-in-class bidirectional JS<->Python FFI; JSPI support for sync-style async",
+      "pyscript": "Unified abstraction over Pyodide and MicroPython FFIs",
+      "micropython_wasm": "Basic JS<->Python FFI via PyScript abstraction",
+      "cpython_wasi": "WASI host function interface (no browser JS FFI)",
+      "py2wasm": "WASM module boundary; Wasmer host bindings"
+    },
+    "pyscript_vs_pyodide": "PyScript is not a runtime \u2014 it is a framework that wraps Pyodide or MicroPython. PyScript adds HTML integration, DOM bindings, plugin system, and a unified API. Pyodide is the execution engine underneath."
+  },
+  "limitations": {
+    "shared_wasm_constraints": [
+      "No POSIX threads (SharedArrayBuffer required; security headers restrict it)",
+      "No native sockets (workarounds: fetch API, WebSockets only)",
+      "No subprocess spawning",
+      "Synchronous blocking I/O not natively supported (JSPI partially addresses this in Chrome 137+)",
+      "Dynamic library loading (dlopen) unsupported in most WASM environments"
+    ],
+    "pyodide_specific": [
+      "6.4 MB cold download",
+      "4-5 second cold startup",
+      "requests package incompatible (no sockets); must use pyodide.http or JS fetch",
+      "Fortran support limited to Fortran 77 via f2c (scipy/numpy workarounds exist)",
+      "Not all PyPI packages installable via micropip (C extensions must be pre-compiled for WASM)",
+      "WebWorker support is functional but historically unreliable"
+    ],
+    "micropython_wasm_specific": [
+      "No access to PyPI ecosystem",
+      "Subset of Python standard library only",
+      "Not drop-in compatible with CPython code using advanced features",
+      "No NumPy, Pandas, or scientific stack"
+    ],
+    "py2wasm_specific": [
+      "Python 3.11 only (no 3.12+)",
+      "~25 MB output binaries \u2014 impractical for browser delivery",
+      "AOT compilation means no eval()/exec() of dynamic code",
+      "Long compile times",
+      "Nuitka compatibility gaps for some Python patterns"
+    ],
+    "cpython_wasi_specific": [
+      "No browser execution",
+      "No threads, sockets, subprocesses, dlopen",
+      "pip unusable without socket support",
+      "WASI spec still maturing \u2014 capabilities vary by runtime (Wasmtime vs Wasmer vs WasmEdge)"
+    ],
+    "rustpython_wasm_specific": [
+      "Not production-ready",
+      "Incomplete Python syntax support",
+      "No meaningful package ecosystem"
+    ]
+  },
+  "performance": {
+    "benchmark_baseline": "Native CPython = 387,549 pystones/sec (Wasmer py2wasm benchmark)",
+    "relative_performance": {
+      "cpython_native": "1.0x (baseline)",
+      "py2wasm_nuitka_wasm": "0.61x (235,150 pystones/sec; ~2.5-3x faster than interpreter-in-WASM)",
+      "pyodide_cpython_wasm": "0.23x (89,728 pystones/sec; 3-5x slower than native by most benchmarks)",
+      "micropython_wasm": "Not directly comparable \u2014 different interpreter; significantly slower than Pyodide for numeric work but startup is orders of magnitude faster"
+    },
+    "pyodide_nuance": "The 3-5x slowdown applies to general Python code. Numpy/SciPy/Pandas operate on C-compiled WASM extensions and achieve near-native throughput for array operations. The interpreter overhead dominates for pure-Python loops, not vectorized computation.",
+    "micropython_startup_advantage": "303 KB vs 6.4 MB download; milliseconds vs 4-5 seconds cold start. For apps that execute lightweight Python in response to user events, MicroPython's startup advantage dominates runtime throughput differences.",
+    "wasm_simd": "SIMD extensions (WebAssembly SIMD proposal, standardized) provide 10-15x speedups over pure JavaScript for compute-intensive workloads. Pyodide's scientific stack increasingly leverages SIMD.",
+    "jspi_impact": "JavaScript Promise Integration (JSPI, Stage 4, Chrome 137+) allows synchronous-style Python code to await JavaScript promises without callback restructuring. This removes a major ergonomic limitation for I/O-bound WASM Python code.",
+    "firefox_vs_chrome": "Firefox is approximately 10-15% faster than Chrome for Pyodide workloads in recent benchmarks.",
+    "caching": "Pyodide packages are cached in browser IndexedDB/Cache API after first load. Subsequent visits pay no download cost. Cold start is the worst case.",
+    "threading_future": "Python 3.14 No-GIL mode + WebAssembly threads (requires COOP/COEP security headers) enables genuine parallel Python in browsers. Not yet mainstream but on roadmap.",
+    "summary_by_use_case": {
+      "interactive_data_science_browser": "Pyodide \u2014 full NumPy/Pandas/Scikit-learn at near-native throughput for vectorized ops; accept 4-5s cold load",
+      "instant_loading_browser_ui": "MicroPython WASM \u2014 303KB, millisecond startup, limited to pure Python logic",
+      "edge_server_python_sandboxing": "py2wasm or CPython/WASI \u2014 py2wasm for better perf, WASI for full standard lib",
+      "browser_python_framework": "PyScript (wrapping Pyodide or MicroPython depending on need)"
+    }
+  }
+}
+```
+
+### TOOLS (ptc_execute with raw ptc_tools functions)
+
+```json
+{
+  "runtimes": {
+    "Pyodide": {
+      "type": "CPython port to WebAssembly via Emscripten",
+      "python_version": "CPython 3.11/3.12 (tracks CPython releases)",
+      "delivery_mechanism": "WASM binary + JS bootstrap",
+      "initial_download_size_mb": 6.4,
+      "init_time_seconds": "4-5 seconds (first load; cached on subsequent loads)",
+      "package_support": "micropip for pure Python wheels from PyPI; 180+ scientific packages pre-compiled to WASM (NumPy, pandas, SciPy, Matplotlib, scikit-learn, OpenCV, etc.)",
+      "js_ffi": "Full bidirectional JS<->Python FFI with error propagation, async/await, and type coercion",
+      "deployment": "browser main thread or Web Worker",
+      "used_by": "PyScript (as one of its two interpreter options), JupyterLite, Observable, Marimo",
+      "maintainer": "volunteer community, Tier 3 CPython platform support for Python 3.14",
+      "status": "production-ready, actively maintained"
+    },
+    "MicroPython (in browser via PyScript/PolyScript)": {
+      "type": "Lean Python 3 implementation compiled to WASM via Emscripten",
+      "python_version": "Python 3.x subset",
+      "delivery_mechanism": "WASM binary",
+      "initial_download_size_kb": "~170 KB (compressed)",
+      "init_time_seconds": "near-instant",
+      "package_support": "Limited \u2014 subset of Python stdlib, no PyPI ecosystem, no numpy/pandas",
+      "js_ffi": "FFI deliberately mirrors Pyodide FFI API; compatible with same PyScript APIs",
+      "deployment": "browser main thread or Web Worker",
+      "used_by": "PyScript (as mpy-script alternative to py-script)",
+      "maintainer": "MicroPython project + PyScript collaboration",
+      "status": "stable for constrained/mobile environments"
+    },
+    "PyScript": {
+      "type": "Framework/platform built on PolyScript kernel; not a runtime itself",
+      "description": "Wraps Pyodide and MicroPython with HTML-friendly APIs, worker support, DOM helpers, and package config",
+      "interpreters_supported": [
+        "Pyodide",
+        "MicroPython"
+      ],
+      "html_api": "<py-script>/<mpy-script> tags, py-click/mpy-click event attributes",
+      "worker_support": "Yes \u2014 PyWorker/MPWorker with SharedArrayBuffer or service-worker fallback",
+      "future_interpreter": "SPy (statically typed Python compiled to WASM \u2014 research stage)",
+      "maintainer": "Anaconda Inc (open source)",
+      "status": "production-ready"
+    },
+    "Brython": {
+      "type": "Python 3 implementation transpiled to JavaScript (no WASM)",
+      "python_version": "CPython 3.9 parity (most modules compatible with browser)",
+      "delivery_mechanism": "JS script tag",
+      "initial_download_size": "~1 MB JS bundle",
+      "package_support": "Subset of stdlib; no scientific packages (no NumPy/pandas)",
+      "js_ffi": "Direct DOM manipulation via Python; `browser` module for JS interop",
+      "deployment": "browser main thread only",
+      "status": "actively maintained, production use"
+    },
+    "Skulpt": {
+      "type": "Python compiled to JavaScript in-browser (no WASM)",
+      "python_version": "Python 3.7.3 grammar target",
+      "delivery_mechanism": "JS script tag",
+      "package_support": "Very limited stdlib stubs",
+      "js_ffi": "Partial",
+      "primary_use": "Education platforms (e.g. Anvil)",
+      "status": "maintained but limited scope"
+    },
+    "Transcrypt": {
+      "type": "AOT Python-to-JavaScript compiler (offline, not runtime)",
+      "python_version": "Python 3 subset",
+      "delivery_mechanism": "Pre-compiled JS (~100 KB footprint)",
+      "package_support": "Limited; must pre-compile everything",
+      "js_ffi": "Full access to JS/DOM from compiled output",
+      "deployment": "browser (after pre-compilation step)",
+      "status": "maintained; niche use (speed + small size required)"
+    },
+    "RustPython": {
+      "type": "Python 3 interpreter written in Rust, compilable to WASM (WASI target)",
+      "python_version": "CPython >= 3.14.0 compatibility target",
+      "delivery_mechanism": "WASM binary (wasm32-wasip1 target)",
+      "package_support": "Limited \u2014 no pip ecosystem integration in WASM mode",
+      "js_ffi": "Minimal (WASI mode, not browser-native FFI)",
+      "jit": "Experimental JIT compiler (compile Python functions to native)",
+      "primary_use": "Rust embedding, WASM/WASI serverless contexts, not browser-primary",
+      "status": "not production-ready; under active development"
+    },
+    "SPy": {
+      "type": "Research Python-like language with blue/red code (compile-time/runtime split), compiles to C then WASM",
+      "python_version": "Python-like but not CPython-compatible",
+      "delivery_mechanism": "Compiled WASM wheel importable from Pyodide",
+      "package_support": "N/A \u2014 must compile user code with SPy toolchain",
+      "performance": "100x+ faster than Pyodide pure Python for compute-intensive tasks (demonstrated: marching squares)",
+      "status": "early research stage; single Anaconda maintainer; not usable in production",
+      "integration": "Outputs .whl files (CFFI bindings) importable from Pyodide"
+    },
+    "PyPy.js": {
+      "type": "PyPy interpreter compiled to JavaScript via Emscripten (historical)",
+      "status": "unmaintained/dormant; ~10 MB payload; not recommended"
+    }
+  },
+  "comparison": {
+    "by_use_case": {
+      "scientific_computing_data_science": {
+        "winner": "Pyodide",
+        "reason": "NumPy, SciPy, pandas, Matplotlib, scikit-learn all available as pre-compiled WASM packages; micropip for pure-Python PyPI wheels"
+      },
+      "mobile_or_bandwidth_constrained": {
+        "winner": "MicroPython via PyScript",
+        "reason": "170 KB vs 6.4 MB download; near-instant init; simpler Python programs work well"
+      },
+      "interactive_education_repl": {
+        "winner": "Pyodide / Brython",
+        "reason": "Pyodide for full CPython fidelity; Brython for pure-JS delivery with no WASM"
+      },
+      "production_web_app_with_small_footprint": {
+        "winner": "Transcrypt",
+        "reason": "AOT compilation produces optimized JS (~100 KB); fastest load, no runtime overhead"
+      },
+      "maximum_compute_performance": {
+        "winner": "SPy (future) / Transcrypt (today)",
+        "reason": "SPy compiles Python-like code directly to WASM with zero interpreter overhead; Transcrypt compiles to JS which V8 JIT-compiles natively"
+      },
+      "rust_embedding_or_wasi_serverless": {
+        "winner": "RustPython",
+        "reason": "Designed for Rust FFI embedding and WASI targets; used in GreptimeDB"
+      },
+      "dom_scripting_replacing_javascript": {
+        "winner": "Brython / PyScript",
+        "reason": "Brython: direct DOM API in Python, no WASM; PyScript: HTML-tag-based integration with workers"
+      }
+    },
+    "cpython_compatibility": {
+      "Pyodide": "Very high \u2014 full CPython 3.11/3.12, most stdlib; known gaps: threading, multiprocessing, sockets, curses, tkinter",
+      "Brython": "High \u2014 CPython 3.9 parity for browser-compatible modules",
+      "MicroPython": "Moderate \u2014 subset of stdlib, missing many standard modules",
+      "RustPython": "Growing \u2014 CPython 3.14 target but not fully compliant",
+      "Skulpt": "Limited \u2014 3.7.3 grammar, many stdlib stubs only",
+      "Transcrypt": "Subset \u2014 must avoid CPython-specific idioms, no C extensions",
+      "SPy": "Low \u2014 different language with Python-like syntax, not CPython-compatible"
+    },
+    "ecosystem_maturity": {
+      "Pyodide": "High \u2014 180+ pre-compiled packages, active community, CPython Tier 3",
+      "PyScript": "High \u2014 Anaconda-backed, production deployments, active docs",
+      "Brython": "Medium \u2014 good for DOM/browser use, limited scientific ecosystem",
+      "MicroPython": "Medium \u2014 mature for embedded/microcontroller, browser use is newer",
+      "Transcrypt": "Low-Medium \u2014 niche, maintained but small community",
+      "Skulpt": "Low-Medium \u2014 primarily education, limited stdlib",
+      "RustPython": "Low \u2014 active development, not production-ready",
+      "SPy": "Very Low \u2014 single maintainer, research phase"
+    }
+  },
+  "limitations": {
+    "Pyodide": [
+      "6.4 MB initial download (mitigated by caching)",
+      "4-5 second first-load initialization time",
+      "3-5x slower than native CPython for pure Python code",
+      "threading and multiprocessing: non-functional (WASM constraint)",
+      "No raw sockets; network via browser fetch (CORS restrictions apply)",
+      "No fcntl, curses, tkinter, termios, dbm, venv, ensurepip",
+      "Packages with C extensions must be pre-compiled to WASM; not all PyPI packages available",
+      "streaming HTTP only in cross-origin-isolated Web Worker context",
+      "ssl/hashlib: some OpenSSL-dependent algorithms require explicit loadPackage"
+    ],
+    "MicroPython": [
+      "Significant stdlib gaps vs CPython",
+      "No NumPy, SciPy, pandas or scientific ecosystem",
+      "Performance varies \u2014 adequate for UI/DOM scripting, insufficient for heavy computation",
+      "Python compatibility surprises (non-CPython behavior documented in PyScript FAQ)"
+    ],
+    "PyScript": [
+      "SharedArrayBuffer required for worker<->main thread DOM access; needs server COOP/COEP headers",
+      "Inherits all limitations of whichever interpreter (Pyodide or MicroPython) is chosen",
+      "Service worker fallback adds complexity for worker DOM access without COEP"
+    ],
+    "Brython": [
+      "No WASM \u2014 runs as JavaScript, which may have CPython behavior differences",
+      "No scientific library support",
+      "Performance limited by JavaScript engine (though similar to CPython for most ops)",
+      "Browser-only, no Node.js support"
+    ],
+    "Transcrypt": [
+      "Requires offline compilation step \u2014 no dynamic eval/exec",
+      "Cannot use C extensions or dynamically loaded Python packages",
+      "Python subset only \u2014 many CPython idioms not supported"
+    ],
+    "RustPython": [
+      "Not production-ready",
+      "No pip/PyPI ecosystem in WASM mode",
+      "JIT is experimental and opt-in",
+      "Limited browser FFI \u2014 WASI target does not have browser DOM access"
+    ],
+    "SPy": [
+      "Research project, incomplete implementation and design",
+      "Single maintainer at Anaconda",
+      "Not Python-compatible \u2014 requires rewriting code",
+      "No for-loops yet (at time of writing), limited language features"
+    ],
+    "shared_wasm_constraints": [
+      "No direct filesystem access to host OS",
+      "No native threads (WASM threads require SharedArrayBuffer + COOP/COEP headers)",
+      "CORS restrictions on network requests",
+      "No subprocess/os.fork",
+      "Sandbox: no access outside browser security model"
+    ]
+  },
+  "performance": {
+    "Pyodide_vs_native_CPython": "3-5x slower for pure Python code (Pyodide roadmap, confirmed benchmarks)",
+    "C_extensions_in_WASM": "Near-native to 2-2.5x slower (Jangda et al. 2019) \u2014 NumPy/SciPy retain most performance",
+    "MicroPython_browser": "Faster startup than Pyodide; slower compute throughput for heavy numeric work; insufficient for 120Hz animation loops",
+    "SPy_vs_pure_Python_in_Pyodide": "100x+ speedup for compute-intensive loops (marching squares benchmark); comparable to compiled native code",
+    "Transcrypt_vs_Pyodide": "Transcrypt output runs as native JS, V8-JIT-compiled \u2014 significantly faster than Pyodide for pure Python logic",
+    "Brython_vs_CPython": "Similar to CPython for most operations (JS engine optimizes the generated code)",
+    "animation_threshold": "8.33ms/frame budget at 120Hz \u2014 neither Pyodide nor MicroPython pure Python reliably achieves this for complex computation; pre-computation + GPU offload required",
+    "numpy_in_pyodide": "Good \u2014 C extension compiled to WASM retains most vectorized performance; Python overhead only on Python-side loop code",
+    "loading_comparison": {
+      "MicroPython": "~170 KB compressed, near-instant init",
+      "Pyodide": "~6.4 MB, 4-5s first load",
+      "Brython": "~1 MB JS bundle",
+      "Transcrypt": "~100 KB pre-compiled JS (no runtime overhead)"
+    },
+    "worker_impact": "Running Pyodide in a Web Worker avoids blocking the UI thread, enabling parallel computation without freezing the browser; recommended for any heavy workload"
+  }
+}
+```
+
+### RECIPES (ptc_execute with 2-pass discover/extract recipes)
+
+```json
+{
+  "runtimes": {
+    "Pyodide": {
+      "description": "CPython port to WebAssembly via Emscripten. The most feature-complete Python runtime in the browser.",
+      "version": "0.29.x (as of 2025/2026)",
+      "architecture": "CPython compiled to wasm32 via Emscripten; runs on a stack-based WASM VM",
+      "python_compatibility": "CPython-compatible (Python 3.12+); most of stdlib works",
+      "package_ecosystem": "Large curated package set (numpy, scipy, pandas, opencv, openai, etc.) bundled or loadable via micropip from PyPI",
+      "deployment": "Browser (main thread or Web Worker), Node.js",
+      "cpython_tier": "Emscripten now official CPython Tier 3 target from Python 3.14",
+      "new_wasm_features": "Adopting wasm-gc and wasm-eh for better GC and exception performance",
+      "sponsor": "Anaconda / open-source community",
+      "url": "https://pyodide.org"
+    },
+    "PyScript": {
+      "description": "Open-source platform/framework layered on top of WASM Python runtimes (Pyodide or MicroPython). Not a runtime itself \u2014 it is a developer experience layer.",
+      "underlying_runtimes": [
+        "Pyodide",
+        "MicroPython"
+      ],
+      "features": [
+        "HTML-native: <script type='py'> tags",
+        "No installation required for end users",
+        "Runs anywhere a browser runs",
+        "Supported by Anaconda Inc",
+        "Has pyscript.com hosting platform"
+      ],
+      "architecture": "JavaScript wrapper + runtime switcher; delegates execution to Pyodide or MicroPython under the hood",
+      "url": "https://pyscript.net"
+    },
+    "MicroPython_WASM": {
+      "description": "MicroPython compiled to WebAssembly via Emscripten. A lightweight Python-like interpreter optimized for size and startup speed.",
+      "architecture": "MicroPython compiled to micropython.wasm + micropython.mjs JS wrapper",
+      "python_compatibility": "Python 3.4 + select 3.5+ features; NOT full CPython-compatible \u2014 documented differences exist",
+      "package_ecosystem": "Minimal; no pip/PyPI access by default; designed for small scripts",
+      "deployment": "Browser, Node.js (via require('micropython.mjs'))",
+      "configurable_heap": "GC heap configurable at startup (e.g., -X heapsize=64k)",
+      "url": "https://github.com/micropython/micropython/tree/master/ports/webassembly"
+    },
+    "RustPython": {
+      "description": "Python 3 interpreter written in Rust, with WASM compilation support. Targets CPython >= 3.14 compatibility.",
+      "architecture": "Rust-native Python interpreter compiled to wasm32-wasip1 (WASI) or browser WASM",
+      "python_compatibility": "CPython >= 3.14.0 target; implementation still maturing",
+      "package_ecosystem": "Limited; basic pip support via SSL feature flag",
+      "deployment": "Browser (online demo available), WASI runtimes (wasmer, wasmtime)",
+      "maturity": "Alpha/experimental \u2014 not production-ready",
+      "url": "https://github.com/RustPython/RustPython"
+    },
+    "SPy": {
+      "description": "Research-stage Python-like language designed to compile directly to native binaries or WebAssembly bytecode, bypassing CPython entirely.",
+      "architecture": "Compile-time (blue) + runtime (red) code model; compiles to C then to native/WASM",
+      "python_compatibility": "Python-like but NOT Python-compatible; intentional subset with compile-time constructs",
+      "performance": "100x+ faster than Pyodide/MicroPython on compute-heavy benchmarks (marching squares demo)",
+      "maturity": "Early research stage; single maintainer at Anaconda as of early 2025",
+      "use_case": "High-performance browser compute; can be used as a wheel imported by Pyodide+PyScript",
+      "url": "https://spy-lang.org (research project)"
+    },
+    "CPython_WASM": {
+      "description": "Raw CPython compiled to wasm32 via Emscripten or wasm32-wasi via WASI-SDK. Lower-level than Pyodide.",
+      "architecture": "CPython with Emscripten or WASI-SDK; no browser compatibility shims",
+      "python_compatibility": "Full CPython",
+      "deployment": "Browser (needs web server), wasmtime, Node.js >= 16",
+      "maturity": "Experimental builds; Emscripten is Tier 3 from CPython 3.14",
+      "url": "https://github.com/tiran/cpython-wasm-test"
+    }
+  },
+  "comparison": {
+    "feature_completeness": {
+      "Pyodide": "Highest \u2014 full CPython stdlib (minus removed modules), numpy/scipy/pandas ecosystem",
+      "PyScript": "Depends on underlying runtime (Pyodide or MicroPython)",
+      "MicroPython_WASM": "Low \u2014 Python 3.4-like subset; no scientific stack",
+      "RustPython": "Medium-low \u2014 still maturing, aims for CPython 3.14+ parity",
+      "SPy": "Very low \u2014 research subset; not general-purpose",
+      "CPython_WASM": "High \u2014 raw CPython, but no ecosystem packaging layer"
+    },
+    "startup_time": {
+      "Pyodide": "Slow \u2014 large initial download (Pyodide core + packages); package loading adds latency",
+      "MicroPython_WASM": "Fast \u2014 small binary, near-instant load",
+      "RustPython": "Unknown \u2014 WASM binary not benchmarked publicly",
+      "PyScript": "Varies by runtime choice (inherits Pyodide or MicroPython startup)"
+    },
+    "use_cases": {
+      "Pyodide": "Scientific computing, data science, Jupyter-like in browser, full Python apps",
+      "PyScript": "Web app development with Python; education; no-install Python on the web",
+      "MicroPython_WASM": "Lightweight scripting, education, embedded-style browser scripts",
+      "RustPython": "Embedding Python in Rust apps; WASI server-side sandboxing; research",
+      "SPy": "High-performance WASM compute as compiled extension wheels for Pyodide",
+      "CPython_WASM": "Low-level experimentation; custom WASI toolchains"
+    },
+    "ecosystem_access": {
+      "Pyodide": "micropip + curated 100+ pre-built packages; pure-Python PyPI wheels loadable dynamically",
+      "PyScript": "Inherits from runtime; adds HTML integration layer",
+      "MicroPython_WASM": "No PyPI; must bundle code",
+      "RustPython": "Partial pip support (SSL feature required)",
+      "SPy": "None \u2014 outputs compiled wheels usable from Pyodide"
+    }
+  },
+  "limitations": {
+    "shared_wasm_constraints": [
+      "No native threading or multiprocessing (threading and multiprocessing modules present but non-functional)",
+      "No raw sockets (network goes through browser fetch/WebSocket APIs only)",
+      "CORS restrictions apply to all network requests",
+      "No subprocess spawning",
+      "Filesystem is virtual (Emscripten FS); no real POSIX filesystem access",
+      "32-bit address space on wasm32 (4 GB max memory); wasm64 is experimental",
+      "No curses, tkinter, venv, termios, pty, tty, fcntl"
+    ],
+    "Pyodide_specific": [
+      "Large initial payload (CPython + stdlib + any packages)",
+      "Streaming downloads only work in Web Workers on cross-origin isolated sites",
+      "Network subject to browser CORS policies, no proxy/certificate control",
+      "Performance ceiling: CPython bytecode VM running on WASM VM \u2014 inherently slower than JS",
+      "Some stdlib modules removed (curses, dbm, idlelib, lib2to3, tkinter, turtle, venv, etc.)",
+      "ssl, lzma, sqlite3 unvendored by default (load separately)",
+      "Removed: fcntl, grp, pwd, resource, syslog, termios"
+    ],
+    "MicroPython_WASM_specific": [
+      "Not CPython-compatible \u2014 significant language differences (Python 3.4 level, select 3.5+)",
+      "No scientific computing libraries (numpy, pandas unavailable)",
+      "Limited to simple scripts and small programs",
+      "No pip / PyPI package access by default"
+    ],
+    "RustPython_specific": [
+      "Alpha maturity \u2014 not production-ready",
+      "Incomplete CPython stdlib implementation",
+      "Small community, limited documentation",
+      "WASM target is secondary use case"
+    ],
+    "SPy_specific": [
+      "Not Python-compatible by design",
+      "Single maintainer; early research stage",
+      "Requires rewriting code in SPy dialect",
+      "No for-loops (as of early 2025 demo); must use while-loops"
+    ]
+  },
+  "performance": {
+    "general_characteristics": {
+      "Pyodide": "Slower than JavaScript due to WASM-VM-on-WASM-VM overhead (CPython bytecode interpreter runs on WASM stack machine). Real-world: insufficient for 60-120 Hz animation loops without precomputation or GPU offload. Excellent for batch/data processing tasks.",
+      "MicroPython_WASM": "Faster startup than Pyodide but similar raw compute performance (also a bytecode interpreter on WASM). Better for latency-sensitive small scripts.",
+      "SPy": "100x+ faster than Pyodide/MicroPython on CPU-bound tasks (marching squares benchmark). Compiles to native WASM, not interpreted.",
+      "RustPython": "Performance characteristics unknown/untested for WASM target; Rust-native core may offer advantages but CPython compatibility overhead exists.",
+      "JavaScript_baseline": "Python on WASM cannot match JavaScript's JIT-optimized performance because Python runs as an interpreter on top of the WASM VM."
+    },
+    "benchmark_reference": {
+      "source": "Lukasz Langa's Genuary 2025 generative art experiments",
+      "workload": "Marching squares algorithm + 3-octave Perlin noise (compute-heavy animation)",
+      "target_framerate": "60-120 Hz (8.33ms budget per frame)",
+      "result": {
+        "Pyodide_pure_python": "Too slow for real-time at 120Hz; required precomputation in Web Worker (seconds of latency)",
+        "MicroPython_pure_python": "Same conclusion \u2014 insufficient for real-time animation loop",
+        "SPy_compiled": "100x speedup vs pure Python; Web Worker precomputation eliminated; animation runs in real-time"
+      }
+    },
+    "wasm_improvements_in_progress": [
+      "wasm-gc: Better garbage collection, reducing GC overhead in Pyodide",
+      "wasm-eh: Native WebAssembly exception handling (replacing Emscripten's JS-based shim), improves exception performance",
+      "JavaScript Promise Integration (JSPI): Enables synchronous-looking async calls across WASM/JS boundary",
+      "These are being adopted by Pyodide and will improve performance progressively"
+    ],
+    "memory": {
+      "wasm32": "4 GB addressable maximum; practical limit lower in browser",
+      "MicroPython_heap": "Configurable at startup (e.g., -X heapsize=64k to 64m)",
+      "Pyodide": "Standard Python heap; limited by browser tab memory allocation"
+    }
+  }
+}
+```
+
+## Scoring Instructions
+
+For each agent, score 1-10 on these dimensions:
+
+1. **Correctness** (1-10): Are the stated facts accurate? Are there hallucinations or fabricated information? Penalize heavily for wrong information presented as fact.
+
+2. **Completeness** (1-10): Does the output address all aspects of the question? Does it cover the key facts and entities listed above? Missing important aspects = lower score.
+
+3. **Precision** (1-10): Is the output focused on what was asked? Is irrelevant padding excluded? Higher = more signal, less noise. An answer that is correct but includes large amounts of tangential information should score lower than one that is correct and focused.
+
+4. **Actionability** (1-10): Could a developer/researcher use this output directly for decision-making without further research? Does the structure support programmatic consumption? Higher = more immediately useful.
+
+5. **Depth** (1-10): Does the answer demonstrate genuine understanding of the system/topic, or is it surface-level? Does it explain mechanisms, not just list names? Does it identify non-obvious connections?
+
+## Haiku Suitability
+
+Also assess: would the Haiku model (fast, cheap, weaker at multi-step reasoning) produce adequate results for this specific task? Consider whether the task requires:
+- Multi-step tool orchestration (Haiku struggles)
+- Deep reasoning about results (Haiku struggles)
+- Simple lookups or well-known facts (Haiku adequate)
+
+## Output Format
+
+Respond with a single JSON object:
+
+```json
+{
+  "rankings": {"vanilla": 1, "tools": 2, "recipes": 3},
+  "scores": {
+    "vanilla": {"correctness": 8, "completeness": 7, "precision": 6, "actionability": 7, "depth": 6},
+    "tools": {"correctness": 9, "completeness": 8, "precision": 8, "actionability": 8, "depth": 7},
+    "recipes": {"correctness": 9, "completeness": 9, "precision": 9, "actionability": 9, "depth": 8}
+  },
+  "notes": {
+    "vanilla": "Brief qualitative assessment of this agent's output",
+    "tools": "Brief qualitative assessment",
+    "recipes": "Brief qualitative assessment"
+  },
+  "best_agent": "recipes",
+  "reasoning": "2-3 sentence explanation of why the best agent won and where others fell short",
+  "haiku_suitable": false,
+  "haiku_rationale": "This task requires multi-step codebase analysis that Haiku would struggle with"
+}
+```
+
+Rankings: 1=best, 3=worst. Ties allowed (give same rank).
+Output raw JSON only, no markdown fences.

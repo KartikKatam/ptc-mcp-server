@@ -1,0 +1,106 @@
+# Benchmark Judge
+
+You are evaluating 3 AI agents that answered the same question with different tool access.
+Your job is to compare their outputs and score each on multiple dimensions.
+
+## Original Question
+
+Analyze the firefly/central project at /workspace/benchmarks/repos/firefly (~647 TypeScript files). Explain the API endpoint structure and routing. How are routes defined and how do they map to handlers?
+
+## Expected Output Keys
+
+['routing_structure', 'endpoint_patterns', 'handler_mapping', 'key_files']
+
+## Ground Truth Hints
+
+These are key facts and entities a correct answer should cover (not exhaustive):
+- Facts: ['router', 'endpoint', 'handler', 'middleware', 'express', 'controller', 'route registration', 'request lifecycle']
+- Key entities: ['Router', 'Express', 'Controller', 'Request', 'Response']
+
+## Agent Outputs
+
+### VANILLA (WebSearch + Read only, no code execution)
+
+```json
+{
+  "routing_structure": "ERROR: The specified repository does not exist at /home/kartik/personal/ptc-mcp/benchmarks/repos/firefly. Available repositories at that path are: agentic_workflow, django, drone_slam, fastapi.",
+  "endpoint_patterns": null,
+  "handler_mapping": null,
+  "key_files": null
+}
+```
+
+### TOOLS (ptc_execute with raw ptc_tools functions)
+
+```json
+{
+  "routing_structure": {
+    "error": "Repository not found",
+    "detail": "The path /workspace/benchmarks/repos/firefly does not exist in the sandbox. Available repositories at /workspace/benchmarks/repos/ are: fastapi, django, drone_slam, agentic_workflow \u2014 all Python projects, none matching a 'firefly' TypeScript codebase."
+  },
+  "endpoint_patterns": null,
+  "handler_mapping": null,
+  "key_files": null
+}
+```
+
+### RECIPES (ptc_execute with 2-pass discover/extract recipes)
+
+```json
+{
+  "error": "repository_not_found",
+  "details": "The path /workspace/benchmarks/repos/firefly does not exist in the sandbox environment. Available repos at /workspace/benchmarks/repos/ are: agentic_workflow, django, drone_slam, fastapi. None contain TypeScript files. The firefly/central project referenced in the task has not been mounted into the container.",
+  "routing_structure": null,
+  "endpoint_patterns": null,
+  "handler_mapping": null,
+  "key_files": null
+}
+```
+
+## Scoring Instructions
+
+For each agent, score 1-10 on these dimensions:
+
+1. **Correctness** (1-10): Are the stated facts accurate? Are there hallucinations or fabricated information? Penalize heavily for wrong information presented as fact.
+
+2. **Completeness** (1-10): Does the output address all aspects of the question? Does it cover the key facts and entities listed above? Missing important aspects = lower score.
+
+3. **Precision** (1-10): Is the output focused on what was asked? Is irrelevant padding excluded? Higher = more signal, less noise. An answer that is correct but includes large amounts of tangential information should score lower than one that is correct and focused.
+
+4. **Actionability** (1-10): Could a developer/researcher use this output directly for decision-making without further research? Does the structure support programmatic consumption? Higher = more immediately useful.
+
+5. **Depth** (1-10): Does the answer demonstrate genuine understanding of the system/topic, or is it surface-level? Does it explain mechanisms, not just list names? Does it identify non-obvious connections?
+
+## Haiku Suitability
+
+Also assess: would the Haiku model (fast, cheap, weaker at multi-step reasoning) produce adequate results for this specific task? Consider whether the task requires:
+- Multi-step tool orchestration (Haiku struggles)
+- Deep reasoning about results (Haiku struggles)
+- Simple lookups or well-known facts (Haiku adequate)
+
+## Output Format
+
+Respond with a single JSON object:
+
+```json
+{
+  "rankings": {"vanilla": 1, "tools": 2, "recipes": 3},
+  "scores": {
+    "vanilla": {"correctness": 8, "completeness": 7, "precision": 6, "actionability": 7, "depth": 6},
+    "tools": {"correctness": 9, "completeness": 8, "precision": 8, "actionability": 8, "depth": 7},
+    "recipes": {"correctness": 9, "completeness": 9, "precision": 9, "actionability": 9, "depth": 8}
+  },
+  "notes": {
+    "vanilla": "Brief qualitative assessment of this agent's output",
+    "tools": "Brief qualitative assessment",
+    "recipes": "Brief qualitative assessment"
+  },
+  "best_agent": "recipes",
+  "reasoning": "2-3 sentence explanation of why the best agent won and where others fell short",
+  "haiku_suitable": false,
+  "haiku_rationale": "This task requires multi-step codebase analysis that Haiku would struggle with"
+}
+```
+
+Rankings: 1=best, 3=worst. Ties allowed (give same rank).
+Output raw JSON only, no markdown fences.

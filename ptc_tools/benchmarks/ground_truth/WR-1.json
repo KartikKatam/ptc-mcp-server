@@ -1,0 +1,23 @@
+{
+  "facts": [
+    "FastAPI",
+    "Django",
+    "Flask",
+    "async",
+    "ASGI",
+    "WSGI",
+    "uvicorn",
+    "performance",
+    "type hints",
+    "ORM",
+    "routing"
+  ],
+  "entities": [
+    "FastAPI",
+    "Django",
+    "Flask",
+    "uvicorn",
+    "Starlette",
+    "gunicorn"
+  ]
+}

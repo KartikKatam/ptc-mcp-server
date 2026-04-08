@@ -1,0 +1,919 @@
+# Benchmark Judge
+
+You are evaluating 3 AI agents that answered the same question with different tool access.
+Your job is to compare their outputs and score each on multiple dimensions.
+
+## Original Question
+
+Survey Raft consensus algorithm improvements and alternatives. Compare Raft, Multi-Paxos, and newer consensus protocols. What are the performance tradeoffs?
+
+## Expected Output Keys
+
+['protocols', 'comparison', 'tradeoffs', 'papers']
+
+## Ground Truth Hints
+
+These are key facts and entities a correct answer should cover (not exhaustive):
+- Facts: ['Raft', 'Paxos', 'consensus', 'leader election', 'log replication', 'linearizability', 'term', 'heartbeat', 'safety', 'liveness']
+- Key entities: ['Raft', 'Paxos', 'Multi-Paxos', 'etcd', 'CockroachDB', 'TiKV']
+
+## Agent Outputs
+
+### VANILLA (WebSearch + Read only, no code execution)
+
+```json
+{
+  "protocols": {
+    "raft": {
+      "year": 2014,
+      "authors": "Ongaro & Ousterhout",
+      "fault_model": "crash-fault-tolerant (CFT)",
+      "quorum": "2f+1 nodes for f failures",
+      "leader_model": "strong single leader",
+      "key_properties": [
+        "Strong leader enforces log consistency; all writes go through leader",
+        "Leader election restricted to nodes with up-to-date logs (no log exchange needed at election)",
+        "Heartbeat-based failure detection with configurable timeouts",
+        "Log entries committed once replicated to majority"
+      ],
+      "message_complexity": "O(n) per round",
+      "commit_rounds": "2 (leader \u2192 followers \u2192 ack \u2192 leader commits)",
+      "notable_implementations": [
+        "etcd",
+        "CockroachDB",
+        "TiKV",
+        "Consul",
+        "Apache Kafka (KRaft)"
+      ],
+      "variants": {
+        "Fast Raft": "Reduces commit path to 2 rounds via fast-quorum broadcast; falls back to standard Raft on conflict",
+        "C-Raft (hierarchical)": "Batches local consensus then orders in global log; up to 5x throughput in geo-distributed deployments",
+        "W-Raft (weighted)": "Election timeouts weighted by SNR, processing capability, storage \u2014 designed for wireless/edge",
+        "Dynatune": "Dynamically adapts election timeout and heartbeat intervals using real-time RTT and packet loss; reduces leader failure detection by up to 80%, out-of-service window by ~45%",
+        "Praft": "Reduces message load 20-90%, improves throughput 35-400% vs etcd-raft",
+        "KRaft (Kafka)": "Event-sourced Raft variant replacing ZooKeeper; snapshot-based log compression, faster leader transitions",
+        "Cabinet": "~3x throughput, ~1/3 latency vs standard Raft under heterogeneous scale"
+      }
+    },
+    "multi_paxos": {
+      "year": 1998,
+      "authors": "Lamport",
+      "fault_model": "crash-fault-tolerant (CFT)",
+      "quorum": "majority (flexible with FPaxos)",
+      "leader_model": "distinguished proposer (any node can become leader, then syncs log)",
+      "key_properties": [
+        "Phase 1 (Prepare/Promise) establishes leader; Phase 2 (Accept/Accepted) replicates entries",
+        "Leader election allows any server \u2014 must then exchange log entries to become consistent",
+        "More flexible quorum configurations possible (Flexible Paxos)",
+        "Separating phases allows optimizations Raft cannot express"
+      ],
+      "message_complexity": "O(n) per round (after stable leader)",
+      "commit_rounds": "1 RTT after leader established (Phase 2 only)",
+      "notable_implementations": [
+        "Google Chubby",
+        "Google Spanner (Paxos groups)",
+        "Apache Zookeeper (Zab \u2014 Paxos-like)",
+        "Microsoft Azure"
+      ],
+      "variants": {
+        "Flexible Paxos (FPaxos)": "Relaxes 'all quorums must intersect' to 'only phase-1 and phase-2 quorums must intersect'; allows smaller phase-2 quorums for lower write latency at cost of larger phase-1 quorums",
+        "WPaxos": "Multi-leader Paxos across WAN zones using flexible quorums; outperforms EPaxos 9x on average latency and 54x on median latency in WAN tests",
+        "EPaxos (Egalitarian Paxos)": "Leaderless \u2014 any replica leads per-command; optimal WAN latency for non-conflicting commands; performance degrades under high conflict in WAN"
+      }
+    },
+    "pbft": {
+      "year": 1999,
+      "authors": "Castro & Liskov",
+      "fault_model": "Byzantine-fault-tolerant (BFT)",
+      "quorum": "3f+1 nodes for f failures",
+      "leader_model": "primary with view-change on failure",
+      "key_properties": [
+        "3-phase protocol: pre-prepare, prepare, commit",
+        "Tolerates actively malicious nodes",
+        "Immediate finality"
+      ],
+      "message_complexity": "O(n\u00b2) \u2014 quadratic, severe scalability ceiling",
+      "throughput_benchmark": "1,000+ TPS (Hyperledger Fabric); 10,000+ with Tendermint",
+      "latency_benchmark": "10-50ms local; 100-500ms cross-region",
+      "optimal_scale": "4-20 nodes; degrades badly beyond ~100 nodes"
+    },
+    "hotstuff": {
+      "year": 2019,
+      "authors": "Yin et al. (VMware Research)",
+      "fault_model": "Byzantine-fault-tolerant (BFT)",
+      "quorum": "3f+1 nodes for f failures",
+      "leader_model": "rotating leader (view-based) with pipelining",
+      "key_properties": [
+        "Linear view-change: O(n) messages vs O(n\u00b2) in PBFT",
+        "3-chain commit rule with threshold signatures aggregating votes",
+        "Pipelined: leader continuously proposes, overlapping phases",
+        "Responsiveness: progress speed determined by actual network speed, not timeout-bounded"
+      ],
+      "message_complexity": "O(n) with threshold signatures",
+      "throughput_benchmark": "1,000-10,000 TPS (Diem/Libra); 10,000+ (Aptos); 4.2-7.6x peak throughput vs BFT-SMaRt",
+      "latency_benchmark": "150-250ms for transaction approval",
+      "optimal_scale": "10-1000+ nodes",
+      "notable_implementations": [
+        "Diem (Facebook)",
+        "Aptos",
+        "DiemBFT v4"
+      ],
+      "variants": {
+        "HotStuff-2 (2024)": "Two-phase variant reducing round complexity; maintains O(n) message complexity; improves practical latency",
+        "Fast-Response HotStuff (MDPI 2024)": "Reduces response time in normal-case operation via optimistic fast path"
+      }
+    },
+    "epaxos": {
+      "year": 2013,
+      "authors": "Moraru, Andersen, Kaminsky (CMU)",
+      "fault_model": "crash-fault-tolerant (CFT)",
+      "quorum": "fast quorum F+\u230a(F+1)/2\u230b, slow quorum majority",
+      "leader_model": "leaderless \u2014 any replica leads per-command",
+      "key_properties": [
+        "Commands that don't conflict commit in 1 RTT (fast path)",
+        "Conflicting commands require 2 RTTs (slow path via classic Paxos)",
+        "Perfect load balancing across replicas",
+        "Decouples slow replica performance from fast replica performance"
+      ],
+      "message_complexity": "O(n) fast path, O(n) slow path",
+      "performance_notes": "Excellent for non-conflicting workloads; degrades under high conflict in WAN; conflict probability rises with cross-datacenter latency"
+    },
+    "viewstamped_replication": {
+      "year": "1988 (revised 2012)",
+      "authors": "Oki & Liskov (revised Liskov & Cowling)",
+      "fault_model": "crash-fault-tolerant (CFT)",
+      "notes": "Structurally equivalent to Multi-Paxos; view-change in VR Revisited closely mirrors Paxos Synod protocol. Used in production by TigerBeetle."
+    },
+    "nezha": {
+      "year": 2023,
+      "authors": "Geng et al. (VLDB'23)",
+      "fault_model": "crash-fault-tolerant (CFT)",
+      "key_innovation": "Deadline-ordered multicast (DOM) using high-accuracy synchronized clocks; receivers process messages in deadline order",
+      "performance_vs_baselines": {
+        "throughput": "Median 5.4x improvement (range 1.9-20.9x) over baselines",
+        "latency": "Median 2.3x improvement (range 1.3-4.0x) over five baselines; 33% worse than optimized NOPaxos in one configuration"
+      },
+      "notes": "Cloud-tenant deployable without cloud-provider support"
+    },
+    "zab": {
+      "year": 2011,
+      "authors": "Junqueira et al. (Yahoo Research)",
+      "fault_model": "crash-fault-tolerant (CFT)",
+      "notes": "Zookeeper Atomic Broadcast \u2014 Paxos-like but optimized for primary-backup replication semantics vs state machine replication. Structurally similar to VR and Multi-Paxos."
+    }
+  },
+  "comparison": {
+    "raft_vs_multi_paxos": {
+      "equivalence": "Functionally equivalent in fault tolerance and baseline performance; Heidi Howard (2020 ACM PaPoC) confirms no significant algorithmic difference",
+      "leader_election_difference": "Raft restricts candidacy to up-to-date nodes \u2192 no log exchange at election time. Paxos allows any node \u2192 requires log sync post-election (Phase 1 overhead). Raft election is surprisingly cheaper in practice.",
+      "split_vote_risk": "Raft: simultaneous candidates share same term \u2192 split vote risk. Paxos: higher term wins \u2192 more deterministic resolution.",
+      "geo_distribution": "Leader location in Raft affects average throughput by up to 35% \u2014 unpredictable in geo-distributed setups. Multi-Paxos leader is also fixed but Flexible Paxos and WPaxos allow multi-region optimizations Raft cannot easily express.",
+      "flexibility": "Multi-Paxos / FPaxos support flexible quorum configurations trading phase-1 vs phase-2 size. Raft enforces strict majority quorums.",
+      "understandability": "Raft designed explicitly for understandability \u2014 strong leader simplifies the design. Multi-Paxos is harder to implement correctly from the original paper.",
+      "practical_verdict": "Both achieve ~same throughput at small cluster sizes. Paxos ecosystem (FPaxos, WPaxos, EPaxos) offers more levers for WAN optimization. Raft dominates in implementation clarity and ecosystem (etcd, CockroachDB, TiKV, Kafka)."
+    },
+    "cft_vs_bft": {
+      "raft_and_paxos": "CFT only \u2014 cannot tolerate Byzantine (malicious/corrupted) nodes. 2f+1 quorum. Suitable for trusted environments (internal distributed databases, coordination services).",
+      "pbft": "BFT \u2014 tolerates malicious nodes. 3f+1 quorum. O(n\u00b2) messages \u2014 hard wall at ~20-100 nodes. Hyperledger Fabric, permissioned blockchains.",
+      "hotstuff": "BFT with O(n) messages via threshold signatures \u2014 breaks the PBFT scalability ceiling. Scales to 1000+ validators. Powers Diem/Libra, Aptos. Tradeoff: needs threshold signature infrastructure; higher bandwidth per node than Raft."
+    },
+    "leader_vs_leaderless": {
+      "leader_based": "Raft, Multi-Paxos, HotStuff \u2014 single serialization point; simpler ordering; leader is throughput bottleneck and latency is leader-distance-dependent",
+      "leaderless": "EPaxos \u2014 any replica can lead per command; optimal WAN latency for non-conflicting commands; complex dependency tracking; conflict rate determines whether fast (1 RTT) or slow (2 RTT) path is taken",
+      "multi_leader": "WPaxos \u2014 divides key space across zones, each zone has a leader; outperforms EPaxos 9x avg latency and 54x median latency in WAN tests because it avoids EPaxos conflict storms"
+    },
+    "performance_metrics_table": {
+      "Raft": {
+        "local_latency_ms": "1-5",
+        "cross_region_latency_ms": "50-200",
+        "throughput_ops_sec": "100000+ (CockroachDB range), 5000+ (etcd)",
+        "message_complexity": "O(n)",
+        "fault_model": "CFT",
+        "scale_nodes": "5-20 typical"
+      },
+      "Multi-Paxos": {
+        "local_latency_ms": "1-5 (stable leader, 1 RTT phase 2)",
+        "cross_region_latency_ms": "50-200",
+        "throughput_ops_sec": "comparable to Raft",
+        "message_complexity": "O(n)",
+        "fault_model": "CFT",
+        "scale_nodes": "5-20 typical"
+      },
+      "PBFT": {
+        "local_latency_ms": "10-50",
+        "cross_region_latency_ms": "100-500",
+        "throughput_ops_sec": "1000-10000",
+        "message_complexity": "O(n\u00b2)",
+        "fault_model": "BFT",
+        "scale_nodes": "4-20 hard limit"
+      },
+      "HotStuff": {
+        "local_latency_ms": "5-20",
+        "cross_region_latency_ms": "50-300",
+        "throughput_ops_sec": "1000-10000+ (10000+ Aptos)",
+        "message_complexity": "O(n)",
+        "fault_model": "BFT",
+        "scale_nodes": "10-1000+"
+      },
+      "EPaxos": {
+        "local_latency_ms": "1-3 (fast path, non-conflict)",
+        "cross_region_latency_ms": "optimal-for-non-conflict, degrades under conflict",
+        "throughput_ops_sec": "comparable or better than Raft for non-conflicting workloads",
+        "message_complexity": "O(n)",
+        "fault_model": "CFT",
+        "scale_nodes": "5-20"
+      },
+      "Nezha": {
+        "throughput_vs_baselines": "5.4x median improvement",
+        "latency_vs_baselines": "2.3x median improvement",
+        "message_complexity": "O(n)",
+        "fault_model": "CFT",
+        "key_dependency": "synchronized clocks (PTP/GPS-grade)"
+      }
+    }
+  },
+  "tradeoffs": {
+    "leader_bottleneck": {
+      "problem": "Single leader serializes all writes \u2014 limits throughput under high write load and increases latency for geographically distant clients",
+      "mitigations": [
+        "Read-only queries served by followers (Raft: requires lease mechanism to ensure linearizability)",
+        "Sharding: multiple Raft groups / Paxos groups, each owning a key partition (CockroachDB, TiKV approach)",
+        "Leaderless protocols (EPaxos) \u2014 but complex conflict resolution",
+        "Multi-leader (WPaxos) \u2014 best of both worlds for WAN but adds cross-zone coordination on conflict"
+      ]
+    },
+    "wan_latency": {
+      "problem": "Leader-based protocols: clients far from leader pay 2+ RTTs. Round-trip time between datacenters (50-200ms) dominates latency.",
+      "approaches": [
+        "EPaxos: clients connect to nearest replica; 1 RTT for non-conflicting commands",
+        "WPaxos: per-zone leaders; zone-local 1 RTT + cross-zone coordination only on object migration",
+        "Flexible Paxos: use small phase-2 quorums (1 node in extreme case) for local fast commits",
+        "Nezha: synchronized-clock DOM eliminates coordinator-imposed ordering delay"
+      ]
+    },
+    "election_instability": {
+      "problem": "Raft leader elections during failure cause unavailability window. Election timeout tuning is static by default.",
+      "mitigations": [
+        "Dynatune: dynamic RTT-based timeout adaptation \u2014 reduces detection time 80%, unavailability 45%",
+        "CockroachDB leader leases (v25.2): network partition heals <20s, liveness failures <1s",
+        "Pre-vote phase (RFC extension to Raft): prevents disruptive elections from partitioned nodes"
+      ]
+    },
+    "bft_scalability": {
+      "problem": "PBFT O(n\u00b2) message complexity makes it impractical beyond ~20 nodes",
+      "solution": "HotStuff uses threshold signatures to aggregate n votes into 1 quorum certificate \u2014 O(n) messages. Enables 1000+ validator consensus (Aptos, DiemBFT).",
+      "remaining_cost": "Threshold signature computation overhead; higher bandwidth per replica vs Raft; requires trusted setup for some signature schemes"
+    },
+    "consistency_vs_availability": {
+      "cap_position": "Raft, Multi-Paxos, HotStuff: CP \u2014 partition-tolerant but sacrifice availability (minority partitions halt). EPaxos: also CP with same quorum requirements.",
+      "availability_extensions": "Edge Raft variants with 'blessed majorities' allow minority partitions to make progress with delayed consistency (sacrifices strict linearizability for availability)"
+    },
+    "implementation_complexity": {
+      "easiest": "Raft \u2014 designed for understandability; strong leader eliminates most edge cases",
+      "moderate": "Multi-Paxos \u2014 Flexible Paxos variants 
+... [truncated]
+```
+
+### TOOLS (ptc_execute with raw ptc_tools functions)
+
+```json
+{
+  "protocols": {
+    "raft": {
+      "name": "Raft",
+      "year": 2014,
+      "authors": "Ongaro & Ousterhout",
+      "venue": "USENIX ATC 2014",
+      "key_paper": "In Search of an Understandable Consensus Algorithm",
+      "model": "strong leader, crash fault tolerant (CFT)",
+      "fault_model": "crash-stop, f failures with 2f+1 nodes",
+      "overview": "Decomposed consensus into leader election, log replication, and safety. Designed for understandability over performance. Leader serializes all writes; followers replicate log entries.",
+      "properties": {
+        "rounds_to_commit": 2,
+        "leader_model": "single strong leader",
+        "reconfiguration": "joint consensus or single-server changes",
+        "read_modes": "leader reads (stale on partition), ReadIndex, lease reads",
+        "membership_change": "one-at-a-time or joint consensus"
+      },
+      "known_weaknesses": [
+        "Leader bottleneck \u2014 all writes flow through single node",
+        "Election storms under high timeout jitter (vote splitting)",
+        "WAN latency: 2 RTTs minimum per commit (leader \u2192 followers \u2192 leader \u2192 client)",
+        "Slow leader detection causes unavailability windows (150-300ms typical timeout)",
+        "Read scalability: stale reads on followers unless ReadIndex or leases used",
+        "Log divergence during leader failover requires truncation"
+      ],
+      "production_deployments": [
+        "etcd",
+        "TiKV",
+        "CockroachDB",
+        "Consul",
+        "RethinkDB",
+        "YugabyteDB"
+      ]
+    },
+    "multi_paxos": {
+      "name": "Multi-Paxos",
+      "year": 1989,
+      "authors": "Lamport (original Paxos); Multi-Paxos as engineering practice",
+      "model": "strong leader, CFT",
+      "fault_model": "crash-stop, f failures with 2f+1 nodes",
+      "overview": "Paxos phase 1 (Prepare/Promise) amortized across log slots once leader is stable. Each slot requires phase 2 (Accept/Accepted) only. More flexible than Raft \u2014 quorum overlap is the core invariant, giving more tuning options.",
+      "properties": {
+        "rounds_to_commit": "1 (steady state, with stable leader)",
+        "leader_model": "single leader, but Paxos allows any node to propose",
+        "reconfiguration": "complex; Vertical Paxos, Stoppable Paxos variants",
+        "read_modes": "leader reads, quorum reads",
+        "quorum_flexibility": "any majority suffices (no log constraint like Raft's completeness)"
+      },
+      "known_weaknesses": [
+        "Notoriously hard to implement correctly (Chubby paper, Paxos Made Live)",
+        "Phase 1 cost on leader change (all in-flight slots need re-confirmation)",
+        "No single reference implementation; many subtly different variants",
+        "Reconfiguration is under-specified in original papers"
+      ],
+      "production_deployments": [
+        "Google Chubby",
+        "Google Spanner",
+        "Apache Zookeeper (ZAB variant)",
+        "Apache Cassandra (lightweight transactions)"
+      ]
+    },
+    "epaxos": {
+      "name": "Egalitarian Paxos (EPaxos)",
+      "year": 2013,
+      "authors": "Moraru, Andersen, Kaminsky",
+      "venue": "SOSP 2013",
+      "key_paper": "There is more consensus in Egalitarian parliaments",
+      "model": "leaderless multi-leader, CFT",
+      "fault_model": "crash-stop",
+      "overview": "Each replica can propose commands. Commutative (non-conflicting) commands can be committed in 1 RTT without coordination. Conflicting commands require 2 RTTs. Dependency tracking enables parallel commits.",
+      "properties": {
+        "rounds_to_commit": "1 RTT (non-conflicting), 2 RTT (conflicting)",
+        "leader_model": "none \u2014 any replica accepts client requests",
+        "read_scalability": "excellent \u2014 any replica serves",
+        "throughput": "higher under uniform access patterns (load spread across replicas)"
+      },
+      "known_weaknesses": [
+        "Correctness bugs found in original algorithm (fixed in 'Making Democracy Work: Fixing EPaxos', 2025)",
+        "Dependency tracking overhead grows with conflict rate",
+        "Under skewed workloads (hot keys), degrades to near-Paxos performance",
+        "Complex recovery protocol on failures",
+        "Execution order non-deterministic unless command graph is resolved carefully"
+      ]
+    },
+    "flexible_paxos": {
+      "name": "Flexible Paxos",
+      "year": 2016,
+      "authors": "Howard, Malkhi, Spiegelman",
+      "key_paper": "Flexible Paxos: Quorum Intersection Revisited",
+      "model": "tunable quorums, CFT",
+      "overview": "Observation: phase 1 (leader election) and phase 2 (log replication) quorums need only intersect, not both be majorities. Enables latency-throughput tradeoffs: small write quorum (fast commits) paired with large read quorum, or vice versa.",
+      "properties": {
+        "key_insight": "Q1 \u2229 Q2 \u2260 \u2205 is the only invariant; both need not be majority",
+        "variants": "Fast Flexible Paxos extends to Fast Paxos fast path"
+      },
+      "tradeoff": "Small write quorum \u2192 lower commit latency, higher read quorum cost; swap for read-heavy workloads"
+    },
+    "hotstuff": {
+      "name": "HotStuff",
+      "year": 2019,
+      "authors": "Yin, Malkhi, Reiter, Gueta, Abraham",
+      "venue": "PODC 2019",
+      "key_paper": "HotStuff: BFT Consensus in the Lens of Blockchain",
+      "model": "leader-based, Byzantine fault tolerant (BFT)",
+      "fault_model": "Byzantine, f failures with 3f+1 nodes",
+      "overview": "Linear communication complexity BFT protocol. Leader collects threshold signatures (aggregated) \u2014 O(n) messages per phase vs O(n\u00b2) in PBFT. Three-phase protocol (prepare, pre-commit, commit) enables safe leader rotation (view change) in O(n) messages.",
+      "properties": {
+        "rounds_to_commit": 3,
+        "communication_complexity": "O(n) per phase (vs O(n\u00b2) PBFT)",
+        "view_change_complexity": "O(n) linear",
+        "responsiveness": "commits at actual network speed, not worst-case bound"
+      },
+      "production_deployments": [
+        "LibraBFT/DiemBFT (Meta)",
+        "Jolteon/DiemBFT v4",
+        "Flow blockchain",
+        "Aptos"
+      ]
+    },
+    "wpaxos": {
+      "name": "WPaxos",
+      "year": 2017,
+      "authors": "Arun, Alvisi, Clement, Mehler",
+      "key_paper": "WPaxos: Wide Area Network Flexible Consensus",
+      "model": "multi-leader, flexible quorums, CFT",
+      "overview": "Designed for WAN geo-replication. Multiple leaders in different zones each own disjoint object partitions. Zone-local phase 2 quorums minimize cross-zone RTTs. Phase 1 steals ownership from other leaders when needed.",
+      "tradeoff": "Object migration cost when workload shifts across zones"
+    },
+    "nezha": {
+      "name": "Nezha",
+      "year": 2022,
+      "authors": "Geng, Liu, Krishnamurthy, Ports, Zhang",
+      "key_paper": "Nezha: Deployable and High-Performance Consensus Using Synchronized Clocks",
+      "model": "leader-based, CFT, clock-assisted",
+      "overview": "Uses synchronized clocks (available in cloud via PTP/GPS) to reduce commit latency without requiring special hardware like programmable switches. Bridges gap between deployable protocols (Raft/Multi-Paxos) and high-performance but infrastructure-dependent ones (NOPaxos, Speculative Paxos).",
+      "properties": {
+        "deployment": "cloud-tenant deployable, no provider support needed",
+        "mechanism": "timestamps eliminate one RTT for ordering in common case"
+      }
+    },
+    "nopaxos": {
+      "name": "NOPaxos (Network-Ordered Paxos)",
+      "year": 2016,
+      "authors": "Li, Ports, Krishnamurthy, Tolbert",
+      "venue": "OSDI 2016",
+      "key_paper": "Just Say NO to Paxos Overhead: Replacing Consensus with Network Ordering",
+      "model": "network-assisted ordering, CFT",
+      "overview": "Offloads sequencing to programmable network layer (SDN). Replicas receive requests in identical order from network; consensus reduces to detecting gaps. Near-optimal throughput for single datacenter.",
+      "limitation": "Requires custom/programmable network infrastructure \u2014 not generally deployable"
+    },
+    "curp": {
+      "name": "CURP (Consistent Unordered Replication Protocol)",
+      "year": 2019,
+      "authors": "Mu, Nelson, Lloyd, Li",
+      "venue": "NSDI 2019",
+      "key_paper": "Exploiting Commutativity For Practical Fast Replication",
+      "model": "decoupled ordering + durability, CFT",
+      "overview": "Separates durability (replicate to witnesses in 1 RTT) from ordering (Paxos leader). Non-conflicting commands durable in 1 RTT; conflicting ones fall back to 2 RTT. Clients get fast path for commutative ops.",
+      "tradeoff": "Requires tracking at witnesses; recovery more complex"
+    },
+    "pigpaxos": {
+      "name": "PigPaxos",
+      "year": 2020,
+      "authors": "Arun, Alvisi, Gencer",
+      "key_paper": "PigPaxos: Devouring the Communication Bottlenecks in Distributed Consensus",
+      "model": "relay-based message dissemination, CFT",
+      "overview": "Reduces leader CPU/network bottleneck by using relay groups. Instead of leader broadcasting to all N replicas, relays fan out. O(\u221an) load per node. Scales to large replica groups.",
+      "tradeoff": "Added hop latency for relay; optimized for large N"
+    }
+  },
+  "comparison": {
+    "leader_model": {
+      "single_strong_leader": [
+        "Raft",
+        "Multi-Paxos",
+        "HotStuff"
+      ],
+      "multi_leader": [
+        "EPaxos",
+        "WPaxos",
+        "Mencius"
+      ],
+      "leaderless": [
+        "EPaxos (effectively)",
+        "Rabia (randomized)"
+      ],
+      "network_assisted": [
+        "NOPaxos",
+        "Nezha (clock-assisted)"
+      ]
+    },
+    "fault_model": {
+      "CFT_crash_fault_tolerant": [
+        "Raft",
+        "Multi-Paxos",
+        "EPaxos",
+        "Flexible Paxos",
+        "NOPaxos",
+        "CURP",
+        "WPaxos"
+      ],
+      "BFT_byzantine": [
+        "HotStuff",
+        "PBFT",
+        "DiemBFT",
+        "BFT-Raft variants"
+      ]
+    },
+    "commit_latency_1rtt": [
+      "EPaxos (non-conflicting)",
+      "CURP (non-conflicting)",
+      "Fast Paxos (fast path)"
+    ],
+    "commit_latency_2rtt": [
+      "Raft",
+      "Multi-Paxos (leader stable)",
+      "EPaxos (conflicting)"
+    ],
+    "commit_latency_3rtt": [
+      "HotStuff (3-phase)",
+      "PBFT"
+    ],
+    "understandability": {
+      "easy": [
+        "Raft"
+      ],
+      "moderate": [
+        "Multi-Paxos",
+        "HotStuff"
+      ],
+      "hard": [
+        "EPaxos",
+        "Flexible Paxos",
+        "NOPaxos"
+      ]
+    },
+    "paxos_vs_raft": {
+      "key_finding": "Howard & Mortier 2020 (Paxos vs Raft) showed Raft and Multi-Paxos are equivalent in mechanism \u2014 Raft's rules are a subset of valid Multi-Paxos behaviors. Raft wins on understandability and implementation correctness; Multi-Paxos wins on flexibility (quorum choices, leader lease tuning).",
+      "raft_advantages": [
+        "Single clean reference spec",
+        "Strong leader invariant simplifies reasoning",
+        "Explicit membership change protocol",
+        "Wide ecosystem (etcd, TiKV)"
+      ],
+      "paxos_advantages": [
+        "More flexible quorum selection",
+        "No leader completeness constraint (any majority is valid)",
+        "Easier to extend (Flexible Paxos, Vertical Paxos, Cheap Paxos)",
+        "Phase 1 amortization in steady state"
+      ]
+    }
+  },
+  "tradeoffs": {
+    "latency_vs_throughput": {
+      "description": "Fundamental tension: low latency requires leader proximity to clients; high throughput requires batching and pipelining. Leader bottleneck is the core limiter.",
+      "single_leader_raft_multipaxos": {
+        "latency": "2 RTT leader-to-quorum (1 RTT with read leases for reads)",
+        "throughput": "Limited by leader NIC/CPU; mitigated by pipelining and batching",
+        "bottleneck": "Leader is single point of all write traffic"
+      },
+      "leaderless_epaxos": {
+        "latency": "1 RTT for non-conflicting (best case), 2 RTT with conflicts",
+        "throughput": "N\u00d7 higher for uniform workloads (all replicas serve writes)",
+        "bottleneck": "Conflict detection overhead; degenerate under hot keys"
+      },
+      "wan_multi_leader_wpaxos": {
+        "latency": "Zone-local 1 RTT for owned objects; cross-zone only on ownership steal",
+        "throughput": "Parallel zones; geo-distributed throughput scales with zones",
+        "bottleneck": "Object migration cost under shifting access patterns"
+      }
+    },
+    "safety_vs_availability": {
+      "partition_behavior": "All CFT protocols (Raft, Paxos) sacrifice availability under network partition \u2014 minority partition rejects writes. This is CAP theorem: CP systems.",
+      "leader_election_latency": "Raft: 150\u2013300ms typical timeout before new election. SCRaft/Raft-PLUS reduce via centralized coordinator pre-votes, reducing split-vote probability.",
+      "BFT_cost": "BFT (HotStuff) handles malicious nodes but requires 3f+1 nodes (vs 2f+1 for CFT) and 3 phases vs 2 \u2014 roughly 50% more message rounds and ~33% more replicas for same f tolerance."
+    },
+    "read_scalability": {
+      "raft_strong_reads": "Must go to leader \u2014 no read scaling without lease mechanism",
+      "raft_lease_reads": "Leader lease eliminates RTT; breaks if clocks skew significantly",
+      "raft_readindex": "Leader confirms term, then follower can serve \u2014 1 extra RTT vs lease",
+      "epaxos_any_replica": "Any replica can serve reads \u2014 linear read scale-out",
+      "flexible_paxos_read_quorum": "Tune quorum size: small write quorum \u2192 must read from larger quorum"
+    },
+    "reconfiguration": {
+      "raft": "Joint consensus (2-phase) or single-server changes; well-specified",
+      "paxos": "Vertical Paxos, Stoppable Paxos \u2014 multiple incompatible approaches",
+      "hotstuff": "View change is linear O(n) \u2014 reconfiguration cleaner than PBFT"
+    },
+    "implementation_complexity": {
+      "raft": "Lowest \u2014 reference TLA+ spec, PhD thesis, multiple clean implementations",
+      "multi_paxos": "Moderate \u2014 no single reference; Paxos Made Live documents engineering gaps",
+      "epaxos": "High \u2014 dependency graphs, SCC resolution, correctness bugs in original paper",
+      "hotstuff": "Moderate-high \u2014 threshold signatures, 3 phases, view change protocol",
+      "nopaxos": "High \u2014 requires network-layer changes, not deployable in standard cloud"
+    },
+    "raft_specific_improvements": {
+      "leader_election": {
+        "base_raft": "Random timeout, vote splitting possible under load or WAN jitter",
+        "prevote": "Pre-vote phase checks if candidate would win before starting election; avoids disruptive elections from partitioned nodes. Included in etcd.",
+        "scraft_2024": "Centralized pre-election coordinator reduces split votes and shortens election duration in WAN",
+       
+... [truncated]
+```
+
+### RECIPES (ptc_execute with 2-pass discover/extract recipes)
+
+```json
+{
+  "protocols": [
+    {
+      "name": "Raft",
+      "category": "crash-fault-tolerant (CFT)",
+      "introduced": 2014,
+      "key_properties": [
+        "Strong leader \u2014 all writes go through elected leader",
+        "Leader election via randomized timeouts (150-300ms typical)",
+        "Log replication: leader appends, broadcasts, commits on majority ACK",
+        "Only servers with up-to-date logs can become leader",
+        "Understandability as an explicit design goal",
+        "Linearizable reads require lease or round-trip to leader"
+      ],
+      "fault_tolerance": "f failures with 2f+1 nodes (CFT only \u2014 not Byzantine)",
+      "communication_complexity": "O(n) per round (broadcast from leader)",
+      "phases_per_decision": 1,
+      "leader_model": "single strong leader",
+      "implementations": [
+        "etcd",
+        "TiKV",
+        "CockroachDB",
+        "Consul",
+        "RethinkDB"
+      ]
+    },
+    {
+      "name": "Multi-Paxos",
+      "category": "crash-fault-tolerant (CFT)",
+      "introduced": 2001,
+      "key_properties": [
+        "Leader (proposer) elected via Phase 1 (Prepare/Promise) \u2014 any server can become leader",
+        "Normal operation: Phase 2 only (Accept/Accepted) \u2014 leader sends log entries",
+        "Leader must exchange log during election to ensure up-to-date state",
+        "More flexible leader election than Raft (any server, not just up-to-date ones)",
+        "Historically notoriously underspecified (Paxos Made Simple covers single-decree only)",
+        "Batching and pipelining widely used in practice"
+      ],
+      "fault_tolerance": "f failures with 2f+1 nodes (CFT only)",
+      "communication_complexity": "O(n) per round in steady state",
+      "phases_per_decision": "1 in steady state (Phase 2 only), 2 after leader change",
+      "leader_model": "single leader (Phase 1 amortized)",
+      "implementations": [
+        "Chubby (Google)",
+        "Zookeeper (ZAB variant)",
+        "Spanner",
+        "Cassandra (lightweight transactions)"
+      ]
+    },
+    {
+      "name": "EPaxos (Egalitarian Paxos)",
+      "category": "crash-fault-tolerant (CFT), leaderless",
+      "introduced": 2013,
+      "key_properties": [
+        "Leaderless: any replica can coordinate any command",
+        "Commands that commute (non-conflicting) commit in 2 message delays",
+        "Conflicting commands require a slow path (3 message delays + dependency resolution)",
+        "Dependency tracking: each command records commands it depends on",
+        "WAN-optimized: no single leader bottleneck, reduces cross-DC round trips",
+        "EPaxos* (2021 revision) fixes correctness bugs: ballot confusion, deadlocks, recovery protocol",
+        "Timestamped-Ordered Queuing (TOQ) in EPaxos Revisited reduces conflict rate"
+      ],
+      "fault_tolerance": "f failures with 2f+1 nodes",
+      "communication_complexity": "O(n) per round",
+      "phases_per_decision": "2 (fast path) or 3 (slow path for conflicts)",
+      "leader_model": "leaderless \u2014 any replica is coordinator per command",
+      "implementations": [
+        "MongoDB (internal research)",
+        "Cockroach Labs research"
+      ]
+    },
+    {
+      "name": "HotStuff",
+      "category": "Byzantine fault-tolerant (BFT)",
+      "introduced": 2018,
+      "key_properties": [
+        "Linear communication: O(n) per round using threshold signatures/QC aggregation",
+        "Previous BFT protocols (PBFT) required O(n\u00b2) messages",
+        "4 phases: Prepare, Pre-commit, Commit, Decide",
+        "Responsive: advances at actual network speed, not timeout-bound",
+        "Safety/liveness under partial synchrony",
+        "Used as basis for Diem/Libra blockchain consensus"
+      ],
+      "fault_tolerance": "f Byzantine failures with 3f+1 nodes",
+      "communication_complexity": "O(n) per round (linear \u2014 key improvement over PBFT's O(n\u00b2))",
+      "phases_per_decision": 4,
+      "leader_model": "rotating leader (view-based)",
+      "implementations": [
+        "Diem/Libra BFT",
+        "Facebook internal research"
+      ]
+    },
+    {
+      "name": "HotStuff-2",
+      "category": "Byzantine fault-tolerant (BFT)",
+      "introduced": 2023,
+      "key_properties": [
+        "Reduces HotStuff from 4 phases to 2 phases per decision",
+        "Pacemaker mechanism for view synchronization under Byzantine leaders",
+        "Maintains O(n) communication complexity",
+        "More compact implementation than HotStuff",
+        "Better performance in low-Byzantine-node-rate environments",
+        "Optimal: 2 phases is the theoretical minimum for BFT under partial synchrony"
+      ],
+      "fault_tolerance": "f Byzantine failures with 3f+1 nodes",
+      "communication_complexity": "O(n) per round",
+      "phases_per_decision": 2,
+      "leader_model": "rotating leader (view-based)",
+      "implementations": []
+    },
+    {
+      "name": "Fast Raft",
+      "category": "crash-fault-tolerant (CFT)",
+      "introduced": 2020,
+      "key_properties": [
+        "Extends Raft for dynamic/mobile networks where membership changes frequently",
+        "Reduces average message rounds to commit a log entry",
+        "Better parallelization of leader election",
+        "Marginally lower latency under low packet loss (<4%)",
+        "Higher latency than Raft at packet loss >4% due to additional overhead",
+        "Not yet widely deployed in production"
+      ],
+      "fault_tolerance": "f failures with 2f+1 nodes (CFT)",
+      "communication_complexity": "O(n) per round",
+      "phases_per_decision": "<2 typical (fast path reduces rounds)",
+      "leader_model": "single leader with faster election",
+      "implementations": []
+    },
+    {
+      "name": "Nezha",
+      "category": "crash-fault-tolerant (CFT), clock-synchronized",
+      "introduced": 2022,
+      "key_properties": [
+        "High-performance consensus using synchronized hardware/PTP clocks",
+        "Bridges gap between LAN protocols (Paxos) and trusted-hardware protocols",
+        "Deployable by cloud tenants without cloud provider support",
+        "Exploits bounded clock skew to reduce message round trips"
+      ],
+      "fault_tolerance": "f failures with 2f+1 nodes (CFT)",
+      "communication_complexity": "O(n) per round",
+      "phases_per_decision": 1,
+      "leader_model": "leader-based",
+      "implementations": []
+    },
+    {
+      "name": "Baxos",
+      "category": "crash-fault-tolerant (CFT), leaderless-fallback",
+      "introduced": 2022,
+      "key_properties": [
+        "Replaces leader election in Multi-Paxos with random exponential backoff",
+        "Robust to liveness attacks and performance degradation attacks",
+        "Under normal conditions, matches Multi-Paxos performance",
+        "Avoids single leader as a liveness bottleneck"
+      ],
+      "fault_tolerance": "f failures with 2f+1 nodes (CFT)",
+      "communication_complexity": "O(n) per round",
+      "phases_per_decision": "1-2 depending on contention",
+      "leader_model": "contention-based leader via backoff (no explicit election)",
+      "implementations": []
+    }
+  ],
+  "comparison": {
+    "raft_vs_multi_paxos": {
+      "summary": "Fundamentally similar algorithms with different leader election strategies",
+      "key_difference": "Raft restricts leadership to servers with up-to-date logs (prevents log exchange at election); Multi-Paxos allows any server to become leader but must update its log during election",
+      "raft_advantage": "No log exchange during leader election \u2014 election is faster and simpler",
+      "multi_paxos_advantage": "More flexible leader selection; better understood theoretically; allows optimization of Phase 1 amortization",
+      "understandability": "Raft is more understandable due to clear paper presentation, not fundamentally different algorithm",
+      "conclusion": "Both are essentially equivalent in steady-state performance; Raft wins on engineer familiarity"
+    },
+    "raft_vs_epaxos": {
+      "summary": "Single-leader bottleneck vs leaderless multi-coordinator tradeoff",
+      "raft_advantage": "Simple conflict detection (leader serializes everything), no dependency tracking, easier to implement correctly",
+      "epaxos_advantage": "No leader bottleneck \u2014 any replica can commit non-conflicting commands in 2 RTTs; up to 40% throughput improvement under WAN workloads with low conflict rates",
+      "epaxos_weakness": "Complex recovery protocol (original had correctness bugs fixed in EPaxos* 2021); slow path for conflicting commands degrades to 3 RTTs; tail latency worse under high conflict rates",
+      "conflict_sensitivity": "EPaxos advantage disappears when conflict rate >30-40%; under Zipfian key distribution, advantage is smaller than original paper claimed",
+      "geo_distributed": "EPaxos shines in WAN deployments where any-DC leader election in Raft adds RTT"
+    },
+    "cft_vs_bft": {
+      "summary": "CFT protocols (Raft/Paxos) vs BFT protocols (HotStuff) differ fundamentally in threat model and overhead",
+      "cft_assumption": "Nodes may crash/stop but never send malicious messages",
+      "bft_assumption": "Up to f nodes may behave arbitrarily (send malicious messages, lie)",
+      "fault_tolerance_ratio": "CFT: 2f+1 nodes for f failures; BFT: 3f+1 nodes for f failures",
+      "communication_overhead": "Classic BFT (PBFT) O(n\u00b2) per round; HotStuff/HotStuff-2 O(n) with threshold signatures",
+      "use_case": "CFT for internal distributed databases; BFT for blockchain/permissionless systems"
+    },
+    "single_leader_vs_leaderless": {
+      "single_leader_protocols": [
+        "Raft",
+        "Multi-Paxos",
+        "HotStuff",
+        "HotStuff-2"
+      ],
+      "leaderless_protocols": [
+        "EPaxos",
+        "Baxos (partial)"
+      ],
+      "single_leader_benefits": [
+        "Simple conflict resolution",
+        "No dependency tracking",
+        "Predictable performance"
+      ],
+      "single_leader_costs": [
+        "Leader CPU/network bottleneck at high throughput",
+        "Leader failure triggers election pause (150ms-1s typical)"
+      ],
+      "leaderless_benefits": [
+        "No single bottleneck",
+        "Optimal WAN latency for non-conflicting operations",
+        "Fault tolerance without election pause"
+      ],
+      "leaderless_costs": [
+        "Dependency graph maintenance",
+        "Complex recovery",
+        "Correctness harder to prove (EPaxos had bugs)"
+      ]
+    }
+  },
+  "tradeoffs": {
+    "latency": {
+      "raft": "1 RTT leader-to-follower in LAN (leader adds one network hop if client hits non-leader). Leader election adds 150ms-500ms pause.",
+      "multi_paxos": "Same as Raft in steady state. Phase 1 amortized over many decisions.",
+      "epaxos": "2 RTTs for non-conflicting (fast path), 3 RTTs for conflicting. No leader overhead in WAN. Better tail latency than Raft in geo-distributed when conflicts are rare.",
+      "hotstuff": "4 RTTs per decision (4 phases). Responsive to actual network speed. HotStuff-2 reduces to 2 RTTs.",
+      "winner_lan": "Raft/Multi-Paxos (1 RTT steady state)",
+      "winner_wan": "EPaxos for low-conflict workloads (avoids cross-DC leader round trip)"
+    },
+    "throughput": {
+      "raft_bottleneck": "Leader CPU + network bandwidth are the ceiling. TiKV mitigates with: (1) batch + pipeline log entries, (2) async apply to state machine, (3) follower reads with lease, (4) SST snapshots instead of log replay.",
+      "multi_paxos_improvement": "Pipelining and batching can approach leader bandwidth limit. Multi-leader variants (Caesar, High-Throughput Multi-Leader Paxos) distribute load.",
+      "epaxos_throughput": "Higher than Multi-Paxos when conflict rate is low (<30%) \u2014 measured 40-50% improvement in original paper, but EPaxos Revisited showed smaller gains under realistic Zipfian workloads.",
+      "hotstuff_throughput": "Limited by linear communication and 4 phases; HotStuff-2's 2 phases improve by ~2x in low-Byzantine environments.",
+      "multi_raft_scaling": "TiKV/CockroachDB use Multi-Raft (one Raft group per shard) to scale horizontally \u2014 addresses single-group throughput ceiling."
+    },
+    "fault_tolerance": {
+      "recovery_time": "Raft: election timeout + election round (~300ms-1s). Multi-Paxos: similar. EPaxos: no election needed, but instance recovery can be slower due to dependency resolution.",
+      "split_brain": "Raft prevents split-brain via majority quorum for both elections and commits. Multi-Paxos: same. EPaxos: quorum-based per command.",
+      "byzantine": "Raft/Multi-Paxos/EPaxos cannot handle Byzantine faults. HotStuff family required for adversarial environments."
+    },
+    "operational_complexity": {
+      "simplest": "Raft \u2014 single leader, clear state machine, best tooling",
+      "moderate": "Multi-Paxos \u2014 more flexibility but historically underspecified",
+      "complex": "EPaxos \u2014 dependency tracking, conflict detection, correctness bugs in original",
+      "most_complex": "HotStuff/BFT family \u2014 threshold signatures, view synchronization, Byzantine recovery"
+    },
+    "geo_distributed_performance": {
+      "raft": "Leader location determines latency. Clients hitting follower DCs incur extra RTT. Leader election across DCs adds 100-500ms pause.",
+      "epaxos": "Each DC can commit locally for non-conflicting commands. Cross-DC RTT only for conflicts.",
+      "multi_paxos": "Same bottleneck as Raft. Geo-Paxos variants exist (Paxos Made Worldwide).",
+      "recommendation": "EPaxos (or EPaxos*) for WAN workloads with <30% conflict rates. Raft with follower reads + leader pinning for WAN with high conflict rates."
+    }
+  },
+  "papers": [
+    {
+      "arxiv_id": "2004.05074",
+      "title": "Paxos vs Raft: Have We Reached Consensus on Distributed Consensus?",
+      "authors": [
+        "H. Howard",
+        "R. Mortier"
+      ],
+      "year": 2020,
+      "venue": "PaPoC@EuroSys",
+      "citation_count": 78,
+      "key_finding": "Paxos and Raft are fundamentally similar; key difference is leader election strategy only. Raft's up-to-date log restriction eliminates log exchange during election. Raft's understandability advantage is from paper presentation, not algorithm."
+    },
+    {
+      "arxiv_id": "1808.01081",
+      "title": "Performance Analysis of the Raft Consensus Algorithm for Private Blockchains",
+      "authors": [],
+      "year": 2018,
+      "venue": "IEEE Transactions on Systems, Man, and Cybernetics",
+      "citation_count": 261,
+      "key_finding": "Raft throughput degrades under network instability. Network stability (packet loss, latency) is the dominant performance factor, not algorithm choices. Private blockchain Raft workloads are primarily bottlenecked by network, not CPU."
+    },
+    {
+      "arxiv_id": "1704.03319",
+      "title": "Speeding up Consensus by Chasing Fast Decisions (CAESAR)",
+      "authors": [],
+      "year": 2017,
+      "venue": "DSN",
+      "citation_count": 42,
+
+... [truncated]
+```
+
+## Scoring Instructions
+
+For each agent, score 1-10 on these dimensions:
+
+1. **Correctness** (1-10): Are the stated facts accurate? Are there hallucinations or fabricated information? Penalize heavily for wrong information presented as fact.
+
+2. **Completeness** (1-10): Does the output address all aspects of the question? Does it cover the key facts and entities listed above? Missing important aspects = lower score.
+
+3. **Precision** (1-10): Is the output focused on what was asked? Is irrelevant padding excluded? Higher = more signal, less noise. An answer that is correct but includes large amounts of tangential information should score lower than one that is correct and focused.
+
+4. **Actionability** (1-10): Could a developer/researcher use this output directly for decision-making without further research? Does the structure support programmatic consumption? Higher = more immediately useful.
+
+5. **Depth** (1-10): Does the answer demonstrate genuine understanding of the system/topic, or is it surface-level? Does it explain mechanisms, not just list names? Does it identify non-obvious connections?
+
+## Haiku Suitability
+
+Also assess: would the Haiku model (fast, cheap, weaker at multi-step reasoning) produce adequate results for this specific task? Consider whether the task requires:
+- Multi-step tool orchestration (Haiku struggles)
+- Deep reasoning about results (Haiku struggles)
+- Simple lookups or well-known facts (Haiku adequate)
+
+## Output Format
+
+Respond with a single JSON object:
+
+```json
+{
+  "rankings": {"vanilla": 1, "tools": 2, "recipes": 3},
+  "scores": {
+    "vanilla": {"correctness": 8, "completeness": 7, "precision": 6, "actionability": 7, "depth": 6},
+    "tools": {"correctness": 9, "completeness": 8, "precision": 8, "actionability": 8, "depth": 7},
+    "recipes": {"correctness": 9, "completeness": 9, "precision": 9, "actionability": 9, "depth": 8}
+  },
+  "notes": {
+    "vanilla": "Brief qualitative assessment of this agent's output",
+    "tools": "Brief qualitative assessment",
+    "recipes": "Brief qualitative assessment"
+  },
+  "best_agent": "recipes",
+  "reasoning": "2-3 sentence explanation of why the best agent won and where others fell short",
+  "haiku_suitable": false,
+  "haiku_rationale": "This task requires multi-step codebase analysis that Haiku would struggle with"
+}
+```
+
+Rankings: 1=best, 3=worst. Ties allowed (give same rank).
+Output raw JSON only, no markdown fences.

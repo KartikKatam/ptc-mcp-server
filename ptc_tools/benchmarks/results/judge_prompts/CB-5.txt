@@ -1,0 +1,592 @@
+# Benchmark Judge
+
+You are evaluating 3 AI agents that answered the same question with different tool access.
+Your job is to compare their outputs and score each on multiple dimensions.
+
+## Original Question
+
+Analyze the Django project at /workspace/benchmarks/repos/django. Explain ORM query compilation: how does a QuerySet get compiled into SQL? Trace the path from .filter() to the final SQL string.
+
+## Expected Output Keys
+
+['queryset_pipeline', 'sql_compilation', 'key_classes', 'key_files']
+
+## Ground Truth Hints
+
+These are key facts and entities a correct answer should cover (not exhaustive):
+- Facts: ['QuerySet', 'filter', 'SQL compiler', 'query', 'expression', 'lookup', 'Q object', 'manager', 'lazy evaluation', 'chaining']
+- Key entities: ['QuerySet', 'SQLCompiler', 'Query', 'Manager', 'Q', 'F', 'Expression']
+
+## Agent Outputs
+
+### VANILLA (WebSearch + Read only, no code execution)
+
+```json
+{
+  "queryset_pipeline": {
+    "step_1_filter_call": {
+      "method": "QuerySet.filter(*args, **kwargs)",
+      "file": "django/db/models/query.py",
+      "line": 1647,
+      "description": "Public API entry point. Calls _filter_or_exclude(negate=False, args, kwargs)."
+    },
+    "step_2_filter_or_exclude": {
+      "method": "QuerySet._filter_or_exclude(negate, args, kwargs)",
+      "file": "django/db/models/query.py",
+      "line": 1663,
+      "description": "Clones the QuerySet (copy-on-write semantics via _chain()). Delegates to _filter_or_exclude_inplace() or defers if _defer_next_filter is set."
+    },
+    "step_3_filter_or_exclude_inplace": {
+      "method": "QuerySet._filter_or_exclude_inplace(negate, args, kwargs)",
+      "file": "django/db/models/query.py",
+      "line": 1674,
+      "description": "Wraps kwargs/args in a Q object. Calls self._query.add_q(Q(*args, **kwargs)) or its negation ~Q(...)."
+    },
+    "step_4_add_q": {
+      "method": "Query.add_q(q_object, reuse_all=False)",
+      "file": "django/db/models/sql/query.py",
+      "line": 1652,
+      "description": "Preprocessor for _add_q(). Tracks existing INNER joins before mutation so join types can be demoted after. Appends the resulting WhereNode clause to self.where with AND connector."
+    },
+    "step_5_add_q_internal": {
+      "method": "Query._add_q(q_object, used_aliases, ...)",
+      "file": "django/db/models/sql/query.py",
+      "line": 1681,
+      "description": "Iterates over Q.children. For each child calls build_filter(), accumulates child WhereNode clauses into a target WhereNode with the Q's connector (AND/OR/XOR). Uses JoinPromoter to track which joins must be INNER."
+    },
+    "step_6_build_filter": {
+      "method": "Query.build_filter(filter_expr, ...)",
+      "file": "django/db/models/sql/query.py",
+      "line": 1487,
+      "description": "Core filter-to-WhereNode translation. Steps: (1) Calls solve_lookup_type() to split 'field__related__lookup' string into (lookup_parts, field_parts). (2) Calls setup_joins() to compute JOIN chain for related field traversal, recording alias_refcount. (3) Calls trim_joins() to remove redundant joins. (4) Constructs a Col() expression for the target column. (5) Calls build_lookup() to instantiate a Lookup object (e.g. Exact, In, IsNull). (6) Wraps it in a WhereNode. Handles NULL semantics for negated filters."
+    },
+    "step_7_solve_lookup_type": {
+      "method": "Query.solve_lookup_type(lookup, summarize=False)",
+      "file": "django/db/models/sql/query.py",
+      "line": 1343,
+      "description": "Splits lookup string on LOOKUP_SEP ('__'). Calls names_to_path() against model._meta to walk the field graph. Returns (lookup_parts, field_parts, reffed_expression)."
+    },
+    "step_8_setup_joins": {
+      "method": "Query.setup_joins(names, opts, alias, can_reuse, allow_many)",
+      "file": "django/db/models/sql/query.py",
+      "line": 1880,
+      "description": "Traverses related fields, calling join() for each hop. Each join is recorded as a Join object in Query.alias_map keyed by alias. Returns JoinInfo with final_field, targets, joins list, path."
+    },
+    "step_9_build_lookup": {
+      "method": "Query.build_lookup(lookups, lhs, rhs)",
+      "file": "django/db/models/sql/query.py",
+      "line": 1414,
+      "description": "Applies any Transform chain on the lhs Col expression first. Then calls lhs.get_lookup(lookup_name) to retrieve the Lookup class from the field's registered lookup registry. Instantiates the Lookup(lhs=Col, rhs=value). Returns the Lookup instance (e.g. Exact, GreaterThan, In)."
+    }
+  },
+  "sql_compilation": {
+    "trigger": "QuerySet is evaluated (iteration, list(), len(), exists(), get(), etc.) \u2014 lazy evaluation means SQL is not built until needed.",
+    "step_1_get_compiler": {
+      "method": "Query.get_compiler(using=db)",
+      "file": "django/db/models/sql/query.py",
+      "line": 369,
+      "description": "Looks up connection via connections[using]. Calls connection.ops.compiler(self.compiler) to get the backend-specific compiler class (e.g. SQLCompiler). Instantiates compiler(query, connection, using)."
+    },
+    "step_2_execute_sql": {
+      "method": "SQLCompiler.execute_sql(result_type=MULTI, ...)",
+      "file": "django/db/models/sql/compiler.py",
+      "line": 1594,
+      "description": "Calls self.as_sql() to get (sql_string, params). Then cursor.execute(sql, params). Returns rows as list or iterator depending on result_type (MULTI/SINGLE/CURSOR/ROW_COUNT/NO_RESULTS)."
+    },
+    "step_3_as_sql": {
+      "method": "SQLCompiler.as_sql(with_limits=True, with_col_aliases=False)",
+      "file": "django/db/models/sql/compiler.py",
+      "line": 756,
+      "description": "Main SQL assembly method. Calls pre_sql_setup() which calls setup_query() (resolves SELECT columns), get_order_by(), split_having_qualify() (splits WHERE/HAVING/QUALIFY), get_group_by(). Then assembles the SQL string list: ['SELECT', cols, 'FROM', tables, 'WHERE', where, 'GROUP BY', ..., 'HAVING', ..., 'ORDER BY', ..., 'LIMIT/OFFSET']. Returns ' '.join(result), tuple(params)."
+    },
+    "step_4_pre_sql_setup": {
+      "method": "SQLCompiler.pre_sql_setup(with_col_aliases=False)",
+      "file": "django/db/models/sql/compiler.py",
+      "line": 82,
+      "description": "Calls setup_query() -> get_select() to resolve SELECT column list and populate compiler.select. Calls get_order_by() to resolve ORDER BY expressions. Splits WhereNode into self.where / self.having / self.qualify."
+    },
+    "step_5_get_from_clause": {
+      "method": "SQLCompiler.get_from_clause()",
+      "file": "django/db/models/sql/compiler.py",
+      "line": 1140,
+      "description": "Iterates Query.alias_map. For each alias with non-zero alias_refcount, calls self.compile(from_clause) which calls Join.as_sql() to generate 'LEFT OUTER JOIN table ON ...' fragments."
+    },
+    "step_6_compile_where": {
+      "method": "SQLCompiler.compile(node)",
+      "file": "django/db/models/sql/compiler.py",
+      "line": 573,
+      "description": "Generic node-to-SQL dispatcher. Checks for vendor-specific 'as_sqlite()', 'as_postgresql()' etc. on the node first, otherwise calls node.as_sql(compiler, connection). Used for WhereNode, Join, Lookup, and all Expression subclasses."
+    },
+    "step_7_where_as_sql": {
+      "method": "WhereNode.as_sql(compiler, connection)",
+      "file": "django/db/models/sql/where.py",
+      "line": 116,
+      "description": "Recursively compiles children by calling compiler.compile(child) for each Lookup or nested WhereNode. Joins results with ' AND '/' OR '/' XOR '. Wraps with NOT (...) if negated. Returns (sql_string, params_list)."
+    },
+    "step_8_lookup_as_sql": {
+      "method": "BuiltinLookup.as_sql(compiler, connection) / Lookup.as_sql()",
+      "file": "django/db/models/lookups.py",
+      "line": 237,
+      "description": "Concrete Lookup subclasses produce the final predicate SQL. BuiltinLookup.as_sql() calls process_lhs() (compiles the Col to quoted column name), process_rhs() (prepares the parameter placeholder '%s'), and get_rhs_op() which looks up connection.operators[lookup_name] for the operator string (e.g. '= %s', 'IN (%s)', 'IS NULL'). Returns ('%s = %s', (value,))."
+    },
+    "final_assembly": "' '.join(['SELECT col1, col2', 'FROM \"table\"', 'WHERE (\"table\".\"field\" = %s)']) with params tuple passed to cursor.execute(sql, params).  Parameterized \u2014 values never interpolated directly into SQL string."
+  },
+  "key_classes": {
+    "QuerySet": {
+      "file": "django/db/models/query.py",
+      "role": "Public API. Lazy, copy-on-write. Holds a Query object. Evaluation triggers SQL compilation."
+    },
+    "Q": {
+      "file": "django/db/models/query_utils.py",
+      "role": "Tree node representing boolean filter expressions. Supports &, |, ~ operators. Children are (field_lookup, value) tuples or nested Q objects."
+    },
+    "Query": {
+      "file": "django/db/models/sql/query.py",
+      "role": "Internal SQL IR. Holds alias_map (JOIN graph), where (WhereNode), select_mask, annotations, ordering, limits. The mutable state that filter() accumulates into."
+    },
+    "WhereNode": {
+      "file": "django/db/models/sql/where.py",
+      "role": "Tree of Lookup/WhereNode children connected by AND/OR/XOR. Has as_sql() that recursively compiles to WHERE clause SQL string."
+    },
+    "SQLCompiler": {
+      "file": "django/db/models/sql/compiler.py",
+      "role": "Translates a Query object into a SQL string. as_sql() assembles all clauses. compile(node) dispatches to node.as_sql(). execute_sql() runs the query via cursor."
+    },
+    "Lookup": {
+      "file": "django/db/models/lookups.py",
+      "role": "Base class for filter operators (Exact, In, IsNull, GreaterThan, etc.). Holds lhs (Col expression) and rhs (value). as_sql() produces the predicate SQL fragment like '\"col\" = %s'."
+    },
+    "BuiltinLookup": {
+      "file": "django/db/models/lookups.py",
+      "role": "Lookup subclass for standard SQL operators. get_rhs_op() looks up connection.operators dict to produce backend-specific operator string."
+    },
+    "Join": {
+      "file": "django/db/models/sql/datastructures.py",
+      "role": "Represents a single JOIN clause. Stored in Query.alias_map. as_sql() generates 'LEFT OUTER JOIN table ON lhs_col = rhs_col'."
+    },
+    "Col": {
+      "file": "django/db/models/expressions.py",
+      "role": "Represents a specific column reference (alias, field). as_sql() returns '\"table_alias\".\"column_name\"'."
+    },
+    "JoinPromoter": {
+      "file": "django/db/models/sql/query.py",
+      "role": "Tracks which joins can remain INNER vs must be promoted to LOUTER based on filter negation and connector (AND/OR) logic."
+    }
+  },
+  "key_files": {
+    "django/db/models/query.py": "QuerySet public API \u2014 filter(), exclude(), _filter_or_exclude(), _filter_or_exclude_inplace()",
+    "django/db/models/sql/query.py": "Query IR \u2014 add_q(), _add_q(), build_filter(), solve_lookup_type(), build_lookup(), setup_joins(), get_compiler()",
+    "django/db/models/sql/compiler.py": "SQLCompiler \u2014 as_sql(), execute_sql(), pre_sql_setup(), compile(), get_from_clause(), get_select(), get_order_by()",
+    "django/db/models/sql/where.py": "WhereNode \u2014 recursive WHERE clause tree with as_sql()",
+    "django/db/models/lookups.py": "Lookup, BuiltinLookup, Transform \u2014 per-operator as_sql() implementations",
+    "django/db/models/sql/datastructures.py": "Join, BaseTable \u2014 JOIN clause SQL generation",
+    "django/db/models/query_utils.py": "Q, FilteredRelation \u2014 boolean expression building blocks",
+    "django/db/models/expressions.py": "Col, F, Value, Expression base classes \u2014 column and value expressions"
+  }
+}
+```
+
+### TOOLS (ptc_execute with raw ptc_tools functions)
+
+```json
+{
+  "queryset_pipeline": {
+    "step_1_filter_call": {
+      "method": "QuerySet.filter(*args, **kwargs)",
+      "file": "django/db/models/query.py",
+      "line": 1647,
+      "description": "Entry point. Delegates to _filter_or_exclude(negate=False, args, kwargs). Returns a clone \u2014 QuerySets are lazy and immutable; no SQL is generated here."
+    },
+    "step_2_filter_or_exclude": {
+      "method": "QuerySet._filter_or_exclude(negate, args, kwargs)",
+      "file": "django/db/models/query.py",
+      "line": 1663,
+      "description": "Clones the QuerySet via _chain(), then calls _filter_or_exclude_inplace() on the clone. Handles deferred filter mode for prefetch optimization."
+    },
+    "step_3_filter_or_exclude_inplace": {
+      "method": "QuerySet._filter_or_exclude_inplace(negate, args, kwargs)",
+      "file": "django/db/models/query.py",
+      "line": 1674,
+      "description": "Constructs a Q object from the kwargs (negated if exclude()), then calls self._query.add_q(Q(...)) on the underlying sql.Query object. This is the bridge from ORM to SQL layer."
+    },
+    "step_4_add_q": {
+      "method": "Query.add_q(q_object)",
+      "file": "django/db/models/sql/query.py",
+      "line": 1652,
+      "description": "Preprocessor for _add_q(). Tracks existing INNER joins (existing_inner) so they are not accidentally demoted. Calls _add_q() then adds the returned WhereNode clause to self.where with AND. Calls demote_joins() to correct join types post-filter."
+    },
+    "step_5_add_q_internal": {
+      "method": "Query._add_q(q_object, used_aliases, ...)",
+      "file": "django/db/models/sql/query.py",
+      "line": 1681,
+      "description": "Recursively processes Q object children. For each child, calls build_filter() to get a WhereNode. Assembles child WhereNodes into a parent WhereNode respecting the Q connector (AND/OR/XOR). Uses JoinPromoter to track which joins need promotion to INNER."
+    },
+    "step_6_build_filter": {
+      "method": "Query.build_filter(filter_expr, ...)",
+      "file": "django/db/models/sql/query.py",
+      "line": 1487,
+      "description": "Core filter construction: (1) calls solve_lookup_type() to split 'field__sub__lookup' into field_parts and lookup_parts; (2) calls resolve_lookup_value() to prepare the RHS value; (3) calls setup_joins() to add required JOINs to alias_map; (4) calls trim_joins() to remove unnecessary intermediate joins; (5) builds a Col expression for the LHS; (6) calls build_lookup() to get a Lookup instance; (7) wraps in WhereNode([condition], AND). Returns (WhereNode, used_joins)."
+    },
+    "step_7_execution_trigger": {
+      "description": "SQL is NOT generated until the QuerySet is iterated. Iteration calls __iter__ -> _fetch_all() -> list(ModelIterable(self)) or via iterator() -> _iterator() -> ModelIterable."
+    },
+    "step_8_model_iterable": {
+      "method": "ModelIterable.__iter__()",
+      "file": "django/db/models/query.py",
+      "line": 91,
+      "description": "Gets the compiler via queryset.query.get_compiler(using=db), then calls compiler.execute_sql(). Iterates compiler.results_iter() rows and materializes model instances via Model.from_db()."
+    },
+    "step_9_execute_sql": {
+      "method": "SQLCompiler.execute_sql(result_type, chunked_fetch, chunk_size)",
+      "file": "django/db/models/sql/compiler.py",
+      "line": 1594,
+      "description": "Calls self.as_sql() to get the (sql_string, params) tuple, then executes cursor.execute(sql, params). For MULTI result_type, returns cursor_iter() for chunked reads (fetchmany). For SINGLE returns fetchone()."
+    },
+    "step_10_as_sql": {
+      "method": "SQLCompiler.as_sql(with_limits, with_col_aliases)",
+      "file": "django/db/models/sql/compiler.py",
+      "line": 756,
+      "description": "Main SQL assembly. Calls pre_sql_setup() (which calls setup_query() -> get_select(), and separates where/having/qualify via WhereNode.split_having_qualify()). Then: (1) compiles SELECT columns via compile(col) for each in self.select; (2) calls get_from_clause() to compile JOIN clauses; (3) calls compile(self.where) to get WHERE SQL; (4) assembles ORDER BY, GROUP BY, HAVING, LIMIT/OFFSET clauses. Returns ' '.join(result), tuple(params)."
+    },
+    "step_11_compile": {
+      "method": "SQLCompiler.compile(node)",
+      "file": "django/db/models/sql/compiler.py",
+      "line": 573,
+      "description": "Vendor dispatch point. Checks for node.as_{vendor}() first (e.g. as_sqlite()), falls back to node.as_sql(compiler, connection). This enables per-database SQL customization without subclassing every node."
+    }
+  },
+  "sql_compilation": {
+    "where_node_as_sql": {
+      "method": "WhereNode.as_sql(compiler, connection)",
+      "file": "django/db/models/sql/where.py",
+      "line": 116,
+      "description": "Iterates over children, calling compiler.compile(child) for each. Joins results with ' AND '/' OR '/' XOR '. Wraps in NOT (...) if negated. Raises EmptyResultSet or FullResultSet as signals to the compiler for short-circuit optimization (e.g., WHERE 0=1 or omitting WHERE entirely)."
+    },
+    "lookup_as_sql": {
+      "method": "BuiltinLookup.as_sql(compiler, connection)",
+      "file": "django/db/models/lookups.py",
+      "line": 237,
+      "description": "Calls process_lhs() to compile the column reference (e.g. 'app_table'.'col_name'), calls process_rhs() to get the parameterized placeholder ('%s', [value]), then calls get_rhs_op() which uses connection.operators[lookup_name] to get the operator template (e.g. '= %s', 'IN %s', 'LIKE %s'). Returns '{lhs_sql} {op_with_rhs}', params."
+    },
+    "join_as_sql": {
+      "method": "Join.as_sql(compiler, connection)",
+      "file": "django/db/models/sql/datastructures.py",
+      "description": "Generates 'LEFT OUTER JOIN table T1 ON (T1.col = T2.col)' or 'INNER JOIN ...'. Called by get_from_clause() via compiler.compile(from_clause). Handles filtered relations and extra join restrictions."
+    },
+    "col_as_sql": {
+      "method": "Col.as_sql(compiler, connection)",
+      "file": "django/db/models/expressions.py",
+      "description": "Returns ('\"table_alias\".\"column_name\"', []). The most common leaf node compiled during SELECT and WHERE clause generation."
+    },
+    "lookup_resolution": {
+      "solve_lookup_type": "Splits 'author__name__icontains' by LOOKUP_SEP ('__') into field_parts=['author','name'] and lookup_parts=['icontains']. Checks annotations first, then calls names_to_path().",
+      "build_lookup": "Iterates transforms (if any), then calls lhs.get_lookup(lookup_name) to get the Lookup class registered on the field (e.g. Exact, In, IContains). Constructs Lookup(lhs=Col, rhs=value). Handles None->isnull conversion.",
+      "get_db_prep_value": "Each field type calls get_db_prep_value() to convert Python values to DB-safe types (e.g. datetime->string, UUID->bytes). Called inside FieldGetDbPrepValueMixin.get_db_prep_lookup()."
+    },
+    "parameterization": "Values are NEVER interpolated into SQL strings. All values go into the params tuple alongside a '%s' placeholder. cursor.execute(sql, params) lets the DB driver handle escaping, preventing SQL injection."
+  },
+  "key_classes": {
+    "QuerySet": {
+      "file": "django/db/models/query.py",
+      "role": "Public API. Lazy, immutable (cloning pattern). Holds reference to a sql.Query object. All filter/exclude/annotate/order_by calls mutate a clone of the underlying Query, not the QuerySet itself."
+    },
+    "Q": {
+      "file": "django/db/models/query_utils.py",
+      "role": "Composable filter expression tree node. Supports &, |, ~ operators. Passed to Query.add_q(). Children are (lookup_string, value) tuples or nested Q objects."
+    },
+    "Query": {
+      "file": "django/db/models/sql/query.py",
+      "role": "The internal SQL query state object. Holds alias_map (JOIN registry), where (WhereNode tree), select, order_by, annotations. Extends BaseExpression so queries can be used as subexpressions. get_compiler() instantiates the appropriate SQLCompiler."
+    },
+    "WhereNode": {
+      "file": "django/db/models/sql/where.py",
+      "role": "Tree of filter conditions (extends django.utils.tree.Node). Children are Lookup instances or nested WhereNodes. as_sql() recursively compiles children. split_having_qualify() separates WHERE/HAVING/QUALIFY portions."
+    },
+    "SQLCompiler": {
+      "file": "django/db/models/sql/compiler.py",
+      "role": "Translates a Query object into a SQL string + params tuple. as_sql() is the top-level assembler. compile() is the vendor-dispatch entry point called for every sub-expression. Subclasses: SQLInsertCompiler, SQLUpdateCompiler, SQLDeleteCompiler, SQLAggregateCompiler."
+    },
+    "Lookup": {
+      "file": "django/db/models/lookups.py",
+      "role": "Represents a single comparison (lhs op rhs). Subclasses: Exact, In, IContains, GreaterThan, IsNull, etc. Each implements as_sql(). Registered on Field classes via @Field.register_lookup."
+    },
+    "Join": {
+      "file": "django/db/models/sql/datastructures.py",
+      "role": "Represents one JOIN clause in alias_map. Stores table_name, join_type (INNER/LOUTER), join_cols (ON conditions). as_sql() generates the 'LEFT OUTER JOIN ... ON (...)' fragment."
+    },
+    "Col": {
+      "file": "django/db/models/expressions.py",
+      "role": "Leaf expression node for a column reference. as_sql() returns '\"alias\".\"column\"'. Used as lhs in every Lookup."
+    },
+    "ModelIterable": {
+      "file": "django/db/models/query.py",
+      "role": "Iterator that triggers actual SQL execution. Gets compiler from query, calls execute_sql(), calls results_iter() for rows, materializes Model instances via Model.from_db()."
+    },
+    "BaseExpression": {
+      "file": "django/db/models/expressions.py",
+      "role": "Base class for all SQL expressions (Col, Value, F, Func, Query, Lookup, WhereNode). Provides resolve_expression(), as_sql() interface, get_source_expressions() for tree traversal."
+    }
+  },
+  "key_files": {
+    "queryset_api": "django/db/models/query.py",
+    "sql_query_state": "django/db/models/sql/query.py",
+    "sql_compiler": "django/db/models/sql/compiler.py",
+    "where_clause": "django/db/models/sql/where.py",
+    "lookups": "django/db/models/lookups.py",
+    "expressions": "django/db/models/expressions.py",
+    "join_datastructures": "django/db/models/sql/datastructures.py",
+    "sql_constants": "django/db/models/sql/constants.py",
+    "backend_base_operations": "django/db/backends/base/operations.py",
+    "backend_base_features": "django/db/backends/base/features.py"
+  }
+}
+```
+
+### RECIPES (ptc_execute with 2-pass discover/extract recipes)
+
+```json
+{
+  "queryset_pipeline": {
+    "summary": "QuerySet.filter() builds a lazy chain ending in _fetch_all() which drives actual SQL execution. No SQL is emitted until the queryset is evaluated (iterated, sliced, or passed to list()).",
+    "steps": [
+      {
+        "step": 1,
+        "name": "filter() / exclude()",
+        "location": "django/db/models/query.py:QuerySet.filter (line 1647)",
+        "description": "Creates a clone of the current QuerySet via _chain(), then delegates to _filter_or_exclude_inplace(). For exclude(), the Q object is negated (~Q(...))."
+      },
+      {
+        "step": 2,
+        "name": "_filter_or_exclude_inplace()",
+        "location": "django/db/models/query.py:QuerySet._filter_or_exclude_inplace (line 1674)",
+        "description": "Wraps kwargs into a Q object and calls self._query.add_q(Q(*args, **kwargs)). This is the bridge from QuerySet to the internal sql.Query object."
+      },
+      {
+        "step": 3,
+        "name": "Lazy evaluation trigger",
+        "location": "django/db/models/query.py:QuerySet._fetch_all (line 2229)",
+        "description": "Triggered by __iter__, __len__, __bool__, __getitem__ (when not slicing), list(), etc. Calls list(self._iterable_class(self)) which instantiates ModelIterable."
+      },
+      {
+        "step": 4,
+        "name": "ModelIterable.__iter__()",
+        "location": "django/db/models/query.py:ModelIterable.__iter__ (line ~100)",
+        "description": "Calls queryset.query.get_compiler(using=db) to get an SQLCompiler, then compiler.execute_sql() to run the query and iterate result rows, constructing model instances via model_cls.from_db()."
+      }
+    ]
+  },
+  "sql_compilation": {
+    "summary": "The sql.Query object is an internal IR (intermediate representation) of the query. It accumulates WHERE clauses, joins, annotations, and ordering. SQLCompiler.as_sql() then serialises the IR into a SQL string + parameter tuple.",
+    "steps": [
+      {
+        "step": 1,
+        "name": "Query.add_q()",
+        "location": "django/db/models/sql/query.py:Query.add_q (line 1652)",
+        "description": "Entry point for adding a filter. Tracks existing INNER joins (for later demotion), computes reusable aliases, then calls _add_q(). Appends the returned WhereNode clause to self.where with AND."
+      },
+      {
+        "step": 2,
+        "name": "Query._add_q()",
+        "location": "django/db/models/sql/query.py:Query._add_q (line 1681)",
+        "description": "Recursively processes a Q object tree. For each child (which may be a (field, value) tuple or a nested Q), calls build_filter(). Assembles children into a WhereNode with the Q's connector (AND/OR/XOR) and negation. Uses JoinPromoter to track which joins should be promoted to INNER vs LEFT OUTER."
+      },
+      {
+        "step": 3,
+        "name": "Query.build_filter()",
+        "location": "django/db/models/sql/query.py:Query.build_filter (line 1487)",
+        "description": "Core filter compilation. (a) Calls solve_lookup_type() to split 'field__related__lookup' into (lookup_parts, field_parts). (b) Calls setup_joins() to generate any required JOINs for traversed relations. (c) Calls trim_joins() to remove redundant joins. (d) Builds a Col expression for the target column. (e) Calls build_lookup() to instantiate the Lookup object. Returns a WhereNode wrapping the Lookup."
+      },
+      {
+        "step": 4,
+        "name": "Query.solve_lookup_type()",
+        "location": "django/db/models/sql/query.py:Query.solve_lookup_type (line 1343)",
+        "description": "Splits 'author__name__icontains' by '__' (LOOKUP_SEP). Calls names_to_path() to walk the model _meta graph resolving field names. Returns (lookup_parts=['icontains'], field_parts=['author','name'], reffed_expression=False)."
+      },
+      {
+        "step": 5,
+        "name": "Query.setup_joins()",
+        "location": "django/db/models/sql/query.py:Query.setup_joins (line 1880)",
+        "description": "For each field name traversed (e.g. 'author'), calls self.join() to add a JOIN to alias_map. Tracks join type (INNER/LOUTER) depending on nullability and negation context. Returns JoinInfo with targets, joins list, and path."
+      },
+      {
+        "step": 6,
+        "name": "Query.build_lookup()",
+        "location": "django/db/models/sql/query.py:Query.build_lookup (line 1414)",
+        "description": "Resolves transforms then the final lookup name via lhs.get_lookup(lookup_name) (dispatched through RegisterLookupMixin). Returns an instantiated Lookup subclass (e.g. IContains(col, 'django')). Handles None\u2192isnull conversion and Oracle empty-string quirks."
+      },
+      {
+        "step": 7,
+        "name": "Query.get_compiler() -> SQLCompiler",
+        "location": "django/db/models/sql/query.py:Query.get_compiler (line 369)",
+        "description": "Retrieves the DB connection via connections[using] and returns connection.ops.compiler(self.compiler)(self, connection, using, elide_empty). For standard backends this is SQLCompiler; backends can override (e.g. mysql has SQLCompiler subclass)."
+      },
+      {
+        "step": 8,
+        "name": "SQLCompiler.as_sql()",
+        "location": "django/db/models/sql/compiler.py:SQLCompiler.as_sql (line 756)",
+        "description": "Calls pre_sql_setup() (resolves SELECT columns, ORDER BY, GROUP BY). Then assembles SQL tokens: SELECT cols, FROM clause (get_from_clause()), WHERE (compile(self.where)), GROUP BY, HAVING, ORDER BY, LIMIT/OFFSET. Each clause uses compile(node) which dispatches to node.as_sql(compiler, connection) or a vendor-specific node.as_{vendor}() override."
+      },
+      {
+        "step": 9,
+        "name": "WhereNode.as_sql()",
+        "location": "django/db/models/sql/where.py:WhereNode.as_sql (line ~107)",
+        "description": "Recursively compiles each child Lookup via compiler.compile(child). Joins results with ' AND '/' OR '/' XOR '. Wraps in NOT (...) if negated. Raises EmptyResultSet or FullResultSet as short-circuit signals."
+      },
+      {
+        "step": 10,
+        "name": "BuiltinLookup.as_sql() / Lookup.as_sql()",
+        "location": "django/db/models/lookups.py:BuiltinLookup.as_sql (line 237)",
+        "description": "process_lhs() compiles the column reference (e.g. 'app_model'.'field'). process_rhs() converts the Python value to a DB param via get_db_prep_lookup(). get_rhs_op() fetches the operator string from connection.operators[lookup_name] (e.g. 'LIKE %s'). Returns ('%s LIKE %s', [value])."
+      },
+      {
+        "step": 11,
+        "name": "SQLCompiler.execute_sql()",
+        "location": "django/db/models/sql/compiler.py:SQLCompiler.execute_sql (line 1594)",
+        "description": "Calls self.as_sql() to get (sql_string, params), opens a DB cursor, and calls cursor.execute(sql, params). Returns result rows according to result_type (MULTI/SINGLE/CURSOR/ROW_COUNT)."
+      }
+    ]
+  },
+  "key_classes": [
+    {
+      "class": "QuerySet",
+      "module": "django.db.models.query",
+      "role": "Public API. Lazy container for a query. Stores the sql.Query IR internally as self._query. All public methods (filter, exclude, annotate, order_by\u2026) return new clones. Evaluation is deferred until _fetch_all() is called."
+    },
+    {
+      "class": "Q",
+      "module": "django.db.models.query_utils",
+      "role": "A tree.Node subclass encapsulating filter predicates. Children are (field_lookup, value) tuples or nested Q objects. Supports & (AND), | (OR), ^ (XOR), ~ (NOT) operators for composing complex filters."
+    },
+    {
+      "class": "Query",
+      "module": "django.db.models.sql.query",
+      "role": "Internal IR for a SELECT query. Accumulates WHERE (self.where: WhereNode), joins (self.alias_map), annotations, select columns, ordering, and limits. add_q() / build_filter() / setup_joins() populate the IR. get_compiler() produces an SQLCompiler."
+    },
+    {
+      "class": "WhereNode",
+      "module": "django.db.models.sql.where",
+      "role": "A tree.Node holding Lookup objects as children. Represents a WHERE clause fragment with a connector (AND/OR/XOR) and optional negation. as_sql() recursively compiles children via compiler.compile(), short-circuits with EmptyResultSet/FullResultSet."
+    },
+    {
+      "class": "SQLCompiler",
+      "module": "django.db.models.sql.compiler",
+      "role": "Converts a sql.Query IR into a SQL string + params tuple. as_sql() assembles SELECT/FROM/WHERE/GROUP BY/HAVING/ORDER BY/LIMIT. compile(node) dispatches to node.as_sql() or a vendor override (node.as_postgresql, node.as_mysql\u2026). execute_sql() runs the query via the DB cursor."
+    },
+    {
+      "class": "Lookup / BuiltinLookup",
+      "module": "django.db.models.lookups",
+      "role": "Lookup is the base for all filter operators (exact, icontains, gt, in, isnull\u2026). Holds lhs (a Col expression) and rhs (the comparison value). as_sql() via BuiltinLookup: process_lhs() compiles the column, process_rhs() prepares the param, get_rhs_op() fetches the SQL operator from connection.operators."
+    },
+    {
+      "class": "ModelIterable",
+      "module": "django.db.models.query",
+      "role": "The default _iterable_class for QuerySet. __iter__() calls query.get_compiler().execute_sql() and constructs model instances row-by-row from raw DB rows. Handles select_related population via RelatedPopulator."
+    },
+    {
+      "class": "RegisterLookupMixin",
+      "module": "django.db.models.query_utils",
+      "role": "Mixin on Field classes enabling get_lookup(name) and get_transform(name). Lookup classes are registered per field type (e.g. CharField registers icontains, IntegerField registers gt/lt). build_lookup() calls this to resolve 'icontains' \u2192 IContains class."
+    },
+    {
+      "class": "JoinPromoter",
+      "module": "django.db.models.sql.query",
+      "role": "Tracks which joins must be INNER vs LEFT OUTER as filters accumulate. Prevents incorrect NULLs from appearing when multiple filters traverse the same relation. update_join_types() promotes joins after each _add_q() call."
+    }
+  ],
+  "key_files": [
+    {
+      "file": "django/db/models/query.py",
+      "lines": 3024,
+      "purpose": "QuerySet public API, _filter_or_exclude_inplace, _fetch_all, ModelIterable, ValuesIterable and other iterable classes."
+    },
+    {
+      "file": "django/db/models/query_utils.py",
+      "lines": 554,
+      "purpose": "Q object (filter tree nodes), RegisterLookupMixin (per-field lookup registry), DeferredAttribute, FilteredRelation."
+    },
+    {
+      "file": "django/db/models/sql/query.py",
+      "lines": 2881,
+      "purpose": "Query IR: add_q, _add_q, build_filter, solve_lookup_type, build_lookup, setup_joins, trim_joins, names_to_path, join, alias management. The 'brain' of the ORM."
+    },
+    {
+      "file": "django/db/models/sql/compiler.py",
+      "lines": 2266,
+      "purpose": "SQLCompiler: as_sql (assembles SELECT statement), compile (per-node dispatch), execute_sql (runs query), get_select/get_from_clause/get_order_by/get_group_by, results_iter."
+    },
+    {
+      "file": "django/db/models/sql/where.py",
+      "lines": 345,
+      "purpose": "WhereNode (WHERE clause tree), NothingNode (always-false sentinel), ExtraWhere (raw SQL fragments), split_having_qualify (separates WHERE vs HAVING vs QUALIFY)."
+    },
+    {
+      "file": "django/db/models/lookups.py",
+      "lines": 824,
+      "purpose": "Lookup base class, Transform, BuiltinLookup, all standard lookups (Exact, In, IContains, IsNull, Regex, Range, Year* etc.). as_sql() is the leaf-level SQL emitter."
+    },
+    {
+      "file": "django/db/models/expressions.py",
+      "lines": "~2000+",
+      "purpose": "Col (column reference), Value, F, Func, Case/When, Ref, Subquery, ExpressionWrapper \u2014 all implement as_sql() and resolve_expression(). Used as lhs/rhs inside Lookups and as annotations."
+    },
+    {
+      "file": "django/db/models/sql/datastructures.py",
+      "lines": "~200",
+      "purpose": "Join (represents a single SQL JOIN with join_type, table_name, parent_alias, join_cols), BaseTable. Stored in Query.alias_map; serialised to FROM clause by SQLCompiler.get_from_clause()."
+    },
+    {
+      "file": "django/db/backends/base/operations.py",
+      "lines": "~900",
+      "purpose": "DatabaseOperations base: operators dict (maps lookup_name \u2192 SQL operator template), compiler() (returns SQLCompiler class), quote_name, limit_offset_sql, date_extract_sql, etc. Each backend overrides as needed."
+    }
+  ]
+}
+```
+
+## Scoring Instructions
+
+For each agent, score 1-10 on these dimensions:
+
+1. **Correctness** (1-10): Are the stated facts accurate? Are there hallucinations or fabricated information? Penalize heavily for wrong information presented as fact.
+
+2. **Completeness** (1-10): Does the output address all aspects of the question? Does it cover the key facts and entities listed above? Missing important aspects = lower score.
+
+3. **Precision** (1-10): Is the output focused on what was asked? Is irrelevant padding excluded? Higher = more signal, less noise. An answer that is correct but includes large amounts of tangential information should score lower than one that is correct and focused.
+
+4. **Actionability** (1-10): Could a developer/researcher use this output directly for decision-making without further research? Does the structure support programmatic consumption? Higher = more immediately useful.
+
+5. **Depth** (1-10): Does the answer demonstrate genuine understanding of the system/topic, or is it surface-level? Does it explain mechanisms, not just list names? Does it identify non-obvious connections?
+
+## Haiku Suitability
+
+Also assess: would the Haiku model (fast, cheap, weaker at multi-step reasoning) produce adequate results for this specific task? Consider whether the task requires:
+- Multi-step tool orchestration (Haiku struggles)
+- Deep reasoning about results (Haiku struggles)
+- Simple lookups or well-known facts (Haiku adequate)
+
+## Output Format
+
+Respond with a single JSON object:
+
+```json
+{
+  "rankings": {"vanilla": 1, "tools": 2, "recipes": 3},
+  "scores": {
+    "vanilla": {"correctness": 8, "completeness": 7, "precision": 6, "actionability": 7, "depth": 6},
+    "tools": {"correctness": 9, "completeness": 8, "precision": 8, "actionability": 8, "depth": 7},
+    "recipes": {"correctness": 9, "completeness": 9, "precision": 9, "actionability": 9, "depth": 8}
+  },
+  "notes": {
+    "vanilla": "Brief qualitative assessment of this agent's output",
+    "tools": "Brief qualitative assessment",
+    "recipes": "Brief qualitative assessment"
+  },
+  "best_agent": "recipes",
+  "reasoning": "2-3 sentence explanation of why the best agent won and where others fell short",
+  "haiku_suitable": false,
+  "haiku_rationale": "This task requires multi-step codebase analysis that Haiku would struggle with"
+}
+```
+
+Rankings: 1=best, 3=worst. Ties allowed (give same rank).
+Output raw JSON only, no markdown fences.

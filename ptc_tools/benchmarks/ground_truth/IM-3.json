@@ -1,0 +1,19 @@
+{
+  "facts": [
+    "build_graph",
+    "repomap.py",
+    "generate_map",
+    "recipes/codebase.py",
+    "recipes/impact.py",
+    "codebase_discover",
+    "codebase_extract",
+    "impact_discover"
+  ],
+  "entities": [
+    "build_graph",
+    "repomap.py",
+    "generate_map",
+    "codebase_discover",
+    "impact_discover"
+  ]
+}

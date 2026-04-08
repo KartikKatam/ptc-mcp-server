@@ -1,0 +1,21 @@
+{
+  "facts": [
+    "Pipeline",
+    "ColumnTransformer",
+    "fit",
+    "transform",
+    "predict",
+    "make_pipeline",
+    "preprocessor",
+    "estimator",
+    "feature engineering"
+  ],
+  "entities": [
+    "Pipeline",
+    "ColumnTransformer",
+    "StandardScaler",
+    "OneHotEncoder",
+    "make_pipeline",
+    "sklearn"
+  ]
+}

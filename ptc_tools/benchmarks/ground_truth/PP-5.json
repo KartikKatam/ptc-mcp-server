@@ -1,0 +1,20 @@
+{
+  "facts": [
+    "vision-language",
+    "grounding",
+    "spatial reasoning",
+    "bounding box",
+    "referring expression",
+    "visual question answering",
+    "image captioning",
+    "multimodal"
+  ],
+  "entities": [
+    "CLIP",
+    "LLaVA",
+    "GPT-4V",
+    "Flamingo",
+    "BLIP",
+    "GroundingDINO"
+  ]
+}

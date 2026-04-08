@@ -1,0 +1,19 @@
+{
+  "facts": [
+    "router",
+    "endpoint",
+    "handler",
+    "middleware",
+    "express",
+    "controller",
+    "route registration",
+    "request lifecycle"
+  ],
+  "entities": [
+    "Router",
+    "Express",
+    "Controller",
+    "Request",
+    "Response"
+  ]
+}

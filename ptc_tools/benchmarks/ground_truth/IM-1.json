@@ -1,0 +1,22 @@
+{
+  "facts": [
+    "server.py",
+    "central",
+    "container management",
+    "request handling",
+    "MCP tools",
+    "routing",
+    "namespace",
+    "agent registration",
+    "all tools defined",
+    "single point of failure"
+  ],
+  "entities": [
+    "server.py",
+    "ContainerManager",
+    "ReplPool",
+    "ptc_execute",
+    "ptc_register_parent",
+    "ptc_status"
+  ]
+}

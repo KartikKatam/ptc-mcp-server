@@ -1,0 +1,235 @@
+# Benchmark Judge
+
+You are evaluating 3 AI agents that answered the same question with different tool access.
+Your job is to compare their outputs and score each on multiple dimensions.
+
+## Original Question
+
+Analyze the impact of changing the team-message.schema.json format in the agentic_workflow project at /workspace/benchmarks/repos/agentic_workflow. Which agents and skills reference this schema? What protocol changes would be needed?
+
+## Expected Output Keys
+
+['affected_agents', 'affected_skills', 'protocol_changes', 'risk_level']
+
+## Ground Truth Hints
+
+These are key facts and entities a correct answer should cover (not exhaustive):
+- Facts: ['protocol', 'message format', 'all agents', 'SendMessage', 'backward compatibility', 'validation', 'schema change', 'team messaging', 'breaking change', 'coordination']
+- Key entities: ['team-message.schema.json', 'orchestrator', 'chunk-coder', 'scribe', 'plan-architect', 'SendMessage']
+
+## Agent Outputs
+
+### VANILLA (WebSearch + Read only, no code execution)
+
+```json
+{
+  "affected_agents": [
+    "orchestrator",
+    "codebase-explorer",
+    "researcher",
+    "plan-architect",
+    "chunk-coder",
+    "scribe"
+  ],
+  "affected_skills": [
+    "push-workflow",
+    "implementation-plans",
+    "workflow-orchestration",
+    "tdd-workflow",
+    "session-lifecycle",
+    "logging-and-commit",
+    "research-workflow",
+    "multi-perspective-analysis",
+    "context-packets",
+    "ephemeral-research",
+    "persistent-research",
+    "MCP-research",
+    "git-history-analysis"
+  ],
+  "protocol_changes": [
+    {
+      "location": ".claude/protocols/team-messaging.md",
+      "change": "Primary protocol doc must be updated to match any new schema fields, message types, or payload shapes. All JSON examples in this file are hand-maintained and must be kept in sync manually.",
+      "risk": "High \u2014 this is the canonical reference agents are explicitly told to read at startup"
+    },
+    {
+      "location": ".claude/schemas/team-message.schema.json",
+      "change": "Schema itself. The discriminated union (oneOf + enum on 'type') means adding/removing/renaming a message type requires updating both the top-level 'type' enum and the corresponding '$defs' entry and oneOf branch.",
+      "risk": "High \u2014 breaking change to type enum breaks all agents that pattern-match on message type"
+    },
+    {
+      "location": "All 6 agent .md files",
+      "change": "All agents reference protocols/team-messaging.md for payload schemas. If field names or required fields change (e.g., 'summary' maxLength, 'status' enum values, required fields on task_complete), agents using those fields in SendMessage calls will send non-conforming messages. No runtime validation exists \u2014 agents rely on the spec docs.",
+      "risk": "Medium \u2014 agents use the protocol by instruction, not by code validation; mismatches are silent"
+    },
+    {
+      "location": ".claude/skills/push-workflow/SKILL.md",
+      "change": "Explicitly declares dependency on team-message.schema.json (only skill to do so). Uses task_assign, info_request, and task_complete payloads inline. Any field renames or new required fields must be reflected here.",
+      "risk": "High \u2014 inline JSON examples will be stale immediately on schema change"
+    },
+    {
+      "location": ".claude/skills/implementation-plans/SKILL.md",
+      "change": "References info_request message format from protocols/team-messaging.md for context gap reporting. Change to info_request payload shape (e.g., adding required fields, changing 'priority' enum) requires updating this skill.",
+      "risk": "Medium"
+    },
+    {
+      "location": ".claude/CLAUDE.md",
+      "change": "Lists team-message.schema.json in the Schemas table as the authoritative source. If the schema is moved or renamed, this reference breaks.",
+      "risk": "Low \u2014 documentation pointer only"
+    },
+    {
+      "location": "Adding a new message type",
+      "change": "Must update: (1) 'type' enum in schema, (2) new oneOf branch and '$defs' entry in schema, (3) flow diagrams and examples in protocols/team-messaging.md, (4) the Migration table in protocols/team-messaging.md, (5) orchestrator.md routing logic, (6) any agent that should send or receive the new type.",
+      "risk": "High \u2014 6+ files require coordinated updates"
+    },
+    {
+      "location": "Removing or renaming a message type",
+      "change": "All 6 agents send at least one of: task_assign, task_complete, info_request, info_ready, status_update. Any removal is a breaking change to every agent. The orchestrator handles all 5 types on the receive side.",
+      "risk": "Critical \u2014 no backward compatibility mechanism exists"
+    },
+    {
+      "location": "Changing 'summary' field constraints (e.g., maxLength: 200)",
+      "change": "task_complete and info_ready payloads both use 'summary'. Agents are instructed via protocols/team-messaging.md to keep summaries \u2264 200 chars. The 200-char limit is repeated in the messaging discipline rules \u2014 any change requires updating both schema and prose in the protocol doc.",
+      "risk": "Low \u2014 additive relaxation is safe; tightening may cause truncation issues"
+    },
+    {
+      "location": "Changing 'status' enums",
+      "change": "task_complete uses ['success', 'partial', 'failed', 'blocked']. info_ready uses ['fulfilled', 'partial', 'not_found']. Agents (especially orchestrator routing logic) branch on these values. Adding values is safe; renaming or removing values breaks orchestrator routing.",
+      "risk": "Medium to High depending on direction"
+    }
+  ],
+  "risk_level": "high"
+}
+```
+
+### TOOLS (ptc_execute with raw ptc_tools functions)
+
+```json
+{
+  "affected_agents": [
+    "orchestrator",
+    "codebase-explorer",
+    "researcher",
+    "plan-architect",
+    "chunk-coder",
+    "scribe"
+  ],
+  "affected_skills": [
+    "session-lifecycle",
+    "tdd-workflow",
+    "workflow-orchestration",
+    "logging-and-commit",
+    "research-workflow",
+    "multi-perspective-analysis",
+    "push-workflow",
+    "context-packets",
+    "implementation-plans",
+    "MCP-research",
+    "persistent-research",
+    "ephemeral-research",
+    "git-history-analysis"
+  ],
+  "protocol_changes": [
+    "team-message.schema.json is the V1 behavioral schema only \u2014 all 6 .claude/agents/*.md files embed its 5-type taxonomy (task_assign, task_complete, info_request, info_ready, status_update) in their behavioral specs and must be updated",
+    ".claude/protocols/team-messaging.md defines the protocol narrative and all JSON examples using V1 types \u2014 full rewrite required for any type rename or field change",
+    ".claude/CLAUDE.md references the schema by name and lists all 5 message types in the Quick Reference table \u2014 must be kept in sync",
+    "The V2 Python implementation (schemas/messaging.py, schemas/_constants.py, schemas/message_protocol.py) uses a DIFFERENT 19-type taxonomy (work_assign, work_complete, query, query_response, etc.) and is already diverged from the JSON schema \u2014 changing team-message.schema.json does NOT affect V2 code",
+    "tests/messaging/test_schemas.py explicitly tests that V1 types (task_assign, task_complete, info_request, info_ready) are REJECTED by V2 schema validation \u2014 no test changes needed for V1-only schema changes",
+    "scripts/send_msg.py and scripts/daemon/messaging.py consume the V2 Python schemas, not the JSON schema file \u2014 no code changes required for V1 JSON schema changes",
+    "All 14 .claude/skills/*.md files that reference message types use the V1 taxonomy in prose/examples \u2014 must be updated if V1 type names or required fields change",
+    "new_claude/agents/ files (planner.md, explorer.md, researcher.md, AGENT-ARCHITECTURE.md, TEAMMATE-DIRECTOR-PATTERNS.md, BASE-DIRECTOR-PATTERN.md) also reference message types and would need updating"
+  ],
+  "risk_level": "high \u2014 the schema governs all 6 agent behavioral specs and the canonical protocol doc; changes propagate to 20+ markdown files across .claude/agents/, .claude/skills/, .claude/protocols/, and new_claude/agents/; the V2 Python implementation is already decoupled and would be unaffected by JSON schema changes, but agent runtime behavior is fully determined by the markdown specs that reference this schema"
+}
+```
+
+### RECIPES (ptc_execute with 2-pass discover/extract recipes)
+
+```json
+{
+  "affected_agents": [
+    "orchestrator",
+    "codebase-explorer",
+    "researcher",
+    "plan-architect",
+    "chunk-coder",
+    "scribe"
+  ],
+  "affected_skills": [
+    "session-lifecycle",
+    "tdd-workflow",
+    "workflow-orchestration",
+    "logging-and-commit",
+    "research-workflow",
+    "multi-perspective-analysis",
+    "push-workflow",
+    "context-packets",
+    "implementation-plans",
+    "plan-adherence",
+    "test-architecture",
+    "git-history-analysis",
+    "coding-memory",
+    "MCP-research",
+    "persistent-research",
+    "ephemeral-research"
+  ],
+  "protocol_changes": [
+    "All 6 agent .md files in .claude/agents/ embed message type names (task_assign, task_complete, info_request, info_ready, status_update) in their behavioral specs \u2014 field renames or type changes require updating every agent definition",
+    "The .claude/protocols/team-messaging.md file documents all 5 message types with JSON examples and must be updated to reflect any schema changes",
+    "schemas/message_protocol.py (V2 Python Pydantic layer) defines a separate 19-type message union (AgentMessage) \u2014 it does NOT map 1:1 to the JSON schema's 5 types; any alignment work requires updating both layers independently",
+    "schemas/_constants.py defines MessageType as a Literal union of all 19 V2 types \u2014 adding/removing types requires updating this constant and all downstream consumers in schemas/message_registry.py and scripts/send_msg.py",
+    "hooks/subagent_stop.py and scripts/daemon/stages/async_writes.py parse message types at runtime \u2014 field changes to required fields (type, from, to, timestamp, payload) break these hooks silently at runtime",
+    "new_claude/ agent files (explorer.md, researcher.md, planner.md) and architecture docs (AGENT-ARCHITECTURE.md, BASE-DIRECTOR-PATTERN.md, TEAMMATE-DIRECTOR-PATTERNS.md) reference message types and would need parallel updates",
+    "The .claude/skills/push-workflow/SKILL.md explicitly references team-message.schema.json path \u2014 any schema rename or move requires updating this reference"
+  ],
+  "risk_level": "high"
+}
+```
+
+## Scoring Instructions
+
+For each agent, score 1-10 on these dimensions:
+
+1. **Correctness** (1-10): Are the stated facts accurate? Are there hallucinations or fabricated information? Penalize heavily for wrong information presented as fact.
+
+2. **Completeness** (1-10): Does the output address all aspects of the question? Does it cover the key facts and entities listed above? Missing important aspects = lower score.
+
+3. **Precision** (1-10): Is the output focused on what was asked? Is irrelevant padding excluded? Higher = more signal, less noise. An answer that is correct but includes large amounts of tangential information should score lower than one that is correct and focused.
+
+4. **Actionability** (1-10): Could a developer/researcher use this output directly for decision-making without further research? Does the structure support programmatic consumption? Higher = more immediately useful.
+
+5. **Depth** (1-10): Does the answer demonstrate genuine understanding of the system/topic, or is it surface-level? Does it explain mechanisms, not just list names? Does it identify non-obvious connections?
+
+## Haiku Suitability
+
+Also assess: would the Haiku model (fast, cheap, weaker at multi-step reasoning) produce adequate results for this specific task? Consider whether the task requires:
+- Multi-step tool orchestration (Haiku struggles)
+- Deep reasoning about results (Haiku struggles)
+- Simple lookups or well-known facts (Haiku adequate)
+
+## Output Format
+
+Respond with a single JSON object:
+
+```json
+{
+  "rankings": {"vanilla": 1, "tools": 2, "recipes": 3},
+  "scores": {
+    "vanilla": {"correctness": 8, "completeness": 7, "precision": 6, "actionability": 7, "depth": 6},
+    "tools": {"correctness": 9, "completeness": 8, "precision": 8, "actionability": 8, "depth": 7},
+    "recipes": {"correctness": 9, "completeness": 9, "precision": 9, "actionability": 9, "depth": 8}
+  },
+  "notes": {
+    "vanilla": "Brief qualitative assessment of this agent's output",
+    "tools": "Brief qualitative assessment",
+    "recipes": "Brief qualitative assessment"
+  },
+  "best_agent": "recipes",
+  "reasoning": "2-3 sentence explanation of why the best agent won and where others fell short",
+  "haiku_suitable": false,
+  "haiku_rationale": "This task requires multi-step codebase analysis that Haiku would struggle with"
+}
+```
+
+Rankings: 1=best, 3=worst. Ties allowed (give same rank).
+Output raw JSON only, no markdown fences.

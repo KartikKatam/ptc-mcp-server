@@ -1,0 +1,433 @@
+# Benchmark Judge
+
+You are evaluating 3 AI agents that answered the same question with different tool access.
+Your job is to compare their outputs and score each on multiple dimensions.
+
+## Original Question
+
+Analyze httpx's async client API. List all async methods available on AsyncClient, timeout configuration options, and transport customization. Provide signatures for the main request methods.
+
+## Expected Output Keys
+
+['async_methods', 'timeout_config', 'transport_options', 'signatures']
+
+## Ground Truth Hints
+
+These are key facts and entities a correct answer should cover (not exhaustive):
+- Facts: ['AsyncClient', 'get', 'post', 'Timeout', 'Transport', 'HTTP2', 'follow_redirects', 'connection pool', 'request', 'response']
+- Key entities: ['AsyncClient', 'Client', 'Timeout', 'HTTPTransport', 'Response', 'httpx']
+
+## Agent Outputs
+
+### VANILLA (WebSearch + Read only, no code execution)
+
+```json
+{
+  "async_methods": {
+    "request_methods": [
+      "async request(method, url, *, content, data, files, json, params, headers, cookies, auth, follow_redirects, timeout, extensions) -> Response",
+      "async get(url, *, params, headers, cookies, auth, follow_redirects, timeout, extensions) -> Response",
+      "async head(url, *, params, headers, cookies, auth, follow_redirects, timeout, extensions) -> Response",
+      "async options(url, *, params, headers, cookies, auth, follow_redirects, timeout, extensions) -> Response",
+      "async post(url, *, content, data, files, json, params, headers, cookies, auth, follow_redirects, timeout, extensions) -> Response",
+      "async put(url, *, content, data, files, json, params, headers, cookies, auth, follow_redirects, timeout, extensions) -> Response",
+      "async patch(url, *, content, data, files, json, params, headers, cookies, auth, follow_redirects, timeout, extensions) -> Response",
+      "async delete(url, *, params, headers, cookies, auth, follow_redirects, timeout, extensions) -> Response"
+    ],
+    "send_methods": [
+      "async send(request: Request, *, stream: bool = False, auth, follow_redirects) -> Response"
+    ],
+    "streaming_methods": [
+      "stream(method, url, *, content, data, files, json, params, headers, cookies, auth, follow_redirects, timeout, extensions) -> AsyncContextManager[AsyncIterator[Response]]"
+    ],
+    "lifecycle_methods": [
+      "async aclose() -> None",
+      "__aenter__ / __aexit__ (async context manager support)"
+    ],
+    "utility_methods": [
+      "build_request(method, url, *, content, data, files, json, params, headers, cookies, timeout, extensions) -> Request  [synchronous]"
+    ],
+    "response_streaming_methods": [
+      "Response.aread() -> bytes",
+      "Response.aiter_bytes(chunk_size=None) -> AsyncIterator[bytes]",
+      "Response.aiter_text(chunk_size=None) -> AsyncIterator[str]",
+      "Response.aiter_lines() -> AsyncIterator[str]",
+      "Response.aiter_raw(chunk_size=None) -> AsyncIterator[bytes]",
+      "Response.aclose() -> None"
+    ],
+    "notes": {
+      "event_hooks": "Hooks registered with AsyncClient MUST be async functions (async def). Two hook types: 'request' (called before network send) and 'response' (called after fetch, before return to caller).",
+      "async_backends": [
+        "asyncio (built-in)",
+        "trio (requires installation)",
+        "anyio (works with asyncio or trio)"
+      ]
+    }
+  },
+  "timeout_config": {
+    "default": "5.0 seconds for all timeout types",
+    "timeout_class": {
+      "signature": "httpx.Timeout(timeout: float | None, *, connect: float | None = None, read: float | None = None, write: float | None = None, pool: float | None = None)",
+      "description": "The positional `timeout` sets a default for all four types; keyword args override specific phases.",
+      "example": "httpx.Timeout(10.0, connect=60.0)  # 60s connect, 10s for read/write/pool"
+    },
+    "timeout_types": {
+      "connect": {
+        "description": "Maximum time to establish a socket connection to the remote host",
+        "exception": "httpx.ConnectTimeout"
+      },
+      "read": {
+        "description": "Maximum time to wait between consecutive data chunks received from the server",
+        "exception": "httpx.ReadTimeout"
+      },
+      "write": {
+        "description": "Maximum time to wait between consecutive data chunks sent to the server",
+        "exception": "httpx.WriteTimeout"
+      },
+      "pool": {
+        "description": "Maximum time to wait for a connection to become available from the connection pool",
+        "exception": "httpx.PoolTimeout"
+      }
+    },
+    "usage": {
+      "disable_all": "timeout=None",
+      "scalar_all": "timeout=10.0 (float applies to all four types)",
+      "per_type": "timeout=httpx.Timeout(10.0, connect=60.0)",
+      "per_request_override": "await client.get(url, timeout=30.0)",
+      "client_level": "httpx.AsyncClient(timeout=httpx.Timeout(10.0, connect=60.0))"
+    },
+    "limits_class": {
+      "signature": "httpx.Limits(*, max_connections: int | None = 100, max_keepalive_connections: int | None = 20, keepalive_expiry: float | None = 5.0)",
+      "description": "Controls connection pool size and keepalive behavior",
+      "defaults": {
+        "max_connections": 100,
+        "max_keepalive_connections": 20,
+        "keepalive_expiry": 5.0
+      }
+    }
+  },
+  "transport_options": {
+    "built_in_transports": {
+      "AsyncHTTPTransport": {
+        "signature": "httpx.AsyncHTTPTransport(*, verify=True, cert=None, http1=True, http2=False, limits=DEFAULT_LIMITS, proxy=None, uds=None, local_address=None, retries=0)",
+        "use_case": "Default async transport for HTTP/HTTPS; supports retries, Unix domain sockets, local bind address",
+        "key_params": {
+          "retries": "Number of retries on failed connections (default 0)",
+          "uds": "Path to Unix Domain Socket for local HTTP servers",
+          "local_address": "Local IP address to bind outgoing connections to",
+          "http1": "Enable HTTP/1.1 (default True)",
+          "http2": "Enable HTTP/2 (default False)"
+        }
+      },
+      "ASGITransport": {
+        "signature": "httpx.ASGITransport(app, *, raise_app_exceptions=True, root_path='', client=('testclient', 50000))",
+        "use_case": "Testing ASGI async web apps (FastAPI, Starlette) without a real server"
+      },
+      "WSGITransport": {
+        "signature": "httpx.WSGITransport(app, *, raise_app_exceptions=True, script_name='', remote_addr='127.0.0.1')",
+        "use_case": "Testing WSGI apps (Flask, Django) in synchronous context (not for AsyncClient)"
+      },
+      "MockTransport": {
+        "signature": "httpx.MockTransport(handler: Callable[[Request], Response])",
+        "use_case": "Returns pre-determined responses; useful for unit testing without network"
+      }
+    },
+    "custom_transport": {
+      "base_class": "httpx.AsyncBaseTransport",
+      "required_method": "async def handle_async_request(self, request: Request) -> Response",
+      "example_usage": "httpx.AsyncClient(transport=MyCustomAsyncTransport())"
+    },
+    "client_transport_params": {
+      "transport": "Single AsyncBaseTransport instance for all requests",
+      "mounts": "Mapping[str, AsyncBaseTransport | None] \u2014 route by URL prefix, e.g. {'http://': transport1, 'https://': transport2, 'http://localhost': None}",
+      "proxy": "ProxyTypes | None \u2014 single proxy for all requests (shorthand; use mounts for per-scheme/host routing)"
+    },
+    "ssl_options": {
+      "verify": {
+        "type": "ssl.SSLContext | str | bool",
+        "default": true,
+        "notes": "True uses certifi CA bundle; False disables verification; str path to CA bundle; ssl.SSLContext for full custom control"
+      },
+      "cert": {
+        "type": "CertTypes | None",
+        "notes": "Client-side cert as path string, (certfile, keyfile) tuple, or (certfile, keyfile, password) tuple"
+      },
+      "environment_vars": [
+        "SSL_CERT_FILE",
+        "SSL_CERT_DIR"
+      ]
+    }
+  },
+  "signatures": {
+    "AsyncClient.__init__": "httpx.AsyncClient(*, auth: AuthTypes | None = None, params: QueryParamTypes | None = None, headers: HeaderTypes | None = None, cookies: CookieTypes | None = None, verify: ssl.SSLContext | str | bool = True, cert: CertTypes | None = None, http1: bool = True, http2: bool = False, proxy: ProxyTypes | None = None, mounts: Mapping[str, AsyncBaseTransport | None] | None = None, timeout: TimeoutTypes = Timeout(5.0), follow_redirects: bool = False, limits: Limits = Limits(max_connections=100, max_keepalive_connections=20, keepalive_expiry=5.0), max_redirects: int = 20, event_hooks: Mapping[str, list[EventHook]] | None = None, base_url: URL | str = '', transport: AsyncBaseTransport | None = None, trust_env: bool = True, default_encoding: str | Callable[[bytes], str] = 'utf-8') -> None",
+    "AsyncClient.request": "async def request(self, method: str, url: URL | str, *, content: RequestContent | None = None, data: RequestData | None = None, files: RequestFiles | None = None, json: Any | None = None, params: QueryParamTypes | None = None, headers: HeaderTypes | None = None, cookies: CookieTypes | None = None, auth: AuthTypes | UseClientDefault | None = USE_CLIENT_DEFAULT, follow_redirects: bool | UseClientDefault = USE_CLIENT_DEFAULT, timeout: TimeoutTypes | UseClientDefault = USE_CLIENT_DEFAULT, extensions: RequestExtensions | None = None) -> Response",
+    "AsyncClient.get": "async def get(self, url: URL | str, *, params: QueryParamTypes | None = None, headers: HeaderTypes | None = None, cookies: CookieTypes | None = None, auth: AuthTypes | UseClientDefault | None = USE_CLIENT_DEFAULT, follow_redirects: bool | UseClientDefault = USE_CLIENT_DEFAULT, timeout: TimeoutTypes | UseClientDefault = USE_CLIENT_DEFAULT, extensions: RequestExtensions | None = None) -> Response",
+    "AsyncClient.head": "async def head(self, url: URL | str, *, params: QueryParamTypes | None = None, headers: HeaderTypes | None = None, cookies: CookieTypes | None = None, auth: AuthTypes | UseClientDefault | None = USE_CLIENT_DEFAULT, follow_redirects: bool | UseClientDefault = USE_CLIENT_DEFAULT, timeout: TimeoutTypes | UseClientDefault = USE_CLIENT_DEFAULT, extensions: RequestExtensions | None = None) -> Response",
+    "AsyncClient.options": "async def options(self, url: URL | str, *, params: QueryParamTypes | None = None, headers: HeaderTypes | None = None, cookies: CookieTypes | None = None, auth: AuthTypes | UseClientDefault | None = USE_CLIENT_DEFAULT, follow_redirects: bool | UseClientDefault = USE_CLIENT_DEFAULT, timeout: TimeoutTypes | UseClientDefault = USE_CLIENT_DEFAULT, extensions: RequestExtensions | None = None) -> Response",
+    "AsyncClient.post": "async def post(self, url: URL | str, *, content: RequestContent | None = None, data: RequestData | None = None, files: RequestFiles | None = None, json: Any | None = None, params: QueryParamTypes | None = None, headers: HeaderTypes | None = None, cookies: CookieTypes | None = None, auth: AuthTypes | UseClientDefault | None = USE_CLIENT_DEFAULT, follow_redirects: bool | UseClientDefault = USE_CLIENT_DEFAULT, timeout: TimeoutTypes | UseClientDefault = USE_CLIENT_DEFAULT, extensions: RequestExtensions | None = None) -> Response",
+    "AsyncClient.put": "async def put(self, url: URL | str, *, content: RequestContent | None = None, data: RequestData | None = None, files: RequestFiles | None = None, json: Any | None = None, params: QueryParamTypes | None = None, headers: HeaderTypes | None = None, cookies: CookieTypes | None = None, auth: AuthTypes | UseClientDefault | None = USE_CLIENT_DEFAULT, follow_redirects: bool | UseClientDefault = USE_CLIENT_DEFAULT, timeout: TimeoutTypes | UseClientDefault = USE_CLIENT_DEFAULT, extensions: RequestExtensions | None = None) -> Response",
+    "AsyncClient.patch": "async def patch(self, url: URL | str, *, content: RequestContent | None = None, data: RequestData | None = None, files: RequestFiles | None = None, json: Any | None = None, params: QueryParamTypes | None = None, headers: HeaderTypes | None = None, cookies: CookieTypes | None = None, auth: AuthTypes | UseClientDefault | None = USE_CLIENT_DEFAULT, follow_redirects: bool | UseClientDefault = USE_CLIENT_DEFAULT, timeout: TimeoutTypes | UseClientDefault = USE_CLIENT_DEFAULT, extensions: RequestExtensions | None = None) -> Response",
+    "AsyncClient.delete": "async def delete(self, url: URL | str, *, params: QueryParamTypes | None = None, headers: HeaderTypes | None = None, cookies: CookieTypes | None = None, auth: AuthTypes | UseClientDefault | None = USE_CLIENT_DEFAULT, follow_redirects: bool | UseClientDefault = USE_CLIENT_DEFAULT, timeout: TimeoutTypes | UseClientDefault = USE_CLIENT_DEFAULT, extensions: RequestExtensions | None = None) -> Response",
+    "AsyncClient.send": "async def send(self, request: Request, *, stream: bool = False, auth: AuthTypes | UseClientDefault | None = USE_CLIENT_DEFAULT, follow_redirects: bool | UseClientDefault = USE_CLIENT_DEFAULT) -> Response",
+    "AsyncClient.stream": "@asynccontextmanager async def stream(self, method: str, url: URL | str, *, content: RequestContent | None = None, data: RequestData | None = None, files: RequestFiles | None = None, json: Any | None = None, params: QueryParamTypes | None = None, headers: HeaderTypes | None = None, cookies: CookieTypes | None = None, auth: AuthTypes | UseClientDefault | None = USE_CLIENT_DEFAULT, follow_redirects: bool | UseClientDefault = USE_CLIENT_DEFAULT, timeout: TimeoutTypes | UseClientDefault = USE_CLIENT_DEFAULT, extensions: RequestExtensions | None = None) -> AsyncIterator[Response]",
+    "AsyncClient.build_request": "def build_request(self, method: str, url: URL | str, *, content: RequestContent | None = None, data: RequestData | None = None, files: RequestFiles | None = None, json: Any | None = None, params: QueryParamTypes | None = None, headers: HeaderTypes | None = None, cookies: CookieTypes | None = None, timeout: TimeoutTypes | UseClientDefault = USE_CLIENT_DEFAULT, extensions: RequestExtensions | None = None) -> Request",
+    "AsyncClient.aclose": "async def aclose(self) -> None",
+    "auth_classes": {
+      "BasicAuth": "httpx.BasicAuth(username: str, password: str)",
+      "DigestAuth": "httpx.DigestAuth(username: str, password: str)",
+      "NetRCAuth": "httpx.NetRCAuth(file: str | None = None)",
+      "custom": "Subclass httpx.Auth, implement async_auth_flow(request) -> AsyncGenerator[Request, Response]"
+    },
+    "timeout_class": "httpx.Timeout(timeout: float | None, *, connect: float | None = None, read: float | None = None, write: float | None = None, pool: float | None = None)",
+    "limits_class": "httpx.Limits(*, max_connections: int | None = 100, max_keepalive_connections: int | None = 20, keepalive_expiry: float | None = 5.0)",
+    "AsyncHTTPTransport": "httpx.AsyncHTTPTransport(*, verify=True, cert=None, http1=True, http2=False, limits=DEFAULT_LIMITS, proxy=None, uds=None, local_address=None, retries=0)",
+    "ASGITransport": "httpx.ASGITransport(app, *, raise_app_exceptions=True, root_path='', client=('testclient', 50000))",
+    "MockTransport": "httpx.MockTransport(handler: Callable[[Request], Response])"
+  }
+}
+```
+
+### TOOLS (ptc_execute with raw ptc_tools functions)
+
+```json
+{
+  "async_methods": [
+    {
+      "name": "request",
+      "signature": "async def request(self, method: str, url: URL | str, *, content: RequestContent | None = None, data: RequestData | None = None, files: RequestFiles | None = None, json: Any | None = None, params: QueryParamTypes | None = None, headers: HeaderTypes | None = None, cookies: CookieTypes | None = None, auth: AuthTypes | UseClientDefault | None = USE_CLIENT_DEFAULT, follow_redirects: bool | UseClientDefault = USE_CLIENT_DEFAULT, timeout: TimeoutTypes | UseClientDefault = USE_CLIENT_DEFAULT, extensions: RequestExtensions | None = None) -> Response"
+    },
+    {
+      "name": "get",
+      "signature": "async def get(self, url: URL | str, *, params: QueryParamTypes | None = None, headers: HeaderTypes | None = None, cookies: CookieTypes | None = None, auth: AuthTypes | UseClientDefault | None = USE_CLIENT_DEFAULT, follow_redirects: bool | UseClientDefault = USE_CLIENT_DEFAULT, timeout: TimeoutTypes | UseClientDefault = USE_CLIENT_DEFAULT, extensions: RequestExtensions | None = None) -> Response"
+    },
+    {
+      "name": "post",
+      "signature": "async def post(self, url: URL | str, *, content: RequestContent | None = None, data: RequestData | None = None, files: RequestFiles | None = None, json: Any | None = None, params: QueryParamTypes | None = None, headers: HeaderTypes | None = None, cookies: CookieTypes | None = None, auth: AuthTypes | UseClientDefault = USE_CLIENT_DEFAULT, follow_redirects: bool | UseClientDefault = USE_CLIENT_DEFAULT, timeout: TimeoutTypes | UseClientDefault = USE_CLIENT_DEFAULT, extensions: RequestExtensions | None = None) -> Response"
+    },
+    {
+      "name": "put",
+      "signature": "async def put(self, url: URL | str, *, content: RequestContent | None = None, data: RequestData | None = None, files: RequestFiles | None = None, json: Any | None = None, params: QueryParamTypes | None = None, headers: HeaderTypes | None = None, cookies: CookieTypes | None = None, auth: AuthTypes | UseClientDefault = USE_CLIENT_DEFAULT, follow_redirects: bool | UseClientDefault = USE_CLIENT_DEFAULT, timeout: TimeoutTypes | UseClientDefault = USE_CLIENT_DEFAULT, extensions: RequestExtensions | None = None) -> Response"
+    },
+    {
+      "name": "patch",
+      "signature": "async def patch(self, url: URL | str, *, content: RequestContent | None = None, data: RequestData | None = None, files: RequestFiles | None = None, json: Any | None = None, params: QueryParamTypes | None = None, headers: HeaderTypes | None = None, cookies: CookieTypes | None = None, auth: AuthTypes | UseClientDefault = USE_CLIENT_DEFAULT, follow_redirects: bool | UseClientDefault = USE_CLIENT_DEFAULT, timeout: TimeoutTypes | UseClientDefault = USE_CLIENT_DEFAULT, extensions: RequestExtensions | None = None) -> Response"
+    },
+    {
+      "name": "delete",
+      "signature": "async def delete(self, url: URL | str, *, params: QueryParamTypes | None = None, headers: HeaderTypes | None = None, cookies: CookieTypes | None = None, auth: AuthTypes | UseClientDefault = USE_CLIENT_DEFAULT, follow_redirects: bool | UseClientDefault = USE_CLIENT_DEFAULT, timeout: TimeoutTypes | UseClientDefault = USE_CLIENT_DEFAULT, extensions: RequestExtensions | None = None) -> Response"
+    },
+    {
+      "name": "head",
+      "signature": "async def head(self, url: URL | str, *, params: QueryParamTypes | None = None, headers: HeaderTypes | None = None, cookies: CookieTypes | None = None, auth: AuthTypes | UseClientDefault = USE_CLIENT_DEFAULT, follow_redirects: bool | UseClientDefault = USE_CLIENT_DEFAULT, timeout: TimeoutTypes | UseClientDefault = USE_CLIENT_DEFAULT, extensions: RequestExtensions | None = None) -> Response"
+    },
+    {
+      "name": "options",
+      "signature": "async def options(self, url: URL | str, *, params: QueryParamTypes | None = None, headers: HeaderTypes | None = None, cookies: CookieTypes | None = None, auth: AuthTypes | UseClientDefault = USE_CLIENT_DEFAULT, follow_redirects: bool | UseClientDefault = USE_CLIENT_DEFAULT, timeout: TimeoutTypes | UseClientDefault = USE_CLIENT_DEFAULT, extensions: RequestExtensions | None = None) -> Response"
+    },
+    {
+      "name": "send",
+      "signature": "async def send(self, request: Request, *, stream: bool = False, auth: AuthTypes | UseClientDefault | None = USE_CLIENT_DEFAULT, follow_redirects: bool | UseClientDefault = USE_CLIENT_DEFAULT) -> Response"
+    },
+    {
+      "name": "stream",
+      "signature": "def stream(self, method: str, url: URL | str, *, content: RequestContent | None = None, data: RequestData | None = None, files: RequestFiles | None = None, json: Any | None = None, params: QueryParamTypes | None = None, headers: HeaderTypes | None = None, cookies: CookieTypes | None = None, auth: AuthTypes | UseClientDefault | None = USE_CLIENT_DEFAULT, follow_redirects: bool | UseClientDefault = USE_CLIENT_DEFAULT, timeout: TimeoutTypes | UseClientDefault = USE_CLIENT_DEFAULT, extensions: RequestExtensions | None = None) -> AsyncIterator[Response]",
+      "note": "Returns async context manager; use async with client.stream(...) as response"
+    },
+    {
+      "name": "aclose",
+      "signature": "async def aclose(self) -> None",
+      "note": "Called automatically when using 'async with AsyncClient()' context manager"
+    }
+  ],
+  "timeout_config": {
+    "class": "httpx.Timeout",
+    "signature": "Timeout(timeout: float | None | tuple | Timeout = UNSET, *, connect: float | None = UNSET, read: float | None = UNSET, write: float | None = UNSET, pool: float | None = UNSET)",
+    "parameters": {
+      "timeout": "Default for all phases if specific ones are unset. Float, None (no timeout), or 4-tuple (connect, read, write, pool).",
+      "connect": "Max seconds to establish TCP connection.",
+      "read": "Max seconds between bytes received from server.",
+      "write": "Max seconds between bytes sent to server.",
+      "pool": "Max seconds waiting for a connection from the pool."
+    },
+    "defaults": {
+      "AsyncClient_default": "Timeout(timeout=5.0) \u2014 5s for all phases"
+    },
+    "examples": [
+      "httpx.Timeout(5.0)  # 5s all phases",
+      "httpx.Timeout(10.0, connect=3.0)  # 3s connect, 10s read/write/pool",
+      "httpx.Timeout(None)  # disable all timeouts",
+      "httpx.Timeout(5.0, read=None)  # 5s connect/write/pool, no read limit"
+    ],
+    "per_request_override": "Pass timeout= kwarg on any request method to override client default"
+  },
+  "transport_options": {
+    "AsyncHTTPTransport": {
+      "signature": "AsyncHTTPTransport(verify: ssl.SSLContext | str | bool = True, cert: CertTypes | None = None, trust_env: bool = True, http1: bool = True, http2: bool = False, limits: Limits = Limits(max_connections=100, max_keepalive_connections=20, keepalive_expiry=5.0), proxy: ProxyTypes | None = None, uds: str | None = None, local_address: str | None = None, retries: int = 0, socket_options: Iterable[SOCKET_OPTION] | None = None)",
+      "description": "Default async transport using httpcore. Supports HTTP/1.1 and HTTP/2, connection pooling, proxies, Unix domain sockets."
+    },
+    "AsyncBaseTransport": {
+      "description": "Abstract base class. Subclass and implement handle_async_request(request) -> Response to create custom transports."
+    },
+    "Limits": {
+      "signature": "Limits(*, max_connections: int | None = None, max_keepalive_connections: int | None = None, keepalive_expiry: float | None = 5.0)",
+      "description": "Connection pool limits. max_connections caps total simultaneous connections; max_keepalive_connections caps idle keep-alive connections."
+    },
+    "mounts": {
+      "description": "Dict mapping URL prefixes to transports. Enables per-host transport selection.",
+      "example": "AsyncClient(mounts={'https://internal/': custom_transport, 'all://': default_transport})"
+    },
+    "AsyncClient_transport_param": "Pass transport= to replace the default transport entirely for all requests."
+  },
+  "signatures": {
+    "request": "async def request(self, method: str, url: URL | str, *, content: RequestContent | None = None, data: RequestData | None = None, files: RequestFiles | None = None, json: Any | None = None, params: QueryParamTypes | None = None, headers: HeaderTypes | None = None, cookies: CookieTypes | None = None, auth: AuthTypes | UseClientDefault | None = USE_CLIENT_DEFAULT, follow_redirects: bool | UseClientDefault = USE_CLIENT_DEFAULT, timeout: TimeoutTypes | UseClientDefault = USE_CLIENT_DEFAULT, extensions: RequestExtensions | None = None) -> Response",
+    "get": "async def get(self, url: URL | str, *, params: QueryParamTypes | None = None, headers: HeaderTypes | None = None, cookies: CookieTypes | None = None, auth: AuthTypes | UseClientDefault | None = USE_CLIENT_DEFAULT, follow_redirects: bool | UseClientDefault = USE_CLIENT_DEFAULT, timeout: TimeoutTypes | UseClientDefault = USE_CLIENT_DEFAULT, extensions: RequestExtensions | None = None) -> Response",
+    "post": "async def post(self, url: URL | str, *, content: RequestContent | None = None, data: RequestData | None = None, files: RequestFiles | None = None, json: Any | None = None, params: QueryParamTypes | None = None, headers: HeaderTypes | None = None, cookies: CookieTypes | None = None, auth: AuthTypes | UseClientDefault = USE_CLIENT_DEFAULT, follow_redirects: bool | UseClientDefault = USE_CLIENT_DEFAULT, timeout: TimeoutTypes | UseClientDefault = USE_CLIENT_DEFAULT, extensions: RequestExtensions | None = None) -> Response",
+    "put": "async def put(self, url: URL | str, *, content: RequestContent | None = None, data: RequestData | None = None, files: RequestFiles | None = None, json: Any | None = None, params: QueryParamTypes | None = None, headers: HeaderTypes | None = None, cookies: CookieTypes | None = None, auth: AuthTypes | UseClientDefault = USE_CLIENT_DEFAULT, follow_redirects: bool | UseClientDefault = USE_CLIENT_DEFAULT, timeout: TimeoutTypes | UseClientDefault = USE_CLIENT_DEFAULT, extensions: RequestExtensions | None = None) -> Response",
+    "patch": "async def patch(self, url: URL | str, *, content: RequestContent | None = None, data: RequestData | None = None, files: RequestFiles | None = None, json: Any | None = None, params: QueryParamTypes | None = None, headers: HeaderTypes | None = None, cookies: CookieTypes | None = None, auth: AuthTypes | UseClientDefault = USE_CLIENT_DEFAULT, follow_redirects: bool | UseClientDefault = USE_CLIENT_DEFAULT, timeout: TimeoutTypes | UseClientDefault = USE_CLIENT_DEFAULT, extensions: RequestExtensions | None = None) -> Response",
+    "delete": "async def delete(self, url: URL | str, *, params: QueryParamTypes | None = None, headers: HeaderTypes | None = None, cookies: CookieTypes | None = None, auth: AuthTypes | UseClientDefault = USE_CLIENT_DEFAULT, follow_redirects: bool | UseClientDefault = USE_CLIENT_DEFAULT, timeout: TimeoutTypes | UseClientDefault = USE_CLIENT_DEFAULT, extensions: RequestExtensions | None = None) -> Response",
+    "head": "async def head(self, url: URL | str, *, params: QueryParamTypes | None = None, headers: HeaderTypes | None = None, cookies: CookieTypes | None = None, auth: AuthTypes | UseClientDefault = USE_CLIENT_DEFAULT, follow_redirects: bool | UseClientDefault = USE_CLIENT_DEFAULT, timeout: TimeoutTypes | UseClientDefault = USE_CLIENT_DEFAULT, extensions: RequestExtensions | None = None) -> Response",
+    "options": "async def options(self, url: URL | str, *, params: QueryParamTypes | None = None, headers: HeaderTypes | None = None, cookies: CookieTypes | None = None, auth: AuthTypes | UseClientDefault = USE_CLIENT_DEFAULT, follow_redirects: bool | UseClientDefault = USE_CLIENT_DEFAULT, timeout: TimeoutTypes | UseClientDefault = USE_CLIENT_DEFAULT, extensions: RequestExtensions | None = None) -> Response",
+    "send": "async def send(self, request: Request, *, stream: bool = False, auth: AuthTypes | UseClientDefault | None = USE_CLIENT_DEFAULT, follow_redirects: bool | UseClientDefault = USE_CLIENT_DEFAULT) -> Response",
+    "stream": "def stream(self, method: str, url: URL | str, *, content: RequestContent | None = None, data: RequestData | None = None, files: RequestFiles | None = None, json: Any | None = None, params: QueryParamTypes | None = None, headers: HeaderTypes | None = None, cookies: CookieTypes | None = None, auth: AuthTypes | UseClientDefault | None = USE_CLIENT_DEFAULT, follow_redirects: bool | UseClientDefault = USE_CLIENT_DEFAULT, timeout: TimeoutTypes | UseClientDefault = USE_CLIENT_DEFAULT, extensions: RequestExtensions | None = None) -> AsyncIterator[Response]",
+    "aclose": "async def aclose(self) -> None",
+    "AsyncClient_init": "AsyncClient(*, auth: AuthTypes | None = None, params: QueryParamTypes | None = None, headers: HeaderTypes | None = None, cookies: CookieTypes | None = None, verify: ssl.SSLContext | str | bool = True, cert: CertTypes | None = None, http1: bool = True, http2: bool = False, proxy: ProxyTypes | None = None, mounts: Mapping[str, AsyncBaseTransport | None] | None = None, timeout: TimeoutTypes = Timeout(5.0), follow_redirects: bool = False, limits: Limits = Limits(max_connections=100, max_keepalive_connections=20, keepalive_expiry=5.0), max_redirects: int = 20, event_hooks: Mapping[str, list[EventHook]] | None = None, base_url: URL | str = '', transport: AsyncBaseTransport | None = None, trust_env: bool = True, default_encoding: str | Callable[[bytes], str] = 'utf-8')"
+  }
+}
+```
+
+### RECIPES (ptc_execute with 2-pass discover/extract recipes)
+
+```json
+{
+  "async_methods": [
+    "request",
+    "get",
+    "post",
+    "put",
+    "patch",
+    "delete",
+    "head",
+    "options",
+    "send",
+    "aclose",
+    "stream"
+  ],
+  "timeout_config": {
+    "class": "httpx.Timeout",
+    "signature": "Timeout(timeout: TimeoutTypes | UnsetType = UNSET, *, connect: None | float | UnsetType = UNSET, read: None | float | UnsetType = UNSET, write: None | float | UnsetType = UNSET, pool: None | float | UnsetType = UNSET) -> None",
+    "fields": {
+      "timeout": "Global default applied to all four phases if individual phases are not set. Accepts float, tuple (connect, read, write, pool), or Timeout instance.",
+      "connect": "Timeout in seconds for establishing a connection. None means no limit.",
+      "read": "Timeout in seconds for reading response data. None means no limit.",
+      "write": "Timeout in seconds for sending request body. None means no limit.",
+      "pool": "Timeout in seconds for acquiring a connection from the pool. None means no limit."
+    },
+    "notes": [
+      "DEFAULT_TIMEOUT_CONFIG is Timeout(5.0) \u2014 5s for all phases",
+      "Timeout(None) disables all timeouts",
+      "Per-request override via timeout= kwarg on any request method",
+      "Accepts float (uniform), tuple (connect,read,write,pool), or Timeout instance"
+    ],
+    "limits_class": {
+      "class": "httpx.Limits",
+      "signature": "Limits(*, max_connections: int | None = None, max_keepalive_connections: int | None = None, keepalive_expiry: float | None = 5.0) -> None",
+      "defaults": {
+        "max_connections": 100,
+        "max_keepalive_connections": 20,
+        "keepalive_expiry": 5.0
+      }
+    }
+  },
+  "transport_options": {
+    "constructor_params": {
+      "transport": "AsyncBaseTransport | None \u2014 fully custom async transport, replaces default AsyncHTTPTransport",
+      "mounts": "Mapping[str, AsyncBaseTransport | None] \u2014 URL-pattern-keyed transport routing (e.g. {'http://': ..., 'https://': ...})",
+      "proxy": "ProxyTypes | None \u2014 HTTP/HTTPS/SOCKS proxy URL or Proxy object",
+      "verify": "ssl.SSLContext | str | bool \u2014 CA bundle path, SSLContext, or True/False. Default True.",
+      "cert": "CertTypes | None \u2014 client certificate, as path or (cert, key) tuple",
+      "http1": "bool \u2014 enable HTTP/1.1 (default True)",
+      "http2": "bool \u2014 enable HTTP/2, requires h2 package (default False)",
+      "trust_env": "bool \u2014 read proxy/SSL settings from environment variables (default True)"
+    },
+    "built_in_transports": {
+      "AsyncHTTPTransport": {
+        "signature": "AsyncHTTPTransport(verify=True, cert=None, trust_env=True, http1=True, http2=False, limits=DEFAULT_LIMITS, proxy=None, uds=None, local_address=None, retries=0, socket_options=None)",
+        "notes": "Default transport; wraps httpcore. uds for Unix socket, local_address to bind source IP."
+      },
+      "ASGITransport": {
+        "signature": "ASGITransport(app, raise_app_exceptions=True, root_path='', client=('127.0.0.1', 123))",
+        "notes": "For testing ASGI apps (FastAPI, Starlette) in-process without a running server."
+      },
+      "MockTransport": {
+        "signature": "MockTransport(handler: SyncHandler | AsyncHandler)",
+        "notes": "For testing \u2014 handler callable receives Request, returns Response."
+      },
+      "AsyncBaseTransport": {
+        "notes": "Abstract base class; subclass and implement handle_async_request(request) to build custom transports."
+      }
+    }
+  },
+  "signatures": {
+    "request": "async def request(self, method: str, url: URL | str, *, content: RequestContent | None = None, data: RequestData | None = None, files: RequestFiles | None = None, json: Any | None = None, params: QueryParamTypes | None = None, headers: HeaderTypes | None = None, cookies: CookieTypes | None = None, auth: AuthTypes | UseClientDefault | None = USE_CLIENT_DEFAULT, follow_redirects: bool | UseClientDefault = USE_CLIENT_DEFAULT, timeout: TimeoutTypes | UseClientDefault = USE_CLIENT_DEFAULT, extensions: RequestExtensions | None = None) -> Response",
+    "get": "async def get(self, url: URL | str, *, params: QueryParamTypes | None = None, headers: HeaderTypes | None = None, cookies: CookieTypes | None = None, auth: AuthTypes | UseClientDefault | None = USE_CLIENT_DEFAULT, follow_redirects: bool | UseClientDefault = USE_CLIENT_DEFAULT, timeout: TimeoutTypes | UseClientDefault = USE_CLIENT_DEFAULT, extensions: RequestExtensions | None = None) -> Response",
+    "post": "async def post(self, url: URL | str, *, content: RequestContent | None = None, data: RequestData | None = None, files: RequestFiles | None = None, json: Any | None = None, params: QueryParamTypes | None = None, headers: HeaderTypes | None = None, cookies: CookieTypes | None = None, auth: AuthTypes | UseClientDefault = USE_CLIENT_DEFAULT, follow_redirects: bool | UseClientDefault = USE_CLIENT_DEFAULT, timeout: TimeoutTypes | UseClientDefault = USE_CLIENT_DEFAULT, extensions: RequestExtensions | None = None) -> Response",
+    "put": "async def put(self, url: URL | str, *, content: RequestContent | None = None, data: RequestData | None = None, files: RequestFiles | None = None, json: Any | None = None, params: QueryParamTypes | None = None, headers: HeaderTypes | None = None, cookies: CookieTypes | None = None, auth: AuthTypes | UseClientDefault = USE_CLIENT_DEFAULT, follow_redirects: bool | UseClientDefault = USE_CLIENT_DEFAULT, timeout: TimeoutTypes | UseClientDefault = USE_CLIENT_DEFAULT, extensions: RequestExtensions | None = None) -> Response",
+    "patch": "async def patch(self, url: URL | str, *, content: RequestContent | None = None, data: RequestData | None = None, files: RequestFiles | None = None, json: Any | None = None, params: QueryParamTypes | None = None, headers: HeaderTypes | None = None, cookies: CookieTypes | None = None, auth: AuthTypes | UseClientDefault = USE_CLIENT_DEFAULT, follow_redirects: bool | UseClientDefault = USE_CLIENT_DEFAULT, timeout: TimeoutTypes | UseClientDefault = USE_CLIENT_DEFAULT, extensions: RequestExtensions | None = None) -> Response",
+    "delete": "async def delete(self, url: URL | str, *, params: QueryParamTypes | None = None, headers: HeaderTypes | None = None, cookies: CookieTypes | None = None, auth: AuthTypes | UseClientDefault = USE_CLIENT_DEFAULT, follow_redirects: bool | UseClientDefault = USE_CLIENT_DEFAULT, timeout: TimeoutTypes | UseClientDefault = USE_CLIENT_DEFAULT, extensions: RequestExtensions | None = None) -> Response",
+    "head": "async def head(self, url: URL | str, *, params: QueryParamTypes | None = None, headers: HeaderTypes | None = None, cookies: CookieTypes | None = None, auth: AuthTypes | UseClientDefault = USE_CLIENT_DEFAULT, follow_redirects: bool | UseClientDefault = USE_CLIENT_DEFAULT, timeout: TimeoutTypes | UseClientDefault = USE_CLIENT_DEFAULT, extensions: RequestExtensions | None = None) -> Response",
+    "options": "async def options(self, url: URL | str, *, params: QueryParamTypes | None = None, headers: HeaderTypes | None = None, cookies: CookieTypes | None = None, auth: AuthTypes | UseClientDefault = USE_CLIENT_DEFAULT, follow_redirects: bool | UseClientDefault = USE_CLIENT_DEFAULT, timeout: TimeoutTypes | UseClientDefault = USE_CLIENT_DEFAULT, extensions: RequestExtensions | None = None) -> Response",
+    "send": "async def send(self, request: Request, *, stream: bool = False, auth: AuthTypes | UseClientDefault | None = USE_CLIENT_DEFAULT, follow_redirects: bool | UseClientDefault = USE_CLIENT_DEFAULT) -> Response",
+    "aclose": "async def aclose(self) -> None",
+    "stream": "@asynccontextmanager async def stream(self, method: str, url: URL | str, *, content: RequestContent | None = None, data: RequestData | None = None, files: RequestFiles | None = None, json: Any | None = None, params: QueryParamTypes | None = None, headers: HeaderTypes | None = None, cookies: CookieTypes | None = None, auth: AuthTypes | UseClientDefault | None = USE_CLIENT_DEFAULT, follow_redirects: bool | UseClientDefault = USE_CLIENT_DEFAULT, timeout: TimeoutTypes | UseClientDefault = USE_CLIENT_DEFAULT, extensions: RequestExtensions | None = None) -> AsyncIterator[Response]",
+    "build_request": "def build_request(self, method: str, url: URL | str, *, content: RequestContent | None = None, data: RequestData | None = None, files: RequestFiles | None = None, json: Any | None = None, params: QueryParamTypes | None = None, headers: HeaderTypes | None = None, cookies: CookieTypes | None = None, timeout: TimeoutTypes | UseClientDefault = USE_CLIENT_DEFAULT, extensions: RequestExtensions | None = None) -> Request"
+  }
+}
+```
+
+## Scoring Instructions
+
+For each agent, score 1-10 on these dimensions:
+
+1. **Correctness** (1-10): Are the stated facts accurate? Are there hallucinations or fabricated information? Penalize heavily for wrong information presented as fact.
+
+2. **Completeness** (1-10): Does the output address all aspects of the question? Does it cover the key facts and entities listed above? Missing important aspects = lower score.
+
+3. **Precision** (1-10): Is the output focused on what was asked? Is irrelevant padding excluded? Higher = more signal, less noise. An answer that is correct but includes large amounts of tangential information should score lower than one that is correct and focused.
+
+4. **Actionability** (1-10): Could a developer/researcher use this output directly for decision-making without further research? Does the structure support programmatic consumption? Higher = more immediately useful.
+
+5. **Depth** (1-10): Does the answer demonstrate genuine understanding of the system/topic, or is it surface-level? Does it explain mechanisms, not just list names? Does it identify non-obvious connections?
+
+## Haiku Suitability
+
+Also assess: would the Haiku model (fast, cheap, weaker at multi-step reasoning) produce adequate results for this specific task? Consider whether the task requires:
+- Multi-step tool orchestration (Haiku struggles)
+- Deep reasoning about results (Haiku struggles)
+- Simple lookups or well-known facts (Haiku adequate)
+
+## Output Format
+
+Respond with a single JSON object:
+
+```json
+{
+  "rankings": {"vanilla": 1, "tools": 2, "recipes": 3},
+  "scores": {
+    "vanilla": {"correctness": 8, "completeness": 7, "precision": 6, "actionability": 7, "depth": 6},
+    "tools": {"correctness": 9, "completeness": 8, "precision": 8, "actionability": 8, "depth": 7},
+    "recipes": {"correctness": 9, "completeness": 9, "precision": 9, "actionability": 9, "depth": 8}
+  },
+  "notes": {
+    "vanilla": "Brief qualitative assessment of this agent's output",
+    "tools": "Brief qualitative assessment",
+    "recipes": "Brief qualitative assessment"
+  },
+  "best_agent": "recipes",
+  "reasoning": "2-3 sentence explanation of why the best agent won and where others fell short",
+  "haiku_suitable": false,
+  "haiku_rationale": "This task requires multi-step codebase analysis that Haiku would struggle with"
+}
+```
+
+Rankings: 1=best, 3=worst. Ties allowed (give same rank).
+Output raw JSON only, no markdown fences.

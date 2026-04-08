@@ -1,0 +1,234 @@
+{
+  "task_id": "IM-1",
+  "agent_outputs": {
+    "vanilla": {
+      "output": {
+        "affected_files": [
+          "/home/kartik/personal/ptc-mcp/server/server.py",
+          "/home/kartik/personal/ptc-mcp/server/container_manager.py",
+          "/home/kartik/personal/ptc-mcp/server/event_logger.py",
+          "/home/kartik/personal/ptc-mcp/server/pulse_cleanup.py",
+          "/home/kartik/personal/ptc-mcp/server/ipc_host.py",
+          "/home/kartik/personal/ptc-mcp/server/ipc_protocol.py",
+          "/home/kartik/personal/ptc-mcp/server/config.json",
+          "/home/kartik/personal/ptc-mcp/server/ptc-daemon.sh",
+          "/home/kartik/personal/ptc-mcp/server/sandbox_runtime/runtime.py",
+          "/home/kartik/personal/ptc-mcp/server/sandbox_runtime/executor.py"
+        ],
+        "risk_level": "high",
+        "test_files": [
+          "/home/kartik/personal/ptc-mcp/server/tests/test_hardening.py",
+          "/home/kartik/personal/ptc-mcp/server/tests/conftest.py"
+        ],
+        "blast_radius": {
+          "summary": "server.py is the MCP entry point and top of the dependency chain. All 6 MCP tools (ptc_execute, ptc_status, ptc_reset_namespace, ptc_shutdown, ptc_register_parent, ptc_shutdown_all) are defined here. It owns module-level singletons (ContainerManager, PtcEventLogger, FastMCP app) and the /health HTTP endpoint. Changes propagate to every agent using the MCP server.",
+          "direct_imports": [
+            "container_manager.ContainerManager",
+            "event_logger.PtcEventLogger",
+            "pulse_cleanup.pulse_check",
+            "mcp.server.fastmcp.FastMCP",
+            "mcp.server.session.ServerSession"
+          ],
+          "internal_state_owned": [
+            "container_manager singleton (module-level)",
+            "event_logger singleton (module-level)",
+            "mcp FastMCP app singleton (module-level)",
+            "_cleanup_task asyncio.Task",
+            "_cleanup_done flag",
+            "ServerSession._received_request monkey-patch"
+          ],
+          "external_consumers": [
+            "All Claude Code agent sessions connected via SSE on port 8741",
+            "ptc-daemon.sh (starts/stops the process, polls /health)",
+            "hooks/session_start.py (via _ensure_ptc_daemon() in agentic_workflow)"
+          ],
+          "high_risk_areas": [
+            "ServerSession monkey-patch \u2014 brittle coupling to MCP SDK internals; any SDK upgrade breaks this",
+            "Module-level ContainerManager instantiation \u2014 runs at import time, triggers Docker check; side-effectful",
+            "Signal handlers and atexit registration \u2014 only registered if docker_available; race condition if docker becomes unavailable after startup",
+            "_pulse_cleanup_loop directly mutates container_manager._containers/_agent_to_container/_locks \u2014 bypasses ContainerManager API",
+            "ptc_execute tool: namespace_lost logic reads repl.exec_count == -1 as a signal (magic value convention)"
+          ],
+          "no_impact_areas": [
+            "ptc_tools/ library (no imports from server.py)",
+            "benchmarks/ (independent scripts)",
+            "django/ and fastapi/ subdirectories"
+          ]
+        }
+      },
+      "total_tokens": 2575,
+      "tool_uses": 17,
+      "duration_ms": 53129,
+      "error": null
+    },
+    "tools": {
+      "output": {
+        "affected_files": [
+          "/home/kartik/personal/ptc-mcp/server/container_manager.py",
+          "/home/kartik/personal/ptc-mcp/server/event_logger.py",
+          "/home/kartik/personal/ptc-mcp/server/pulse_cleanup.py",
+          "/home/kartik/personal/ptc-mcp/server/ipc_host.py",
+          "/home/kartik/personal/ptc-mcp/server/ptc-daemon.sh",
+          "/home/kartik/personal/ptc-mcp/server/config.json",
+          "/home/kartik/personal/agentic_workflow/hooks/session_start.py",
+          "/home/kartik/personal/agentic_workflow/new_claude/hooks/session_start.py",
+          "/home/kartik/personal/agentic_workflow/tests/ptc/test_ptc_execute.py",
+          "/home/kartik/personal/agentic_workflow/tests/ptc/conftest.py",
+          "/home/kartik/personal/agentic_workflow/tests/ptc/integration/conftest.py",
+          "/home/kartik/personal/agentic_workflow/tests/ptc/integration/test_phase1_tool_calling.py",
+          "/home/kartik/personal/agentic_workflow/tests/ptc/integration/test_phase1_error_handling.py",
+          "/home/kartik/personal/agentic_workflow/tests/ptc/integration/test_phase2_concurrent_execution.py",
+          "/home/kartik/personal/agentic_workflow/tests/ptc/integration/test_phase2_role_diversity.py",
+          "/home/kartik/personal/agentic_workflow/tests/ptc/integration/test_observability.py",
+          "/home/kartik/personal/agentic_workflow/tests/ptc/integration/test_benefit_measurement.py",
+          "/home/kartik/personal/ptc-mcp/server/tests/test_hardening.py"
+        ],
+        "risk_level": "high",
+        "test_files": [
+          "/home/kartik/personal/ptc-mcp/server/tests/test_hardening.py",
+          "/home/kartik/personal/agentic_workflow/tests/ptc/test_ptc_execute.py",
+          "/home/kartik/personal/agentic_workflow/tests/ptc/test_container_manager.py",
+          "/home/kartik/personal/agentic_workflow/tests/ptc/test_event_logger.py",
+          "/home/kartik/personal/agentic_workflow/tests/ptc/test_ipc_host.py",
+          "/home/kartik/personal/agentic_workflow/tests/ptc/test_repl_pool.py",
+          "/home/kartik/personal/agentic_workflow/tests/ptc/integration/test_phase1_tool_calling.py",
+          "/home/kartik/personal/agentic_workflow/tests/ptc/integration/test_phase1_code_execution.py",
+          "/home/kartik/personal/agentic_workflow/tests/ptc/integration/test_phase1_container_lifecycle.py",
+          "/home/kartik/personal/agentic_workflow/tests/ptc/integration/test_phase1_error_handling.py",
+          "/home/kartik/personal/agentic_workflow/tests/ptc/integration/test_phase1_namespace_persistence.py",
+          "/home/kartik/personal/agentic_workflow/tests/ptc/integration/test_phase1_resource_limits.py",
+          "/home/kartik/personal/agentic_workflow/tests/ptc/integration/test_phase1_role_packages.py",
+          "/home/kartik/personal/agentic_workflow/tests/ptc/integration/test_phase2_concurrent_execution.py",
+          "/home/kartik/personal/agentic_workflow/tests/ptc/integration/test_phase2_multi_agent_isolation.py",
+          "/home/kartik/personal/agentic_workflow/tests/ptc/integration/test_phase2_resource_contention.py",
+          "/home/kartik/personal/agentic_workflow/tests/ptc/integration/test_phase2_role_diversity.py",
+          "/home/kartik/personal/agentic_workflow/tests/ptc/integration/test_phase3_container_persistence.py",
+          "/home/kartik/personal/agentic_workflow/tests/ptc/integration/test_phase3_handoff_lifecycle.py",
+          "/home/kartik/personal/agentic_workflow/tests/ptc/integration/test_phase3_idle_cleanup.py",
+          "/home/kartik/personal/agentic_workflow/tests/ptc/integration/test_phase3_namespace_reset.py",
+          "/home/kartik/personal/agentic_workflow/tests/ptc/integration/test_phase4_concurrent_sub_agents.py",
+          "/home/kartik/personal/agentic_workflow/tests/ptc/integration/test_phase4_repl_isolation.py",
+          "/home/kartik/personal/agentic_workflow/tests/ptc/integration/test_phase4_repl_limit.py",
+          "/home/kartik/personal/agentic_workflow/tests/ptc/integration/test_phase4_sub_agent_routing.py",
+          "/home/kartik/personal/agentic_workflow/tests/ptc/integration/test_observability.py",
+          "/home/kartik/personal/agentic_workflow/tests/ptc/integration/test_benefit_measurement.py"
+        ],
+        "blast_radius": {
+          "summary": "server.py is the MCP entrypoint and sole process boundary for the shared SSE daemon. All 6 MCP tools (ptc_execute, ptc_status, ptc_reset_namespace, ptc_shutdown, ptc_shutdown_all, ptc_register_parent) are defined here. Any change to tool signatures, error handling, output formatting, or lifecycle hooks (signal handlers, atexit, state recovery) immediately affects every agent that connects via MCP. The daemon shell script and session_start hooks in two projects depend on the server process starting correctly on port 8741.",
+          "direct_dependencies": [
+            "container_manager.py \u2014 ContainerManager (get_or_create_repl, execute_code_with_recovery, health_check, stop_repl, stop_all, register_parent, recover_state, get_all_status)",
+            "event_logger.py \u2014 PtcEventLogger (instantiated at module level)",
+            "pulse_cleanup.py \u2014 pulse_check (called in background loop)",
+            "config.json \u2014 resource_limits.timeout_seconds, resource_limits.max_output_bytes loaded at import time"
+          ],
+          "cross_project_consumers": [
+            "agentic_workflow/hooks/session_start.py \u2014 starts the daemon if not running",
+            "agentic_workflow/new_claude/hooks/session_start.py \u2014 same",
+            "agentic_workflow/tests/ptc/** \u2014 27 test files call ptc_execute/ptc_status/etc via MCP"
+          ],
+          "monkey_patch_risk": "ServerSession._received_request is patched at module load; any MCP SDK upgrade that changes that method's signature or behavior will silently interact with this patch",
+          "daemon_coupling": "ptc-daemon.sh polls /health endpoint \u2014 changes to that route break daemon readiness probing"
+        }
+      },
+      "total_tokens": 3744,
+      "tool_uses": 14,
+      "duration_ms": 66492,
+      "error": null
+    },
+    "recipes": {
+      "output": {
+        "affected_files": [
+          "/workspace/server/server.py",
+          "/workspace/server/event_logger.py",
+          "/workspace/server/pulse_cleanup.py"
+        ],
+        "risk_level": "high",
+        "test_files": [
+          "/workspace/server/tests/test_hardening.py",
+          "/workspace/server/tests/conftest.py"
+        ],
+        "blast_radius": {
+          "direct_dependents": [],
+          "transitive_count": 0,
+          "cluster_members": [
+            "event_logger.py",
+            "pulse_cleanup.py"
+          ],
+          "cluster_impact_ratio": 0.333,
+          "shared_global_state": [
+            "_cleanup_task",
+            "_cleanup_done"
+          ],
+          "required_env_vars": [
+            "PTC_PROJECT_ROOT"
+          ],
+          "optional_env_vars": [
+            "CLAUDE_SESSION_ID"
+          ],
+          "import_cycles": [],
+          "notes": "server.py is the MCP service entry point \u2014 not imported by peers but is the top-level handler. Low static dependent count is expected for entry points; actual blast radius is the entire service. Global mutable state (_cleanup_task, _cleanup_done) creates cross-request mutation risk. PTC_PROJECT_ROOT has no default \u2014 missing env var causes startup failure."
+        }
+      },
+      "total_tokens": 3262,
+      "tool_uses": 12,
+      "duration_ms": 68892,
+      "error": null
+    }
+  },
+  "judge_verdict": {
+    "best_agent": "tools",
+    "reasoning": "The tools agent produced the only output that correctly identified the full cross-project blast radius including 27 test files across agentic_workflow and both session_start hooks, covering all ground truth facts and key entities with the deepest mechanistic explanation. The vanilla agent was strong but missed cross-project consumers. The recipes agent critically underperformed by producing near-empty structural fields due to apparent filesystem access limitations in the sandbox, and its /workspace paths confirm it was not operating on the real codebase.",
+    "rankings": {
+      "vanilla": 2,
+      "tools": 1,
+      "recipes": 3
+    },
+    "scores": {
+      "vanilla": {
+        "correctness": 8,
+        "completeness": 8,
+        "precision": 7,
+        "actionability": 8,
+        "depth": 8
+      },
+      "tools": {
+        "correctness": 9,
+        "completeness": 10,
+        "precision": 7,
+        "actionability": 9,
+        "depth": 9
+      },
+      "recipes": {
+        "correctness": 7,
+        "completeness": 5,
+        "precision": 8,
+        "actionability": 6,
+        "depth": 6
+      }
+    },
+    "notes": {
+      "vanilla": "Strong analysis covering all key entities (ContainerManager, ReplPool, ptc_execute, ptc_register_parent, ptc_status), correct risk level, good identification of high-risk areas like the ServerSession monkey-patch and module-level singletons. Missing cross-project test files that the tools agent found. Precision docked slightly for including ipc_protocol.py in affected_files without clear justification.",
+      "tools": "Most complete output by far \u2014 correctly identifies 27 cross-project test files, both session_start.py hooks in agentic_workflow, and provides detailed blast radius with cross-project consumer mapping. Covers all ground truth facts and key entities. Precision is lower because the test_files list is very long (some files may not exist), but the completeness and depth justify the tradeoff. Best actionability: a developer can immediately know exactly what to run.",
+      "recipes": "Severely underperforms \u2014 lists only 3 affected_files (missing container_manager.py, ipc_host.py, and all cross-project consumers), has empty direct_dependents and transitive_count=0 which is misleading for an entry-point file. The notes field partially rescues it by acknowledging the entry-point pattern, but the structured fields don't reflect this. Uses /workspace paths instead of actual host paths, suggesting it ran in a sandbox without access to the real filesystem. Misses most key entities."
+    },
+    "haiku_suitable": false,
+    "haiku_rationale": "This task requires multi-step codebase traversal (imports, cross-project consumers, test discovery), synthesis of static analysis with architectural reasoning, and identification of non-obvious coupling like the ServerSession monkey-patch. Haiku would likely miss cross-project connections and produce shallow blast radius analysis.",
+    "usage": {
+      "vanilla": {
+        "tokens": 2575,
+        "duration_ms": 53129,
+        "tool_uses": 17
+      },
+      "tools": {
+        "tokens": 3744,
+        "duration_ms": 66492,
+        "tool_uses": 14
+      },
+      "recipes": {
+        "tokens": 3262,
+        "duration_ms": 68892,
+        "tool_uses": 12
+      }
+    }
+  }
+}

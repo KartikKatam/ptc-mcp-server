@@ -1,0 +1,22 @@
+{
+  "facts": [
+    "attention",
+    "transformer",
+    "self-attention",
+    "multi-head",
+    "efficiency",
+    "linear attention",
+    "flash attention",
+    "quadratic complexity",
+    "sparse attention",
+    "positional encoding"
+  ],
+  "entities": [
+    "FlashAttention",
+    "Transformer",
+    "Linformer",
+    "Performer",
+    "Longformer",
+    "BigBird"
+  ]
+}

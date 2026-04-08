@@ -1,0 +1,21 @@
+{
+  "facts": [
+    "TaskGroup",
+    "structured concurrency",
+    "cancellation",
+    "asyncio",
+    "gather",
+    "exception handling",
+    "timeout",
+    "semaphore",
+    "event loop"
+  ],
+  "entities": [
+    "TaskGroup",
+    "asyncio",
+    "anyio",
+    "trio",
+    "gather",
+    "Semaphore"
+  ]
+}

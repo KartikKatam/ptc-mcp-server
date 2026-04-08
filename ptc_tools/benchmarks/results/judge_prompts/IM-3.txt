@@ -1,0 +1,379 @@
+# Benchmark Judge
+
+You are evaluating 3 AI agents that answered the same question with different tool access.
+Your job is to compare their outputs and score each on multiple dimensions.
+
+## Original Question
+
+Analyze the impact of adding a required parameter to build_graph() in ptc_tools/repomap.py. Which files call build_graph()? What is the full blast radius?
+
+## Expected Output Keys
+
+['callers', 'blast_radius', 'risk_level', 'test_coverage']
+
+## Ground Truth Hints
+
+These are key facts and entities a correct answer should cover (not exhaustive):
+- Facts: ['build_graph', 'repomap.py', 'generate_map', 'recipes/codebase.py', 'recipes/impact.py', 'codebase_discover', 'codebase_extract', 'impact_discover']
+- Key entities: ['build_graph', 'repomap.py', 'generate_map', 'codebase_discover', 'impact_discover']
+
+## Agent Outputs
+
+### VANILLA (WebSearch + Read only, no code execution)
+
+```json
+{
+  "callers": [
+    {
+      "file": "ptc_tools/repomap.py",
+      "call_sites": [
+        "generate_map() \u2014 internal call at line 514"
+      ],
+      "call_signature": "build_graph(root, languages, exclude_dirs)",
+      "notes": "Internal wrapper; passes all existing params through \u2014 would need update to forward new required param"
+    },
+    {
+      "file": "ptc_tools/recipes/codebase.py",
+      "call_sites": [
+        "codebase_map() \u2014 build_graph(root, languages=languages, exclude_dirs=exclude_dirs)",
+        "codebase_extract() \u2014 build_graph(root) [only called when graph is None and dependencies=True]"
+      ],
+      "call_signature": "positional + keyword",
+      "notes": "Two distinct call sites; codebase_extract call uses bare positional root only"
+    },
+    {
+      "file": "ptc_tools/recipes/impact.py",
+      "call_sites": [
+        "impact_analysis() \u2014 build_graph(root) [bare positional, no kwargs]"
+      ],
+      "call_signature": "build_graph(root)",
+      "notes": "No language or exclude_dirs passed; would break if new param is required without default"
+    },
+    {
+      "file": "ptc_tools/dependencies.py",
+      "call_sites": [
+        "detect_cycles() \u2014 build_graph(root, languages=['python'])",
+        "change_impact() \u2014 build_graph(root, languages=['python'])"
+      ],
+      "call_signature": "positional root + languages keyword",
+      "notes": "Two call sites; both pass languages explicitly but not any future new param"
+    },
+    {
+      "file": "ptc_tools/tests/test_repomap.py",
+      "call_sites": [
+        "TestBuildGraph \u2014 6 direct calls; TestRankFiles \u2014 7 direct calls; TestGetDependencies \u2014 2; TestGetDependents \u2014 1; TestFindClusters \u2014 2"
+      ],
+      "call_signature": "build_graph(sample_project) [no kwargs]",
+      "notes": "18 direct call sites in tests; all use positional root only \u2014 every test would break"
+    },
+    {
+      "file": "ptc_tools/testing/suites/test_codebase_recipes.py",
+      "call_sites": [
+        "5 patch() calls mocking ptc_tools.repomap.build_graph"
+      ],
+      "call_signature": "patch target string \u2014 not a real call",
+      "notes": "Mocked via unittest.mock.patch; signature change does NOT break these tests unless the mock return value contract changes"
+    },
+    {
+      "file": "ptc_tools/testing/suites/test_impact_recipes.py",
+      "call_sites": [
+        "1 patch() call mocking ptc_tools.repomap.build_graph"
+      ],
+      "call_signature": "patch target string",
+      "notes": "Mocked; same as above \u2014 not a real call site"
+    },
+    {
+      "file": "ptc_tools/benchmarks/tasks/impact.py",
+      "call_sites": [
+        "question string references build_graph by name \u2014 not a real call"
+      ],
+      "call_signature": "string mention only",
+      "notes": "This file IS the benchmark task that prompted this analysis; no actual Python call"
+    },
+    {
+      "file": "ptc_tools/__init__.py",
+      "call_sites": [
+        "catalog() docstring/output mentions build_graph"
+      ],
+      "call_signature": "string in output only",
+      "notes": "Not a real call; catalog() just lists function signatures as documentation"
+    }
+  ],
+  "blast_radius": {
+    "real_call_sites": 12,
+    "files_with_real_calls": 5,
+    "breakdown": {
+      "ptc_tools/repomap.py": 1,
+      "ptc_tools/recipes/codebase.py": 2,
+      "ptc_tools/recipes/impact.py": 1,
+      "ptc_tools/dependencies.py": 2,
+      "ptc_tools/tests/test_repomap.py": 18
+    },
+    "files_with_mocked_calls": 2,
+    "files_with_string_mentions_only": 3,
+    "summary": "5 production/test files with real calls; all 12 real call sites pass only the existing params (root, optional languages, optional exclude_dirs). Adding a required param without a default would break all 12 call sites immediately. Adding with a default preserves compatibility but callers in dependencies.py and impact.py would silently use the default, which may not be the intended behavior."
+  },
+  "risk_level": "HIGH",
+  "risk_notes": [
+    "No existing caller passes more than 3 args; a new required 4th param breaks everything at import-time (TypeError on call).",
+    "generate_map() in repomap.py wraps build_graph internally \u2014 it would also need to accept and forward the new param, otherwise callers of generate_map() are also broken.",
+    "18 test call sites in test_repomap.py all use bare build_graph(sample_project); entire test suite fails.",
+    "recipes/impact.py and the bare call in recipes/codebase.py use no kwargs \u2014 highest breakage risk.",
+    "Mitigation: make the new param keyword-only with a default (e.g., new_param: T = default_value) \u2014 zero call-site changes needed, fully backward-compatible."
+  ],
+  "test_coverage": {
+    "direct_unit_tests": {
+      "file": "ptc_tools/tests/test_repomap.py",
+      "test_classes": [
+        "TestBuildGraph (6 tests)",
+        "TestRankFiles (7 tests)",
+        "TestGetDependencies (2 tests)",
+        "TestGetDependents (1 test)",
+        "TestFindClusters (2 tests)"
+      ],
+      "coverage_quality": "GOOD \u2014 tests cover the public contract (structure, symbols, edges, ranking, focus boost, top_n, dependency direction, cluster detection); all call build_graph directly with real filesystem fixture",
+      "new_param_coverage": "NONE \u2014 no test exercises the new param; would need new test cases"
+    },
+    "integration_tests": {
+      "file": "ptc_tools/testing/suites/test_codebase_recipes.py",
+      "coverage": "build_graph is mocked in all codebase recipe tests \u2014 no real execution tested here",
+      "impact_of_change": "Mocked tests survive signature changes as long as return value contract is unchanged"
+    },
+    "impact_recipe_tests": {
+      "file": "ptc_tools/testing/suites/test_impact_recipes.py",
+      "coverage": "build_graph mocked \u2014 same as above"
+    },
+    "gaps": [
+      "New required param has zero test coverage \u2014 must add tests for new behavior.",
+      "generate_map() is tested via test_repomap.py implicitly but build_graph inside it is not independently asserted against the new param.",
+      "dependencies.py (detect_cycles, change_impact) has no dedicated test file found \u2014 blast radius from that module is untested."
+    ]
+  }
+}
+```
+
+### TOOLS (ptc_execute with raw ptc_tools functions)
+
+```json
+{
+  "callers": [
+    {
+      "file": "ptc_tools/repomap.py",
+      "line": 514,
+      "call": "build_graph(root, languages, exclude_dirs)",
+      "context": "generate_map() \u2014 passes all three args through"
+    },
+    {
+      "file": "ptc_tools/dependencies.py",
+      "line": 250,
+      "call": "build_graph(root, languages=[\"python\"])",
+      "context": "call_graph() \u2014 omits exclude_dirs"
+    },
+    {
+      "file": "ptc_tools/dependencies.py",
+      "line": 301,
+      "call": "build_graph(root, languages=[\"python\"])",
+      "context": "get_dependents() \u2014 omits exclude_dirs"
+    },
+    {
+      "file": "ptc_tools/recipes/codebase.py",
+      "line": 85,
+      "call": "build_graph(root, languages=languages, exclude_dirs=exclude_dirs)",
+      "context": "recipe wrapper \u2014 passes all three args"
+    },
+    {
+      "file": "ptc_tools/recipes/codebase.py",
+      "line": 194,
+      "call": "build_graph(root)",
+      "context": "second recipe call site \u2014 omits languages and exclude_dirs"
+    },
+    {
+      "file": "ptc_tools/recipes/impact.py",
+      "line": 72,
+      "call": "build_graph(root)",
+      "context": "impact recipe \u2014 omits languages and exclude_dirs"
+    },
+    {
+      "file": "ptc_tools/tests/test_repomap.py",
+      "lines": [
+        19,
+        30,
+        41,
+        55,
+        66,
+        77,
+        88,
+        95,
+        112,
+        155,
+        166,
+        175,
+        188,
+        195
+      ],
+      "call": "build_graph(sample_project)",
+      "context": "14 test call sites \u2014 all omit languages and exclude_dirs"
+    }
+  ],
+  "blast_radius": {
+    "production_files": [
+      "ptc_tools/repomap.py (generate_map \u2014 internal, passes args through, safe)",
+      "ptc_tools/dependencies.py (call_graph, get_dependents \u2014 2 call sites, omit exclude_dirs)",
+      "ptc_tools/recipes/codebase.py (2 call sites \u2014 one passes all args, one omits 2)",
+      "ptc_tools/recipes/impact.py (1 call site \u2014 omits 2 args)"
+    ],
+    "test_files": [
+      "ptc_tools/tests/test_repomap.py \u2014 14 call sites, all pass only root (positional)"
+    ],
+    "public_api": "build_graph is documented in ptc_tools/__init__.py as public API; breaking it breaks any downstream user code",
+    "total_call_sites": 20,
+    "files_requiring_changes": 5
+  },
+  "risk_level": "HIGH",
+  "test_coverage": {
+    "covered": true,
+    "test_file": "ptc_tools/tests/test_repomap.py",
+    "test_call_sites": 14,
+    "all_tests_will_break": true,
+    "failure_mode": "TypeError on missing required argument \u2014 all 14 test methods calling build_graph(sample_project) fail immediately",
+    "coverage_verdict": "Well-tested but coverage makes the blast radius worse: every test fails, giving full visibility into breakage but no safe migration path without updating all call sites"
+  }
+}
+```
+
+### RECIPES (ptc_execute with 2-pass discover/extract recipes)
+
+```json
+{
+  "callers": [
+    {
+      "file": "ptc_tools/repomap.py",
+      "lines": [
+        514
+      ],
+      "call_form": "build_graph(root, languages, exclude_dirs)",
+      "context": "internal caller inside generate_map()"
+    },
+    {
+      "file": "ptc_tools/dependencies.py",
+      "lines": [
+        250,
+        301
+      ],
+      "call_form": "build_graph(root, languages=[\"python\"])",
+      "context": "two independent call sites"
+    },
+    {
+      "file": "ptc_tools/recipes/codebase.py",
+      "lines": [
+        85,
+        194
+      ],
+      "call_form": "build_graph(root, ...) / build_graph(root)",
+      "context": "recipe layer, two call sites"
+    },
+    {
+      "file": "ptc_tools/recipes/impact.py",
+      "lines": [
+        72
+      ],
+      "call_form": "build_graph(root)",
+      "context": "bare positional-only call"
+    },
+    {
+      "file": "ptc_tools/tests/test_repomap.py",
+      "lines": [
+        19,
+        30,
+        41,
+        55,
+        66,
+        77,
+        88,
+        95,
+        112,
+        155,
+        166,
+        175,
+        188,
+        195
+      ],
+      "call_form": "build_graph(sample_project)",
+      "context": "14 direct calls, none mocked \u2014 all break"
+    }
+  ],
+  "blast_radius": {
+    "production_files_broken": [
+      "ptc_tools/repomap.py",
+      "ptc_tools/dependencies.py",
+      "ptc_tools/recipes/codebase.py",
+      "ptc_tools/recipes/impact.py"
+    ],
+    "test_files_broken": [
+      "ptc_tools/tests/test_repomap.py"
+    ],
+    "test_files_insulated_by_mocking": [
+      "ptc_tools/testing/suites/test_impact_recipes.py",
+      "ptc_tools/testing/suites/test_codebase_recipes.py"
+    ],
+    "total_broken_call_sites": 19,
+    "total_broken_files": 5
+  },
+  "risk_level": "HIGH",
+  "test_coverage": {
+    "covered": true,
+    "test_file": "ptc_tools/tests/test_repomap.py",
+    "direct_test_call_sites": 14,
+    "mocked_test_files": 2,
+    "note": "14 direct test calls will fail immediately; 2 test files are insulated via patching and will not catch the signature change"
+  }
+}
+```
+
+## Scoring Instructions
+
+For each agent, score 1-10 on these dimensions:
+
+1. **Correctness** (1-10): Are the stated facts accurate? Are there hallucinations or fabricated information? Penalize heavily for wrong information presented as fact.
+
+2. **Completeness** (1-10): Does the output address all aspects of the question? Does it cover the key facts and entities listed above? Missing important aspects = lower score.
+
+3. **Precision** (1-10): Is the output focused on what was asked? Is irrelevant padding excluded? Higher = more signal, less noise. An answer that is correct but includes large amounts of tangential information should score lower than one that is correct and focused.
+
+4. **Actionability** (1-10): Could a developer/researcher use this output directly for decision-making without further research? Does the structure support programmatic consumption? Higher = more immediately useful.
+
+5. **Depth** (1-10): Does the answer demonstrate genuine understanding of the system/topic, or is it surface-level? Does it explain mechanisms, not just list names? Does it identify non-obvious connections?
+
+## Haiku Suitability
+
+Also assess: would the Haiku model (fast, cheap, weaker at multi-step reasoning) produce adequate results for this specific task? Consider whether the task requires:
+- Multi-step tool orchestration (Haiku struggles)
+- Deep reasoning about results (Haiku struggles)
+- Simple lookups or well-known facts (Haiku adequate)
+
+## Output Format
+
+Respond with a single JSON object:
+
+```json
+{
+  "rankings": {"vanilla": 1, "tools": 2, "recipes": 3},
+  "scores": {
+    "vanilla": {"correctness": 8, "completeness": 7, "precision": 6, "actionability": 7, "depth": 6},
+    "tools": {"correctness": 9, "completeness": 8, "precision": 8, "actionability": 8, "depth": 7},
+    "recipes": {"correctness": 9, "completeness": 9, "precision": 9, "actionability": 9, "depth": 8}
+  },
+  "notes": {
+    "vanilla": "Brief qualitative assessment of this agent's output",
+    "tools": "Brief qualitative assessment",
+    "recipes": "Brief qualitative assessment"
+  },
+  "best_agent": "recipes",
+  "reasoning": "2-3 sentence explanation of why the best agent won and where others fell short",
+  "haiku_suitable": false,
+  "haiku_rationale": "This task requires multi-step codebase analysis that Haiku would struggle with"
+}
+```
+
+Rankings: 1=best, 3=worst. Ties allowed (give same rank).
+Output raw JSON only, no markdown fences.

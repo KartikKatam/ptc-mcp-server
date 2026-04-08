@@ -1,0 +1,21 @@
+{
+  "facts": [
+    "domain randomization",
+    "sim-to-real",
+    "policy transfer",
+    "dexterous",
+    "manipulation",
+    "simulation",
+    "reality gap",
+    "reinforcement learning",
+    "robotic hand"
+  ],
+  "entities": [
+    "OpenAI",
+    "MuJoCo",
+    "Isaac Gym",
+    "NVIDIA",
+    "Shadow Hand",
+    "PPO"
+  ]
+}

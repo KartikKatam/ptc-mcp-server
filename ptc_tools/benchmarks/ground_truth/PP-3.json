@@ -1,0 +1,22 @@
+{
+  "facts": [
+    "Raft",
+    "Paxos",
+    "consensus",
+    "leader election",
+    "log replication",
+    "linearizability",
+    "term",
+    "heartbeat",
+    "safety",
+    "liveness"
+  ],
+  "entities": [
+    "Raft",
+    "Paxos",
+    "Multi-Paxos",
+    "etcd",
+    "CockroachDB",
+    "TiKV"
+  ]
+}
